@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=32a7931e';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=32a7931e';
-import { verdict, chargesArePositive as chargesPositive, isCardPayment } from './verdict.js?v=32a7931e';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=881e7fbc';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=881e7fbc';
+import { verdict, chargesArePositive as chargesPositive, isCardPayment } from './verdict.js?v=881e7fbc';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=32a7931e';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=881e7fbc';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -113,6 +113,9 @@ function show(res, fresh) {
   $('flip').hidden = !!res.looksLikeCard;
   if (res.looksLikeCard) {
     for (const r of document.querySelectorAll('input[name="charges"]')) r.checked = r.value === state.cardChoice;
+    const fs = $('card-choice'), bank = fs.querySelector('input[value="bank"]').closest('label');
+    if (res.cardConfidence === 'strong') fs.append(bank); else fs.querySelector('legend').after(bank);
+    for (const lab of fs.querySelectorAll('label')) lab.childNodes[1].textContent = lab.childNodes[1].textContent.replace(' Usual for QuickBooks and Xero.', '') + (res.cardConfidence === 'strong' && lab.querySelector('input').value === 'negative' ? ' Usual for QuickBooks and Xero.' : '');
     $('card-q').textContent = res.cardConfidence === 'strong' ? 'This looks like a credit card statement. In the file, card charges should be:' : 'Is this a credit card statement? Choose how amounts should appear in the file:';
   }
   state.cardSign = cardSignFor();
@@ -186,6 +189,7 @@ function renderSummary() {
   const dateDoubt = r.badDates || r.outOfPeriod || r.dateOrderGuessed || state.txns.some(x => x.date > today0) || (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today'));
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
+  $('flip').hidden = !!r.looksLikeCard || (v.kind === 'good' && !state.flipped);
 
   const note = $('check-note');
   note.className = 'check-note';
@@ -266,11 +270,11 @@ function edit(field, text, i, cls) {
     const x = state.txns[i];
     if (field === 'amount') {
       const a = parseAmount(v.replace(/\u2212/g, '-'));
-      if (!a) { box.textContent = text; status(`"${v}" isn't an amount, so the previous value was kept. Use a number with two decimals, like -12.50.`, true); return; }
+      if (!a) { box.textContent = text; setTimeout(() => box.focus(), 0); status(`"${v}" isn't an amount, so the previous value was kept. Use a number with two decimals, like -12.50.`, true); return; }
       x.amount = (a.mark === 'DR' ? -Math.abs(a.value) : a.mark === 'CR' ? Math.abs(a.value) : a.value) * (state.cardSign || 1);
     } else if (field === 'date') {
       const d = parseDate(v, state.res.dateOrder);
-      if (!d || !d.y) { box.textContent = text; status(`"${v}" isn't a full date, so the previous date was kept. Use 2026-12-31.`, true); return; }
+      if (!d || !d.y) { box.textContent = text; setTimeout(() => box.focus(), 0); status(`"${v}" isn't a full date, so the previous date was kept. Use 2026-12-31.`, true); return; }
       x.date = `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
     } else x.description = v;
     status('Saved your change.');
@@ -348,7 +352,7 @@ function syncDateControl() {
   const iso = sel.querySelector('option[value="ISO"]');
   sel.disabled = false;
   iso.disabled = f === 'xero' || f === 'quickbooks';
-  if ((f === 'xero' || f === 'quickbooks') && sel.value === 'ISO') sel.value = state.res && state.res.dateOrder === 'MDY' && !/£|€/.test(JSON.stringify(state.res.inOut || '')) ? 'MDY' : 'DMY';
+  if ((f === 'xero' || f === 'quickbooks') && sel.value === 'ISO') sel.value = state.res && state.res.dateOrder === 'DMY' ? 'DMY' : 'MDY';
   note.textContent = f === 'quickbooks' ? 'QuickBooks: 12/31/2026 for US companies, 31/12/2026 for UK, Canadian and Australian ones.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 (UK, AU, NZ) or 12/31/2026 (US)." : '';
   note.hidden = !note.textContent;
 }
@@ -378,7 +382,8 @@ $('download').addEventListener('click', () => {
   }
   const f = $('format').value;
   const sign = state.cardSign || 1;
-  const csv = toCSV(state.txns.map(x => ({ ...x, amount: x.amount * sign })), f, $('datefmt').value);
+  const splitSign = f === 'split' && state.res.looksLikeCard && state.cardChoice !== 'bank' ? (chargesPositive(state.txns, state.opening, state.closing, state.newestFirst) ? -1 : 1) : sign;
+  const csv = toCSV(state.txns.map(x => ({ ...x, amount: x.amount * splitSign })), f, $('datefmt').value);
   save(csv, `${state.name}${f === 'standard' ? '' : '-' + f}.csv`, f === 'standard' || f === 'split');
 });
 $('download-generic').addEventListener('click', () => save(tableToCSV(state.generic), `${state.name}-table.csv`, true));

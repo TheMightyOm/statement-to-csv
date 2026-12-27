@@ -124,7 +124,7 @@ function detectDateOrder(lines, amt) {
     for (const m of l.text.matchAll(/(?<![\d.,])(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})(?![\d.,])/g)) vote(+m[1], +m[2]);
   }
   if (dmy === 0 && mdy === 0) {
-    const ukish = lines.some(l => /£|sort code|building society|\bplc\b/i.test(l.text));
+    const ukish = lines.some(l => /£|₹|sort code|building society|\bplc\b|\bbsb\b|\baud\b|pty\.? ltd|\babn\b|\bifsc\b|\binr\b|\bgst\b/i.test(l.text));
     return { order: ukish ? 'DMY' : 'MDY', guessed: true };
   }
   return { order: dmy > mdy ? 'DMY' : 'MDY', guessed: dmy + mdy < 2 };
@@ -222,6 +222,7 @@ function isTotal(text, date, amount, groupSum) {
   if (!text) return false;
   if (TOTAL_RE.test(text) && !date) return true;
   if (/\b(sub)?total:?$/i.test(text.trim()) && !date) return true;
+  if (/totals?\s+(at|to)\s+end\s+of\s+(page|period|statement)|page\s+totals?/i.test(text)) return true;
   // "TOTAL SERVICE STN" is a merchant; a total line's amount equals the sum of the rows above it.
   if (/\btotals?\b/i.test(text) && !date && (amount == null || groupSum === 0 || Math.abs(amount - groupSum) < 0.005)) return true;
   if (/\btotal\s+(transactions|fees|interest|purchases|payments|charges|deposits|withdrawals|credits|debits|for this period|this period|new charges)\b/i.test(text)) return true;
@@ -315,7 +316,7 @@ function attachContinuations(txns, conts) {
 }
 
 // ---------------------------------------------------------------- main
-const OPEN_RE = /(opening|beginning|previous|starting|start)\s+(statement\s+)?(bal(ance)?|dues)\b|last\s+statement\s+balance|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
+const OPEN_RE = /(opening|beginning|previous|starting|start)\s+(statement\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
 const CLOSE_RE = /(closing|ending|new|end)\s+(statement\s+)?bal(ance)?\b|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
@@ -350,7 +351,7 @@ export function parseStatement(pages, opts = {}) {
     // Headers that wrap onto two or three lines ("Transaction / Date", "Withdrawal / Amt."): keep the
     // version that finds the most columns.
     const plain = g => g.every(x => !x.cells.some(c => amt(c.text) || parseDate(c.text, order)));
-    if (plain([l]) && (l.cells.length >= 2 || /^(date|transaction|trans\.?|posting|value)\b/i.test(l.cells[0].text)) && l.cells.some(c => roleOf(c.text) || /^(transaction|trans\.?|txn|posting|value|withdrawals?|withdrawn|deposits?|deposited|amounts?|money|paid|debit|credit|closing|running|ending|available|date of|date|merchant name|sale)$/i.test(c.text))) {
+    if (plain([l]) && (l.cells.length >= 2 || /^(date|transaction|trans\.?|posting|value|withdrawals?|deposits?|money|paid|debits?|credits?|balance)\b/i.test(l.cells[0].text)) && l.cells.some(c => roleOf(c.text) || /^(transaction|trans\.?|txn|posting|value|withdrawals?|withdrawn|deposits?|deposited|amounts?|money|paid|debit|credit|closing|running|ending|available|date of|date|merchant name|sale)$/i.test(c.text))) {
       for (const k of [1, 2, 3]) {
         const group = allLines.slice(li, li + k + 1);
         if (group.length !== k + 1 || !group.every(g => g.page === l.page) || l.y - group[k].y > l.h * (k + 1.6) || !plain(group)) continue;
@@ -503,11 +504,12 @@ export function parseStatement(pages, opts = {}) {
   // Card statements: strong card-account terms, or weaker clues (card network, "interest charged", "purchases")
   // in summary lines. Merchant names in transaction rows never count. Weak clues only make the page ask.
   const CARD_TERMS = /minimum (re)?payment|credit limit|payment due date|available credit|credit card statement|cash advance limit|cardmember agreement|statement balance.*due/i;
-  const CARD_HINTS = /\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?/i;
-  const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)); });
-  const bankWords = allLines.some(l => /overdraft|line of credit|checking|chequing|current account|savings|deposit account/i.test(l.text));
+  const CARD_HINTS = /credit card|\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?/i;
+  const AD = /\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch)|pre-?approved|switch to/i;
+  const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !AD.test(l.text); });
+  const bankWords = allLines.some(l => !AD.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|\bbsb\b|\bifsc\b/i.test(l.text));
   const splitCols = txns.some(t => t.debit || t.credit);
-  const bankLike = bankWords || (splitCols && !allLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
+  const bankLike = bankWords || (splitCols && txns.some(t => t.balance != null)) || (splitCols && !summaryLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
   const cardStrong = !bankLike && summaryLines.some(l => CARD_TERMS.test(l.text));
   const cardWeak = !cardStrong && !bankLike && summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1;
   const looksLikeCard = cardStrong || cardWeak;
