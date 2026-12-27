@@ -34,7 +34,7 @@ MISSING us_amount_before_desc  kind=no-rows
 PASS    us_boa_sections [app now: Verified, PASS]  verdict=Check needed (in/out totals differ) warnings=[] rows=13/13 open=2345.67 close=4454.27
 PASS    us_card_amex  verdict=Verified warnings=[] rows=9/9 open=2104.33 close=1209.65 | card prompt shown; parser sign as printed; app export sign x-1
 PASS    us_card_refund_heavy  verdict=Verified warnings=[] rows=5/5 open=600 close=-26.28 | card prompt shown; parser sign as printed; app export sign x-1
-VISIBLE us_card_sections_positive  verdict=Check needed (total != closing) warnings=[outOfPeriod=3] rows=7/7 open=980 close=473.68 | card prompt shown; parser sign as printed; app export sign x1
+VISIBLE us_card_sections_positive  verdict=Check needed (total != closing) warnings=[] rows=7/7 open=980 close=473.68 | card prompt shown; parser sign as printed; app export sign x1
      ERR  row 0 sign -980 != 980 (ONLINE PAYMENT,)
      ERR  row 1 sign -64.99 != 64.99 (BEST BUY)
 PASS    us_card_sockdrawer  verdict=Verified warnings=[] rows=3/3 open=15.99 close=-9.01 | card prompt shown; parser sign as printed; app export sign x-1

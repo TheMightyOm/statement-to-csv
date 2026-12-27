@@ -1,5 +1,6 @@
 import * as pdfjsLib from './vendor/pdf.min.mjs';
 import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js';
+import { verdict, chargesArePositive as chargesPositive } from './verdict.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
@@ -26,8 +27,16 @@ drop.addEventListener('drop', e => {
 $('pw').addEventListener('submit', e => { e.preventDefault(); open(state.loadId, $('pw-input').value); });
 
 function status(msg, err = false, action) {
-  const s = $('status'); s.textContent = msg; s.classList.toggle('err', err);
-  if (action) { const b = el('button', 'link', action.label); b.type = 'button'; b.addEventListener('click', action.run); s.append(' ', b); }
+  for (const s of [$('status'), $('toast')]) {
+    s.textContent = msg; s.classList.toggle('err', err);
+    if (action) { const b = el('button', 'link', action.label); b.type = 'button'; b.addEventListener('click', () => { action.run(); }); s.append(' ', b); }
+  }
+  // If the status line above is out of view, show the same message at the bottom of the screen for a few seconds.
+  const r = $('status').getBoundingClientRect(), t = $('toast');
+  const off = r.bottom < 0 || r.top > innerHeight;
+  t.hidden = !off || !msg;
+  clearTimeout(status.timer);
+  if (off && msg) status.timer = setTimeout(() => { t.hidden = true; }, action ? 9000 : 5000);
 }
 
 async function load(file, note = '') {
@@ -100,7 +109,7 @@ function show(res, fresh) {
   $('flip').hidden = !!res.looksLikeCard;
   if (res.looksLikeCard) for (const r of document.querySelectorAll('input[name="charges"]')) r.checked = r.value === state.cardChoice;
   state.cardSign = cardSignFor();
-  if (fresh) status(`Read ${state.txns.length} transactions from ${state.name}.pdf.`);
+  if (fresh) { $('datefmt').value = $('format').value === 'xero' ? (res.dateOrder === 'DMY' ? 'DMY' : 'MDY') : 'ISO'; status(`Read ${state.txns.length} transaction${state.txns.length === 1 ? '' : 's'} from ${state.name}.pdf.`); }
   $('result').hidden = false;
   renderAssumptions();
   renderAll();
@@ -123,7 +132,7 @@ function renderAssumptions() {
     box.append(order);
   }
   if (r.year && r.year.assumed) {
-    const yl = el('label', '', r.year.source === 'period' ? 'Year from the statement period, latest ' : 'Year assumed, latest ');
+    const yl = el('label', '', r.year.source === 'period' ? 'Year of the latest transaction (from the statement period) ' : 'Year of the latest transaction (guessed) ');
     const yi = el('input'); yi.id = 'year-in'; yi.inputMode = 'numeric'; yi.value = String(Math.max(...state.txns.map(t => +t.date.slice(0, 4))));
     yi.setAttribute('aria-label', 'Year of the latest transaction');
     yi.addEventListener('change', () => { const y = +yi.value; if (y >= 1990 && y <= 2099) reparse({ year: y }); else status(`"${yi.value}" isn't a year between 1990 and 2099.`, true); });
@@ -148,33 +157,6 @@ function reparse(change) {
   status('Re-read the statement with your setting. Row edits and removed rows were reset; balances you typed and Flip signs were kept.');
 }
 
-// The verdict: "Verified" only when every row is covered by numbers the statement prints (or the user typed).
-function verdictFor(c) {
-  const r = state.res;
-  const typed = state.userOpening !== undefined || state.userClosing !== undefined;
-  const source = typed ? 'the balances you entered' : 'the balances printed on the statement';
-  // Money in / money out totals from the statement's summary, recomputed from the current rows.
-  let inOut = null;
-  if (r.inOut && (r.inOut.in != null || r.inOut.out != null) && !(c.hasBalance && c.checked) && c.totalCheck == null) {
-    const pos = state.txns.filter(x => x.amount > 0).reduce((a, x) => a + x.amount, 0), neg = -state.txns.filter(x => x.amount < 0).reduce((a, x) => a + x.amount, 0);
-    inOut = (r.inOut.in == null || Math.abs(pos - r.inOut.in) < 0.005) && (r.inOut.out == null || Math.abs(neg - r.inOut.out) < 0.005);
-  }
-  const problems = [];
-  if (c.mismatches.length) problems.push(`${c.mismatches.length} row${c.mismatches.length === 1 ? " doesn't" : "s don't"} match the running balance`);
-  if (c.totalCheck === false) problems.push("the rows don't add up to the closing balance");
-  if (inOut === false) problems.push(`money in and out don't match the statement's totals (in ${fmt(r.inOut.in)}, out ${fmt(r.inOut.out)})`);
-  if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.' };
-  // Running balance with no opening balance: rows before the first printed balance are not covered.
-  // Rows up to and including the first printed balance (in date order) can't be checked without an opening balance.
-  const withBal = state.txns.map((x, i) => (x.balance != null ? i : -1)).filter(i => i >= 0);
-  let uncovered = 0;
-  if (c.hasBalance && state.opening == null && c.totalCheck !== true && withBal.length) uncovered = state.newestFirst ? state.txns.length - withBal[withBal.length - 1] : withBal[0] + 1;
-  if (c.hasBalance && c.checked && uncovered > 0) return { kind: 'bad', text: `Partly verified: ${uncovered} row${uncovered === 1 ? " can't" : "s can't"} be checked because the opening balance wasn't found. Enter it below to check every row.` };
-  if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}.` };
-  if (inOut === true) return { kind: 'good', text: "Verified: money in and money out match the totals printed on the statement." };
-  return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand." };
-}
-
 function renderSummary() {
   const c = checkBalances(state.txns, state.opening, state.closing, state.newestFirst);
   const r = state.res;
@@ -188,7 +170,7 @@ function renderSummary() {
   } else {
     eq.append(term(`${n} transaction${n === 1 ? '' : 's'} total`, fmt(c.sum)));
   }
-  const v = verdictFor(c);
+  const v = verdict({ txns: state.txns, opening: state.opening, closing: state.closing, newestFirst: state.newestFirst, res: r, typed: state.userOpening !== undefined || state.userClosing !== undefined });
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
 
   const note = $('check-note');
@@ -212,9 +194,9 @@ function renderSummary() {
   if (future) w.push(`${future} date${future === 1 ? ' is' : 's are'} in the future. Check the year.`);
   if (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today')) w.push("No statement period was found, so the year was guessed. Check it, and change it above if needed.");
   if (r.summarySkipped) w.push(`${r.summarySkipped} row${r.summarySkipped === 1 ? ' was' : 's were'} left out because they repeat rows already listed (a fee or summary table).`);
+  if (r.looksLikeCard && state.cardChoice && state.cardSign === -1) w.push('The summary above uses the statement\'s own signs; the table and the file use your choice for card charges.');
   if (r.dateOrderGuessed) w.push("These dates could be month/day or day/month. Check a few against your statement.");
   if (r.pendingSkipped) w.push(`${r.pendingSkipped} pending transaction${r.pendingSkipped === 1 ? ' was' : 's were'} left out, because they haven't posted yet.`);
-  if (r.unread?.length) w.push(`${r.unread.length} table line${r.unread.length === 1 ? " wasn't" : "s weren't"} read. They're listed above.`);
   const ul = $('warnings'); ul.replaceChildren(...w.map(t => el('li', '', t))); ul.hidden = !w.length;
   state.mismatch = new Set(c.mismatches);
 }
@@ -249,23 +231,25 @@ function renderTable() {
 }
 
 function edit(field, text, i, cls) {
-  const td = el('td', cls, text);
-  try { td.contentEditable = 'plaintext-only'; } catch { td.contentEditable = 'true'; }
-  if (td.contentEditable !== 'plaintext-only') td.contentEditable = 'true';
-  td.spellcheck = false;
-  td.setAttribute('aria-label', `${field} of row ${i + 1}`);
-  td.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); td.blur(); } if (e.key === 'Escape') { td.textContent = text; td.blur(); } });
-  td.addEventListener('blur', e => {
-    const v = td.textContent.trim();
+  const td = el('td', cls);
+  const box = el('span', 'ed', text);
+  try { box.contentEditable = 'plaintext-only'; } catch { box.contentEditable = 'true'; }
+  if (box.contentEditable !== 'plaintext-only') box.contentEditable = 'true';
+  box.spellcheck = false;
+  box.setAttribute('role', 'textbox');
+  box.setAttribute('aria-label', `${field} of row ${i + 1}`);
+  box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); box.blur(); } if (e.key === 'Escape') { box.textContent = text; box.blur(); } });
+  box.addEventListener('blur', e => {
+    const v = box.textContent.trim();
     if (v === text) return;
     const x = state.txns[i];
     if (field === 'amount') {
       const a = parseAmount(v.replace(/\u2212/g, '-'));
-      if (!a) { td.textContent = text; status(`"${v}" isn't an amount, so the previous value was kept. Use a number with two decimals, like -12.50.`, true); return; }
+      if (!a) { box.textContent = text; status(`"${v}" isn't an amount, so the previous value was kept. Use a number with two decimals, like -12.50.`, true); return; }
       x.amount = (a.mark === 'DR' ? -Math.abs(a.value) : a.mark === 'CR' ? Math.abs(a.value) : a.value) * (state.cardSign || 1);
     } else if (field === 'date') {
       const d = parseDate(v, state.res.dateOrder);
-      if (!d || !d.y) { td.textContent = text; status(`"${v}" isn't a full date, so the previous date was kept. Use 2026-12-31.`, true); return; }
+      if (!d || !d.y) { box.textContent = text; status(`"${v}" isn't a full date, so the previous date was kept. Use 2026-12-31.`, true); return; }
       x.date = `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
     } else x.description = v;
     status('Saved your change.');
@@ -273,6 +257,7 @@ function edit(field, text, i, cls) {
     if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('td.del')) { renderSummary(); return; }
     renderAll();
   });
+  td.append(box);
   return td;
 }
 
@@ -298,19 +283,9 @@ $('flip').addEventListener('click', () => {
 
 // Card statements: the choice changes how amounts are shown and exported, not the checks, which always
 // use the statement's own signs. Charges are the most common kind of row.
-function chargesArePositive() {
-  // 1. If the rows reconcile with the card's previous and new balance, charges are the positive rows.
-  const c = checkBalances(state.txns, state.opening, state.closing, state.newestFirst);
-  if (c.totalCheck === true) return true; // a card's balance grows with charges
-  // 2. Otherwise payments ("PAYMENT", "THANK YOU", "AUTOPAY", "CREDIT") have the opposite sign to charges.
-  const pays = state.txns.filter(x => /payment|thank you|autopay|credit|refund|return/i.test(x.description));
-  if (pays.length) return pays.filter(x => x.amount < 0).length >= pays.length / 2;
-  // 3. Last resort: charges are the most common kind of row.
-  return state.txns.filter(x => x.amount > 0).length >= state.txns.filter(x => x.amount < 0).length;
-}
 function cardSignFor() {
   if (!state.res.looksLikeCard || !state.cardChoice) return 1;
-  return (state.cardChoice === 'negative') === chargesArePositive() ? -1 : 1;
+  return (state.cardChoice === 'negative') === chargesPositive(state.txns, state.opening, state.closing, state.newestFirst) ? -1 : 1;
 }
 for (const r of document.querySelectorAll('input[name="charges"]')) r.addEventListener('change', () => {
   state.cardChoice = r.value; state.cardSign = cardSignFor(); renderTable();
@@ -328,7 +303,7 @@ for (const [id, key, user] of [['open-in', 'opening', 'userOpening'], ['close-in
   $(id).addEventListener('change', e => {
     const a = readBalanceInput(e.target.value);
     e.target.classList.toggle('bad-input', !a);
-    e.target.toggleAttribute('aria-invalid', !a);
+    e.target.setAttribute('aria-invalid', String(!a));
     if (!a) { status(`"${e.target.value}" isn't an amount. Use a number like 1,250.00.`, true); return; }
     state[key] = a.value; state[user] = a.value;
     renderSummary(); renderTable();
@@ -350,7 +325,7 @@ $('add-row').addEventListener('click', () => {
   const last = state.txns[state.txns.length - 1];
   state.txns.push({ date: last ? last.date : new Date().toISOString().slice(0, 10), description: 'New row', amount: 0, balance: null, ref: '' });
   renderAll();
-  const cells = document.querySelectorAll('#table tbody tr:last-child td[contenteditable]');
+  const cells = document.querySelectorAll('#table tbody tr:last-child .ed');
   if (cells[1]) cells[1].focus();
   status('Added a row at the end. Type its date, description and amount.');
 });

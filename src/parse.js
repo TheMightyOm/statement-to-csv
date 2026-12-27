@@ -60,7 +60,7 @@ export function parseDate(s, order = 'MDY') {
   if ((m = t.match(new RegExp('^(\\d{1,2})[ -]?' + MON_RE + '(?:[ -]?(\\d{2}|\\d{4}))?$')))) return mk(m[3] ? fixYear(+m[3]) : null, MONTHS[m[2]], +m[1]);
   if ((m = t.match(new RegExp('^' + MON_RE + '[ -]?(\\d{1,2})(?:[ -](\\d{4}))?$')))) return mk(m[3] ? +m[3] : null, MONTHS[m[1]], +m[2]);
   return null;
-  function mk(y, mo, d) { return mo >= 1 && mo <= 12 && d >= 1 && d <= 31 ? { y, m: mo, d } : null; }
+  function mk(y, mo, d) { const dim = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; return mo >= 1 && mo <= 12 && d >= 1 && d <= dim[mo - 1] ? { y, m: mo, d } : null; }
   function fixYear(y) { return y < 100 ? 2000 + y : y; }
 }
 
@@ -127,7 +127,7 @@ function detectDateOrder(lines, amt) {
 
 // ---------------------------------------------------------------- header detection
 const ROLE_WORDS = [
-  ['date2', /^(post(ing|ed)?|value|effective|settlement|process(ed)?)\s*(date|dt\.?)$/i],
+  ['date2', /^(post(ing|ed)?|value|effective|settlement|process(ed)?)\s*(date|dt\.?)$|^posted$/i],
   ['date', /^(trans(action)?\.?\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
   ['balance', /^(running\s*|closing\s*|available\s*)?bal(ance)?\.?$|^(ending\s*)?daily\s*balance$|^balance\s*(after|remaining)?$/i],
   ['num', /^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
@@ -135,7 +135,7 @@ const ROLE_WORDS = [
   ['credit', /^(credits?|deposits?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
   ['amount', /^(amount|transaction\s*amount|amt)$/i],
   ['drcr', /^(dr\s*\/\s*cr|cr\s*\/\s*dr|type|d\/c|debit\s*\/\s*credit)$/i],
-  ['description', /^(description|details?|transaction(s)?|transaction\s*(details|description)|particulars|payee|memo|narrative|narration|remarks|merchant|reference|description\s*of\s*transaction|merchant\s*name(\s*or\s*transaction\s*description)?)$/i],
+  ['description', /^(description|details?|transaction(s)?|transaction\s*(details|description)|particulars|payee|memo|narrative|narration|remarks|merchant|reference|description\s*of\s*transaction|merchant\s*name(\s*or\s*transaction\s*description)?|[a-z ]{0,30}\b(details|description))$/i],
 ];
 function normHeader(text) {
   return text.replace(/\((?:£|\$|€|gbp|usd|eur|cad|aud)\)/gi, ' ').replace(/[£$€]/g, ' ').replace(/[:*]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -161,7 +161,7 @@ function splitHeaderCells(line) {
       for (let n = Math.min(5, words.length - i); n >= 1; n--) {
         const phrase = words.slice(i, i + n).join(' ');
         const r = roleOf(phrase);
-        if (r && !(n === 1 && /^(in|out|cr|dr|no\.?)$/i.test(normHeader(phrase)) && words.length > 1)) {
+        if (r && !(n === 1 && /^(in|out|cr|dr|no\.?|type)$/i.test(normHeader(phrase)) && words.length > 1)) {
           const x0 = c.x0 + pos * per;
           found.push({ text: phrase, x0, x1: x0 + phrase.length * per, y: c.y, h: c.h, role: r });
           pos += phrase.length + 1; i += n; matched = true; break;
@@ -478,9 +478,10 @@ export function parseStatement(pages, opts = {}) {
   const looksLikeCard = !txns.some(t => t.balance != null) && (allLines.some(l => /credit card|card services|minimum (re)?payment|payment due|credit limit|available credit|\bvisa\b|mastercard|american express|\bamex\b|card used|card ending|cardholder|cardmember/i.test(l.text)) || txns.some(t => /payment.*thank you|thank you.*payment|autopay/i.test(t.description)));
   // a16: a later table without balances whose every row repeats an earlier row is a summary, not new transactions
   {
-    const seen = txns.filter(t => t.hasBalanceCol).map(t => iso(t.date) + '|' + Math.abs(round2(t.amount)));
+    const norm = d => (d || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 12);
+    const seen = txns.filter(t => t.hasBalanceCol).map(t => iso(t.date) + '|' + Math.abs(round2(t.amount)) + '|' + norm(t.description));
     const secs = new Map(); for (const t of txns) if (!t.hasBalanceCol) { if (!secs.has(t.section)) secs.set(t.section, []); secs.get(t.section).push(t); }
-    for (const list of secs.values()) if (seen.length && list.length >= 2 && list.every(t => seen.includes(iso(t.date) + '|' + Math.abs(round2(t.amount))))) { summarySkipped += list.length; for (const t of list) txns.splice(txns.indexOf(t), 1); }
+    for (const list of secs.values()) if (seen.length && list.length >= 2 && list.every(t => seen.includes(iso(t.date) + '|' + Math.abs(round2(t.amount)) + '|' + norm(t.description)))) { summarySkipped += list.length; for (const t of list) txns.splice(txns.indexOf(t), 1); }
   }
   {
     const sum = round2(txns.reduce((a, t) => a + t.amount, 0));
@@ -594,7 +595,8 @@ function readRow(l, header, order, amt) {
   }
   let text = desc.join(' ').replace(/\s+/g, ' ').trim();
   const ref = refs.join(' ').trim();
-  if (ref && (!/[a-z]/i.test(text) || /^(check|cheque|chq)$/i.test(text)) && /^\d+$/.test(ref)) text = 'Check ' + ref;
+  const words = text.replace(/\b(cr|dr)\b/gi, '');
+  if (ref && (!/[a-z]/i.test(words) || /^(check|cheque|chq)$/i.test(words.trim())) && /^\d+$/.test(ref) && numCol) text = 'Check ' + ref;
   else if (!/[a-z0-9]/i.test(text) && ref) text = ref;
   let nums = {}, anyNum = numTokens.length > 0;
   if (numTokens.length) {
@@ -684,7 +686,7 @@ function fullDatesIn(text, order) {
   const push = (y, m, d) => { if (m >= 1 && m <= 12 && d >= 1 && d <= 31 && y >= 1990 && y <= 2099) out.push({ y, m, d }); };
   for (const x of text.matchAll(new RegExp('\\b' + MON_RE + '\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\\b', 'gi'))) push(+x[3], MONTHS[x[1].toLowerCase().replace('.', '')], +x[2]);
   for (const x of text.matchAll(new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)?[ -]' + MON_RE + ',?[ -](\\d{4})\\b', 'gi'))) push(+x[3], MONTHS[x[2].toLowerCase().replace('.', '')], +x[1]);
-  for (const x of text.matchAll(/(?<![\d.,-])(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})(?![\d])/g)) {
+  for (const x of text.replace(/(\d)-(?=\d{1,2}\/\d{1,2}\/\d{2,4})/g, '$1 - ').matchAll(/(?<![\d.,])(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})(?![\d])/g)) {
     let a = +x[1], b = +x[2]; if (order === 'DMY') [a, b] = [b, a];
     push(x[3].length === 2 ? 2000 + +x[3] : +x[3], a, b);
   }
@@ -698,10 +700,12 @@ function fullDatesIn(text, order) {
 const dnum = d => Date.UTC(d.y, d.m - 1, d.d) / 864e5;
 
 function findPeriod(lines, order) {
-  const EXCL = /(maturity|matures|due|expir|since|birth|opened|renew|next statement|minimum payment|year-to-date|ytd)/i;
+  const EXCL = /(maturity|matures|due|expir|since|birth|opened|renew|next statement|minimum payment|year-to-date|ytd|\bapr\b|promo|intro|offer|\brate\b)/i;
   const RANGE = /(period|cycle|from|through|thru|\bto\b|–|—|-|statement)/i;
   const SINGLE = /(statement|closing|ending|as of|period|date|cycle)/i;
-  const cand = lines.slice(0, 80).map(l => ({ text: l.cells.filter(c => !EXCL.test(c.text)).map(c => c.text).join('  ') })).filter(l => l.text && !EXCL.test(l.text));
+  let cand = lines.slice(0, 80).map(l => ({ text: l.cells.filter(c => !EXCL.test(c.text)).map(c => c.text).join('  ').replace(/(\d)-(?=\d{1,2}\/\d{1,2}\/\d{2,4})/g, '$1 - ') })).filter(l => l.text && !EXCL.test(l.text));
+  const PRIME = /(statement|period|billing|cycle|closing)/i;
+  cand = [...cand.filter(l => PRIME.test(l.text)), ...cand.filter(l => !PRIME.test(l.text))];
   for (const l of cand) {
     if (!RANGE.test(l.text)) continue;
     const ds = fullDatesIn(l.text, order).sort((a, b) => dnum(a) - dnum(b));

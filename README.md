@@ -13,9 +13,9 @@ Convert text-based PDF bank and credit card statements to CSV, entirely in your 
 ## Limits
 
 - Scanned or photographed statements have no text layer and are not supported.
-- Signs shown only by colour, amounts without decimals, space or apostrophe thousands separators, side-by-side tables, and gross/fee/net wallet exports are not supported.
+- Not supported: signs shown only by colour; amounts without decimals or with space or apostrophe thousands separators; deposits and withdrawals printed as two side-by-side tables and side-by-side "checks paid" grids; wallet exports with gross, fee and net columns; amount columns printed left of the description; brokerage or investment statements; several currencies in one table.
 - Only English-language statements have been tested.
-- Every result carries a verdict: Verified (agrees with balances or totals printed on the statement), Check needed, or Not verified (nothing printed to check against).
+- Every result carries a verdict: Verified (every row agrees with balances or totals printed on the statement, or that you typed), Partly verified (some rows can't be checked because the opening or closing balance wasn't found), Check needed (something disagrees, or a table line with an amount couldn't be read), or Not verified (nothing printed to check against).
 
 The tool was built and tested against more than 75 synthetic statements that mimic common layouts (`tests/fixtures`, `tests/adversarial`, `tests/adversarial2`, `tests/review2-tech`), written partly by independent adversarial testers. Real statements vary. If one doesn't convert, please [describe the layout](https://github.com/TheMightyOm/statement-to-csv/issues/new?template=layout-request.yml), without attaching the statement or any personal details.
 
@@ -24,7 +24,7 @@ The tool was built and tested against more than 75 synthetic statements that mim
 ```
 npm install
 npm test          # unit tests and fixture tests
-npm run build     # copies src/parse.js into docs/
+npm run build     # copies src/parse.js and src/verdict.js into docs/
 python3 -m http.server 8765 --directory docs
 ```
 

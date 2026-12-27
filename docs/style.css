@@ -55,6 +55,8 @@ h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.08; letter-spacing: -0.
 .drop-sub { font-size: 15px; color: var(--muted); }
 .status { min-height: 1.5em; color: var(--muted); margin: 14px 0 0; }
 .status.err { color: var(--red); }
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: min(92vw, 640px); background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0; font-size: 15px; box-shadow: 0 6px 24px rgba(0,0,0,.45); z-index: 10; }
+.toast.err { border-color: var(--red); color: var(--text); }
 
 .pw { margin-top: 14px; background: var(--surface); border-radius: var(--radius); padding: 16px; }
 .pw-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
@@ -116,9 +118,9 @@ td { padding: 7px 12px; border-bottom: 1px solid color-mix(in srgb, var(--line) 
 td.n, th.n { text-align: right; white-space: nowrap; }
 td.idx { color: var(--muted); width: 1%; }
 td.date { white-space: nowrap; }
-td[contenteditable] { cursor: text; }
-td[contenteditable]:hover { background: var(--raise); }
-td[contenteditable]:focus { outline: 2px solid var(--blue); outline-offset: -2px; background: var(--raise); }
+.ed { display: block; cursor: text; border-radius: 4px; margin: -2px -4px; padding: 2px 4px; }
+.ed:hover { background: var(--raise); }
+.ed:focus { outline: 2px solid var(--blue); outline-offset: 0; background: var(--raise); }
 tr.mismatch td { background: color-mix(in srgb, var(--amber) 12%, transparent); }
 tr.mismatch td.idx { color: var(--amber); font-weight: 600; }
 td.invalid { box-shadow: inset 0 0 0 2px var(--red); }
@@ -163,6 +165,8 @@ h3 { font-size: 17px; margin: 0 0 8px; }
   #table td.desc { grid-area: desc; }
   #table td.bal { grid-area: bal; color: var(--muted); font-size: 13px; text-align: left; }
   #table td.bal:not(:empty)::before { content: "Balance "; }
+  #table tr.mismatch { background: color-mix(in srgb, var(--amber) 14%, transparent); }
+  #table tr.mismatch td { background: none; }
   #table td.del { grid-area: del; align-self: center; justify-self: end; width: auto; padding: 0; }
   .table-wrap { max-height: none; }
 }
