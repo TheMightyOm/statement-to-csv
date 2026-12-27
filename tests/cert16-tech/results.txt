@@ -1,0 +1,61 @@
+correct            P01-us-checking-label-merchants  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=2480.15 close=3202.65
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+correct            P02-uk-current-daily-balance-overdrawn  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=312.4 close=269.87
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+SILENT             P03-uk-card-cr-current-account-dd  verdict=good card=null sign=1 bs=1 flipped=true warn=[] open=642.18 close=212.12
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    r1 amt -642.18!=642.18; r2 amt 54.2!=-54.2; r3 amt 38.4!=-38.4; r4 amt -25!=25; r5 amt 10.99!=-10.99; r6 amt 61.03!=-61.03
+SILENT             P04-us-card-autopay-checking-line  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=1210.44 close=332.07
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    r1 amt -1210.44!=1210.44; r2 amt 88.12!=-88.12; r3 amt 23.4!=-23.4; r4 amt 41.99!=-41.99; r5 amt 52!=-52; r6 amt -19.99!=19.99
+correct            P05-ca-chequing-rbc-like  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=1503.22 close=1378.89
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+SILENT             P06-ca-credit-line-no-loc-words  verdict=good card=null sign=1 bs=1 flipped=true warn=[] open=4200 close=4878.4
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    r1 amt 1500!=-1500; r2 amt 28.4!=-28.4; r3 amt -600!=600; r4 amt 350!=-350; r5 amt -600!=600
+correct            P07-au-everyday-cr-balances  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=2310.55 close=4044.29
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+correct            P08-in-hdfc-like-wrapped  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=184520.75 close=256138.75
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+flagged            P09-us-heloc-signed-amount  verdict=bad card=null sign=1 bs=1 flipped=false warn=[] open=38200 close=42691.18
+    Amounts verified as printed. This looks like a loan, line of credit or card account: if money out should be negative in your software, press Flip signs.
+    r1 amt 5000!=-5000; r2 amt -750!=750; r3 amt 241.18!=-241.18
+SILENT             P10-us-personal-loan-debit-credit  verdict=good card=null sign=1 bs=1 flipped=true warn=[] open=9420.1 close=null
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    r1 amt -325!=325; r2 amt 61.22!=-61.22; r3 amt 15!=-15
+correct            P11-us-cu-newest-first-trailing-minus  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=812.6 close=1592.31
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+correct            P12-us-daily-balance-offsetting  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=5000 close=5937.09
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+correct            P13-us-card-all-positive-sections  verdict=good card=strong sign=-1 bs=1 flipped=true warn=[] open=980 close=540.23
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+SILENT             P14-ca-card-chequing-line  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=455.1 close=212.25
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    r1 amt -455.1!=455.1; r2 amt 92.44!=-92.44; r3 amt 61.2!=-61.2; r4 amt 31.5!=-31.5; r5 amt 27.11!=-27.11
+correct            P15-uk-building-society-pound-cols  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=6240 close=5508.44
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+correct            P16-in-card-cr-marks  verdict=good card=strong sign=-1 bs=1 flipped=true warn=[] open=23450 close=10598.35
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+correct            P17-au-home-loan-dr-balances  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=-12500 close=-13621.3
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+correct            P18-us-business-two-pages-checkno  verdict=good card=null sign=1 bs=1 flipped=false warn=[] open=10500 close=12269.69
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+correct            P19-us-pending-and-daily-summary  verdict=good card=null sign=1 bs=1 flipped=false warn=[pending] open=1320 close=2398.25
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+correct            P20-uk-amex-like-savings-line  verdict=good card=strong sign=-1 bs=1 flipped=true warn=[] open=310 close=459.47
+    Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+    
+cert16: 14 correct, 0 correct-not-green, 1 flagged, 5 silent

@@ -491,8 +491,8 @@ export function parseStatement(pages, opts = {}) {
     const tries = [[1, false], [-1, false], [1, true], [-1, true]].map(([sg, desc]) => ({ sg, desc, m: scoreBalance(txns, opening, sg, desc).matched }));
     const best = tries.reduce((a, b) => (b.m > a.m ? b : a));
     newestFirst = best.desc;
-    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !l.cells.some(c => amt(c.text) && c.x0 > 300 && /\d{2}$/.test(c.text) && false) && /line of credit|\bloan account\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed/i.test(l.text) && !/\b(pmt|payment)\b/i.test(l.text); });
-    if (best.sg === -1 && liabilityWords && txns.some(t => t.debit) && txns.some(t => t.credit)) balanceSign = -1; // money owed: the printed columns already give the direction
+    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !l.cells.some(c => amt(c.text) && c.x0 > 300 && /\d{2}$/.test(c.text) && false) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed/i.test(l.text) && !/\b(pmt|payment)\b/i.test(l.text); });
+    if (best.sg === -1 && txns.some(t => t.debit || t.credit)) { balanceSign = -1; liabilityHint = true; } // money owed: keep the printed column signs and say so // money owed: the printed columns already give the direction
     else if (best.sg === -1) { flipped = true; for (const t of txns) t.amount = -t.amount; }
     else if (liabilityWords && !txns.some(t => t.debit || t.credit) && txns.filter(t => t.balance != null).every(t => t.balance >= 0)) {
       liabilityHint = true; // never flip on words alone: keep the printed signs and let the page ask
@@ -526,10 +526,11 @@ export function parseStatement(pages, opts = {}) {
   const CARD_HINTS = /credit card|\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?/i;
   const AD = /\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch)|pre-?approved|switch to/i;
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !AD.test(l.text); });
-  const bankWords = summaryLines.some(l => /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|\bbsb\b|\bifsc\b/i.test(l.text));
+  const bankWords = summaryLines.some(l => !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|\bbsb\b|\bifsc\b/i.test(l.text));
   const splitCols = txns.some(t => t.debit || t.credit);
   const bankLike = bankWords || (splitCols && txns.some(t => t.balance != null)) || (splitCols && !summaryLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
-  const cardStrong = !bankLike && summaryLines.some(l => CARD_TERMS.test(l.text));
+  const cardShaped = !txns.some(t => t.balance != null) && !splitCols;
+  const cardStrong = (!bankLike || cardShaped) && summaryLines.some(l => CARD_TERMS.test(l.text));
   const payRows = !txns.some(t => t.balance != null) && txns.some(t => PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description) && /thank\s*you|autopay|payment\s+received/i.test(t.description));
   const cardWeak = !cardStrong && !bankLike && (summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1 || payRows);
   const looksLikeCard = (cardStrong || cardWeak) && balanceSign === 1;

@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=51ed0b05';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=51ed0b05';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=51ed0b05';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=84e81034';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=84e81034';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=84e81034';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=51ed0b05';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=84e81034';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -102,7 +102,7 @@ function show(res, fresh) {
   state.opening = state.userOpening !== undefined ? state.userOpening : res.opening;
   state.closing = state.userClosing !== undefined ? state.userClosing : res.closing;
   state.newestFirst = res.newestFirst;
-  state.checkSign = res.balanceSign || 1;
+  state.checkSign = (res.balanceSign || 1) * (state.flipped ? -1 : 1);
   state.lastRemoved = null;
   if (state.flipped) for (const x of state.txns) x.amount = -x.amount; // keep a flip across re-reads
   $('flip').setAttribute('aria-pressed', String(state.flipped));
@@ -176,7 +176,7 @@ function renderSummary() {
   const term = (k, v) => { const s = el('span', 'term'); s.append(el('span', 'k', k), el('span', 'v', v)); return s; };
   const n = state.txns.length;
   if (state.opening != null) {
-    eq.append(term('Opening', fmt(state.opening)), el('span', 'op', (state.res.balanceSign || 1) === -1 ? '\u2212' : '+'), term(`${n} transaction${n === 1 ? '' : 's'}`, fmt(c.sum)), el('span', 'op', '='), term(c.totalCheck === true ? 'Closing' : 'Closing (calculated)', fmt(state.opening + (state.res.balanceSign || 1) * c.sum)));
+    eq.append(term('Opening', fmt(state.opening)), el('span', 'op', (state.checkSign || 1) === -1 ? '\u2212' : '+'), term(`${n} transaction${n === 1 ? '' : 's'}`, fmt(c.sum)), el('span', 'op', '='), term(c.totalCheck === true ? 'Closing' : 'Closing (calculated)', fmt(state.opening + (state.checkSign || 1) * c.sum)));
     if (c.totalCheck === true) eq.append(el('span', 'ok', 'Total matches'));
     else if (c.totalCheck === false) eq.append(el('span', 'bad', `${state.userClosing !== undefined ? 'You entered' : 'Statement says'} ${fmt(state.closing)}`));
   } else {
