@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=e509833d';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=e509833d';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=e509833d';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=706d7c3a';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=706d7c3a';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=706d7c3a';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=e509833d';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=706d7c3a';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -190,7 +190,7 @@ function renderSummary() {
   if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank' && chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).conflict) { v.kind = 'bad'; v.text = "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
-  $('flip').hidden = !!r.looksLikeCard || (v.kind === 'good' && !state.flipped);
+  $('flip').hidden = !!r.looksLikeCard; // always available outside card statements
 
   const note = $('check-note');
   note.className = 'check-note';
@@ -265,7 +265,7 @@ function edit(field, text, i, cls) {
   box.setAttribute('role', 'textbox');
   box.setAttribute('aria-label', `${field} of row ${i + 1}`);
   box.dataset.key = `${i}:${field}`;
-  box.addEventListener('focus', () => { if (state.txns[i]) { const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } });
+  box.addEventListener('focus', () => setTimeout(() => { if (document.activeElement === box && state.txns[i]) { const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } }, 0));
   box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); state.refocus = box.dataset.key; box.blur(); } if (e.key === 'Escape') { box.textContent = text; box.blur(); } });
   box.addEventListener('blur', e => {
     const v = box.textContent.trim();
