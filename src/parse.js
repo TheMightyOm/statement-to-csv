@@ -521,11 +521,12 @@ export function parseStatement(pages, opts = {}) {
   const CARD_HINTS = /credit card|\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?/i;
   const AD = /\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch)|pre-?approved|switch to/i;
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !AD.test(l.text); });
-  const bankWords = allLines.some(l => !AD.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|\bbsb\b|\bifsc\b/i.test(l.text));
+  const bankWords = summaryLines.some(l => /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|\bbsb\b|\bifsc\b/i.test(l.text));
   const splitCols = txns.some(t => t.debit || t.credit);
   const bankLike = bankWords || (splitCols && txns.some(t => t.balance != null)) || (splitCols && !summaryLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
   const cardStrong = !bankLike && summaryLines.some(l => CARD_TERMS.test(l.text));
-  const cardWeak = !cardStrong && !bankLike && summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1;
+  const payRows = !txns.some(t => t.balance != null) && txns.some(t => PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description) && /thank\s*you|autopay|payment\s+received/i.test(t.description));
+  const cardWeak = !cardStrong && !bankLike && (summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1 || payRows);
   const looksLikeCard = cardStrong || cardWeak;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
