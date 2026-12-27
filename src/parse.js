@@ -132,10 +132,10 @@ function detectDateOrder(lines, amt) {
 
 // ---------------------------------------------------------------- header detection
 const ROLE_WORDS = [
-  ['date2', /^(post(ing|ed)?|value|effective|settlement|process(ed)?)\s*(date|dt\.?)$|^posted$/i],
+  ['date2', /^(post(ing|ed)?|value|effective|settlement|process(ed)?)\s*(date|dt\.?)$|^posted$|^date\s+(processed|posted|cleared)$/i],
   ['date', /^(trans(action)?\.?\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
   ['balance', /^(running\s*|closing\s*|available\s*)?bal(ance)?\.?$|^(ending\s*)?daily\s*balance$|^balance\s*(after|remaining)?$/i],
-  ['num', /^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
+  ['num', /^card\s*(used|no\.?|number)$|^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
   ['debit', /^(debits?|withdrawals?|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|withdrawn|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*\/\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
   ['credit', /^(credits?|deposits?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
   ['amount', /^(amount|transaction\s*amount|amt)$/i],
@@ -336,7 +336,8 @@ export function parseStatement(pages, opts = {}) {
   const dateOrderGuessed = opts.dateOrder ? false : det.guessed;
 
   let { opening, closing, openC, closeC } = findBalances(allLines, amt, decimalComma);
-  const period = findPeriod(allLines, order);
+  let period = findPeriod(allLines, order);
+  if (period && period.order && period.order !== order && !opts.dateOrder && det.guessed) return parseStatement(pages, { ...opts, dateOrder: period.order });
 
   let header = null, prevHeader = null, recent = [], ignoring = false;
   const txns = [], unread = [], conts = [];
@@ -347,7 +348,7 @@ export function parseStatement(pages, opts = {}) {
     // Headers that wrap onto two or three lines ("Transaction / Date", "Withdrawal / Amt."): keep the
     // version that finds the most columns.
     const plain = g => g.every(x => !x.cells.some(c => amt(c.text) || parseDate(c.text, order)));
-    if (plain([l]) && (l.cells.length >= 2 || /^(date|transaction|trans\.?|posting|value)\b/i.test(l.cells[0].text)) && l.cells.some(c => roleOf(c.text) || /^(transaction|trans\.?|txn|posting|value|withdrawals?|deposits?|money|paid|debit|credit|closing|running|ending|available)$/i.test(c.text))) {
+    if (plain([l]) && (l.cells.length >= 2 || /^(date|transaction|trans\.?|posting|value)\b/i.test(l.cells[0].text)) && l.cells.some(c => roleOf(c.text) || /^(transaction|trans\.?|txn|posting|value|withdrawals?|deposits?|money|paid|debit|credit|closing|running|ending|available|date of|date|merchant name)$/i.test(c.text))) {
       for (const k of [1, 2]) {
         const group = allLines.slice(li, li + k + 1);
         if (group.length !== k + 1 || !group.every(g => g.page === l.page) || l.y - group[k].y > l.h * 2.6 || !plain(group)) continue;
@@ -486,7 +487,8 @@ export function parseStatement(pages, opts = {}) {
   const CARD_TERMS = /minimum (re)?payment|credit limit|payment due date|available credit|credit card statement|card services|cash advance limit|cardmember agreement|statement balance.*due/i;
   const CARD_HINTS = /\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?/i;
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)); });
-  const cardStrong = summaryLines.some(l => CARD_TERMS.test(l.text));
+  const bankLike = txns.some(t => t.balance != null) && allLines.some(l => /overdraft|line of credit|checking|current account|savings/i.test(l.text));
+  const cardStrong = !bankLike && summaryLines.some(l => CARD_TERMS.test(l.text));
   const cardWeak = !cardStrong && summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1;
   const looksLikeCard = cardStrong || cardWeak;
   // a16: a later table without balances whose every row repeats an earlier row is a summary, not new transactions
@@ -723,8 +725,10 @@ function findPeriod(lines, order) {
   cand = [...cand.filter(l => PRIME.test(l.text)), ...cand.filter(l => !PRIME.test(l.text))];
   for (const l of cand) {
     if (!RANGE.test(l.text)) continue;
-    const ds = fullDatesIn(l.text, order).sort((a, b) => dnum(a) - dnum(b));
-    if (ds.length >= 2 && dnum(ds[ds.length - 1]) - dnum(ds[0]) <= 400) return { start: ds[0], end: ds[ds.length - 1] };
+    const spans = [order, order === 'MDY' ? 'DMY' : 'MDY'].map(o => { const ds = fullDatesIn(l.text, o).sort((a, b) => dnum(a) - dnum(b)); return ds.length >= 2 ? { o, ds, days: dnum(ds[ds.length - 1]) - dnum(ds[0]) } : null; }).filter(Boolean);
+    const short = spans.filter(x => x.days <= 62).sort((a, b) => (a.o === order ? -1 : 1));
+    const pick = short[0] || spans.find(x => x.o === order && x.days <= 400);
+    if (pick) return { start: pick.ds[0], end: pick.ds[pick.ds.length - 1], order: pick.o };
   }
   for (const l of cand) {
     if (!SINGLE.test(l.text)) continue;
@@ -825,7 +829,7 @@ export function toCSV(txns, format = 'standard', dateFormat = 'ISO') {
   const hasBal = txns.some(t => t.balance != null);
   if (format === 'quickbooks') {
     rows.push(['Date', 'Description', 'Amount']);
-    for (const t of txns) rows.push([fmtDate(t.date, 'MDY'), cell(t.description, true), money(t.amount)]);
+    for (const t of txns) rows.push([fmtDate(t.date, dateFormat === 'DMY' ? 'DMY' : 'MDY'), cell(t.description, true), money(t.amount)]);
   } else if (format === 'xero') {
     rows.push(['*Date', '*Amount', 'Payee', 'Description', 'Reference']);
     for (const t of txns) rows.push([fmtDate(t.date, dateFormat === 'ISO' ? 'DMY' : dateFormat), money(t.amount), '', cell(t.description, true), cell(t.ref || '', true)]);

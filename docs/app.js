@@ -115,6 +115,7 @@ function show(res, fresh) {
   state.cardSign = cardSignFor();
   if (fresh) { $('datefmt').value = $('format').value === 'xero' ? (res.dateOrder === 'DMY' ? 'DMY' : 'MDY') : 'ISO'; status(`Read ${state.txns.length} transaction${state.txns.length === 1 ? '' : 's'} from ${state.name}.pdf.`); }
   $('result').hidden = false;
+  for (const x of document.querySelectorAll('.hero .proof, .hero .proof-cap')) x.hidden = true;
   renderAssumptions();
   renderAll();
   syncDateControl();
@@ -136,7 +137,7 @@ function renderAssumptions() {
     box.append(order);
   }
   if (r.year && r.year.assumed) {
-    const yl = el('label', '', r.year.source === 'period' ? 'Year of the latest transaction (from the statement period) ' : 'Year of the latest transaction (guessed) ');
+    const yl = el('label', '', r.year.source === 'user' ? 'Year of the latest transaction (set by you) ' : r.year.source === 'period' ? 'Year of the latest transaction (from the statement period) ' : 'Year of the latest transaction (guessed) ');
     const yi = el('input'); yi.id = 'year-in'; yi.inputMode = 'numeric'; yi.value = String(Math.max(...state.txns.map(t => +t.date.slice(0, 4))));
     yi.setAttribute('aria-label', 'Year of the latest transaction');
     yi.addEventListener('change', () => { const y = +yi.value; if (y >= 1990 && y <= 2099) reparse({ year: y }); else status(`"${yi.value}" isn't a year between 1990 and 2099.`, true); });
@@ -175,6 +176,8 @@ function renderSummary() {
     eq.append(term(`${n} transaction${n === 1 ? '' : 's'} total`, fmt(c.sum)));
   }
   const v = verdict({ txns: state.txns, opening: state.opening, closing: state.closing, newestFirst: state.newestFirst, res: r, typed: state.userOpening !== undefined || state.userClosing !== undefined });
+  const blank = state.txns.filter(x => x.added && (x.description === 'New row' || !x.description || x.amount === 0)).length;
+  if (blank && v.kind !== 'bad') { v.kind = 'bad'; v.text = `Check needed: ${blank === 1 ? 'the row you added is' : blank + ' rows you added are'} still blank.`; }
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
 
   const note = $('check-note');
@@ -223,9 +226,10 @@ function renderTable() {
     tr.append(idx);
     tr.append(edit('date', x.date, i, 'date'), edit('description', x.description, i, 'desc'), edit('amount', fmt(x.amount * (state.cardSign || 1)), i, 'n amt'));
     if (hasBal) tr.append(el('td', 'n bal', x.balance == null ? '' : fmt(x.balance)));
-    const del = el('td', 'del'); const b = el('button', '', '\u00d7'); b.type = 'button'; b.title = 'Remove this row'; b.setAttribute('aria-label', `Remove row ${i + 1}`);
+    const del = el('td', 'del'); const b = el('button', '', '\u00d7'); b.type = 'button'; b.title = 'Remove this row'; b.setAttribute('aria-label', `Remove row ${i + 1}`); b.dataset.key = `${i}:del`;
     b.addEventListener('click', () => {
       const [row] = state.txns.splice(i, 1); state.lastRemoved = { i, row }; renderAll();
+      const nextBtn = document.querySelector(`[data-key="${Math.min(i, state.txns.length - 1)}:del"]`); (nextBtn || $('add-row')).focus();
       status(`Removed row ${i + 1}.`, false, { label: 'Undo', run: () => { if (!state.lastRemoved) return; state.txns.splice(state.lastRemoved.i, 0, state.lastRemoved.row); state.lastRemoved = null; renderAll(); status(`Restored row ${i + 1}.`); } });
     });
     del.append(b); tr.append(del);
@@ -258,17 +262,16 @@ function edit(field, text, i, cls) {
       x.date = `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
     } else x.description = v;
     status('Saved your change.');
-    // If the click that ended the edit was on a Remove button, don't rebuild the table under it.
-    if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('td.del')) { renderSummary(); return; }
+    let focusKey = e.relatedTarget && e.relatedTarget.dataset ? e.relatedTarget.dataset.key : null;
     if (field === 'date' && x.added) { // put an added row where its date belongs
       state.txns.splice(i, 1);
       let at = state.txns.findIndex(y => (state.newestFirst ? y.date < x.date : y.date > x.date));
       if (at < 0) at = state.txns.length;
       state.txns.splice(at, 0, x);
+      focusKey = `${at}:description`; // keep the user on the row they're filling in
     }
-    const nextKey = e.relatedTarget && e.relatedTarget.dataset ? e.relatedTarget.dataset.key : null;
     renderAll();
-    if (nextKey) { const n = document.querySelector(`[data-key="${nextKey}"]`); if (n) n.focus(); }
+    if (focusKey) { const n = document.querySelector(`[data-key="${focusKey}"]`); if (n) n.focus(); }
   });
   td.append(box);
   return td;
@@ -302,7 +305,10 @@ function cardSignFor() {
 }
 for (const r of document.querySelectorAll('input[name="charges"]')) r.addEventListener('change', () => {
   state.cardChoice = r.value; state.cardSign = cardSignFor(); renderAll();
-  status(r.value === 'negative' ? 'Card charges will be shown and exported as negative amounts.' : r.value === 'positive' ? 'Card charges will be shown and exported as positive amounts, as printed.' : 'Every amount will be exported as shown.');
+  if (r.value === 'bank') { status('Every amount will be exported as shown.'); return; }
+  const charge = state.txns.find(x => !/payment|thank you|autopay|credit|refund|return/i.test(x.description));
+  const shown = charge ? charge.amount * state.cardSign : null;
+  status(charge ? `In the file, a charge such as "${charge.description.slice(0, 40)}" will be ${fmt(shown)}.` : 'Your choice is applied to the table and the file.');
 });
 
 function readBalanceInput(v) {
@@ -326,10 +332,10 @@ for (const [id, key, user] of [['open-in', 'opening', 'userOpening'], ['close-in
 function syncDateControl() {
   const f = $('format').value, sel = $('datefmt'), note = $('date-note');
   const iso = sel.querySelector('option[value="ISO"]');
-  sel.disabled = f === 'quickbooks';
-  iso.disabled = f === 'xero';
-  if (f === 'xero' && sel.value === 'ISO') sel.value = state.res && state.res.dateOrder === 'MDY' && !/£|€/.test(JSON.stringify(state.res.inOut || '')) ? 'MDY' : 'DMY';
-  note.textContent = f === 'quickbooks' ? 'QuickBooks uses 12/31/2026 dates.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 (UK, AU, NZ) or 12/31/2026 (US)." : '';
+  sel.disabled = false;
+  iso.disabled = f === 'xero' || f === 'quickbooks';
+  if ((f === 'xero' || f === 'quickbooks') && sel.value === 'ISO') sel.value = state.res && state.res.dateOrder === 'MDY' && !/£|€/.test(JSON.stringify(state.res.inOut || '')) ? 'MDY' : 'DMY';
+  note.textContent = f === 'quickbooks' ? 'QuickBooks: 12/31/2026 for US companies, 31/12/2026 for UK, Canadian and Australian ones.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 (UK, AU, NZ) or 12/31/2026 (US)." : '';
   note.hidden = !note.textContent;
 }
 $('format').addEventListener('change', syncDateControl);

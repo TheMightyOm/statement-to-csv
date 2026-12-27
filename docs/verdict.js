@@ -18,11 +18,16 @@ export function uncoveredRows(txns, opening, closing, newestFirst, c) {
 
 // Which rows of a card statement are charges? Evidence first, row counts last.
 export function chargesArePositive(txns, opening, closing, newestFirst) {
-  const c = checkBalances(txns, opening, closing, newestFirst);
-  // The rows reconcile with the card's balances: charges move the balance away from zero in the direction it is printed.
-  if (c.totalCheck === true) return (closing ?? opening ?? 0) >= 0;
+  // 1. Payments and refunds have the opposite sign to charges: the best evidence.
   const pays = txns.filter(x => /payment|thank you|autopay|credit|refund|return/i.test(x.description));
   if (pays.length) return pays.filter(x => x.amount < 0).length >= pays.length / 2;
+  // 2. The rows reconcile with the card's balances: charges move the balance in the direction it is printed.
+  const c = checkBalances(txns, opening, closing, newestFirst);
+  if (c.totalCheck === true) {
+    const ref = opening != null && closing != null && Math.sign(opening) !== Math.sign(closing) && opening !== 0 ? opening : (closing ?? opening ?? 0);
+    return ref >= 0;
+  }
+  // 3. Last resort: charges are the most common kind of row.
   return txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length;
 }
 

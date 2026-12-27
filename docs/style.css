@@ -91,6 +91,8 @@ button.quiet[aria-pressed="true"] { border-color: var(--blue); color: var(--blue
 .check-note.good { color: var(--green); }
 .check-note.warn { color: var(--amber); }
 .settings { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.balances { border: none; padding: 0; margin: 0; }
+.balances legend { float: left; margin-right: 10px; padding: 0; }
 .assume, .balances { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .assume select, .assume input, .balances input { margin-left: 6px; font-size: 14px; min-height: 36px; padding: 6px 9px; }
 .assume input, .balances input { width: 7.5em; font-variant-numeric: tabular-nums; }
@@ -156,6 +158,7 @@ h3 { font-size: 17px; margin: 0 0 8px; }
   .controls #download, .controls #download-generic { margin-left: 0; width: 100%; }
   .controls label, .controls select { width: 100%; }
   .top nav { gap: 14px; }
+  .top nav a { display: inline-block; min-height: 28px; padding: 4px 0; }
   /* Phones: each transaction becomes a small card: date and amount on top, description below. */
   #table thead { display: none; }
   #table, #table tbody { display: block; }
