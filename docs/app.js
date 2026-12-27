@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=706d7c3a';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=706d7c3a';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=706d7c3a';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=51ed0b05';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=51ed0b05';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=51ed0b05';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=706d7c3a';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=51ed0b05';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -102,6 +102,7 @@ function show(res, fresh) {
   state.opening = state.userOpening !== undefined ? state.userOpening : res.opening;
   state.closing = state.userClosing !== undefined ? state.userClosing : res.closing;
   state.newestFirst = res.newestFirst;
+  state.checkSign = res.balanceSign || 1;
   state.lastRemoved = null;
   if (state.flipped) for (const x of state.txns) x.amount = -x.amount; // keep a flip across re-reads
   $('flip').setAttribute('aria-pressed', String(state.flipped));
@@ -169,7 +170,7 @@ function reparse(change) {
 }
 
 function renderSummary() {
-  const c = checkBalances(state.txns, state.opening, state.closing, state.newestFirst, state.res.balanceSign || 1);
+  const c = checkBalances(state.txns, state.opening, state.closing, state.newestFirst, state.checkSign || 1);
   const r = state.res;
   const eq = $('equation'); eq.replaceChildren();
   const term = (k, v) => { const s = el('span', 'term'); s.append(el('span', 'k', k), el('span', 'v', v)); return s; };
@@ -181,7 +182,7 @@ function renderSummary() {
   } else {
     eq.append(term(`${n} transaction${n === 1 ? '' : 's'} total`, fmt(c.sum)));
   }
-  const v = verdict({ txns: state.txns, opening: state.opening, closing: state.closing, newestFirst: state.newestFirst, res: r, typed: state.userOpening !== undefined || state.userClosing !== undefined });
+  const v = verdict({ txns: state.txns, opening: state.opening, closing: state.closing, newestFirst: state.newestFirst, res: { ...r, balanceSign: state.checkSign || 1 }, typed: state.userOpening !== undefined || state.userClosing !== undefined });
   const blank = state.txns.filter(x => x.added && (x.description === 'New row' || !x.description || x.amount === 0)).length;
   if (blank && v.kind !== 'bad') { v.kind = 'bad'; v.text = `Check needed: ${blank === 1 ? 'the row you added is' : blank + ' rows you added are'} still blank.`; }
   // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
@@ -311,6 +312,7 @@ function flipAll() {
   $('flip').setAttribute('aria-pressed', String(state.flipped));
   for (const x of state.txns) x.amount = -x.amount;
   if (state.lastRemoved) state.lastRemoved.row.amount = -state.lastRemoved.row.amount;
+  state.checkSign = -(state.checkSign || 1); // Flip changes the sign convention; the balance checks stay consistent
 }
 $('flip').addEventListener('click', () => {
   flipAll();

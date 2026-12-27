@@ -1,0 +1,46 @@
+SILENT P01-us-signed-balance-card-promo: rows 9/9 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" bank open=2450.1 close=3862.23 flipped=true balSign=-1 unread=0
+   row 0: got 2026-11-03|-2310.55 PAYROLL ACME CORP DIRECT DEP | exp 2026-11-03|2310.55
+   row 1: got 2026-11-04|84.17 POS PURCHASE GROCERY OUTLET #22 | exp 2026-11-04|-84.17
+   row 2: got 2026-11-06|500.00 ONLINE TRANSFER TO SAVINGS | exp 2026-11-06|-500.00
+   row 3: got 2026-11-09|120.00 CHECK 1043 | exp 2026-11-09|-120.00
+   row 4: got 2026-11-12|60.00 ATM WITHDRAWAL 5TH ST | exp 2026-11-12|-60.00
+   row 5: got 2026-11-15|-45.50 ZELLE FROM J SMITH | exp 2026-11-15|45.50
+   row 6: got 2026-11-18|132.88 ELECTRIC CO AUTOPAY | exp 2026-11-18|-132.88
+   row 7: got 2026-11-24|47.29 POS PURCHASE HARDWARE DEPOT | exp 2026-11-24|-47.29
+   row 8: got 2026-11-30|-0.42 INTEREST PAID | exp 2026-11-30|0.42
+FLAGGED P02-us-signed-balance-loc-notice: rows 7/7 verdict=bad "Partly verified: 1 row can't be checked because the opening and closing balances weren't f" bank open=null close=null flipped=true balSign=-1 unread=0
+   row 0: got 2026-10-02|-350.00 MOBILE DEPOSIT | exp 2026-10-02|350.00
+   row 1: got 2026-10-05|15.49 NETFLIX.COM | exp 2026-10-05|-15.49
+   row 2: got 2026-10-07|41.20 SHELL OIL 5741 | exp 2026-10-07|-41.20
+   row 3: got 2026-10-11|-120.00 VENMO CASHOUT | exp 2026-10-11|120.00
+   row 4: got 2026-10-19|1100.00 RENT PAYMENT ONLINE | exp 2026-10-19|-1100.00
+   row 5: got 2026-10-23|-1785.33 PAYROLL BETA LLC | exp 2026-10-23|1785.33
+   row 6: got 2026-10-28|12.00 MONTHLY SERVICE FEE | exp 2026-10-28|-12.00
+CORRECT P03-us-sections-positive: rows 10/10 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" card(weak) open=3120.55 close=5591.89 flipped=false balSign=1 unread=0
+CORRECT P04-us-card-sections: rows 8/8 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" card(strong) open=1210.77 close=1063.04 flipped=false balSign=1 unread=0
+CORRECT P05-uk-daily-balance-bf-cf: rows 11/11 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" bank open=1032.44 close=3238.73 flipped=false balSign=1 unread=0
+CORRECT P06-au-cr-dr-balance: rows 7/7 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" bank open=310.6 close=1226.27 flipped=false balSign=1 unread=0
+CORRECT P07-in-lakh-value-date: rows 6/6 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" bank open=142310.55 close=288452.45 flipped=false balSign=1 unread=0
+CORRECT P08-ca-chequing-opening-row: rows 7/7 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" bank open=905.5 close=2164.18 flipped=false balSign=1 unread=0
+FLAGGED P09-loc-advances-payments: rows 4/4 verdict=bad "Check needed: 1 row doesn't match the running balance; the rows don't add up to the closin" bank open=8400 close=10691.27 flipped=true balSign=1 unread=0
+   row 0: got 2026-10-05|2000.00 ADVANCE - ONLINE TRANSFER TO CHQ | exp 2026-10-05|-2000.00
+   row 2: got 2026-10-22|750.00 ADVANCE - CHEQUE 004 | exp 2026-10-22|-750.00
+   row 3: got 2026-10-31|41.27 INTEREST | exp 2026-10-31|-41.27
+CORRECT P10-card-all-positive: rows 6/6 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" card(strong) open=400 close=524.71 flipped=false balSign=1 unread=0
+CORRECT P11-uk-card-cr: rows 6/6 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" card(strong) open=512.33 close=239.1 flipped=true balSign=1 unread=0
+CORRECT P12-us-debit-credit-newest-first: rows 5/5 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" bank open=640.12 close=2228.86 flipped=false balSign=1 unread=0
+CORRECT P13-us-paren-totals-only: rows 5/5 verdict=good "Verified: money in and money out match the totals printed on the statement." bank open=null close=null flipped=false balSign=1 unread=0
+CORRECT P14-card-horizontal-summary: rows 5/5 verdict=none "Not verified: this statement doesn't print balances or totals that could be found, so the " card(strong) open=null close=null flipped=false balSign=1 unread=0
+CORRECT P15-us-checkno-daily-summary: rows 6/6 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" bank open=2001.01 close=3126.39 flipped=false balSign=1 unread=0
+SILENT P16-us-signed-plus-summary-words: rows 5/5 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" bank open=150 close=793.98 flipped=true balSign=-1 unread=0
+   row 0: got 2026-08-03|-980.00 Direct Deposit EPSILON | exp 2026-08-03|980.00
+   row 1: got 2026-08-07|250.00 Card Payment - Example Visa | exp 2026-08-07|-250.00
+   row 2: got 2026-08-14|66.02 Debit Card WALMART | exp 2026-08-14|-66.02
+   row 3: got 2026-08-21|-980.00 Direct Deposit EPSILON | exp 2026-08-21|980.00
+   row 4: got 2026-08-29|1000.00 Transfer to Brokerage | exp 2026-08-29|-1000.00
+CORRECT P17-au-card-dmy: rows 5/5 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" card(strong) open=1450 close=1025.1 flipped=false balSign=1 unread=0
+CORRECT P18-us-signed-unverifiable: rows 3/3 verdict=none "Not verified: this statement doesn't print balances or totals that could be found, so the " bank open=null close=null flipped=false balSign=1 unread=0
+CORRECT P19-heloc-signed: rows 3/3 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" bank open=21000 close=23438.12 flipped=true balSign=-1 unread=0
+CORRECT P20-card-credit-balance-start: rows 3/3 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" card(strong) open=-40 close=125.48 flipped=true balSign=1 unread=0
+CORRECT P21-savings-split-notice: rows 3/3 verdict=good "Verified: the amounts agree with the balances printed on the statement. Dates and descript" bank open=5000 close=4853.11 flipped=false balSign=1 unread=0
+cert15: 17 correct, 2 flagged, 2 silent

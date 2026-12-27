@@ -486,7 +486,7 @@ export function parseStatement(pages, opts = {}) {
   }
 
   const hasBalance = txns.some(t => t.balance != null);
-  let flipped = false, newestFirst = false, balanceSign = 1;
+  let flipped = false, newestFirst = false, balanceSign = 1, liabilityHint = false;
   if (hasBalance) {
     const tries = [[1, false], [-1, false], [1, true], [-1, true]].map(([sg, desc]) => ({ sg, desc, m: scoreBalance(txns, opening, sg, desc).matched }));
     const best = tries.reduce((a, b) => (b.m > a.m ? b : a));
@@ -495,7 +495,7 @@ export function parseStatement(pages, opts = {}) {
     if (best.sg === -1 && liabilityWords && txns.some(t => t.debit) && txns.some(t => t.credit)) balanceSign = -1; // money owed: the printed columns already give the direction
     else if (best.sg === -1) { flipped = true; for (const t of txns) t.amount = -t.amount; }
     else if (liabilityWords && !txns.some(t => t.debit || t.credit) && txns.filter(t => t.balance != null).every(t => t.balance >= 0)) {
-      balanceSign = -1; flipped = true; for (const t of txns) t.amount = -t.amount; // advances and charges become money out
+      liabilityHint = true; // never flip on words alone: keep the printed signs and let the page ask
     }
   } else {
     newestFirst = isDescending(txns);
@@ -558,7 +558,7 @@ export function parseStatement(pages, opts = {}) {
   }
   const out = txns.map(t => ({ date: iso(t.date), description: t.description, ref: t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
   return { kind: 'statement', txns: out, opening, closing, flipped, decimalComma, dateOrder: order, dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
-    year: yearInfo, newestFirst, balanceSign, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
+    year: yearInfo, newestFirst, balanceSign, liabilityHint, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
 function sameLayout(a, b) {

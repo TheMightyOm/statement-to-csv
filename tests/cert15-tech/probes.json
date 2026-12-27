@@ -1,0 +1,625 @@
+[
+ {
+  "id": "P01-us-signed-balance-card-promo",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-11-03",
+    "amount": 2310.55
+   },
+   {
+    "date": "2026-11-04",
+    "amount": -84.17
+   },
+   {
+    "date": "2026-11-06",
+    "amount": -500
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -120
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -60
+   },
+   {
+    "date": "2026-11-15",
+    "amount": 45.5
+   },
+   {
+    "date": "2026-11-18",
+    "amount": -132.88
+   },
+   {
+    "date": "2026-11-24",
+    "amount": -47.29
+   },
+   {
+    "date": "2026-11-30",
+    "amount": 0.42
+   }
+  ]
+ },
+ {
+  "id": "P02-us-signed-balance-loc-notice",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-10-02",
+    "amount": 350
+   },
+   {
+    "date": "2026-10-05",
+    "amount": -15.49
+   },
+   {
+    "date": "2026-10-07",
+    "amount": -41.2
+   },
+   {
+    "date": "2026-10-11",
+    "amount": 120
+   },
+   {
+    "date": "2026-10-19",
+    "amount": -1100
+   },
+   {
+    "date": "2026-10-23",
+    "amount": 1785.33
+   },
+   {
+    "date": "2026-10-28",
+    "amount": -12
+   }
+  ]
+ },
+ {
+  "id": "P03-us-sections-positive",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-09-01",
+    "amount": 1904.22
+   },
+   {
+    "date": "2026-09-15",
+    "amount": 1904.22
+   },
+   {
+    "date": "2026-09-20",
+    "amount": 260
+   },
+   {
+    "date": "2026-09-08",
+    "amount": -75
+   },
+   {
+    "date": "2026-09-22",
+    "amount": -410.5
+   },
+   {
+    "date": "2026-09-03",
+    "amount": -96.43
+   },
+   {
+    "date": "2026-09-09",
+    "amount": -54.1
+   },
+   {
+    "date": "2026-09-17",
+    "amount": -100
+   },
+   {
+    "date": "2026-09-05",
+    "amount": -61.07
+   },
+   {
+    "date": "2026-09-25",
+    "amount": -800
+   }
+  ],
+  "unordered": true
+ },
+ {
+  "id": "P04-us-card-sections",
+  "kind": "card",
+  "rows": [
+   {
+    "date": "2026-10-14",
+    "amount": -650
+   },
+   {
+    "date": "2026-10-22",
+    "amount": -21.99
+   },
+   {
+    "date": "2026-10-02",
+    "amount": 6.75
+   },
+   {
+    "date": "2026-10-04",
+    "amount": 43.18
+   },
+   {
+    "date": "2026-10-09",
+    "amount": 18.42
+   },
+   {
+    "date": "2026-10-21",
+    "amount": 412.6
+   },
+   {
+    "date": "2026-10-25",
+    "amount": 29
+   },
+   {
+    "date": "2026-10-27",
+    "amount": 14.31
+   }
+  ]
+ },
+ {
+  "id": "P05-uk-daily-balance-bf-cf",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-11-02",
+    "amount": -142
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -40
+   },
+   {
+    "date": "2026-11-04",
+    "amount": 450
+   },
+   {
+    "date": "2026-11-07",
+    "amount": -63.18
+   },
+   {
+    "date": "2026-11-07",
+    "amount": -7.45
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -200
+   },
+   {
+    "date": "2026-11-15",
+    "amount": 2280.9
+   },
+   {
+    "date": "2026-11-15",
+    "amount": -28
+   },
+   {
+    "date": "2026-11-21",
+    "amount": -12.6
+   },
+   {
+    "date": "2026-11-26",
+    "amount": -51.37
+   },
+   {
+    "date": "2026-11-26",
+    "amount": 19.99
+   }
+  ]
+ },
+ {
+  "id": "P06-au-cr-dr-balance",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-10-03",
+    "amount": -88.4
+   },
+   {
+    "date": "2026-10-05",
+    "amount": -79
+   },
+   {
+    "date": "2026-10-09",
+    "amount": -400
+   },
+   {
+    "date": "2026-10-12",
+    "amount": 50
+   },
+   {
+    "date": "2026-10-15",
+    "amount": 1650.25
+   },
+   {
+    "date": "2026-10-22",
+    "amount": -212.18
+   },
+   {
+    "date": "2026-10-30",
+    "amount": -5
+   }
+  ]
+ },
+ {
+  "id": "P07-in-lakh-value-date",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-11-02",
+    "amount": -1250
+   },
+   {
+    "date": "2026-11-04",
+    "amount": 185000
+   },
+   {
+    "date": "2026-11-06",
+    "amount": -10000
+   },
+   {
+    "date": "2026-11-10",
+    "amount": -3420.5
+   },
+   {
+    "date": "2026-11-18",
+    "amount": -25000
+   },
+   {
+    "date": "2026-11-25",
+    "amount": 812.4
+   }
+  ]
+ },
+ {
+  "id": "P08-ca-chequing-opening-row",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-11-03",
+    "amount": 1420.18
+   },
+   {
+    "date": "2026-11-04",
+    "amount": -150
+   },
+   {
+    "date": "2026-11-08",
+    "amount": -96.31
+   },
+   {
+    "date": "2026-11-13",
+    "amount": -118.42
+   },
+   {
+    "date": "2026-11-17",
+    "amount": 1420.18
+   },
+   {
+    "date": "2026-11-25",
+    "amount": -1200
+   },
+   {
+    "date": "2026-11-28",
+    "amount": -16.95
+   }
+  ]
+ },
+ {
+  "id": "P09-loc-advances-payments",
+  "kind": "loc",
+  "rows": [
+   {
+    "date": "2026-10-05",
+    "amount": -2000
+   },
+   {
+    "date": "2026-10-15",
+    "amount": 500
+   },
+   {
+    "date": "2026-10-22",
+    "amount": -750
+   },
+   {
+    "date": "2026-10-31",
+    "amount": -41.27
+   }
+  ]
+ },
+ {
+  "id": "P10-card-all-positive",
+  "kind": "card",
+  "rows": [
+   {
+    "date": "2026-11-02",
+    "amount": 82.14
+   },
+   {
+    "date": "2026-11-05",
+    "amount": 11.99
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -400
+   },
+   {
+    "date": "2026-11-13",
+    "amount": 48.03
+   },
+   {
+    "date": "2026-11-20",
+    "amount": 64.55
+   },
+   {
+    "date": "2026-11-24",
+    "amount": 318
+   }
+  ]
+ },
+ {
+  "id": "P11-uk-card-cr",
+  "kind": "card",
+  "rows": [
+   {
+    "date": "2026-10-03",
+    "amount": 23.99
+   },
+   {
+    "date": "2026-10-06",
+    "amount": -350
+   },
+   {
+    "date": "2026-10-10",
+    "amount": 12.4
+   },
+   {
+    "date": "2026-10-14",
+    "amount": -30
+   },
+   {
+    "date": "2026-10-19",
+    "amount": 64.2
+   },
+   {
+    "date": "2026-10-26",
+    "amount": 6.18
+   }
+  ]
+ },
+ {
+  "id": "P12-us-debit-credit-newest-first",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-11-28",
+    "amount": 300
+   },
+   {
+    "date": "2026-11-21",
+    "amount": -211.67
+   },
+   {
+    "date": "2026-11-14",
+    "amount": 1630.4
+   },
+   {
+    "date": "2026-11-10",
+    "amount": -90
+   },
+   {
+    "date": "2026-11-03",
+    "amount": -39.99
+   }
+  ]
+ },
+ {
+  "id": "P13-us-paren-totals-only",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-09-02",
+    "amount": 500
+   },
+   {
+    "date": "2026-09-06",
+    "amount": -72.15
+   },
+   {
+    "date": "2026-09-12",
+    "amount": -95.4
+   },
+   {
+    "date": "2026-09-19",
+    "amount": 210
+   },
+   {
+    "date": "2026-09-27",
+    "amount": -33.33
+   }
+  ]
+ },
+ {
+  "id": "P14-card-horizontal-summary",
+  "kind": "card",
+  "rows": [
+   {
+    "date": "2026-11-01",
+    "amount": 142.6
+   },
+   {
+    "date": "2026-11-04",
+    "amount": 19.87
+   },
+   {
+    "date": "2026-11-10",
+    "amount": -900
+   },
+   {
+    "date": "2026-11-16",
+    "amount": 17.99
+   },
+   {
+    "date": "2026-11-21",
+    "amount": 89.15
+   }
+  ]
+ },
+ {
+  "id": "P15-us-checkno-daily-summary",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-11-02",
+    "amount": 1200
+   },
+   {
+    "date": "2026-11-05",
+    "amount": -350
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -88.12
+   },
+   {
+    "date": "2026-11-14",
+    "amount": -42.5
+   },
+   {
+    "date": "2026-11-20",
+    "amount": 412
+   },
+   {
+    "date": "2026-11-27",
+    "amount": -6
+   }
+  ]
+ },
+ {
+  "id": "P16-us-signed-plus-summary-words",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-08-03",
+    "amount": 980
+   },
+   {
+    "date": "2026-08-07",
+    "amount": -250
+   },
+   {
+    "date": "2026-08-14",
+    "amount": -66.02
+   },
+   {
+    "date": "2026-08-21",
+    "amount": 980
+   },
+   {
+    "date": "2026-08-29",
+    "amount": -1000
+   }
+  ]
+ },
+ {
+  "id": "P17-au-card-dmy",
+  "kind": "card",
+  "rows": [
+   {
+    "date": "2026-10-04",
+    "amount": 54.3
+   },
+   {
+    "date": "2026-10-08",
+    "amount": -1000
+   },
+   {
+    "date": "2026-10-11",
+    "amount": 389
+   },
+   {
+    "date": "2026-10-17",
+    "amount": 32.8
+   },
+   {
+    "date": "2026-10-29",
+    "amount": 99
+   }
+  ]
+ },
+ {
+  "id": "P18-us-signed-unverifiable",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-07-02",
+    "amount": -4.5
+   },
+   {
+    "date": "2026-07-09",
+    "amount": 1500
+   },
+   {
+    "date": "2026-07-15",
+    "amount": -1200
+   }
+  ]
+ },
+ {
+  "id": "P19-heloc-signed",
+  "kind": "loc",
+  "rows": [
+   {
+    "date": "2026-09-04",
+    "amount": -3000
+   },
+   {
+    "date": "2026-09-15",
+    "amount": 650
+   },
+   {
+    "date": "2026-09-30",
+    "amount": -88.12
+   }
+  ]
+ },
+ {
+  "id": "P20-card-credit-balance-start",
+  "kind": "card",
+  "rows": [
+   {
+    "date": "2026-11-06",
+    "amount": 249.99
+   },
+   {
+    "date": "2026-11-12",
+    "amount": 15.49
+   },
+   {
+    "date": "2026-11-19",
+    "amount": -100
+   }
+  ]
+ },
+ {
+  "id": "P21-savings-split-notice",
+  "kind": "bank",
+  "rows": [
+   {
+    "date": "2026-10-01",
+    "amount": 200
+   },
+   {
+    "date": "2026-10-15",
+    "amount": -350
+   },
+   {
+    "date": "2026-10-31",
+    "amount": 3.11
+   }
+  ]
+ }
+]
