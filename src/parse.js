@@ -225,6 +225,7 @@ function isTotal(text, date, amount, groupSum) {
   if (!text) return false;
   if (TOTAL_RE.test(text) && !date) return true;
   if (!date && /^\s*total\s+(overdraft|returned\s+item|nsf|paid\s+item|insufficient)/i.test(text)) return true; // Reg DD fee summary box
+  if (!date && /^\s*transactions\s+this\s+cycle\b/i.test(text)) return true; // card subtotal per card number
   if (/\b(sub)?total:?$/i.test(text.trim()) && !date) return true;
   if (/totals?\s+(at|to)\s+end\s+of\s+(page|period|statement)|page\s+totals?/i.test(text)) return true;
   // "TOTAL SERVICE STN" is a merchant; a total line's amount equals the sum of the rows above it.
@@ -383,6 +384,7 @@ export function parseStatement(pages, opts = {}) {
   if (period && period.order && period.order !== order && !opts.dateOrder && det.guessed) return parseStatement(pages, { ...opts, dateOrder: period.order });
 
   let header = null, prevHeader = null, recent = [], ignoring = false;
+  let alignedPage = null, baseHeader = null;
   const txns = [], unread = [], conts = [];
   let lastDate = null, section = 0, titleSince = false, pendingDate = null, groupSum = 0, badDates = 0, pendingSkipped = 0, summarySkipped = 0, skipNextBalanceWord = false;
   for (let li = 0; li < allLines.length; li++) {
@@ -406,7 +408,7 @@ export function parseStatement(pages, opts = {}) {
     if (h) {
       li += used;
       prevHeader = header && !header.ignore ? header : prevHeader;
-      header = buildColumns(h.cells);
+      header = buildColumns(h.cells); header.page = l.page; alignedPage = null;
       let above = recent.length ? recent[recent.length - 1] : null;
       if (above && recent.length > 1 && !above.cells.some(c => amt(c.text)) && /[.!?]$/.test(above.text.trim())) above = recent[recent.length - 2];
       const headingLike = x => x.split(/\s+/).length <= 8 && !/[.!?]$/.test(x.trim()) && !/\bshown\b|\bmeans\b|\bincluded\b/i.test(x);
@@ -427,6 +429,22 @@ export function parseStatement(pages, opts = {}) {
     }
     recent.push(l);
     if (!header) continue;
+    // A page that doesn't repeat the column headings may be laid out at a different width: if its dated
+    // rows' amounts form as many columns as the heading has money columns, line them up left to right.
+    if (header.page != null && l.page !== header.page && alignedPage !== l.page) {
+      alignedPage = l.page;
+      if (!baseHeader || baseHeader.page !== header.page) baseHeader = header;
+      const base = baseHeader, rows = allLines.filter(x => x.page === l.page && x.cells[0] && (parseDate(x.cells[0].text, order) || splitLeadingDate(x.cells[0].text, order)));
+      const edges = rows.flatMap(x => x.cells.filter(c => /\d[.,]\d{2}\)?(\s*(cr|dr))?$/i.test(c.text) && amt(c.text)).map(c => c.x1)).sort((p, q) => p - q);
+      const clusters = []; for (const e of edges) { const k = clusters[clusters.length - 1]; if (k && e - k.max < 10) { k.max = e; k.n++; } else clusters.push({ min: e, max: e, n: 1 }); }
+      const num = [...base.numeric].sort((p, q) => p.x0 - q.x0);
+      const fits = rows.every(x => x.cells.filter(c => /\d[.,]\d{2}$/.test(c.text) && amt(c.text)).every(c => num.some(n => c.x1 > n.x0 - 25 && c.x0 < n.x1 + 30)));
+      if (!fits && clusters.length === num.length && clusters.every(k => k.n >= 1)) {
+        const shifted = new Map(num.map((n, k) => { const x1 = clusters[k].max, w = Math.max(n.x1 - n.x0, 30); return [n, { ...n, x0: x1 - w, x1, cx: x1 - w / 2 }]; }));
+        const cols = base.cols.map(cc => shifted.get(cc) || cc);
+        header = { ...base, cols, numeric: base.numeric.map(n => shifted.get(n)), page: base.page };
+      } else header = base;
+    }
     if (ignoring) { if (header.pending && l.cells.some(c => amt(c.text))) pendingSkipped++; continue; }
     if (NOISE_RE.test(l.text)) continue;
 
@@ -530,7 +548,7 @@ export function parseStatement(pages, opts = {}) {
     const tries = [[1, false], [-1, false], [1, true], [-1, true]].map(([sg, desc]) => ({ sg, desc, m: scoreBalance(txns, opening, sg, desc).matched }));
     const best = tries.reduce((a, b) => (b.m > a.m ? b : a));
     newestFirst = best.desc;
-    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !l.cells.some(c => amt(c.text) && c.x0 > 300 && /\d{2}$/.test(c.text) && false) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed/i.test(l.text) && !/\b(pmt|payment)\b/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|rates?\b|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)/i.test(l.text); });
+    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed/i.test(l.text) && !/\b(pmt|payment)\b/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|rates?\b|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)/i.test(l.text); });
     if (best.sg === -1 && txns.some(t => t.debit || t.credit)) { balanceSign = -1; liabilityHint = true; } // money owed: keep the printed column signs and say so // money owed: the printed columns already give the direction
     else if (best.sg === -1 && liabilityWords && depositAccount) { flipped = true; liabilityHint = true; for (const t of txns) t.amount = -t.amount; } // loan and deposit words both: flip to match the balances, but never go green
     else if (best.sg === -1 && liabilityWords) { balanceSign = -1; liabilityHint = true; } // a loan printed the other way: keep the signs and say so
@@ -572,13 +590,16 @@ export function parseStatement(pages, opts = {}) {
   const CARD_HINTS = /credit card|\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?/i;
   const AD = /\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch)|pre-?approved|switch to/i;
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !AD.test(l.text); });
-  const bankWords = summaryLines.some(l => !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|\bbsb\b|\bifsc\b/i.test(l.text));
+  const bankWords = summaryLines.some(l => !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|\bbsb\b|\bifsc\b/i.test(l.text));
   const splitCols = txns.some(t => t.debit || t.credit);
   const bankLike = bankWords || (splitCols && txns.some(t => t.balance != null)) || (splitCols && !summaryLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
   const cardShaped = !txns.some(t => t.balance != null) && !splitCols;
   // On a bank-looking statement, one card phrase (an ad, an overdraft box) is not enough: need two different card terms on short labelled lines.
   const labelledTerms = new Set(summaryLines.filter(l => l.text.length < 90 && l.cells.some(c => amt(c.text) != null || parseDate(c.text, order))).map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()));
-  const cardStrong = (!bankLike && summaryLines.some(l => CARD_TERMS.test(l.text))) || (bankLike && cardShaped && labelledTerms.size >= 2 && [...labelledTerms].some(t => !/credit limit|available credit/.test(t))); // overdraft lines also print a limit and available credit; only bills print a minimum payment or due date
+  // Bank-style section headings ("Deposits", "Withdrawals", "Checks Paid") mean the table is a deposit account,
+  // even when the statement also prints a card's summary box.
+  const bankSections = summaryLines.some(l => l.text.length < 40 && /^(deposits?|withdrawals?|checks?|cheques?|share drafts?|debits?|credits?)(\s+(and|&)\s+(other\s+)?(credits|additions|debits|subtractions|withdrawals|deposits))?(\s+(paid|cleared))?$/i.test(l.text.trim()));
+  const cardStrong = !bankSections && ((!bankLike && summaryLines.some(l => CARD_TERMS.test(l.text))) || (bankLike && cardShaped && labelledTerms.size >= 2 && [...labelledTerms].some(t => !/credit limit|available credit/.test(t)))); // overdraft lines also print a limit and available credit; only bills print a minimum payment or due date
   const payRows = !txns.some(t => t.balance != null) && txns.some(t => PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description) && /thank\s*you|autopay|payment\s+received/i.test(t.description));
   const cardWeak = !cardStrong && !bankLike && (summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1 || payRows);
   const looksLikeCard = (cardStrong || cardWeak) && balanceSign === 1;
