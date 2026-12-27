@@ -176,8 +176,8 @@ function splitHeaderCells(line) {
     }
     if (found.length) out.push(...found); else out.push({ ...c, role: null });
   }
-  // Lines of credit: beside an Advances column, a bare "Payments" column is money paid in.
-  if (out.some(c => c.role === 'debit' && /advance/i.test(c.text)) && !out.some(c => c.role === 'credit'))
+  // Beside a money-out column (Advances, Withdrawals, Purchases), a bare "Payments" column is money paid in.
+  if (out.some(c => c.role === 'debit') && !out.some(c => c.role === 'credit'))
     for (const c of out) if (!c.role && /^payments?(\s*received)?$/i.test(normHeader(c.text))) c.role = 'credit';
   return out;
 }
@@ -364,8 +364,8 @@ const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|state
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
 export const PAY_RE = /payment\s*[-\u2013]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b/i;
 export const NOT_PAY_RE = /\bfee\b|charge|interest|protection|insurance|paymentus/i;
-const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received|incoming|payments? in\b|interest (earned|paid)|dividends?)/i;
-const WD_WORDS = /(outgoing|payments? out\b|withdrawals|subtractions|deductions|debits|checks paid|\bchecks\b|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
+const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received|incoming|payments? in\b|transfers? in\b|interest (earned|paid)|dividends?)/i;
+const WD_WORDS = /(outgoing|payments? out\b|transfers? out\b|withdrawals|subtractions|deductions|debits|checks paid|\bchecks\b|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
 
 export function parseStatement(pages, opts = {}) {
   const allLines = [];
@@ -388,7 +388,7 @@ export function parseStatement(pages, opts = {}) {
   const txns = [], unread = [], conts = [];
   let lastDate = null, section = 0, titleSince = false, pendingDate = null, groupSum = 0, badDates = 0, pendingSkipped = 0, summarySkipped = 0, skipNextBalanceWord = false;
   for (let li = 0; li < allLines.length; li++) {
-    const l = allLines[li];
+    let l = allLines[li];
     let h = findHeader(l), used = 0;
     // Headers that wrap onto two or three lines ("Transaction / Date", "Withdrawal / Amt."): keep the
     // version that finds the most columns.
@@ -419,7 +419,7 @@ export function parseStatement(pages, opts = {}) {
       header.pending = /\bpending\b|not yet posted|authori[sz]ations?\s+(pending|on hold)/i.test(headingCtx);
       header.ignore = header.pending || /\bAPR\b|annual percentage rate/i.test(l.text) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
       ignoring = header.ignore;
-      const dep = DEP_WORDS.test(titleText), wd = WD_WORDS.test(titleText) && !/received|thank you|incoming|payments? in\b|^\s*payments\s*$/i.test(titleText);
+      const dep = DEP_WORDS.test(titleText), wd = WD_WORDS.test(titleText) && !/received|thank you|incoming|payments? in\b|transfers? in\b|^\s*payments\s*$/i.test(titleText);
       const same = prevHeader && sameLayout(prevHeader, header);
       if (dep !== wd) header.sectionSign = wd ? -1 : 1;
       else header.sectionSign = same && !aboveText.trim() ? prevHeader.sectionSign : 0; // inherit only across a page break with no heading
@@ -447,6 +447,14 @@ export function parseStatement(pages, opts = {}) {
     }
     if (ignoring) { if (header.pending && l.cells.some(c => amt(c.text))) pendingSkipped++; continue; }
     if (NOISE_RE.test(l.text)) continue;
+    // Interest-rate tables ("Purchases 21.49%(v) $1,234.56 $12.34"): undated lines with a percentage are not transactions.
+    if (/\b\d{1,2}\.\d{1,3}\s?%/.test(l.text) && !(parseDate(l.cells[0]?.text || '', order) || splitLeadingDate(l.cells[0]?.text || '', order))) continue;
+    // A CR or DR printed as its own text run just right of an amount belongs to that amount.
+    if (l.cells.some(c => /^(cr|dr)$/i.test(c.text))) {
+      const merged = [];
+      for (const c of l.cells) { const p = merged[merged.length - 1]; if (p && /^(cr|dr)$/i.test(c.text) && amt(p.text) && c.x0 - p.x1 < 15) merged[merged.length - 1] = { ...p, text: p.text + ' ' + c.text, x1: c.x1 }; else merged.push(c); }
+      l = { ...l, cells: merged, text: merged.map(c => c.text).join('  ') };
+    }
 
     // SBI-style rows print the year of each date on the next line, beside the wrapped description:
     // a line whose only date-column cells are bare years and that has no money amount is a continuation.
@@ -482,7 +490,7 @@ export function parseStatement(pages, opts = {}) {
         unread.splice(unread.indexOf(pendingDate.unreadRef), 1);
       }
       if (!row.date && (Math.abs(rawSigned(row, 0)) < 0.005 || row.wordless || !/[a-z]/i.test(row.description))) continue; // undated $0.00 or wordless lines are summaries
-      if (!row.date && titleSince && period && /interest|fee|charge/i.test(row.description)) { row.date = period.end; row.yearInferred = true; } // card interest and fee lines
+      if (!row.date && period && (titleSince ? /interest|fee|charge/i : /\binterest\s+charge\b/i).test(row.description)) { row.date = period.end; row.yearInferred = true; } // card interest and fee lines
       if (!row.date) row.date = lastDate;
       if (!row.date) { unread.push({ page: l.page, text: l.text }); continue; }
       row.page = l.page; row.y = l.y; row.h = l.h; row.section = header.section; row.sectionSign = header.sectionSign;
@@ -742,7 +750,7 @@ function readRow(l, header, order, amt) {
     if (drcrMark && nums.amount && !nums.amount.mark) nums.amount = { ...nums.amount, mark: drcrMark };
   }
   const move = nums.debit || nums.credit || nums.amount;
-  const openRow = new RegExp('^(' + OPEN_RE.source + ')', 'i').test(text) || /^balance\s+(brought|b\/f|forward)/i.test(text);
+  const openRow = new RegExp('^(' + OPEN_RE.source + ')', 'i').test(text) || /^balance\s+(brought|b\/f|forward)/i.test(text) || /^(b\/f|b\/fwd|bal(ance)?\s+b\/f)$/i.test(text.trim());
   if (openRow && !move) return { kind: 'skip', date, text, move, balance: nums.balance ? signedBal(nums.balance) : null };
   if (openRow && move && !nums.balance && new RegExp('^(' + OPEN_RE.source + ')\\s*(forward)?$', 'i').test(text)) return { kind: 'skip', date, text, move, balance: signedBal(move) };
   if (move && (date || text)) {
