@@ -1,0 +1,52 @@
+{
+ "id": "B04-uk-barclays-out-in",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-10-01",
+   "amount": -38.5,
+   "desc": "Direct Debit to Thames Water Ref: 0012345678"
+  },
+  {
+   "date": "2026-10-01",
+   "amount": -52.17,
+   "desc": "Card Payment to Tesco Stores 3051 On 29 Sep"
+  },
+  {
+   "date": "2026-10-03",
+   "amount": 2480,
+   "desc": "Received From Acme Ltd Ref: Salary Sep"
+  },
+  {
+   "date": "2026-10-06",
+   "amount": -950,
+   "desc": "Standing Order to J Smith Ref: Rent"
+  },
+  {
+   "date": "2026-10-09",
+   "amount": -7.4,
+   "desc": "Card Payment to Tfl Travel Ch On 08 Oct"
+  },
+  {
+   "date": "2026-10-14",
+   "amount": -300,
+   "desc": "Bill Payment to Barclaycard Ref: 4929********1234"
+  },
+  {
+   "date": "2026-10-20",
+   "amount": -60,
+   "desc": "Cash Machine Withdrawal Barclays Oxford St On 19 Oct"
+  },
+  {
+   "date": "2026-10-27",
+   "amount": -142,
+   "desc": "Direct Debit to Council Tax Ref: 99887766"
+  },
+  {
+   "date": "2026-10-31",
+   "amount": 0.86,
+   "desc": "Interest Paid Gross"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "B09-au-cba-crdr-balance",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-07-01",
+   "amount": -89,
+   "desc": "Direct Debit 123456 TELSTRA"
+  },
+  {
+   "date": "2026-07-01",
+   "amount": -97.65,
+   "desc": "Woolworths 1234 Sydney AU Card xx1234 Value Date: 29/06/2026"
+  },
+  {
+   "date": "2026-07-03",
+   "amount": 3150.4,
+   "desc": "Salary ACME PTY LTD"
+  },
+  {
+   "date": "2026-07-09",
+   "amount": -1600,
+   "desc": "Transfer To R Chen CommBank App Rent"
+  },
+  {
+   "date": "2026-07-14",
+   "amount": -50,
+   "desc": "Opal Transport Sydney"
+  },
+  {
+   "date": "2026-07-22",
+   "amount": 45,
+   "desc": "Fast Transfer From M Chen dinner"
+  },
+  {
+   "date": "2026-07-31",
+   "amount": 0.12,
+   "desc": "Credit Interest"
+  }
+ ]
+}

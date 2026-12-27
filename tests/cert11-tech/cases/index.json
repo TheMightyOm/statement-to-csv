@@ -1,0 +1,172 @@
+[
+ {
+  "id": "B01-us-chase-checking",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B02-us-bofa-sections-checks",
+  "kind": "bank",
+  "note": "checks table has no description column"
+ },
+ {
+  "id": "B03-us-wells-daily-checkno",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B04-uk-barclays-out-in",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B05-uk-hsbc-daygroups-D",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B06-uk-lloyds-in-before-out",
+  "kind": "bank",
+  "note": "blank written as word \"blank\" like Lloyds exports"
+ },
+ {
+  "id": "B07-ca-td-date-after-desc",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B08-ca-rbc-daily",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B09-au-cba-crdr-balance",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B10-au-nab-cr-suffix",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B11-in-hdfc-lakh-summary-after",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B12-in-icici-serial-zeros",
+  "kind": "bank",
+  "note": "opening balance only implied"
+ },
+ {
+  "id": "B13-us-cu-newest-first",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B14-uk-monzo-signed-2pages",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B15-us-savings-new-year",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "C01-us-amex-foreign-line",
+  "kind": "card",
+  "note": ""
+ },
+ {
+  "id": "C02-us-chase-card-newyear",
+  "kind": "card",
+  "note": "interest row has no date; expected period end 2026-01-15"
+ },
+ {
+  "id": "C03-us-citi-billpay-merchants",
+  "kind": "card",
+  "note": "merchant charges paid online contain ONLINE PAYMENT/AUTOPAY"
+ },
+ {
+  "id": "C04-ca-rbc-visa-fx-line",
+  "kind": "card",
+  "note": ""
+ },
+ {
+  "id": "C05-uk-card-cr-suffix",
+  "kind": "card",
+  "note": ""
+ },
+ {
+  "id": "C06-au-cba-card-trailing-minus",
+  "kind": "card",
+  "note": ""
+ },
+ {
+  "id": "C07-in-hdfc-card-cr-lakh",
+  "kind": "card",
+  "note": ""
+ },
+ {
+  "id": "C08-us-capone-undated-interest",
+  "kind": "card",
+  "note": "interest line undated: expect cycle end"
+ },
+ {
+  "id": "C09-us-first-card-autopay-merchant",
+  "kind": "card",
+  "note": "merchant contains AUTOPAY; no real payment this cycle"
+ },
+ {
+  "id": "C10-us-applecard-dailycash-col",
+  "kind": "card",
+  "note": "Daily Cash column holds $ amounts"
+ },
+ {
+  "id": "C11-us-card-valign-middle-fx",
+  "kind": "card",
+  "note": ""
+ },
+ {
+  "id": "B16-us-chase-sections-daily-grid",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B17-uk-starling-in-out-lowdays",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B18-au-westpac-lowdays-words-period",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B19-in-axis-branch-col",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B20-ca-scotia-trailing-minus-bal",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "B21-us-paren-debits-balance-forward",
+  "kind": "bank",
+  "note": ""
+ },
+ {
+  "id": "C12-us-card-two-biller-online-payment",
+  "kind": "card",
+  "note": ""
+ },
+ {
+  "id": "C13-us-card-ach-payment-biller",
+  "kind": "card",
+  "note": ""
+ }
+]

@@ -388,7 +388,7 @@ export function parseStatement(pages, opts = {}) {
       const ctx3 = recent.slice(-3).map(x => x.text).join(' ') + ' ' + h.extra;
       const headingCtx = recent.slice(-3).filter(x => !x.cells.some(c => amt(c.text)) && x.text.split(/\s+/).length <= 6 && !/[.!?]$/.test(x.text.trim())).map(x => x.text).join(' ') + ' ' + h.extra;
       header.pending = /\bpending\b|not yet posted|authori[sz]ations?\s+(pending|on hold)/i.test(headingCtx);
-      header.ignore = header.pending || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
+      header.ignore = header.pending || /\bAPR\b|annual percentage rate/i.test(l.text) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
       ignoring = header.ignore;
       const dep = DEP_WORDS.test(titleText), wd = WD_WORDS.test(titleText) && !/received|thank you|^\s*payments\s*$/i.test(titleText);
       const same = prevHeader && sameLayout(prevHeader, header);

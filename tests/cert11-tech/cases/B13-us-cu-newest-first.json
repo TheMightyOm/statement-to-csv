@@ -1,0 +1,42 @@
+{
+ "id": "B13-us-cu-newest-first",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-11-26",
+   "amount": -38.17,
+   "desc": "POS DEBIT SPEEDWAY 0412 COLUMBUS OH"
+  },
+  {
+   "date": "2026-11-20",
+   "amount": -250,
+   "desc": "TRANSFER TO SHARE 01"
+  },
+  {
+   "date": "2026-11-18",
+   "amount": 1688.4,
+   "desc": "ACH CREDIT STATE OF OHIO PAYROLL"
+  },
+  {
+   "date": "2026-11-11",
+   "amount": -400,
+   "desc": "SHARE DRAFT 0231"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": -102.95,
+   "desc": "ACH DEBIT AEP OHIO BILLPAY"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 1688.4,
+   "desc": "ACH CREDIT STATE OF OHIO PAYROLL"
+  },
+  {
+   "date": "2026-11-01",
+   "amount": -71.22,
+   "desc": "POS DEBIT KROGER #481 COLUMBUS OH"
+  }
+ ]
+}

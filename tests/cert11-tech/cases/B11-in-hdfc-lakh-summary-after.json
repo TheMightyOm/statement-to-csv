@@ -1,0 +1,37 @@
+{
+ "id": "B11-in-hdfc-lakh-summary-after",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-11-01",
+   "amount": -486,
+   "desc": "UPI-SWIGGY-SWIGGY8@YBL-YESB0YBLUPI- 430512345678-PAYMENT FROM PHONE"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -25000,
+   "desc": "UPI-RAHUL SHARMA-RAHUL@OKHDFC- HDFC0001234-430733321111-RENT"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": 145230,
+   "desc": "NEFT CR-CITI0100000-ACME TECH PVT LTD-SALARY NOV 2026"
+  },
+  {
+   "date": "2026-11-14",
+   "amount": -3412.5,
+   "desc": "POS 512345XXXXXX1234 RELIANCE SMART BANGALORE"
+  },
+  {
+   "date": "2026-11-21",
+   "amount": -10000,
+   "desc": "ATW-512345XXXXXX1234-S1ANBG01- BANGALORE"
+  },
+  {
+   "date": "2026-11-28",
+   "amount": 312,
+   "desc": "CREDIT INTEREST CAPITALISED"
+  }
+ ]
+}

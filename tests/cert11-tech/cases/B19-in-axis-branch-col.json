@@ -1,0 +1,32 @@
+{
+ "id": "B19-in-axis-branch-col",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-11-02",
+   "amount": -1289,
+   "desc": "UPI/P2M/430612345678/BIGBASKET/UPI"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": 87650,
+   "desc": "NEFT/AXISP00123/ACME INFOTECH/SALARY"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -15000,
+   "desc": "CLG/RAJESH KUMAR/HDFC BANK"
+  },
+  {
+   "date": "2026-11-17",
+   "amount": -4000,
+   "desc": "ATM-CASH/AXIS BANK/KORAMANGALA"
+  },
+  {
+   "date": "2026-11-26",
+   "amount": 211,
+   "desc": "Int.Pd:15-08-2026 to 15-11-2026"
+  }
+ ]
+}

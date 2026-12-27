@@ -1,0 +1,127 @@
+{
+ "id": "B21-us-paren-debits-balance-forward",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-08-01",
+   "amount": -48.12,
+   "desc": "DEBIT CARD PURCHASE PUBLIX #1123 TAMPA FL"
+  },
+  {
+   "date": "2026-08-02",
+   "amount": 1450,
+   "desc": "ACH DEPOSIT TAMPA GENERAL PAYROLL"
+  },
+  {
+   "date": "2026-08-03",
+   "amount": -200,
+   "desc": "ONLINE TRANSFER TO SAVINGS XXXX5521"
+  },
+  {
+   "date": "2026-08-04",
+   "amount": -31.6,
+   "desc": "DEBIT CARD PURCHASE WAWA 5112 TAMPA FL"
+  },
+  {
+   "date": "2026-08-05",
+   "amount": -120,
+   "desc": "CHECK #305"
+  },
+  {
+   "date": "2026-08-06",
+   "amount": -97.43,
+   "desc": "ACH DEBIT TECO ENERGY BILL"
+  },
+  {
+   "date": "2026-08-07",
+   "amount": -48.12,
+   "desc": "DEBIT CARD PURCHASE PUBLIX #1123 TAMPA FL"
+  },
+  {
+   "date": "2026-08-08",
+   "amount": 1450,
+   "desc": "ACH DEPOSIT TAMPA GENERAL PAYROLL"
+  },
+  {
+   "date": "2026-08-09",
+   "amount": -200,
+   "desc": "ONLINE TRANSFER TO SAVINGS XXXX5521"
+  },
+  {
+   "date": "2026-08-10",
+   "amount": -31.6,
+   "desc": "DEBIT CARD PURCHASE WAWA 5112 TAMPA FL"
+  },
+  {
+   "date": "2026-08-11",
+   "amount": -120,
+   "desc": "CHECK #305"
+  },
+  {
+   "date": "2026-08-12",
+   "amount": -97.43,
+   "desc": "ACH DEBIT TECO ENERGY BILL"
+  },
+  {
+   "date": "2026-08-13",
+   "amount": -48.12,
+   "desc": "DEBIT CARD PURCHASE PUBLIX #1123 TAMPA FL"
+  },
+  {
+   "date": "2026-08-14",
+   "amount": 1450,
+   "desc": "ACH DEPOSIT TAMPA GENERAL PAYROLL"
+  },
+  {
+   "date": "2026-08-15",
+   "amount": -200,
+   "desc": "ONLINE TRANSFER TO SAVINGS XXXX5521"
+  },
+  {
+   "date": "2026-08-16",
+   "amount": -31.6,
+   "desc": "DEBIT CARD PURCHASE WAWA 5112 TAMPA FL"
+  },
+  {
+   "date": "2026-08-17",
+   "amount": -120,
+   "desc": "CHECK #305"
+  },
+  {
+   "date": "2026-08-18",
+   "amount": -97.43,
+   "desc": "ACH DEBIT TECO ENERGY BILL"
+  },
+  {
+   "date": "2026-08-19",
+   "amount": -48.12,
+   "desc": "DEBIT CARD PURCHASE PUBLIX #1123 TAMPA FL"
+  },
+  {
+   "date": "2026-08-20",
+   "amount": 1450,
+   "desc": "ACH DEPOSIT TAMPA GENERAL PAYROLL"
+  },
+  {
+   "date": "2026-08-21",
+   "amount": -200,
+   "desc": "ONLINE TRANSFER TO SAVINGS XXXX5521"
+  },
+  {
+   "date": "2026-08-22",
+   "amount": -31.6,
+   "desc": "DEBIT CARD PURCHASE WAWA 5112 TAMPA FL"
+  },
+  {
+   "date": "2026-08-23",
+   "amount": -120,
+   "desc": "CHECK #305"
+  },
+  {
+   "date": "2026-08-24",
+   "amount": -97.43,
+   "desc": "ACH DEBIT TECO ENERGY BILL"
+  }
+ ]
+}

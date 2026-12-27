@@ -1,0 +1,42 @@
+{
+ "id": "C02-us-chase-card-newyear",
+ "kind": "card",
+ "note": "interest row has no date; expected period end 2026-01-15",
+ "rows": [
+  {
+   "date": "2026-01-05",
+   "amount": -800,
+   "desc": "Payment Thank You - Web"
+  },
+  {
+   "date": "2025-12-16",
+   "amount": 64.31,
+   "desc": "TARGET 00012345 MINNEAPOLIS MN"
+  },
+  {
+   "date": "2025-12-22",
+   "amount": 48.2,
+   "desc": "SQ *BLUE DOOR PUB MINNEAPOLIS MN"
+  },
+  {
+   "date": "2025-12-30",
+   "amount": 11.99,
+   "desc": "SPOTIFY USA 877-7781234 NY"
+  },
+  {
+   "date": "2026-01-03",
+   "amount": 42.88,
+   "desc": "COSTCO GAS #0123 ST PAUL MN"
+  },
+  {
+   "date": "2026-01-11",
+   "amount": 129.99,
+   "desc": "AMAZON.COM*AB12CD3E4 AMZN.COM/BILL WA"
+  },
+  {
+   "date": "2026-01-15",
+   "amount": 31.77,
+   "desc": "PURCHASE INTEREST CHARGE"
+  }
+ ]
+}

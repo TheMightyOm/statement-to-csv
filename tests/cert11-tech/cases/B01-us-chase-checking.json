@@ -1,0 +1,67 @@
+{
+ "id": "B01-us-chase-checking",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-11-02",
+   "amount": -6.45,
+   "desc": "Card Purchase 10/31 Starbucks Store 10245 Seattle WA Card 4821"
+  },
+  {
+   "date": "2026-11-02",
+   "amount": -84.12,
+   "desc": "Card Purchase With Pin 11/01 Safeway #1523 Seattle WA Card 4821"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 2350,
+   "desc": "Acme Corp Payroll PPD ID: 9111111101"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -120,
+   "desc": "Zelle Payment To Jordan Lee Jpm99a1b2c3"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -142.37,
+   "desc": "Puget Sound Energy Online Pmt 7731 Web ID: 1910016450"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -200,
+   "desc": "ATM Withdrawal 11/12 1201 3rd Ave Seattle WA Card 4821"
+  },
+  {
+   "date": "2026-11-16",
+   "amount": -37.99,
+   "desc": "Card Purchase 11/14 Amazon Mktpl*Zz12Ab3 Amzn.Com/Bill WA Card 4821"
+  },
+  {
+   "date": "2026-11-17",
+   "amount": 2350,
+   "desc": "Acme Corp Payroll PPD ID: 9111111101"
+  },
+  {
+   "date": "2026-11-20",
+   "amount": -1450,
+   "desc": "Wells Fargo Card Ccpymt PPD ID: 9000016431"
+  },
+  {
+   "date": "2026-11-24",
+   "amount": -213.58,
+   "desc": "Card Purchase 11/22 Costco Whse #0001 Seattle WA Card 4821"
+  },
+  {
+   "date": "2026-11-27",
+   "amount": -12,
+   "desc": "Monthly Service Fee"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": 0.41,
+   "desc": "Interest Payment"
+  }
+ ]
+}

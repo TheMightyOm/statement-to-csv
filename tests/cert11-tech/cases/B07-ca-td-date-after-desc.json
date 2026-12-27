@@ -1,0 +1,42 @@
+{
+ "id": "B07-ca-td-date-after-desc",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-11-03",
+   "amount": -4.27,
+   "desc": "TIM HORTONS #2241"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 2105.1,
+   "desc": "PAYROLL DEP ACME"
+  },
+  {
+   "date": "2026-11-07",
+   "amount": -500,
+   "desc": "TFR-TO 6224512"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -121.66,
+   "desc": "HYDRO ONE MSP"
+  },
+  {
+   "date": "2026-11-19",
+   "amount": 60,
+   "desc": "E-TRANSFER ***Ab4"
+  },
+  {
+   "date": "2026-11-25",
+   "amount": -143.92,
+   "desc": "LOBLAWS #1022"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": -16.95,
+   "desc": "MONTHLY ACCOUNT FEE"
+  }
+ ]
+}

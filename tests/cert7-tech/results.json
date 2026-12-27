@@ -2,7 +2,7 @@
  {
   "name": "P01-us-checking-2page-checkno",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -19,7 +19,7 @@
  {
   "name": "P02-us-sections-signed-no-balance",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -36,7 +36,7 @@
  {
   "name": "P03-us-card-chase-interest-table",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": "strong",
   "sign": -1,
@@ -53,7 +53,7 @@
  {
   "name": "P04-us-card-new-balance-merchant",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": "strong",
   "sign": -1,
@@ -70,7 +70,7 @@
  {
   "name": "P05-card-all-positive-sections",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": "strong",
   "sign": -1,
@@ -87,7 +87,7 @@
  {
   "name": "P06-uk-current-od-once-per-day",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -104,7 +104,7 @@
  {
   "name": "P07-uk-card-cr-payments",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": "strong",
   "sign": -1,
@@ -121,7 +121,7 @@
  {
   "name": "P08-ca-chequing-new-year",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -155,7 +155,7 @@
  {
   "name": "P10-in-hdfc-value-date-summary-end",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -172,7 +172,7 @@
  {
   "name": "P11-us-fintech-newest-first-signed",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -189,7 +189,7 @@
  {
   "name": "P12-au-numeric-dmy-days-le-12",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [
    "dateOrderAmbiguous"
   ],
@@ -208,7 +208,7 @@
  {
   "name": "P13-us-card-new-year-closing-date-only",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": "strong",
   "sign": -1,
@@ -225,7 +225,7 @@
  {
   "name": "P14-us-card-fx-detail-lines",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": "strong",
   "sign": -1,
@@ -242,7 +242,7 @@
  {
   "name": "P15-uk-bs-two-page-bf-cf-ddmmyy",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -259,7 +259,7 @@
  {
   "name": "P16-card-weak-clues-cr",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": "weak",
   "sign": -1,
@@ -276,7 +276,7 @@
  {
   "name": "P17-us-daily-balance-summary-numeric-desc",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -310,7 +310,7 @@
  {
   "name": "P19-in-card-cr-total-dues",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": "strong",
   "sign": -1,
@@ -327,7 +327,7 @@
  {
   "name": "P20-in-type-column-drcr",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -344,7 +344,7 @@
  {
   "name": "P21-ca-visa-new-year",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": "strong",
   "sign": -1,
@@ -361,7 +361,7 @@
  {
   "name": "P22-us-dollar-sign-own-item",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -378,7 +378,7 @@
  {
   "name": "P23-us-savings-interest-summary-in-table",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -395,7 +395,7 @@
  {
   "name": "P24-uk-dated-bf-cf-one-page",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": null,
   "sign": 1,
@@ -412,7 +412,7 @@
  {
   "name": "P25-us-card-paymentus-utility-charges",
   "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
   "warnings": [],
   "card": "strong",
   "sign": -1,

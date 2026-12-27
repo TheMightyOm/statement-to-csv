@@ -1,0 +1,32 @@
+{
+ "id": "B15-us-savings-new-year",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2025-12-17",
+   "amount": 500,
+   "desc": "Online Transfer From Chk ...4410"
+  },
+  {
+   "date": "2025-12-24",
+   "amount": -1200,
+   "desc": "Withdrawal Transfer To Chk ...4410"
+  },
+  {
+   "date": "2025-12-31",
+   "amount": 31.44,
+   "desc": "Interest Paid"
+  },
+  {
+   "date": "2026-01-02",
+   "amount": 500,
+   "desc": "Online Transfer From Chk ...4410"
+  },
+  {
+   "date": "2026-01-14",
+   "amount": -250,
+   "desc": "Withdrawal Transfer To Chk ...4410"
+  }
+ ]
+}

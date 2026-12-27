@@ -1,0 +1,37 @@
+{
+ "id": "B10-au-nab-cr-suffix",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-06-02",
+   "amount": -112.3,
+   "desc": "EFTPOS COLES 0456 MELBOURNE"
+  },
+  {
+   "date": "2026-06-05",
+   "amount": -210.55,
+   "desc": "INTERNET BPAY ORIGIN ENERGY 445566"
+  },
+  {
+   "date": "2026-06-11",
+   "amount": 2788,
+   "desc": "ACME PTY LTD PAY 0611"
+  },
+  {
+   "date": "2026-06-18",
+   "amount": -100,
+   "desc": "ATM WITHDRAWAL NAB BOURKE ST"
+  },
+  {
+   "date": "2026-06-25",
+   "amount": 2788,
+   "desc": "ACME PTY LTD PAY 0625"
+  },
+  {
+   "date": "2026-06-30",
+   "amount": -5,
+   "desc": "ACCOUNT FEE"
+  }
+ ]
+}

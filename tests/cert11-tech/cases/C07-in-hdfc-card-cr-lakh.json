@@ -1,0 +1,37 @@
+{
+ "id": "C07-in-hdfc-card-cr-lakh",
+ "kind": "card",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-10-19",
+   "amount": 2349,
+   "desc": "AMAZON PAY INDIA PRIVATE BANGALORE"
+  },
+  {
+   "date": "2026-10-22",
+   "amount": -48210,
+   "desc": "NETBANKING TRANSFER (Ref# 00000099887766)"
+  },
+  {
+   "date": "2026-10-28",
+   "amount": 112450,
+   "desc": "MAKEMYTRIP INDIA PVT LTD NEW DELHI"
+  },
+  {
+   "date": "2026-11-02",
+   "amount": 612,
+   "desc": "SWIGGY BANGALORE"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": 18,
+   "desc": "IGST-CI@18%"
+  },
+  {
+   "date": "2026-11-14",
+   "amount": -10200,
+   "desc": "MAKEMYTRIP INDIA PVT LTD NEW DELHI CANCELLATION"
+  }
+ ]
+}

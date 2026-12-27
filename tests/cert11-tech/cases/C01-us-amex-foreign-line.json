@@ -1,0 +1,42 @@
+{
+ "id": "C01-us-amex-foreign-line",
+ "kind": "card",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-10-28",
+   "amount": -1243.88,
+   "desc": "AUTOPAY PAYMENT RECEIVED - THANK YOU"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -35.99,
+   "desc": "AMAZON MARKETPLACE NA PA AMZN.COM/BILL WA RETURN"
+  },
+  {
+   "date": "2026-10-21",
+   "amount": 87.42,
+   "desc": "WHOLE FOODS MARKET #10235 NEW YORK NY"
+  },
+  {
+   "date": "2026-10-24",
+   "amount": 412.6,
+   "desc": "DELTA AIR LINES ATLANTA GA Ticket Number: 00612345678901 Passenger: SAMPLE NAME"
+  },
+  {
+   "date": "2026-10-30",
+   "amount": 49.14,
+   "desc": "HOTEL LE MARAIS PARIS FR 45.00 Euro"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 23.18,
+   "desc": "UBER TRIP HELP.UBER.COM CA"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": 6.75,
+   "desc": "BLUE BOTTLE COFFEE BROOKLYN NY"
+  }
+ ]
+}

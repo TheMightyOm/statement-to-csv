@@ -1,0 +1,37 @@
+{
+ "id": "C06-au-cba-card-trailing-minus",
+ "kind": "card",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-08-02",
+   "amount": -2045.5,
+   "desc": "PAYMENT RECEIVED, THANK YOU"
+  },
+  {
+   "date": "2026-08-04",
+   "amount": 143.27,
+   "desc": "WOOLWORTHS 3311 BONDI"
+  },
+  {
+   "date": "2026-08-09",
+   "amount": 389,
+   "desc": "QANTAS AIRWAYS MASCOT"
+  },
+  {
+   "date": "2026-08-15",
+   "amount": 41.6,
+   "desc": "UBER *EATS SYDNEY"
+  },
+  {
+   "date": "2026-08-21",
+   "amount": 77.85,
+   "desc": "BUNNINGS 6400 ALEXANDRIA"
+  },
+  {
+   "date": "2026-08-27",
+   "amount": 2.1,
+   "desc": "INTERNATIONAL TRANSACTION FEE"
+  }
+ ]
+}

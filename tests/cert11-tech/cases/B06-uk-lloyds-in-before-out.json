@@ -1,0 +1,42 @@
+{
+ "id": "B06-uk-lloyds-in-before-out",
+ "kind": "bank",
+ "note": "blank written as word \"blank\" like Lloyds exports",
+ "rows": [
+  {
+   "date": "2026-09-01",
+   "amount": -96,
+   "desc": "OCTOPUS ENERGY 1234567"
+  },
+  {
+   "date": "2026-09-02",
+   "amount": -61.34,
+   "desc": "WAITROSE 821 CD 5521"
+  },
+  {
+   "date": "2026-09-05",
+   "amount": 18.5,
+   "desc": "R PATEL LUNCH REF 77"
+  },
+  {
+   "date": "2026-09-12",
+   "amount": -1104.2,
+   "desc": "MORTGAGE CO 900112 REF SEP"
+  },
+  {
+   "date": "2026-09-15",
+   "amount": -42.1,
+   "desc": "TRAINLINE.COM CD 5521"
+  },
+  {
+   "date": "2026-09-26",
+   "amount": 2654.81,
+   "desc": "NHS TRUST PAYROLL"
+  },
+  {
+   "date": "2026-09-29",
+   "amount": -50,
+   "desc": "LLOYDS BANK HIGH ST"
+  }
+ ]
+}

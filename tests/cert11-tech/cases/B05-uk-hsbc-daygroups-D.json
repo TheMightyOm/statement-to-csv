@@ -1,0 +1,52 @@
+{
+ "id": "B05-uk-hsbc-daygroups-D",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-08-03",
+   "amount": -35,
+   "desc": "DD EE LIMITED"
+  },
+  {
+   "date": "2026-08-03",
+   "amount": -46.92,
+   "desc": "VIS SAINSBURYS S/MKTS LONDON"
+  },
+  {
+   "date": "2026-08-03",
+   "amount": -3.85,
+   "desc": ")))  COSTA COFFEE"
+  },
+  {
+   "date": "2026-08-05",
+   "amount": -88,
+   "desc": "BP BRITISH GAS"
+  },
+  {
+   "date": "2026-08-05",
+   "amount": -650,
+   "desc": "SO LANDLORD RENT"
+  },
+  {
+   "date": "2026-08-12",
+   "amount": -40,
+   "desc": "ATM CASH HSBC AUG12"
+  },
+  {
+   "date": "2026-08-15",
+   "amount": 2210.45,
+   "desc": "CR ACME LTD SALARY"
+  },
+  {
+   "date": "2026-08-15",
+   "amount": -24.99,
+   "desc": "VIS AMAZON.CO.UK*1A2B3 AMAZON.CO.UK"
+  },
+  {
+   "date": "2026-08-28",
+   "amount": -1.84,
+   "desc": "DR OVERDRAFT INTEREST"
+  }
+ ]
+}

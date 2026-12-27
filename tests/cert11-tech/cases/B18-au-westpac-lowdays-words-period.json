@@ -1,0 +1,32 @@
+{
+ "id": "B18-au-westpac-lowdays-words-period",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-05-02",
+   "amount": 200,
+   "desc": "DEPOSIT ONLINE 1234567 FROM SAVINGS"
+  },
+  {
+   "date": "2026-05-04",
+   "amount": -188.7,
+   "desc": "WITHDRAWAL MOBILE 7654321 BPAY AGL"
+  },
+  {
+   "date": "2026-05-07",
+   "amount": -52.34,
+   "desc": "DEBIT CARD PURCHASE ALDI STORES 47 PARRAMATTA"
+  },
+  {
+   "date": "2026-05-09",
+   "amount": 2240.18,
+   "desc": "DEPOSIT ACME PTY LTD WAGES"
+  },
+  {
+   "date": "2026-05-11",
+   "amount": -400,
+   "desc": "WITHDRAWAL-OSKO PAYMENT 99887766 K NGUYEN"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "B08-ca-rbc-daily",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-10-02",
+   "amount": -23.45,
+   "desc": "Interac purchase - 4410 SHOPPERS DRUG M"
+  },
+  {
+   "date": "2026-10-02",
+   "amount": 1840.22,
+   "desc": "Payroll Deposit ACME INC"
+  },
+  {
+   "date": "2026-10-06",
+   "amount": -95,
+   "desc": "Online Banking payment - 1122 ROGERS"
+  },
+  {
+   "date": "2026-10-15",
+   "amount": -250,
+   "desc": "e-Transfer sent J DOE Ab12Cd"
+  },
+  {
+   "date": "2026-10-16",
+   "amount": 1840.22,
+   "desc": "Payroll Deposit ACME INC"
+  },
+  {
+   "date": "2026-10-21",
+   "amount": -88.76,
+   "desc": "Contactless Interac purchase - 1234 METRO 123"
+  },
+  {
+   "date": "2026-10-31",
+   "amount": -4,
+   "desc": "Monthly fee"
+  }
+ ]
+}

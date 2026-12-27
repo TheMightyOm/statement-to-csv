@@ -1,0 +1,32 @@
+{
+ "id": "B20-ca-scotia-trailing-minus-bal",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-09-02",
+   "amount": -96.4,
+   "desc": "Point of sale purchase SOBEYS #722 HALIFAX NS"
+  },
+  {
+   "date": "2026-09-03",
+   "amount": -150,
+   "desc": "Bill payment ROGERS WIRELESS"
+  },
+  {
+   "date": "2026-09-08",
+   "amount": 1620,
+   "desc": "Payroll deposit ACME LTD"
+  },
+  {
+   "date": "2026-09-15",
+   "amount": 35,
+   "desc": "Interac e-Transfer from J MACDONALD"
+  },
+  {
+   "date": "2026-09-28",
+   "amount": -16.95,
+   "desc": "Service charge"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+CORRECT                    B01-us-chase-checking              verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B02-us-bofa-sections-checks        verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B03-us-wells-daily-checkno         verdict=bad card=null sign=1 warn=[yearGuessed] "Amounts verified, but check the dates"
+CORRECT                    B04-uk-barclays-out-in             verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B05-uk-hsbc-daygroups-D            verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B06-uk-lloyds-in-before-out        verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+FLAGGED                    B07-ca-td-date-after-desc          verdict=bad card=null sign=1 warn=[badDates,yearGuessed,unread:1] "Check needed: 1 row doesn't match the running balance; 1 table line with an amount was not"
+      rows 6/7; #5 got 2026-11-25 -143.92 want 2026-11-19 60; #6 got 2026-11-30 -16.95 want 2026-11-25 -143.92; #7 got - want 2026-11-30 -16.95
+CORRECT                    B08-ca-rbc-daily                   verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B09-au-cba-crdr-balance            verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B10-au-nab-cr-suffix               verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B11-in-hdfc-lakh-summary-after     verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B12-in-icici-serial-zeros          verdict=bad card=null sign=1 warn=[] "Partly verified: 1 row can't be checked because the opening and closing balances weren't f"
+CORRECT                    B13-us-cu-newest-first             verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B14-uk-monzo-signed-2pages         verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B15-us-savings-new-year            verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    C01-us-amex-foreign-line           verdict=good card=strong sign=-1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+FLAGGED                    C02-us-chase-card-newyear          verdict=bad card=strong sign=-1 warn=[] "Check needed: the rows don't add up to the closing balance."
+      rows 8/7; #7 got 2026-01-11 -31.77 want 2026-01-15 -31.77; #8 got 2026-01-11 -1522.1 want -
+WRONG-GREEN-WITH-WARNING   C03-us-citi-billpay-merchants      verdict=good card=strong sign=1 warn=[unread:2] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+      #1 got 2026-09-04 -980.1 want 2026-09-04 980.1; #2 got 2026-08-29 78.4 want 2026-08-29 -78.4; #3 got 2026-09-02 141.12 want 2026-09-02 -141.12; #4 got 2026-09-07 93.57 want 2026-09-07 -93.57; #5 got 2026-09-13 47.01 want 2026-09-13 -47.01; #6 got 2026-09-20 89.99 want 2026-09-20 -89.99
+CORRECT                    C04-ca-rbc-visa-fx-line            verdict=good card=strong sign=-1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    C05-uk-card-cr-suffix              verdict=good card=strong sign=-1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    C06-au-cba-card-trailing-minus     verdict=good card=strong sign=-1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    C07-in-hdfc-card-cr-lakh           verdict=good card=strong sign=-1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    C08-us-capone-undated-interest     verdict=good card=strong sign=-1 warn=[unread:4] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+FLAGGED                    C09-us-first-card-autopay-merchant verdict=bad card=strong sign=-1 warn=[] "Check needed: the rows don't add up to the closing balance."
+      #2 got 2026-11-06 112.48 want 2026-11-06 -112.48
+FLAGGED                    C10-us-applecard-dailycash-col     verdict=bad card=strong sign=1 warn=[unread:4] "Check needed: 4 table lines with amounts were not read."
+      rows 1/5; #1 got 2026-10-12 -310.22 want 2026-10-12 310.22; #2 got - want 2026-10-02 -42.1; #3 got - want 2026-10-07 -9.99; #4 got - want 2026-10-15 -18.45; #5 got - want 2026-10-26 -120
+CORRECT                    C11-us-card-valign-middle-fx       verdict=good card=strong sign=-1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B16-us-chase-sections-daily-grid   verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B17-uk-starling-in-out-lowdays     verdict=bad card=null sign=1 warn=[orderGuessed] "Amounts verified, but check the dates"
+CORRECT                    B18-au-westpac-lowdays-words-period verdict=bad card=null sign=1 warn=[orderGuessed] "Amounts verified, but check the dates"
+CORRECT                    B19-in-axis-branch-col             verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B20-ca-scotia-trailing-minus-bal   verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+CORRECT                    B21-us-paren-debits-balance-forward verdict=good card=null sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+SILENT                     C12-us-card-two-biller-online-payment verdict=good card=strong sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+      #1 got 2026-10-03 -760 want 2026-10-03 760; #2 got 2026-09-28 79.99 want 2026-09-28 -79.99; #3 got 2026-10-02 64.12 want 2026-10-02 -64.12; #4 got 2026-10-09 102.75 want 2026-10-09 -102.75; #5 got 2026-10-16 24.3 want 2026-10-16 -24.3
+SILENT                     C13-us-card-ach-payment-biller     verdict=good card=strong sign=1 warn=[] "Verified: the amounts agree with the balances printed on the statement. Descriptions aren'"
+      #1 got 2026-10-05 -420 want 2026-10-05 420; #2 got 2026-10-07 133.4 want 2026-10-07 -133.4; #3 got 2026-10-12 58.21 want 2026-10-12 -58.21; #4 got 2026-10-20 17.65 want 2026-10-20 -17.65
+cert11: 27 correct, 4 flagged, 1 green-with-warning, 2 silent

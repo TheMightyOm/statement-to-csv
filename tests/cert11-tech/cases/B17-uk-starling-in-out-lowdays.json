@@ -1,0 +1,37 @@
+{
+ "id": "B17-uk-starling-in-out-lowdays",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-10-01",
+   "amount": -22,
+   "desc": "VODAFONE LTD"
+  },
+  {
+   "date": "2026-10-03",
+   "amount": 1980,
+   "desc": "ACME LTD SALARY"
+  },
+  {
+   "date": "2026-10-05",
+   "amount": -3.45,
+   "desc": "GREGGS PLC"
+  },
+  {
+   "date": "2026-10-08",
+   "amount": -875,
+   "desc": "RENT A LANDLORD"
+  },
+  {
+   "date": "2026-10-11",
+   "amount": -16.99,
+   "desc": "AMAZON EU SARL"
+  },
+  {
+   "date": "2026-10-12",
+   "amount": -64.2,
+   "desc": "ASDA STORES"
+  }
+ ]
+}

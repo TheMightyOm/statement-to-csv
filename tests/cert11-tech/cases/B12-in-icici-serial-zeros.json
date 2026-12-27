@@ -1,0 +1,37 @@
+{
+ "id": "B12-in-icici-serial-zeros",
+ "kind": "bank",
+ "note": "opening balance only implied",
+ "rows": [
+  {
+   "date": "2026-10-04",
+   "amount": -654,
+   "desc": "UPI/428712345678/Zomato Ltd/zomato@hdfcbank/Payment"
+  },
+  {
+   "date": "2026-10-07",
+   "amount": -1845,
+   "desc": "BIL/INFT/EDC2210334/ELECTRICITY BESCOM"
+  },
+  {
+   "date": "2026-10-10",
+   "amount": 98500,
+   "desc": "NEFT-ACME SOFTWARE PVT LTD-SALARY OCT"
+  },
+  {
+   "date": "2026-10-16",
+   "amount": -5000,
+   "desc": "ATM/CASH WDL/16-10-26/MG ROAD"
+  },
+  {
+   "date": "2026-10-23",
+   "amount": -18000,
+   "desc": "MMT/IMPS/429612345678/Rent/PRIYA K"
+  },
+  {
+   "date": "2026-10-30",
+   "amount": 402,
+   "desc": "Int.Pd:01-07-2026 to 30-09-2026"
+  }
+ ]
+}

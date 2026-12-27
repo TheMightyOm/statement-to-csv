@@ -1,0 +1,137 @@
+{
+ "id": "B14-uk-monzo-signed-2pages",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-09-01",
+   "amount": -4.95,
+   "desc": "Pret A Manger"
+  },
+  {
+   "date": "2026-09-02",
+   "amount": -8.1,
+   "desc": "TfL Travel Charge"
+  },
+  {
+   "date": "2026-09-03",
+   "amount": -11.99,
+   "desc": "Spotify"
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 150,
+   "desc": "Transfer from Pot"
+  },
+  {
+   "date": "2026-09-05",
+   "amount": -23.4,
+   "desc": "Deliveroo"
+  },
+  {
+   "date": "2026-09-06",
+   "amount": 2105.66,
+   "desc": "Salary ACME LTD"
+  },
+  {
+   "date": "2026-09-07",
+   "amount": -1200,
+   "desc": "Rent J Smith"
+  },
+  {
+   "date": "2026-09-09",
+   "amount": -9.47,
+   "desc": "Boots"
+  },
+  {
+   "date": "2026-09-10",
+   "amount": -14.22,
+   "desc": "Uber *Trip"
+  },
+  {
+   "date": "2026-09-11",
+   "amount": -31.98,
+   "desc": "Amazon"
+  },
+  {
+   "date": "2026-09-12",
+   "amount": -4.95,
+   "desc": "Pret A Manger 110"
+  },
+  {
+   "date": "2026-09-13",
+   "amount": -8.1,
+   "desc": "TfL Travel Charge 111"
+  },
+  {
+   "date": "2026-09-14",
+   "amount": -11.99,
+   "desc": "Spotify 112"
+  },
+  {
+   "date": "2026-09-16",
+   "amount": 150,
+   "desc": "Transfer from Pot 113"
+  },
+  {
+   "date": "2026-09-17",
+   "amount": -23.4,
+   "desc": "Deliveroo 114"
+  },
+  {
+   "date": "2026-09-18",
+   "amount": 2105.66,
+   "desc": "Salary ACME LTD 115"
+  },
+  {
+   "date": "2026-09-19",
+   "amount": -1200,
+   "desc": "Rent J Smith 116"
+  },
+  {
+   "date": "2026-09-20",
+   "amount": -9.47,
+   "desc": "Boots 117"
+  },
+  {
+   "date": "2026-09-21",
+   "amount": -14.22,
+   "desc": "Uber *Trip 118"
+  },
+  {
+   "date": "2026-09-22",
+   "amount": -31.98,
+   "desc": "Amazon 119"
+  },
+  {
+   "date": "2026-09-24",
+   "amount": -4.95,
+   "desc": "Pret A Manger 120"
+  },
+  {
+   "date": "2026-09-25",
+   "amount": -8.1,
+   "desc": "TfL Travel Charge 121"
+  },
+  {
+   "date": "2026-09-26",
+   "amount": -11.99,
+   "desc": "Spotify 122"
+  },
+  {
+   "date": "2026-09-27",
+   "amount": 150,
+   "desc": "Transfer from Pot 123"
+  },
+  {
+   "date": "2026-09-28",
+   "amount": -23.4,
+   "desc": "Deliveroo 124"
+  },
+  {
+   "date": "2026-09-29",
+   "amount": 2105.66,
+   "desc": "Salary ACME LTD 125"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "C11-us-card-valign-middle-fx",
+ "kind": "card",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-09-02",
+   "amount": -512,
+   "desc": "PAYMENT RECEIVED - THANK YOU"
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 229.95,
+   "desc": "BOOKING.COM HOTEL RESERVATION AMSTERDAM NL EUR 210.00 RATE 1.0950"
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 6.8,
+   "desc": "TFL TRAVEL CH"
+  },
+  {
+   "date": "2026-09-11",
+   "amount": 344.1,
+   "desc": "AIRBNB * HMQ1234567 SAN FRANCISCO CA"
+  },
+  {
+   "date": "2026-09-18",
+   "amount": 5.25,
+   "desc": "STARBUCKS"
+  },
+  {
+   "date": "2026-09-22",
+   "amount": 53.79,
+   "desc": "MARKS &amp; SPENCER PLC LONDON GB GBP 41.00 RATE 1.3120"
+  }
+ ]
+}

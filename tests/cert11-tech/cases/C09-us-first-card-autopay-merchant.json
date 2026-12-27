@@ -1,0 +1,27 @@
+{
+ "id": "C09-us-first-card-autopay-merchant",
+ "kind": "card",
+ "note": "merchant contains AUTOPAY; no real payment this cycle",
+ "rows": [
+  {
+   "date": "2026-11-03",
+   "amount": 61.2,
+   "desc": "TRADER JOES #123 PORTLAND OR"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": 112.48,
+   "desc": "PGE AUTOPAY 800-542-8818 OR"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": 38.9,
+   "desc": "NEW SEASONS MARKET PORTLAND OR"
+  },
+  {
+   "date": "2026-11-21",
+   "amount": 44,
+   "desc": "SHELL OIL 57444 PORTLAND OR"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "C04-ca-rbc-visa-fx-line",
+ "kind": "card",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-10-18",
+   "amount": 76.33,
+   "desc": "SAFEWAY #4931 VANCOUVER BC"
+  },
+  {
+   "date": "2026-10-22",
+   "amount": 34.8,
+   "desc": "AMAZON.COM SEATTLE WA Foreign Currency-USD 25.00 Exchange rate-1.392000"
+  },
+  {
+   "date": "2026-10-29",
+   "amount": -1530.42,
+   "desc": "PAYMENT - THANK YOU / PAIEMENT - MERCI"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 61.05,
+   "desc": "PETRO-CANADA 98211 BURNABY BC"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": 20.99,
+   "desc": "NETFLIX.COM 866-579-7172 ON"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -12.49,
+   "desc": "SAFEWAY #4931 VANCOUVER BC - REFUND"
+  }
+ ]
+}

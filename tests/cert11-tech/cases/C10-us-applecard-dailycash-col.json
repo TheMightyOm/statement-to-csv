@@ -1,0 +1,32 @@
+{
+ "id": "C10-us-applecard-dailycash-col",
+ "kind": "card",
+ "note": "Daily Cash column holds $ amounts",
+ "rows": [
+  {
+   "date": "2026-10-12",
+   "amount": -310.22,
+   "desc": "ACH Deposit Internet transfer from account ending in 4410"
+  },
+  {
+   "date": "2026-10-02",
+   "amount": 42.1,
+   "desc": "UBER *EATS 8005928996 CA USA"
+  },
+  {
+   "date": "2026-10-07",
+   "amount": 9.99,
+   "desc": "APPLE.COM/BILL ONE APPLE PARK WAY CUPERTINO"
+  },
+  {
+   "date": "2026-10-15",
+   "amount": 18.45,
+   "desc": "WALGREENS #4411 CHICAGO IL"
+  },
+  {
+   "date": "2026-10-26",
+   "amount": 120,
+   "desc": "NIKE.COM 800-806-6453 OR"
+  }
+ ]
+}

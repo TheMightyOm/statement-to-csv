@@ -1,0 +1,47 @@
+{
+ "id": "B16-us-chase-sections-daily-grid",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-10-01",
+   "amount": 450,
+   "desc": "Remote Online Deposit 1"
+  },
+  {
+   "date": "2026-10-15",
+   "amount": 2210.5,
+   "desc": "Acme Corp Payroll PPD ID: 9111111101"
+  },
+  {
+   "date": "2026-10-04",
+   "amount": -88.14,
+   "desc": "Card Purchase 10/03 Kroger #842 Dallas TX Card 1234"
+  },
+  {
+   "date": "2026-10-09",
+   "amount": -100,
+   "desc": "ATM Withdrawal 10/09 3100 Main St Dallas TX Card 1234"
+  },
+  {
+   "date": "2026-10-21",
+   "amount": -15.49,
+   "desc": "Card Purchase 10/20 Netflix.Com Netflix.Com CA Card 1234"
+  },
+  {
+   "date": "2026-10-05",
+   "amount": -141.88,
+   "desc": "Txu Energy Retail Online Pmt 4410 Web ID: 1351234567"
+  },
+  {
+   "date": "2026-10-27",
+   "amount": -650,
+   "desc": "Chase Credit Crd Autopay PPD ID: 4760039224"
+  },
+  {
+   "date": "2026-10-31",
+   "amount": -12,
+   "desc": "Monthly Service Fee"
+  }
+ ]
+}

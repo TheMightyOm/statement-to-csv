@@ -1,0 +1,62 @@
+{
+ "id": "B03-us-wells-daily-checkno",
+ "kind": "bank",
+ "note": "",
+ "rows": [
+  {
+   "date": "2026-09-01",
+   "amount": -58.2,
+   "desc": "Purchase authorized on 08/30 Heb #602 San Antonio TX S386243 Card 9901"
+  },
+  {
+   "date": "2026-09-01",
+   "amount": -15.49,
+   "desc": "Recurring Payment authorized on 08/31 Netflix.Com Los Gatos CA Card 9901"
+  },
+  {
+   "date": "2026-09-02",
+   "amount": 1904.33,
+   "desc": "City of San Antonio Payroll 090226 xxxxx4410"
+  },
+  {
+   "date": "2026-09-08",
+   "amount": -650,
+   "desc": "Check 2214"
+  },
+  {
+   "date": "2026-09-08",
+   "amount": -134.77,
+   "desc": "Cps Energy Bill Pay 090826 Sam Rivera"
+  },
+  {
+   "date": "2026-09-15",
+   "amount": 240,
+   "desc": "Mobile Deposit : Ref Number :112150033512"
+  },
+  {
+   "date": "2026-09-16",
+   "amount": 1904.33,
+   "desc": "City of San Antonio Payroll 091626 xxxxx4410"
+  },
+  {
+   "date": "2026-09-22",
+   "amount": -82.5,
+   "desc": "Check 2215"
+  },
+  {
+   "date": "2026-09-22",
+   "amount": -41.08,
+   "desc": "Purchase authorized on 09/20 Shell Oil 5744 San Antonio TX Card 9901"
+  },
+  {
+   "date": "2026-09-22",
+   "amount": -300,
+   "desc": "Online Transfer to Rivera S Way2Save xxxxxx2271 Ref #Ib0Kd2"
+  },
+  {
+   "date": "2026-09-30",
+   "amount": -10,
+   "desc": "Monthly Service Fee"
+  }
+ ]
+}

@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=28bb8e64';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=28bb8e64';
-import { verdict, chargesArePositive as chargesPositive, isCardPayment } from './verdict.js?v=28bb8e64';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=d6bdd540';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=d6bdd540';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=d6bdd540';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=28bb8e64';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=d6bdd540';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -187,6 +187,7 @@ function renderSummary() {
   // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
   const today0 = new Date().toISOString().slice(0, 10);
   const dateDoubt = r.badDates || r.outOfPeriod || r.dateOrderGuessed || state.txns.some(x => x.date > today0) || (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today'));
+  if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank' && chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).conflict) { v.kind = 'bad'; v.text = "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
   $('flip').hidden = !!r.looksLikeCard || (v.kind === 'good' && !state.flipped);
@@ -245,7 +246,7 @@ function renderTable() {
     const del = el('td', 'del'); const b = el('button', '', '\u00d7'); b.type = 'button'; b.title = 'Remove this row'; b.setAttribute('aria-label', `Remove row ${i + 1}`); b.dataset.key = `${i}:del`;
     b.addEventListener('click', () => {
       const [row] = state.txns.splice(i, 1); state.lastRemoved = { i, row }; renderAll();
-      const nextBtn = document.querySelector(`[data-key="${Math.min(i, state.txns.length - 1)}:del"]`); (nextBtn || $('add-row')).focus();
+      const nextBtn = document.querySelector(`[data-key="${Math.min(i, state.txns.length - 1)}:del"]`); (nextBtn || $('add-row')).focus({ preventScroll: true });
       status(`Removed row ${i + 1}.`, false, { label: 'Undo', run: () => { if (!state.lastRemoved) return; state.txns.splice(state.lastRemoved.i, 0, state.lastRemoved.row); state.lastRemoved = null; renderAll(); status(`Restored row ${i + 1}.`); } });
     });
     del.append(b); tr.append(del);
@@ -290,7 +291,7 @@ function edit(field, text, i, cls) {
       focusKey = `${at}:description`; // keep the user on the row they're filling in
     }
     renderAll();
-    if (focusKey) { const n = document.querySelector(`[data-key="${focusKey}"]`); if (n) n.focus(); }
+    if (focusKey) { const n = document.querySelector(`[data-key="${focusKey}"]`); if (n) { n.focus({ preventScroll: true }); const rg = document.createRange(); rg.selectNodeContents(n); rg.collapse(false); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); } }
   });
   td.append(box);
   return td;
@@ -326,7 +327,7 @@ for (const r of document.querySelectorAll('input[name="charges"]')) r.addEventLi
   state.cardChoice = r.value; state.cardSign = cardSignFor(); renderAll();
   if (r.value === 'bank') { status('Every amount will be exported as shown.'); return; }
   const pos = chargesPositive(state.txns, state.opening, state.closing, state.newestFirst);
-  const charge = state.txns.find(x => !isCardPayment(x.description) && (pos ? x.amount > 0 : x.amount < 0));
+  const charge = state.txns.find(x => !isCardPayment(x.description) && !/refund|return|reversal|credit/i.test(x.description) && (pos ? x.amount > 0 : x.amount < 0));
   const shown = charge ? charge.amount * state.cardSign : null;
   status(charge ? `In the file, a charge such as "${charge.description.slice(0, 40)}" will be ${fmt(shown)}.` : 'Your choice is applied to the table and the file.');
 });
@@ -376,10 +377,10 @@ $('download').addEventListener('click', () => {
     $('card-choice').querySelector('input').focus();
     return;
   }
-  const v = $('verdict').classList.contains('bad');
+  const v = $('verdict').classList.contains('bad') || $('verdict').classList.contains('none');
   const blank = state.txns.some(x => x.description === 'New row' || (x.amount === 0 && !x.description));
   if ((v || blank) && !state.downloadAnyway) {
-    status(v ? "This result still needs checking (see above). Download it anyway?" : 'A row you added is still blank. Download anyway?', true,
+    status(v ? ($('verdict').classList.contains('none') ? 'This result could not be verified: check the signs and totals against your statement. Download anyway?' : 'This result still needs checking (see above). Download it anyway?') : 'A row you added is still blank. Download anyway?', true,
       { label: 'Download anyway', run: () => { state.downloadAnyway = true; $('download').click(); state.downloadAnyway = false; } });
     return;
   }
