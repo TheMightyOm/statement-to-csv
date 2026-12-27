@@ -330,7 +330,7 @@ function attachContinuations(txns, conts) {
 
 // ---------------------------------------------------------------- main
 const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|starting|start)\s+(statement\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
-const CLOSE_RE = /(closing|ending|new|end)\s+(statement\s+)?bal(ance)?\b|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
+const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+)?bal(ance)?\b|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|continued|www\.|\.com\b|customer service|call us|statement continues|important information)/i;
@@ -486,12 +486,13 @@ export function parseStatement(pages, opts = {}) {
   }
 
   const hasBalance = txns.some(t => t.balance != null);
-  let flipped = false, newestFirst = false;
+  let flipped = false, newestFirst = false, balanceSign = 1;
   if (hasBalance) {
     const tries = [[1, false], [-1, false], [1, true], [-1, true]].map(([sg, desc]) => ({ sg, desc, m: scoreBalance(txns, opening, sg, desc).matched }));
     const best = tries.reduce((a, b) => (b.m > a.m ? b : a));
     newestFirst = best.desc;
-    if (best.sg === -1) { flipped = true; for (const t of txns) t.amount = -t.amount; }
+    if (best.sg === -1 && txns.some(t => t.debit || t.credit)) balanceSign = -1; // money owed: the printed columns already give the direction
+    else if (best.sg === -1) { flipped = true; for (const t of txns) t.amount = -t.amount; }
   } else {
     newestFirst = isDescending(txns);
   }
@@ -527,12 +528,13 @@ export function parseStatement(pages, opts = {}) {
   const cardStrong = !bankLike && summaryLines.some(l => CARD_TERMS.test(l.text));
   const payRows = !txns.some(t => t.balance != null) && txns.some(t => PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description) && /thank\s*you|autopay|payment\s+received/i.test(t.description));
   const cardWeak = !cardStrong && !bankLike && (summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1 || payRows);
-  const looksLikeCard = cardStrong || cardWeak;
+  const looksLikeCard = (cardStrong || cardWeak) && balanceSign === 1;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');
     if (closing > 0 && /(new|closing|statement)\s+bal(ance)?[^\n]*?\d\s*CR\b/i.test(txt)) closing = -closing;
     if (opening > 0 && /(previous|opening)\s+(statement\s+)?bal(ance)?[^\n]*?\d\s*CR\b/i.test(txt)) opening = -opening;
+    if (!hasBalance && opening != null && closing != null) { const sm = txns.reduce((a, t) => a + t.amount, 0); if (Math.abs(opening + sm - closing) >= 0.005 && Math.abs(opening - sm - closing) < 0.005) { flipped = !flipped; for (const t of txns) t.amount = -t.amount; } }
   }
   // a16: a later table without balances whose every row repeats an earlier row is a summary, not new transactions
   {
@@ -552,7 +554,7 @@ export function parseStatement(pages, opts = {}) {
   }
   const out = txns.map(t => ({ date: iso(t.date), description: t.description, ref: t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
   return { kind: 'statement', txns: out, opening, closing, flipped, decimalComma, dateOrder: order, dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
-    year: yearInfo, newestFirst, unread, check: checkBalances(out, opening, closing, newestFirst), lines: allLines };
+    year: yearInfo, newestFirst, balanceSign, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
 function sameLayout(a, b) {
@@ -728,14 +730,14 @@ function scoreBalance(txns, opening, sign, desc) {
   return { matched };
 }
 
-export function checkBalances(txns, opening, closing, newestFirst = false) {
+export function checkBalances(txns, opening, closing, newestFirst = false, sign = 1) {
   const hasBalance = txns.some(t => t.balance != null);
   const mismatches = [];
   let checked = 0;
-  if (hasBalance) walkBalances(txns, opening, 1, newestFirst, (i, ok) => { checked++; if (!ok) mismatches.push(i); });
+  if (hasBalance) walkBalances(txns, opening, sign, newestFirst, (i, ok) => { checked++; if (!ok) mismatches.push(i); });
   mismatches.sort((a, b) => a - b);
   const sum = round2(txns.reduce((s, t) => s + t.amount, 0));
-  const totalCheck = opening != null && closing != null ? Math.abs(opening + sum - closing) < 0.005 : null;
+  const totalCheck = opening != null && closing != null ? Math.abs(opening + sign * sum - closing) < 0.005 : null;
   return { hasBalance, checked, mismatches, sum, totalCheck, opening, closing };
 }
 

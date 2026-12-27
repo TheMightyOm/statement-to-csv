@@ -1,0 +1,55 @@
+{
+ "kind": "bank",
+ "txns": [
+  {
+   "date": "2026-11-03",
+   "desc": "ACME PAYROLL DES:PAYROLL ID:XXXXX4421 INDN:DOE,JANE CO ID:XXXXX12345 PPD",
+   "amt": 2876.12
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "CHECKCARD 1102 SHELL OIL 57444 CHARLOTTE NC",
+   "amt": -48.2
+  },
+  {
+   "date": "2026-11-06",
+   "desc": "DUKE ENERGY DES:BILL PAY ID:2208 INDN:JANE DOE CO ID:XXXXX PPD",
+   "amt": -161.09
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "Check 1041",
+   "amt": -1450
+  },
+  {
+   "date": "2026-11-12",
+   "desc": "Online Banking transfer to SAV 7781 Confirmation# 4417762",
+   "amt": -500
+  },
+  {
+   "date": "2026-11-17",
+   "desc": "ACME PAYROLL DES:PAYROLL ID:XXXXX4421 INDN:DOE,JANE CO ID:XXXXX12345 PPD",
+   "amt": 2876.12
+  },
+  {
+   "date": "2026-11-20",
+   "desc": "Counter Credit",
+   "amt": 150
+  },
+  {
+   "date": "2026-11-23",
+   "desc": "Check 1042",
+   "amt": -75
+  },
+  {
+   "date": "2026-11-25",
+   "desc": "BKOFAMERICA ATM 11/25 #000004417 WITHDRWL SOUTHPARK",
+   "amt": -100
+  },
+  {
+   "date": "2026-11-30",
+   "desc": "Monthly Maintenance Fee",
+   "amt": -12
+  }
+ ]
+}

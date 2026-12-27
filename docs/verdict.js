@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=68a959ec';
+import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=f0d1983b';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -37,7 +37,7 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
 export const chargesArePositive = (txns, opening, closing, newestFirst) => chargeEvidence(txns, opening, closing, newestFirst).positive;
 
 export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
-  const c = checkBalances(txns, opening, closing, newestFirst);
+  const c = checkBalances(txns, opening, closing, newestFirst, res.balanceSign || 1);
   const source = typed ? 'the balances you entered' : 'the balances printed on the statement';
   let inOut = null;
   if (res.inOut && (res.inOut.in != null || res.inOut.out != null) && !(c.hasBalance && c.checked) && c.totalCheck == null) {

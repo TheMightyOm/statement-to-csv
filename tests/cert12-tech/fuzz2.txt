@@ -1,0 +1,7 @@
+FLAGGED f21_US_card_signed_Mondd: 13/13 none "Not verified: this statement doesn't print balances or totals that cou" card=strong sign=1 warn=[]
+   got  365.16 3423.4 185.83 390.86 3420.13 272.01 316.62 69.15 108.8 359.57 1081.39 80.59 126.17
+   want -365.16 -3423.4 -185.83 -390.86 -3420.13 -272.01 -316.62 -69.15 -108.8 -359.57 -1081.39 -80.59 -126.17
+SILENT f482_US_card_split_bal_sum_Mondd: 14/14 good "Verified: the amounts agree with the balances printed on the statement" card=- sign=1 warn=[]
+   got  -236.26 18.96 1637.25 273.75 1145.23 318.47 105.01 217.54 50.01 325.44 181.21 238.49 362.27 -111.78
+   want 236.26 -18.96 -1637.25 -273.75 -1145.23 -318.47 -105.01 -217.54 -50.01 -325.44 -181.21 -238.49 -362.27 111.78
+fuzz seed 2: {"ok":498,"flagged":1,"greenWarn":0,"silent":1,"notVerifiedWrong":0} of 500

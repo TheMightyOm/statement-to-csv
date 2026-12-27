@@ -1,0 +1,16 @@
+SILENT f2_US_card_split_bal_sum_mmddyyyy: 13/13 good "Verified: the amounts agree with the balances printed on the statement" card=- sign=1 warn=[]
+   got  216.04 1693.35 4256.98 94.93 117.47 247.52 311.12 149.92 153.83 1269.42 319.37 -4570.18 -105.88
+   want -216.04 -1693.35 -4256.98 -94.93 -117.47 -247.52 -311.12 -149.92 -153.83 -1269.42 -319.37 4570.18 105.88
+FLAGGED f71_AU_card_signed_ddmmyyyy: 9/9 none "Not verified: this statement doesn't print balances or totals that cou" card=strong sign=1 warn=[]
+   got  352.93 234.84 77.3 135.67 152.95 191.06 53.93 4592.4 2154.6
+   want -352.93 -234.84 -77.3 -135.67 -152.95 -191.06 -53.93 -4592.4 -2154.6
+SILENT f194_US_card_split_bal_sum_mmdd: 18/18 good "Verified: the amounts agree with the balances printed on the statement" card=- sign=1 warn=[]
+   got  4775.1 304.92 -2581.1 14.1 3478.13 377.75 3438.88 371.1 135.9 353.86 2419 2088.8 390.82 99.71 208.37 154.23 309.91 2288.77
+   want -4775.1 -304.92 2581.1 -14.1 -3478.13 -377.75 -3438.88 -371.1 -135.9 -353.86 -2419 -2088.8 -390.82 -99.71 -208.37 -154.23 -309.91 -2288.77
+FLAGGED f383_UK_card_split_balD_2pbf_ddmm: 8/8 bad "Check needed: 1 row doesn't match the running balance; the rows don't " card=- sign=1 warn=[]
+   got  3.04 3181.61 -469.5 23.24 297.95 101.03 366.67 -367.49
+   want -3.04 -3181.61 469.5 -23.24 -297.95 -101.03 -366.67 367.49
+SILENT f434_AU_card_split_bal_sum_2pbf_ddMonyy: 17/17 good "Verified: the amounts agree with the balances printed on the statement" card=- sign=1 warn=[]
+   got  259.82 184.57 135.83 250.33 -331.84 63.12 348.07 103.16 106.26 -222.84 110.5 1000.75 -283.41 318.09 66.66 268.78 152.22
+   want -259.82 -184.57 -135.83 -250.33 331.84 -63.12 -348.07 -103.16 -106.26 222.84 -110.5 -1000.75 283.41 -318.09 -66.66 -268.78 -152.22
+fuzz seed 1: {"ok":495,"flagged":2,"greenWarn":0,"silent":3,"notVerifiedWrong":0} of 500

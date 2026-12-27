@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=68a959ec';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=68a959ec';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=68a959ec';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=f0d1983b';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=f0d1983b';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=f0d1983b';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=68a959ec';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=f0d1983b';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -169,13 +169,13 @@ function reparse(change) {
 }
 
 function renderSummary() {
-  const c = checkBalances(state.txns, state.opening, state.closing, state.newestFirst);
+  const c = checkBalances(state.txns, state.opening, state.closing, state.newestFirst, state.res.balanceSign || 1);
   const r = state.res;
   const eq = $('equation'); eq.replaceChildren();
   const term = (k, v) => { const s = el('span', 'term'); s.append(el('span', 'k', k), el('span', 'v', v)); return s; };
   const n = state.txns.length;
   if (state.opening != null) {
-    eq.append(term('Opening', fmt(state.opening)), el('span', 'op', '+'), term(`${n} transaction${n === 1 ? '' : 's'}`, fmt(c.sum)), el('span', 'op', '='), term('Closing', fmt(state.opening + c.sum)));
+    eq.append(term('Opening', fmt(state.opening)), el('span', 'op', '+'), term(`${n} transaction${n === 1 ? '' : 's'}`, fmt(c.sum)), el('span', 'op', '='), term(c.totalCheck === true ? 'Closing' : 'Closing (calculated)', fmt(state.opening + (state.res.balanceSign || 1) * c.sum)));
     if (c.totalCheck === true) eq.append(el('span', 'ok', 'Total matches'));
     else if (c.totalCheck === false) eq.append(el('span', 'bad', `${state.userClosing !== undefined ? 'You entered' : 'Statement says'} ${fmt(state.closing)}`));
   } else {
@@ -211,7 +211,7 @@ function renderSummary() {
 
   // Date and coverage warnings: things the balance check cannot see.
   const w = [];
-  if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}.${r.numericDates ? ' Switch the date order above.' : ' Check the unread lines listed above.'}`);
+  if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}.${r.numericDates ? ' Switch the date order above.' : ' Check the unread lines in the box above the settings.'}`);
   if (r.outOfPeriod) w.push(`${r.outOfPeriod} date${r.outOfPeriod === 1 ? ' falls' : 's fall'} outside the statement period. Check the year and the date order.`);
   const today = new Date().toISOString().slice(0, 10);
   const future = state.txns.filter(x => x.date > today).length;
@@ -240,6 +240,7 @@ function renderTable() {
     const tr = el('tr', bad ? 'mismatch' : '');
     const idx = el('td', 'idx n', String(i + 1));
     if (bad) idx.append(el('span', 'flag', ' \u26a0 doesn\'t match'));
+    const per = state.res.period; if (per && (x.date < isoOf(per.start, -45) || x.date > isoOf(per.end, 15))) idx.append(el('span', 'flag', ' \u26a0 outside period'));
     tr.append(idx);
     tr.append(edit('date', x.date, i, 'date'), edit('description', x.description, i, 'desc'), edit('amount', fmt(x.amount * (state.cardSign || 1)), i, 'n amt'));
     if (hasBal) tr.append(el('td', 'n bal', x.balance == null ? '' : fmt(x.balance)));
@@ -264,7 +265,7 @@ function edit(field, text, i, cls) {
   box.setAttribute('role', 'textbox');
   box.setAttribute('aria-label', `${field} of row ${i + 1}`);
   box.dataset.key = `${i}:${field}`;
-  box.addEventListener('focus', () => { if (state.txns[i] && state.txns[i].added) { const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } });
+  box.addEventListener('focus', () => { if (state.txns[i]) { const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } });
   box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); state.refocus = box.dataset.key; box.blur(); } if (e.key === 'Escape') { box.textContent = text; box.blur(); } });
   box.addEventListener('blur', e => {
     const v = box.textContent.trim();
@@ -345,8 +346,8 @@ for (const [id, key, user] of [['open-in', 'opening', 'userOpening'], ['close-in
     const a = readBalanceInput(e.target.value);
     e.target.classList.toggle('bad-input', !a);
     e.target.setAttribute('aria-invalid', String(!a));
-    if (!a) { status(`"${e.target.value}" isn't an amount. Use a number like 1,250.00.`, true); return; }
-    state[key] = a.value; state[user] = a.value;
+    if (!a) { status(`"${e.target.value}" isn't an amount, so the previous figure was kept. Use a number like 1,250.00.`, true); e.target.value = state[key] == null ? '' : state[key].toFixed(2); e.target.classList.remove('bad-input'); e.target.setAttribute('aria-invalid', 'false'); return; }
+    state[key] = a.value; state[user] = a.value; state.cardSign = cardSignFor();
     renderSummary(); renderTable();
   });
 }
@@ -368,7 +369,7 @@ $('add-row').addEventListener('click', () => {
   renderAll();
   const cells = document.querySelectorAll('#table tbody tr:last-child .ed');
   if (cells[1]) cells[1].focus();
-  status('Added a row at the end. Type its date (it moves into place), description and amount.');
+  status('Added a row at the end. Type its date (it moves into place), description and amount. If the statement prints no closing balance, type it below to verify the total.');
 });
 
 $('download').addEventListener('click', () => {
@@ -400,6 +401,8 @@ function save(text, name, bom) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   status(`Downloaded ${name}.`);
 }
+
+function isoOf(d, days) { const t = new Date(Date.UTC(d.y, d.m - 1, d.d + days)); return t.toISOString().slice(0, 10); }
 
 function el(tag, cls = '', content) {
   const e = document.createElement(tag);

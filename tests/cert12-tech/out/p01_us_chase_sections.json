@@ -1,0 +1,55 @@
+{
+ "kind": "bank",
+ "txns": [
+  {
+   "date": "2026-11-16",
+   "desc": "Card Purchase 11/14 Trader Joes #552 Brooklyn NY Card 1234",
+   "amt": -86.41
+  },
+  {
+   "date": "2026-11-18",
+   "desc": "Payroll ACME CORP PPD ID: 9000111",
+   "amt": 2450
+  },
+  {
+   "date": "2026-11-20",
+   "desc": "Con Ed of NY Intell Ck PPD ID: 2131111",
+   "amt": -132.77
+  },
+  {
+   "date": "2026-11-21",
+   "desc": "ATM Withdrawal 11/21 1 Main St Brooklyn NY Card 1234",
+   "amt": -200
+  },
+  {
+   "date": "2026-11-29",
+   "desc": "Card Purchase 11/27 Amazon Mktplace Amzn.com/Bill WA Card 1234",
+   "amt": -54.99
+  },
+  {
+   "date": "2026-12-01",
+   "desc": "Zelle Payment To John Smith JPM99a1b2c3",
+   "amt": -400
+  },
+  {
+   "date": "2026-12-02",
+   "desc": "Remote Online Deposit 1",
+   "amt": 310.25
+  },
+  {
+   "date": "2026-12-05",
+   "desc": "Chase Credit Crd Autopay PPD ID: 4760039",
+   "amt": -1200
+  },
+  {
+   "date": "2026-12-08",
+   "desc": "Recurring Card Purchase 12/07 Netflix.com Los Gatos CA Card 1234",
+   "amt": -15.49
+  },
+  {
+   "date": "2026-12-14",
+   "desc": "Monthly Service Fee",
+   "amt": -12
+  }
+ ]
+}

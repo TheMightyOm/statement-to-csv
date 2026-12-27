@@ -1,0 +1,4 @@
+FLAGGED f344_AU_card_split_bal_sum_ddMonyy: 15/15 bad "Check needed: 2 rows don't match the running balance." card=- sign=1 warn=[]
+   got  144.49 7.88 -238.33 -462.07 155.71 -463.69 218.16 263.68 321.27 354.87 170.53 214.22 20.46 -173.47 34.69
+   want -144.49 -7.88 238.33 462.07 -155.71 463.69 -218.16 -263.68 -321.27 -354.87 -170.53 -214.22 -20.46 173.47 -34.69
+fuzz seed 3: {"ok":499,"flagged":1,"greenWarn":0,"silent":0,"notVerifiedWrong":0} of 500

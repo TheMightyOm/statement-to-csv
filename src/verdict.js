@@ -37,7 +37,7 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
 export const chargesArePositive = (txns, opening, closing, newestFirst) => chargeEvidence(txns, opening, closing, newestFirst).positive;
 
 export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
-  const c = checkBalances(txns, opening, closing, newestFirst);
+  const c = checkBalances(txns, opening, closing, newestFirst, res.balanceSign || 1);
   const source = typed ? 'the balances you entered' : 'the balances printed on the statement';
   let inOut = null;
   if (res.inOut && (res.inOut.in != null || res.inOut.out != null) && !(c.hasBalance && c.checked) && c.totalCheck == null) {
