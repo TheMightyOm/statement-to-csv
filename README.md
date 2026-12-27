@@ -12,12 +12,25 @@ Convert text-based PDF bank and credit card statements to CSV, entirely in your 
 
 ## Limits
 
-- Scanned or photographed statements have no text layer and are not supported.
-- Not supported: signs shown only by colour; amounts without decimals or with space or apostrophe thousands separators; deposits and withdrawals printed as two side-by-side tables and side-by-side "checks paid" grids; wallet exports with gross, fee and net columns; amount columns printed left of the description; brokerage or investment statements; several currencies in one table.
-- Only English-language statements have been tested.
+Doesn't work with (the same list as the page):
+
+- Scanned paper statements or photos. These have no text to read.
+- Statements that show money out only by colour, with no minus sign or column.
+- Amounts written without decimals (for example yen), or with spaces or apostrophes as thousands separators.
+- Deposits and withdrawals printed as two tables side by side, and side-by-side "checks paid" grids.
+- Wallet and payment-app exports with gross, fee and net columns.
+- Amount columns printed to the left of the description, and brokerage or investment statements.
+- Statements that mix several currencies in one table.
+- Combined statements that list several accounts (for example checking and savings): their rows are merged into one file, and the check usually says Check needed. If a bank statement also prints a credit card's summary box and the card question appears, choose "It's not a card statement".
+- Layouts with the date column printed after the amounts (some Canadian banks) may lose rows; the check will flag it.
+- Long descriptions that wrap over several lines in some Indian bank layouts may be split between rows; amounts and balances are still checked, but read the descriptions before importing.
+- Some credit card layouts that print every amount as positive: refunds may get the charge sign, and the verdict will say Check needed or Not verified, so check refunds by hand.
+- Loan statements with separate principal and interest columns.
+- Statements in languages other than English (not tested yet).
+
 - Every result carries a verdict: Verified (the amounts agree with the running balance, or with the opening and closing balances or money-in/out totals printed on the statement, or with opening and closing balances you type; descriptions aren't checked), Partly verified (some rows can't be checked because the opening or closing balance wasn't found), Check needed (something disagrees, or a table line with an amount couldn't be read), or Not verified (nothing printed to check against).
 
-The tool was built and tested against more than 75 synthetic statements that mimic common layouts (`tests/fixtures`, `tests/adversarial`, `tests/adversarial2`, `tests/review2-tech`), written partly by separate tester agents working from their own knowledge of statement layouts. Real statements vary. If one doesn't convert, please [describe the layout](https://github.com/TheMightyOm/statement-to-csv/issues/new?template=layout-request.yml), without attaching the statement or any personal details.
+The tool was built and tested against more than 600 synthetic statements that mimic common layouts (`tests/fixtures`, `tests/adversarial`, `tests/adversarial2`, `tests/review2-tech`), written partly by separate tester agents working from their own knowledge of statement layouts. Real statements vary. If one doesn't convert, please [describe the layout](https://github.com/TheMightyOm/statement-to-csv/issues/new?template=layout-request.yml), without attaching the statement or any personal details.
 
 ## Run it locally
 

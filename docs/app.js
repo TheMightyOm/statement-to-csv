@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=c30637da';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=c30637da';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=c30637da';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=bfec0ac3';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=bfec0ac3';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=bfec0ac3';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=c30637da';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=bfec0ac3';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -29,11 +29,9 @@ $('pw').addEventListener('submit', e => { e.preventDefault(); open(state.loadId,
 function status(msg, err = false, action) {
   const s = $('status'); s.textContent = msg; s.classList.toggle('err', err);
   $('toast').textContent = msg; $('toast').classList.toggle('err', err);
-  if (action) {
-    const b = el('button', 'link', action.label); b.type = 'button'; b.addEventListener('click', () => { action.run(); }); s.append(' ', b);
-    s.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    setTimeout(() => b.focus(), 50);
-  }
+  // An action (Undo) appears beside the message and in the floating copy; the page doesn't scroll and focus stays put.
+  $('toast').setAttribute('aria-hidden', action ? 'false' : 'true');
+  if (action) for (const host of [s, $('toast')]) { const b = el('button', 'link', action.label); b.type = 'button'; b.addEventListener('click', () => { action.run(); }); host.append(' ', b); }
   // If the status line above is out of view, show the same message at the bottom of the screen for a few seconds.
   const r = $('status').getBoundingClientRect(), t = $('toast');
   const off = r.bottom < 0 || r.top > innerHeight;
@@ -130,6 +128,16 @@ function show(res, fresh) {
 }
 
 function renderAll() { renderSummary(); renderTable(); }
+function undoRemove() {
+  if (!state.lastRemoved) return;
+  const { i, row } = state.lastRemoved;
+  state.txns.splice(i, 0, row); state.lastRemoved = null; renderAll();
+  const b = document.querySelector(`[data-key="${i}:del"]`); if (b) b.focus({ preventScroll: true });
+  status(`Restored row ${i + 1}.`);
+}
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && state.lastRemoved && !(document.activeElement && document.activeElement.isContentEditable)) { e.preventDefault(); undoRemove(); }
+});
 
 function renderAssumptions() {
   const r = state.res;
@@ -188,6 +196,7 @@ function renderSummary() {
   // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
   const today0 = new Date().toISOString().slice(0, 10);
   const dateDoubt = r.badDates || r.outOfPeriod || r.dateOrderGuessed || state.txns.some(x => x.date > today0) || (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today'));
+  if (v.kind === 'good' && r.looksLikeCard && state.cardChoice === 'bank' && r.cardConfidence === 'strong') { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
   if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank') {
     // Safety net: a row that reads like a deposit should never carry the charge sign.
     const DEP = /\b(deposit|payroll|salary|direct dep|interest (paid|earned)|dividend|transfer from|mobile deposit)\b/i;
@@ -198,6 +207,8 @@ function renderSummary() {
   if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank' && chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).reason === 'credit' ? 'Check the card charges: this card was in credit at both ends, so the balances can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
+  // The total chip is green only when the whole result is: otherwise it would contradict the verdict.
+  const chip = eq.querySelector('.ok'); if (chip && v.kind !== 'good') chip.className = 'okplain';
   $('flip').hidden = !!r.looksLikeCard; // always available outside card statements
 
   const note = $('check-note');
@@ -263,7 +274,7 @@ function renderTable() {
     b.addEventListener('click', () => {
       const [row] = state.txns.splice(i, 1); state.lastRemoved = { i, row }; renderAll();
       const nextBtn = document.querySelector(`[data-key="${Math.min(i, state.txns.length - 1)}:del"]`); (nextBtn || $('add-row')).focus({ preventScroll: true });
-      status(`Removed row ${i + 1}.`, false, { label: 'Undo', run: () => { if (!state.lastRemoved) return; state.txns.splice(state.lastRemoved.i, 0, state.lastRemoved.row); state.lastRemoved = null; renderAll(); status(`Restored row ${i + 1}.`); } });
+      status(`Removed row ${i + 1}. Press Undo or ${/Mac/.test(navigator.platform) ? '\u2318' : 'Ctrl+'}Z to put it back.`, false, { label: 'Undo', run: undoRemove });
     });
     del.append(b); tr.append(del);
     body.append(tr);
@@ -368,7 +379,9 @@ for (const [id, key, user] of [['open-in', 'opening', 'userOpening'], ['close-in
     e.target.setAttribute('aria-invalid', String(!a));
     if (!a) { status(`"${e.target.value}" isn't an amount, so the previous figure was kept. Use a number like 1,250.00.`, true); e.target.value = state[key] == null ? '' : state[key].toFixed(2); e.target.classList.remove('bad-input'); e.target.setAttribute('aria-invalid', 'false'); return; }
     state[key] = a.value; state[user] = a.value; state.cardSign = cardSignFor();
+    e.target.value = a.value.toFixed(2); // show two decimals
     renderSummary(); renderTable();
+    status(`${key === 'opening' ? 'Opening' : 'Closing'} balance set to ${fmt(a.value)}. The check now uses it.`); // replaces any earlier error
   });
 }
 
