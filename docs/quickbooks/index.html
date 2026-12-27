@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Import a PDF bank statement into QuickBooks Online</title>
+<meta name="description" content="How to turn a PDF bank or credit card statement into a CSV file that QuickBooks Online can upload, without sending the statement to any server.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">Statement to CSV</a>
+  <nav aria-label="Site"><a href="../">Converter</a><a href="../quickbooks/">QuickBooks guide</a><a href="../xero/">Xero guide</a></nav>
+</header>
+<main class="guide">
+  <h1>Import a PDF bank statement into QuickBooks Online</h1>
+  <p class="lede">QuickBooks Online uploads bank transactions from CSV files, not PDFs. If your bank only gives you a PDF statement, convert it first, check it balances, then upload the CSV.</p>
+  <h2>1. Convert the statement</h2>
+  <ol>
+    <li>Open the <a href="../">converter</a> and choose your PDF statement. It is read in your browser and never uploaded.</li>
+    <li>Check the result. If the statement has a running balance, every printed balance should match. The total should match the closing balance. Fix any highlighted row, or any line listed as not read.</li>
+    <li>Check a few dates against the statement. If the year or the day/month order is wrong, change it in the settings under the summary.</li>
+  </ol>
+  <h2>2. Download the QuickBooks file</h2>
+  <ol>
+    <li>Under Format, choose <strong>QuickBooks Online bank upload (3 columns)</strong>. This gives Date, Description and Amount, with dates as 12/31/2026.</li>
+    <li>Money out should be negative and money in positive. For a credit card, charges usually need to be negative: if yours are positive, press Flip signs before downloading.</li>
+    <li>Press Download CSV.</li>
+  </ol>
+  <h2>3. Upload it to QuickBooks</h2>
+  <p>In QuickBooks Online, open your bank transactions and choose the option to upload transactions from a file. Pick the CSV, choose the account it belongs to, and match the columns: Date, Description, and a single Amount column. Choose the date format 12/31/2026. QuickBooks then shows the transactions for review before adding them.</p>
+  <p class="small">QuickBooks changes its menus from time to time, so the exact names may differ. Upload one statement at a time, and compare the imported total with your statement.</p>
+  <h2>Things that go wrong</h2>
+  <ul>
+    <li><strong>Every amount has the wrong sign.</strong> Use Flip signs in the converter and download again.</li>
+    <li><strong>Dates are a year off.</strong> Statements often print dates without a year. Set the correct year in the converter's settings.</li>
+    <li><strong>Duplicates.</strong> If your bank feed is also connected, QuickBooks may already have some of these transactions. Upload only the period the feed is missing.</li>
+  </ul>
+  <p><a class="btn" href="../">Open the converter</a></p>
+</main>
+<footer class="foot">
+  <p>Statement to CSV is free and open source, made by <a href="https://github.com/TheMightyOm">TheMightyOm</a>. It is a conversion tool, not accounting or tax advice. QuickBooks and Xero are trademarks of their owners; this site is not affiliated with them. Contact: <a href="mailto:help@pistash.co?subject=Statement%20to%20CSV">help@pistash.co</a>.</p>
+</footer>
+</body>
+</html>

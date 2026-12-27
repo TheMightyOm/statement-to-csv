@@ -28,7 +28,8 @@ a:hover { text-decoration-thickness: 2px; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; flex-wrap: wrap; }
 .brand { color: var(--text); font-weight: 650; text-decoration: none; letter-spacing: -0.01em; }
 .top nav { display: flex; gap: 20px; font-size: 15px; }
-.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+.top nav { flex-wrap: wrap; row-gap: 6px; }
 .top nav a:hover { color: var(--text); }
 
 .hero { padding: 48px 0 28px; }
@@ -147,3 +148,10 @@ h3 { font-size: 17px; margin: 0 0 8px; }
   td.del { padding: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.guide { max-width: 760px; padding-bottom: 24px; }
+.guide h1 { font-size: clamp(30px, 4.6vw, 42px); margin-top: 32px; }
+.guide h2 { font-size: 21px; margin: 32px 0 8px; }
+.guide p, .guide li { color: var(--muted); }
+.guide strong { color: var(--text); font-weight: 600; }
+.guide ol, .guide ul { padding-left: 1.3em; }
+.guide li { margin-bottom: 6px; }

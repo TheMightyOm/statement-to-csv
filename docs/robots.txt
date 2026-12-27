@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://themightyom.github.io/statement-to-csv/sitemap.xml

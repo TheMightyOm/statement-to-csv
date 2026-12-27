@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Import a PDF bank statement into Xero</title>
+<meta name="description" content="How to turn a PDF bank or credit card statement into a CSV file for Xero's statement import, without sending the statement to any server.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">Statement to CSV</a>
+  <nav aria-label="Site"><a href="../">Converter</a><a href="../quickbooks/">QuickBooks guide</a><a href="../xero/">Xero guide</a></nav>
+</header>
+<main class="guide">
+  <h1>Import a PDF bank statement into Xero</h1>
+  <p class="lede">Xero imports bank statements from CSV files. If you only have a PDF, convert it first, check it balances, then import the CSV into the bank account in Xero.</p>
+  <h2>1. Convert the statement</h2>
+  <ol>
+    <li>Open the <a href="../">converter</a> and choose your PDF statement. It is read in your browser and never uploaded.</li>
+    <li>Check that the printed balances and the closing balance match, and fix any highlighted row or unread line.</li>
+    <li>Check a few dates. Change the year or the day/month order in the settings if they are wrong.</li>
+  </ol>
+  <h2>2. Download the Xero file</h2>
+  <ol>
+    <li>Under Format, choose <strong>Xero bank statement import</strong>. The file has Xero's column names: *Date, *Amount, Payee, Description and Reference.</li>
+    <li>Under Dates, pick the format your Xero organisation uses: 31/12/2026 for UK, Australian and New Zealand organisations, or 12/31/2026 for US ones.</li>
+    <li>Money out is negative and money in is positive. Press Download CSV.</li>
+  </ol>
+  <h2>3. Import it in Xero</h2>
+  <p>In Xero, open the bank account, find the option to import a statement, and choose the CSV file. Xero asks you to confirm which column is which; the column names already match its template. Then review the imported lines before reconciling.</p>
+  <p class="small">Xero's menu names can change, so the exact wording may differ. Import one statement at a time and check the statement balance in Xero afterwards.</p>
+  <p><a class="btn" href="../">Open the converter</a></p>
+</main>
+<footer class="foot">
+  <p>Statement to CSV is free and open source, made by <a href="https://github.com/TheMightyOm">TheMightyOm</a>. It is a conversion tool, not accounting or tax advice. QuickBooks and Xero are trademarks of their owners; this site is not affiliated with them. Contact: <a href="mailto:help@pistash.co?subject=Statement%20to%20CSV">help@pistash.co</a>.</p>
+</footer>
+</body>
+</html>
