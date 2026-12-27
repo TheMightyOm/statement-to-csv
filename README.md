@@ -13,10 +13,11 @@ Convert text-based PDF bank and credit card statements to CSV, entirely in your 
 ## Limits
 
 - Scanned or photographed statements have no text layer and are not supported.
-- Side-by-side "checks paid" grids are not read.
+- Signs shown only by colour, amounts without decimals, space or apostrophe thousands separators, side-by-side tables, and gross/fee/net wallet exports are not supported.
 - Only English-language statements have been tested.
+- Every result carries a verdict: Verified (agrees with balances or totals printed on the statement), Check needed, or Not verified (nothing printed to check against).
 
-The tool was built and tested against synthetic statements that mimic common layouts (see `tests/fixtures`). Real statements vary. If one doesn't convert, please [describe the layout](https://github.com/TheMightyOm/statement-to-csv/issues/new?template=layout-request.yml), without attaching the statement or any personal details.
+The tool was built and tested against more than 75 synthetic statements that mimic common layouts (`tests/fixtures`, `tests/adversarial`, `tests/adversarial2`, `tests/review2-tech`), written partly by independent adversarial testers. Real statements vary. If one doesn't convert, please [describe the layout](https://github.com/TheMightyOm/statement-to-csv/issues/new?template=layout-request.yml), without attaching the statement or any personal details.
 
 ## Run it locally
 
