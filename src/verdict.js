@@ -27,10 +27,8 @@ export function chargesArePositive(txns, opening, closing, newestFirst) {
   const pays = txns.filter(x => isCardPayment(x.description));
   if (pays.length) return pays.filter(x => x.amount < 0).length >= pays.length / 2;
   const c = checkBalances(txns, opening, closing, newestFirst);
-  if (c.totalCheck === true) {
-    const ref = opening != null && closing != null && Math.sign(opening) !== Math.sign(closing) && opening !== 0 ? opening : (closing ?? opening ?? 0);
-    return ref >= 0;
-  }
+  // The balance direction only counts when the card stays on one side of zero for the whole month.
+  if (c.totalCheck === true && opening != null && closing != null && (opening >= 0) === (closing >= 0) && !(opening === 0 && closing === 0)) return closing + opening >= 0;
   const refunds = txns.filter(x => REFUND.test(x.description) && !NOT_PAY.test(x.description));
   if (refunds.length) return refunds.filter(x => x.amount < 0).length >= refunds.length / 2;
   return txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length;
@@ -56,7 +54,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
     const missing = opening == null && closing == null ? 'opening and closing balances' : opening == null ? 'opening balance' : 'closing balance';
     return { kind: 'bad', text: `Partly verified: ${unc} row${unc === 1 ? " can't" : "s can't"} be checked because the ${missing} ${opening == null && closing == null ? "weren't" : "wasn't"} found. Enter ${opening == null && closing == null ? 'them' : 'it'} below to check every row.`, check: c };
   }
-  if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}.`, check: c };
+  if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}. Descriptions aren't checked.`, check: c };
   if (inOut === true) return { kind: 'good', text: 'Verified: money in and money out match the totals printed on the statement.', check: c };
   return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.", check: c };
 }

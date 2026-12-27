@@ -1,0 +1,32 @@
+PASS     S01-us-chase-checking-2page                rows 16/16 card=- sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+SILENT   S02-us-card-prev-credit-CR-no-payment      rows 5/5 card=strong sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+         r1 amt 42.18!=-42.18 (AMAZON MKTPL*2K4L19 Amzn.com/b); r2 amt 61.4!=-61.4 (TRADER JOE S #552 AUSTIN TX); r3 amt 15.49!=-15.49 (NETFLIX.COM 866-579-7172 CA); r4 amt 38.12!=-38.12 (SHELL OIL 57442 AUSTIN TX); r5 amt 24.81!=-24.81 (UBER *EATS HELP.UBER.COM CA)
+SILENT   S03-us-card-prev-credit-minus-no-payment   rows 5/5 card=strong sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+         r1 amt 42.18!=-42.18 (AMAZON MKTPL*2K4L19 Amzn.com/b); r2 amt 61.4!=-61.4 (TRADER JOE S #552 AUSTIN TX); r3 amt 15.49!=-15.49 (NETFLIX.COM 866-579-7172 CA); r4 amt 38.12!=-38.12 (SHELL OIL 57442 AUSTIN TX); r5 amt 24.81!=-24.81 (UBER *EATS HELP.UBER.COM CA)
+PASS     S04-us-card-new-zero-open-refund           rows 6/6 card=strong sign=-1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S05-us-card-refund-to-credit               rows 3/3 card=strong sign=-1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S06-us-card-returned-payment               rows 7/7 card=strong sign=-1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S07-uk-barclays-once-a-day                 rows 10/10 card=- sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+FLAGGED  S08-ca-rbc-chequing-new-year               rows 9/9 card=- sign=1 [bad] Check needed: 3 rows don't match the running balance; the rows don't add up to t 
+         r2 amt -1875.2!=1875.2 (Payroll Deposit ACME CANADA); r6 amt -1875.2!=1875.2 (Payroll Deposit ACME CANADA); r9 amt -200!=200 (e-Transfer received A LEE)
+FLAGGED  S09-ca-td-date-right                       rows 6/7 card=- sign=1 [bad] Check needed: 1 row doesn't match the running balance; the rows don't add up to  badDates,unread1
+         rows 6/7; r6 date 2026-11-28!=2026-11-21; r6 amt -16.95!=45 (MONTHLY PLAN FEE)
+PASS     S10-au-cba-cr-dr-balances                  rows 7/7 card=- sign=1 [bad] Check needed: 1 table line with an amount was not read. unread1
+PASS     S11-in-hdfc-lakh                           rows 8/8 card=- sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S12-us-amex-sections                       rows 7/7 card=strong sign=-1 [good] Verified: the amounts agree with the balances printed on the statement. 
+SILENT   S13-uk-card-cr-payments                    rows 6/6 card=strong sign=-1 [good] Verified: the amounts agree with the balances printed on the statement. 
+         r1 date 2026-11-04!=2026-11-03; r2 date 2026-11-06!=2026-11-05; r4 date 2026-11-16!=2026-11-14; r5 date 2026-11-21!=2026-11-20; r6 date 2026-11-25!=2026-11-24
+PASS     S14-us-chase-sections-unsigned             rows 9/9 card=- sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S15-us-fintech-newest-first                rows 7/7 card=- sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S16-in-sbi-balance-as-on                   rows 5/5 card=- sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S17-ca-td-visa-new-year                    rows 6/6 card=strong sign=-1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S18-au-card-ddmmyy-ambiguous               rows 6/6 card=strong sign=-1 [amber] Amounts verified, but check the dates orderGuessed
+PASS     S19-us-wf-daily-balance                    rows 8/8 card=- sign=1 [amber] Amounts verified, but check the dates yearGuessed
+PASS     S20-uk-nationwide-numeric-ambiguous        rows 6/6 card=- sign=1 [amber] Amounts verified, but check the dates orderGuessed
+PASS     S21-uk-lloyds-in-before-out                rows 6/6 card=- sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S22-in-icici-inr-space-headers             rows 5/5 card=- sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S23-us-capone-pending-interest             rows 5/5 card=strong sign=-1 [good] Verified: the amounts agree with the balances printed on the statement. pending
+PASS     S24-us-cu-trailing-minus-overdrawn         rows 6/6 card=- sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S25-uk-hsbc-paid-out-in-2digit-year        rows 6/6 card=- sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+PASS     S26-bank-wrapped-trans-post-date           rows 4/4 card=- sign=1 [good] Verified: the amounts agree with the balances printed on the statement. 
+cert10: 21 correct, 2 flagged, 3 silent

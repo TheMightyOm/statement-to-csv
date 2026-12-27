@@ -2,7 +2,7 @@
  {
   "name": "c01-us-chase-checking-newyear",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -19,7 +19,7 @@
  {
   "name": "c02-us-boa-signed-running",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -35,7 +35,7 @@
  {
   "name": "c03-us-wellsfargo-daily",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -52,7 +52,7 @@
  {
   "name": "c04-us-chase-card",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -71,7 +71,7 @@
  {
   "name": "c05-us-amex-card",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -89,7 +89,7 @@
  {
   "name": "c06-us-capone-card-space-minus",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -108,7 +108,7 @@
  {
   "name": "c07-uk-barclays-endofday",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -125,7 +125,7 @@
  {
   "name": "c08-uk-lloyds-type-blank-2page",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -141,7 +141,7 @@
  {
   "name": "c09-uk-monzo-signed-ddmm",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances you entered.",
+  "verdict": "Verified: the amounts agree with the balances you entered. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -157,7 +157,7 @@
  {
   "name": "c10-ca-rbc-date-once",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -192,16 +192,14 @@
  },
  {
   "name": "c12-au-commbank-crdr-balance",
-  "status": "CORRECT-bad",
-  "verdict": "Check needed: 1 table line with an amount was not read.",
-  "warn": [
-   "unread:1"
-  ],
+  "status": "CORRECT-green",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "warn": [],
   "diffs": [],
   "card": null,
   "sign": 1,
-  "open": null,
-  "close": null,
+  "open": 120.5,
+  "close": 2944,
   "order": "DMY",
   "year": {
    "source": "period",
@@ -212,7 +210,7 @@
  {
   "name": "c13-au-anz-effective-date",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -229,7 +227,7 @@
  {
   "name": "c14-in-hdfc-value-date",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -245,7 +243,7 @@
  {
   "name": "c15-in-icici-valuedate-first",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -261,7 +259,7 @@
  {
   "name": "c16-in-sbi-txn-value-date",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -278,7 +276,7 @@
  {
   "name": "c17-uk-barclaycard-cr",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -332,7 +330,7 @@
  {
   "name": "c20-uk-hsbc-type-col",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -348,7 +346,7 @@
  {
   "name": "c21-us-card-fx-lines",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -367,7 +365,7 @@
  {
   "name": "c22-uk-revolut-plus-minus",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -404,7 +402,7 @@
  {
   "name": "c24-us-card-newyear",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -423,7 +421,7 @@
  {
   "name": "c25-us-vcenter-rows",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -463,7 +461,7 @@
  {
   "name": "c28-au-nab-cr-suffix",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -498,7 +496,7 @@
  {
   "name": "c30-uk-nationwide-pound-headers",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -515,7 +513,7 @@
  {
   "name": "c01-us-chase-checking-newyear-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -532,7 +530,7 @@
  {
   "name": "c02-us-boa-signed-running-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -548,7 +546,7 @@
  {
   "name": "c03-us-wellsfargo-daily-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -565,7 +563,7 @@
  {
   "name": "c04-us-chase-card-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -584,7 +582,7 @@
  {
   "name": "c05-us-amex-card-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -602,7 +600,7 @@
  {
   "name": "c06-us-capone-card-space-minus-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -621,7 +619,7 @@
  {
   "name": "c07-uk-barclays-endofday-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -638,7 +636,7 @@
  {
   "name": "c08-uk-lloyds-type-blank-2page-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -654,7 +652,7 @@
  {
   "name": "c09-uk-monzo-signed-ddmm-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances you entered.",
+  "verdict": "Verified: the amounts agree with the balances you entered. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -670,7 +668,7 @@
  {
   "name": "c10-ca-rbc-date-once-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -705,16 +703,14 @@
  },
  {
   "name": "c12-au-commbank-crdr-balance-nw",
-  "status": "CORRECT-bad",
-  "verdict": "Check needed: 1 table line with an amount was not read.",
-  "warn": [
-   "unread:1"
-  ],
+  "status": "CORRECT-green",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
+  "warn": [],
   "diffs": [],
   "card": null,
   "sign": 1,
-  "open": null,
-  "close": null,
+  "open": 120.5,
+  "close": 2944,
   "order": "DMY",
   "year": {
    "source": "period",
@@ -725,7 +721,7 @@
  {
   "name": "c13-au-anz-effective-date-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -742,7 +738,7 @@
  {
   "name": "c14-in-hdfc-value-date-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -758,7 +754,7 @@
  {
   "name": "c15-in-icici-valuedate-first-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -774,7 +770,7 @@
  {
   "name": "c16-in-sbi-txn-value-date-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -791,7 +787,7 @@
  {
   "name": "c17-uk-barclaycard-cr-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -845,7 +841,7 @@
  {
   "name": "c20-uk-hsbc-type-col-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -861,7 +857,7 @@
  {
   "name": "c21-us-card-fx-lines-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -880,7 +876,7 @@
  {
   "name": "c22-uk-revolut-plus-minus-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -917,7 +913,7 @@
  {
   "name": "c24-us-card-newyear-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [
    "cardSignNote"
   ],
@@ -936,7 +932,7 @@
  {
   "name": "c25-us-vcenter-rows-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -976,7 +972,7 @@
  {
   "name": "c28-au-nab-cr-suffix-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,
@@ -1011,7 +1007,7 @@
  {
   "name": "c30-uk-nationwide-pound-headers-nw",
   "status": "CORRECT-green",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Descriptions aren't checked.",
   "warn": [],
   "diffs": [],
   "card": null,

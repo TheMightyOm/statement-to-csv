@@ -136,7 +136,7 @@ const ROLE_WORDS = [
   ['date', /^(trans(action)?\.?\s*|sale\s*|purchase\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
   ['balance', /^(running\s*|closing\s*|available\s*)?bal(ance)?\.?$|^(ending\s*)?daily\s*balance$|^balance\s*(after|remaining)?$/i],
   ['num', /^s\.?\s*no\.?$|^sr\.?\s*no\.?$|^card\s*(used|no\.?|number)$|^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
-  ['debit', /^(debits?|withdrawals?|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|withdrawn|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*\/\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
+  ['debit', /^(debits?|withdrawals?|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|withdrawn|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*(\/|&|and)\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
   ['credit', /^(credits?|deposits?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
   ['amount', /^(amount|transaction\s*amount|amt)$/i],
   ['drcr', /^(dr\s*\/\s*cr|cr\s*\/\s*dr|type|d\/c|debit\s*\/\s*credit)$/i],
@@ -287,6 +287,15 @@ function attachContinuations(txns, conts) {
   gaps.sort((a, b) => a - b);
   const pitch = gaps.length ? gaps[Math.floor(gaps.length * 0.25)] : 20; // typical single-row spacing
   const limit = h => Math.max(pitch * 0.72, h * 1.35);
+  // Layout direction: wrapped lines before a section's first row belong below (bottom-aligned rows);
+  // lines after its last row belong above (top-aligned rows).
+  let before = 0, after = 0;
+  for (const c of conts) {
+    const sec = txns.filter(t => t.page === c.page && t.section === c.section);
+    if (!sec.length) continue;
+    if (c.y > Math.max(...sec.map(t => t.y))) before++; else if (c.y < Math.min(...sec.map(t => t.y))) after++;
+  }
+  const mode = before >= 2 && after === 0 ? 'next' : 'nearest';
   // Members are transaction lines plus continuation lines already attached; attach in passes so a
   // three-line description chains line by line.
   const members = txns.map(t => ({ y: t.y, page: t.page, section: t.section, t }));
@@ -298,10 +307,14 @@ function attachContinuations(txns, conts) {
       let best = null, bd = Infinity;
       for (const m of members) {
         if (m.page !== c.page || m.section !== c.section) continue;
+        if (mode === 'next' && m.y > c.y) continue; // bottom-aligned: a wrapped line belongs to the row at or below it
         const d = Math.abs(m.y - c.y);
         if (d < bd || (d === bd && m.y > c.y)) { bd = d; best = m; }
       }
-      if (best && bd <= limit(c.h)) {
+      // A description that ends mid-token ("TRANSFER-", "NEFT*", "UPI/") continues on the line below it.
+      const above = members.filter(m => m.page === c.page && m.section === c.section && m.y > c.y).sort((a, b) => a.y - b.y)[0];
+      if (above && /[-*\/&:,]$/.test((above.t.below.length ? above.t.below[above.t.below.length - 1].text : above.t.description || '').trim()) && above.y - c.y <= limit(c.h) * 1.6) { best = above; bd = above.y - c.y; }
+      if (best && bd <= (mode === 'next' ? limit(c.h) * 2.2 : limit(c.h))) {
         (c.y > best.t.y ? best.t.above : best.t.below).push(c);
         members.push({ y: c.y, page: c.page, section: c.section, t: best.t });
         changed = true;
@@ -316,7 +329,7 @@ function attachContinuations(txns, conts) {
 }
 
 // ---------------------------------------------------------------- main
-const OPEN_RE = /(opening|beginning|previous|starting|start)\s+(statement\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
+const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|starting|start)\s+(statement\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
 const CLOSE_RE = /(closing|ending|new|end)\s+(statement\s+)?bal(ance)?\b|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
@@ -359,7 +372,8 @@ export function parseStatement(pages, opts = {}) {
         const m = findHeader(merged);
         // a merged cell built from a one-cell first line must read as one column name ("Date of Transaction")
         const lone = l.cells.length === 1 ? merged.cells.find(c => c.x0 <= l.cells[0].x1 && c.x1 >= l.cells[0].x0) : null;
-        if (m && (!lone || roleOf(lone.text)) && (!h || m.cells.length > h.cells.length)) { h = m; used = k; }
+        const realDate = x => x && x.cells.some(c => c.role === 'date' && !/post|value|effective|process/i.test(c.text));
+        if (m && (!lone || roleOf(lone.text)) && (!h || m.cells.length > h.cells.length || (m.cells.length === h.cells.length && realDate(m) && !realDate(h)))) { h = m; used = k; }
       }
     }
     if (h) {
