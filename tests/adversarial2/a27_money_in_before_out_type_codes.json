@@ -1,0 +1,55 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "CO-OP GROUP 070512",
+   "amount": -14.62,
+   "balance": 1225.5
+  },
+  {
+   "date": "2026-12-03",
+   "description": "NORTHERN RAIL PAYROLL",
+   "amount": 1988.4,
+   "balance": 3213.9
+  },
+  {
+   "date": "2026-12-05",
+   "description": "BRITISH GAS",
+   "amount": -84.0,
+   "balance": 3129.9
+  },
+  {
+   "date": "2026-12-09",
+   "description": "A JONES RENT",
+   "amount": -725.0,
+   "balance": 2404.9
+  },
+  {
+   "date": "2026-12-14",
+   "description": "M PATEL",
+   "amount": 60.0,
+   "balance": 2464.9
+  },
+  {
+   "date": "2026-12-20",
+   "description": "GREGGS PLC 1180",
+   "amount": -4.85,
+   "balance": 2460.05
+  },
+  {
+   "date": "2026-12-29",
+   "description": "SKY DIGITAL",
+   "amount": -42.0,
+   "balance": 2418.05
+  }
+ ],
+ "opening": 1240.12,
+ "closing": 2418.05,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Money In column left of Money Out; type codes; in-table STATEMENT OPENING/CLOSING rows",
+ "desc_note": "type code (DEB/BGC) may be appended",
+ "name": "a27_money_in_before_out_type_codes",
+ "doc": "Lloyds-style: Type code column and Money In BEFORE Money Out; 'STATEMENT OPENING BALANCE' row; 'dd Mon yy' dates."
+}

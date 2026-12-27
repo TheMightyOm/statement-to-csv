@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "PAYMENT RECEIVED - THANK YOU",
+   "amount": -312.44,
+   "balance": null
+  },
+  {
+   "date": "2026-12-04",
+   "description": "HOTEL LE MARAIS PARIS",
+   "amount": 448.01,
+   "balance": null
+  },
+  {
+   "date": "2026-12-05",
+   "description": "RATP PARIS",
+   "amount": 18.38,
+   "balance": null
+  },
+  {
+   "date": "2026-12-07",
+   "description": "FOREIGN TRANSACTION FEE",
+   "amount": 13.99,
+   "balance": null
+  },
+  {
+   "date": "2026-12-11",
+   "description": "WHOLE FOODS MKT #10210",
+   "amount": 61.27,
+   "balance": null
+  },
+  {
+   "date": "2026-12-15",
+   "description": "LONDON UNDERGROUND TFL",
+   "amount": 28.34,
+   "balance": null
+  },
+  {
+   "date": "2026-12-19",
+   "description": "APPLE.COM/BILL",
+   "amount": 2.99,
+   "balance": null
+  }
+ ],
+ "opening": 312.44,
+ "closing": 572.98,
+ "has_balance": false,
+ "exclude": [],
+ "card": true,
+ "notes": "Foreign Amount column holds amount-like values with currency suffix",
+ "name": "a22_card_foreign_amount_column",
+ "doc": "Card statement with Foreign Amount and Exch. Rate columns ('45.00 EUR', '1.0874')."
+}

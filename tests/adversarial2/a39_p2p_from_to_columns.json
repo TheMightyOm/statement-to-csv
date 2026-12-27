@@ -1,0 +1,42 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "Payment rent split Avery Lin Jordan Park",
+   "amount": -650.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-04",
+   "description": "Payment pizza Sam Ortiz Avery Lin",
+   "amount": 12.5,
+   "balance": null
+  },
+  {
+   "date": "2026-12-09",
+   "description": "Charge concert tix Avery Lin Riley Kim",
+   "amount": -88.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-14",
+   "description": "Standard Transfer Avery Lin Bank ****2201",
+   "amount": -200.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-20",
+   "description": "Payment gas money Dana Wu Avery Lin",
+   "amount": 30.0,
+   "balance": null
+  }
+ ],
+ "opening": null,
+ "closing": null,
+ "has_balance": false,
+ "exclude": [],
+ "card": false,
+ "notes": "P2P From/To columns; description = type + note + from + to",
+ "name": "a39_p2p_from_to_columns",
+ "doc": "Venmo-style person-to-person statement: Date | Type | Note | From | To | Amount with '+ $25.00' / '- $12.00'."
+}

@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-04",
+   "description": "Mobile deposit",
+   "amount": 220.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-15",
+   "description": "Payroll Juniper Foods",
+   "amount": 1650.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-02",
+   "description": "Debit card Kroger 0311",
+   "amount": -54.1,
+   "balance": null
+  },
+  {
+   "date": "2026-12-09",
+   "description": "Online bill pay Ameren Electric",
+   "amount": -133.42,
+   "balance": null
+  },
+  {
+   "date": "2026-12-21",
+   "description": "Zelle to Casey M",
+   "amount": -75.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-31",
+   "description": "Paper statement fee",
+   "amount": -2.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-31",
+   "description": "Interest earned",
+   "amount": 0.18,
+   "balance": null
+  }
+ ],
+ "opening": 1000.0,
+ "closing": 2605.66,
+ "has_balance": false,
+ "exclude": [],
+ "card": false,
+ "notes": "Unsigned sections; note line between title and header; interest section after fees",
+ "name": "a23_section_notes_and_interest",
+ "doc": "Sections with an explanatory note line between the section title and the repeated header row; amounts\n    printed unsigned in every section; an 'Interest earned' section after withdrawals."
+}

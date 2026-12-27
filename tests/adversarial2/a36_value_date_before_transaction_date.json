@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "UPI/DMART AVENUE/PAYMENT",
+   "amount": -2318.4,
+   "balance": 45931.6
+  },
+  {
+   "date": "2026-12-05",
+   "description": "NEFT-SALARY-VERTEX SOFTLABS PVT LTD",
+   "amount": 92500.0,
+   "balance": 138431.6
+  },
+  {
+   "date": "2026-12-06",
+   "description": "CHQ PAID-MAHESH ESTATES RENT",
+   "amount": -28000.0,
+   "balance": 110431.6
+  },
+  {
+   "date": "2026-12-11",
+   "description": "ATM/CASH WDL/ANDHERI E",
+   "amount": -10000.0,
+   "balance": 100431.6
+  },
+  {
+   "date": "2026-12-16",
+   "description": "BIL/ONL/TATA POWER",
+   "amount": -3140.0,
+   "balance": 97291.6
+  },
+  {
+   "date": "2026-12-21",
+   "description": "UPI/SWIGGY/FOOD",
+   "amount": -486.0,
+   "balance": 96805.6
+  },
+  {
+   "date": "2026-12-31",
+   "description": "INT.PD:01-10-2026 TO 31-12-2026",
+   "amount": 412.0,
+   "balance": 97217.6
+  }
+ ],
+ "opening": 48250.0,
+ "closing": 97217.6,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Value Date column before Transaction Date; expected date = transaction date",
+ "name": "a36_value_date_before_transaction_date",
+ "doc": "ICICI-style column order: Value Date | Transaction Date | Cheque Number | Transaction Remarks | Withdrawal | Deposit | Balance.\n    Value dates differ from transaction dates on several rows; the CSV date must be the transaction date."
+}

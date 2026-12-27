@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "Payment from Riley Chen - Invoice 1041",
+   "amount": 242.45,
+   "balance": null
+  },
+  {
+   "date": "2026-12-04",
+   "description": "Express Checkout Payment to Vellum Books",
+   "amount": -36.2,
+   "balance": null
+  },
+  {
+   "date": "2026-12-09",
+   "description": "Transfer to bank account ending 2201",
+   "amount": -400.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-14",
+   "description": "Payment from Morgan Ruiz",
+   "amount": 116.22,
+   "balance": null
+  },
+  {
+   "date": "2026-12-20",
+   "description": "Refund to Dana Lee",
+   "amount": -43.69,
+   "balance": null
+  },
+  {
+   "date": "2026-12-28",
+   "description": "Payment from Kit Alvarez",
+   "amount": 77.38,
+   "balance": null
+  }
+ ],
+ "opening": 412.3,
+ "closing": 368.46,
+ "has_balance": false,
+ "exclude": [],
+ "card": false,
+ "notes": "Gross/Fee/Net columns: net (Total) is the transaction amount",
+ "name": "a02_wallet_gross_fee_net",
+ "doc": "PayPal-style activity: Currency | Amount (gross) | Fees | Total (net)."
+}

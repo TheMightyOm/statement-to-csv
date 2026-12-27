@@ -1,0 +1,73 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-01",
+   "description": "Payroll Mesa Verde Schools",
+   "amount": 1840.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-08",
+   "description": "Mobile deposit",
+   "amount": 120.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-15",
+   "description": "Payroll Mesa Verde Schools",
+   "amount": 1840.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-22",
+   "description": "Transfer from savings",
+   "amount": 300.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-02",
+   "description": "Rent Canyon Ridge Apts",
+   "amount": -1450.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Smith's Food #4410",
+   "amount": -96.18,
+   "balance": null
+  },
+  {
+   "date": "2026-12-09",
+   "description": "Xcel Energy",
+   "amount": -88.4,
+   "balance": null
+  },
+  {
+   "date": "2026-12-14",
+   "description": "Chevron 0412",
+   "amount": -51.22,
+   "balance": null
+  },
+  {
+   "date": "2026-12-19",
+   "description": "Verizon Wireless",
+   "amount": -74.99,
+   "balance": null
+  },
+  {
+   "date": "2026-12-28",
+   "description": "Costco #0118",
+   "amount": -212.6,
+   "balance": null
+  }
+ ],
+ "opening": 730.0,
+ "closing": 2856.61,
+ "has_balance": false,
+ "exclude": [],
+ "card": false,
+ "notes": "Deposits and withdrawals tables side by side (two columns of tables)",
+ "order_free": true,
+ "name": "a38_side_by_side_deposits_withdrawals",
+ "doc": "Small credit-union layout: Deposits table on the left half and Withdrawals table on the right half of the page,\n    side by side at the same heights."
+}

@@ -1,0 +1,57 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "POS DEBIT GROCERY OUTLET 118",
+   "amount": -62.3,
+   "balance": 347.7
+  },
+  {
+   "date": "2026-12-05",
+   "description": "ACH CREDIT PAYROLL BLUE HERON CLINIC",
+   "amount": 1210.0,
+   "balance": 1557.7
+  },
+  {
+   "date": "2026-12-09",
+   "description": "ACH DEBIT RENT PINE COURT APTS",
+   "amount": -1350.0,
+   "balance": 207.7
+  },
+  {
+   "date": "2026-12-14",
+   "description": "CHECK 1043",
+   "amount": -240.0,
+   "balance": -32.3
+  },
+  {
+   "date": "2026-12-14",
+   "description": "OVERDRAFT ITEM FEE ITEM 1043",
+   "amount": -35.0,
+   "balance": -67.3
+  },
+  {
+   "date": "2026-12-19",
+   "description": "ACH CREDIT PAYROLL BLUE HERON CLINIC",
+   "amount": 1210.0,
+   "balance": 1142.7
+  },
+  {
+   "date": "2026-12-31",
+   "description": "MONTHLY MAINTENANCE FEE",
+   "amount": -12.0,
+   "balance": 1130.7
+  }
+ ],
+ "opening": 410.0,
+ "closing": 1130.7,
+ "has_balance": true,
+ "exclude": [
+  "Overdraft item fee",
+  "Monthly maintenance fee"
+ ],
+ "card": false,
+ "notes": "Fee summary mini-table in footnote repeats fees; must not be counted",
+ "name": "a16_fee_footnote_table",
+ "doc": "Main table with fees inside it, plus a 'Fee summary' mini-table in the footnote area that repeats the fees\n    (Date | Fee | Amount) with totals for the period and year-to-date. The mini-table must not add rows."
+}

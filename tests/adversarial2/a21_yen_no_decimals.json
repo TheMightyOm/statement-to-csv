@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-01",
+   "description": "Salary Kitsune Systems KK",
+   "amount": 385000,
+   "balance": 867000
+  },
+  {
+   "date": "2026-12-03",
+   "description": "Rent Sakura Heights",
+   "amount": -98000,
+   "balance": 769000
+  },
+  {
+   "date": "2026-12-07",
+   "description": "ATM withdrawal Lawson",
+   "amount": -20000,
+   "balance": 749000
+  },
+  {
+   "date": "2026-12-12",
+   "description": "Card Lawson Shibuya",
+   "amount": -1280,
+   "balance": 747720
+  },
+  {
+   "date": "2026-12-20",
+   "description": "Utilities Tokyo Gas",
+   "amount": -7843,
+   "balance": 739877
+  },
+  {
+   "date": "2026-12-27",
+   "description": "Transfer from Yamada T",
+   "amount": 12000,
+   "balance": 751877
+  }
+ ],
+ "opening": 482000,
+ "closing": 751877,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Zero-decimal currency (JPY): no amount has a decimal point",
+ "name": "a21_yen_no_decimals",
+ "doc": "Japanese bank English statement: whole-yen amounts with no decimals, yyyy/mm/dd dates."
+}

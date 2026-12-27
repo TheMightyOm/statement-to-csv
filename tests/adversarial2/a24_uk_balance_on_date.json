@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-01",
+   "description": "Pret A Manger London",
+   "amount": -6.45,
+   "balance": 993.55
+  },
+  {
+   "date": "2026-12-02",
+   "description": "Salary Fenwick Digital",
+   "amount": 2310.0,
+   "balance": 3303.55
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Rent to R Hughes",
+   "amount": -950.0,
+   "balance": 2353.55
+  },
+  {
+   "date": "2026-12-13",
+   "description": "TfL Travel Charge",
+   "amount": -8.1,
+   "balance": 2345.45
+  },
+  {
+   "date": "2026-12-19",
+   "description": "Octopus Energy",
+   "amount": -96.0,
+   "balance": 2249.45
+  },
+  {
+   "date": "2026-12-28",
+   "description": "Refund Asos",
+   "amount": 34.99,
+   "balance": 2284.44
+  }
+ ],
+ "opening": 1000.0,
+ "closing": 2284.44,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "'Balance on <date>' summary labels; dd/mm dates with no day > 12 on first rows",
+ "name": "a24_uk_balance_on_date",
+ "doc": "UK app-bank statement: 'Balance on 1 December 2026' instead of opening/closing words; (GBP) headers."
+}

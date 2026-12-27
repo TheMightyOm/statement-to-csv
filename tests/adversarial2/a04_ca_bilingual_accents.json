@@ -1,0 +1,66 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "Dépôt de paie / Payroll Deposit SOCIÉTÉ GÉNÉRALE ÉNERGIE",
+   "amount": 2425.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-02",
+   "description": "Achat PDV - Épicerie Métro Côte-des-Neiges",
+   "amount": -86.12,
+   "balance": 4649.33
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Paiement facture - Hydro-Québec",
+   "amount": -142.37,
+   "balance": 4506.96
+  },
+  {
+   "date": "2026-12-09",
+   "description": "Virement Interac - Zoé Lefèbvre",
+   "amount": 60.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-09",
+   "description": "Retrait GAB / ATM withdrawal - Succursale Plateau",
+   "amount": -100.0,
+   "balance": 4466.96
+  },
+  {
+   "date": "2026-12-16",
+   "description": "Dépôt de paie / Payroll Deposit SOCIÉTÉ GÉNÉRALE ÉNERGIE",
+   "amount": 2425.0,
+   "balance": 6891.96
+  },
+  {
+   "date": "2026-12-19",
+   "description": "Prélèvement - Assurance Auto Héritage",
+   "amount": -118.44,
+   "balance": 6773.52
+  },
+  {
+   "date": "2026-12-23",
+   "description": "Achat PDV - Pharmacie Côté Nº 214",
+   "amount": -34.89,
+   "balance": 6738.63
+  },
+  {
+   "date": "2026-12-31",
+   "description": "Frais mensuels / Monthly fee",
+   "amount": -4.0,
+   "balance": 6734.63
+  }
+ ],
+ "opening": 2310.45,
+ "closing": 6734.63,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "CA bilingual: accents, date only on first row of day, balance only on last row of day",
+ "name": "a04_ca_bilingual_accents",
+ "doc": "RBC-style Canadian: Withdrawals ($) | Deposits ($) | Balance ($), date only on the first row of a day,\n    balance only on the last row of a day, French accents in descriptions, '= $' closing line."
+}

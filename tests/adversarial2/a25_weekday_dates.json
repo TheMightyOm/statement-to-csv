@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-03",
+   "description": "Tesco Express Clapham",
+   "amount": -12.8,
+   "balance": 627.2
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Salary Orchard Analytics",
+   "amount": 1890.0,
+   "balance": 2517.2
+  },
+  {
+   "date": "2026-12-08",
+   "description": "Thames Water DD",
+   "amount": -41.2,
+   "balance": 2476.0
+  },
+  {
+   "date": "2026-12-12",
+   "description": "Uber Eats",
+   "amount": -23.45,
+   "balance": 2452.55
+  },
+  {
+   "date": "2026-12-17",
+   "description": "Transfer to Savings Pot",
+   "amount": -300.0,
+   "balance": 2152.55
+  },
+  {
+   "date": "2026-12-23",
+   "description": "Boots Victoria",
+   "amount": -9.99,
+   "balance": 2142.56
+  }
+ ],
+ "opening": 640.0,
+ "closing": 2142.56,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Weekday-prefixed dates",
+ "name": "a25_weekday_dates",
+ "doc": "Dates printed with the weekday: 'Wed 3 Dec'."
+}

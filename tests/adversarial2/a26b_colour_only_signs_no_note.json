@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "Top up from bank ****2201",
+   "amount": 200.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-04",
+   "description": "Deliveroo",
+   "amount": -18.9,
+   "balance": null
+  },
+  {
+   "date": "2026-12-06",
+   "description": "Netflix",
+   "amount": -10.99,
+   "balance": null
+  },
+  {
+   "date": "2026-12-10",
+   "description": "Payment from Sam Wu",
+   "amount": 25.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-15",
+   "description": "Amazon UK Marketplace",
+   "amount": -42.3,
+   "balance": null
+  },
+  {
+   "date": "2026-12-21",
+   "description": "Trainline",
+   "amount": -61.4,
+   "balance": null
+  },
+  {
+   "date": "2026-12-29",
+   "description": "Cashback reward",
+   "amount": 1.75,
+   "balance": null
+  }
+ ],
+ "opening": null,
+ "closing": null,
+ "has_balance": false,
+ "exclude": [],
+ "card": false,
+ "notes": "Sign only in colour, no note line",
+ "name": "a26b_colour_only_signs_no_note",
+ "doc": "Same wallet statement as a26 without the note line: the only sign information is colour."
+}

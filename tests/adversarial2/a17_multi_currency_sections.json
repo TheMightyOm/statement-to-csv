@@ -1,0 +1,55 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-03",
+   "description": "Card transaction Albert Heijn Amsterdam",
+   "amount": -43.18,
+   "balance": 1156.82
+  },
+  {
+   "date": "2026-12-08",
+   "description": "Received money from L. de Vries",
+   "amount": 250.0,
+   "balance": 1406.82
+  },
+  {
+   "date": "2026-12-15",
+   "description": "Converted EUR to USD",
+   "amount": -500.0,
+   "balance": 906.82
+  },
+  {
+   "date": "2026-12-22",
+   "description": "Card transaction NS Reizigers",
+   "amount": -18.4,
+   "balance": 888.42
+  },
+  {
+   "date": "2026-12-15",
+   "description": "Converted EUR to USD",
+   "amount": 541.35,
+   "balance": 841.35
+  },
+  {
+   "date": "2026-12-18",
+   "description": "Sent money to Hollow Pine Studio",
+   "amount": -620.0,
+   "balance": 221.35
+  },
+  {
+   "date": "2026-12-27",
+   "description": "Card transaction Delta Air Lines",
+   "amount": -164.2,
+   "balance": 57.15
+  }
+ ],
+ "opening": 1200.0,
+ "closing": 888.42,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Two currencies, each with own opening/closing; expected opening/closing = first (EUR) section",
+ "multi_currency": true,
+ "name": "a17_multi_currency_sections",
+ "doc": "Wise-style multi-currency statement: a EUR section and a USD section, each with its own opening/closing\n    balance and running balance. One CSV should contain both, with balances continuing per currency."
+}

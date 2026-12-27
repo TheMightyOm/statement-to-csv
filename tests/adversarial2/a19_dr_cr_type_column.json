@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "BACS CREDIT MARLOW TIMBER LTD",
+   "amount": 1640.0,
+   "balance": 3844.6
+  },
+  {
+   "date": "2026-12-03",
+   "description": "DIRECT DEBIT THAMES WATER",
+   "amount": -38.5,
+   "balance": 3806.1
+  },
+  {
+   "date": "2026-12-07",
+   "description": "CARD SAINSBURYS S/MKT 0442",
+   "amount": -71.26,
+   "balance": 3734.84
+  },
+  {
+   "date": "2026-12-13",
+   "description": "STANDING ORDER MORTGAGE",
+   "amount": -925.0,
+   "balance": 2809.84
+  },
+  {
+   "date": "2026-12-18",
+   "description": "FASTER PAYMENT FROM A PATEL",
+   "amount": 45.0,
+   "balance": 2854.84
+  },
+  {
+   "date": "2026-12-23",
+   "description": "CARD JOHN LEWIS 0118",
+   "amount": -149.99,
+   "balance": 2704.85
+  }
+ ],
+ "opening": 2204.6,
+ "closing": null,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Unsigned amounts; direction in a separate Dr/Cr column",
+ "name": "a19_dr_cr_type_column",
+ "doc": "Amounts always positive with a separate Dr/Cr column."
+}

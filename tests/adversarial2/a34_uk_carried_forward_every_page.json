@@ -1,0 +1,276 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "VIS SAINSBURYS S/MKTS",
+   "amount": -33.42,
+   "balance": null
+  },
+  {
+   "date": "2026-12-02",
+   "description": "VIS TESCO STORES 2291",
+   "amount": -76.21,
+   "balance": null
+  },
+  {
+   "date": "2026-12-02",
+   "description": "VIS TESCO STORES 2291",
+   "amount": -79.63,
+   "balance": 1951.4
+  },
+  {
+   "date": "2026-12-03",
+   "description": "BP J SMITH ROOM RENT",
+   "amount": -86.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-03",
+   "description": "VIS PRET A MANGER",
+   "amount": -39.32,
+   "balance": null
+  },
+  {
+   "date": "2026-12-03",
+   "description": "CR ORBIT LOGISTICS SALARY",
+   "amount": 2210.0,
+   "balance": 4036.08
+  },
+  {
+   "date": "2026-12-04",
+   "description": "DD TV LICENCE MBP",
+   "amount": -32.02,
+   "balance": null
+  },
+  {
+   "date": "2026-12-04",
+   "description": "DD VIRGIN MEDIA",
+   "amount": -47.03,
+   "balance": null
+  },
+  {
+   "date": "2026-12-04",
+   "description": "))) COSTA COFFEE",
+   "amount": -10.49,
+   "balance": 3946.54
+  },
+  {
+   "date": "2026-12-05",
+   "description": "BP J SMITH ROOM RENT",
+   "amount": -55.73,
+   "balance": null
+  },
+  {
+   "date": "2026-12-05",
+   "description": "))) COSTA COFFEE",
+   "amount": -68.23,
+   "balance": null
+  },
+  {
+   "date": "2026-12-05",
+   "description": "VIS PRET A MANGER",
+   "amount": -72.51,
+   "balance": 3750.07
+  },
+  {
+   "date": "2026-12-06",
+   "description": "BP J SMITH ROOM RENT",
+   "amount": -24.46,
+   "balance": null
+  },
+  {
+   "date": "2026-12-06",
+   "description": "VIS SAINSBURYS S/MKTS",
+   "amount": -64.04,
+   "balance": null
+  },
+  {
+   "date": "2026-12-06",
+   "description": "VIS TESCO STORES 2291",
+   "amount": -72.44,
+   "balance": 3589.13
+  },
+  {
+   "date": "2026-12-07",
+   "description": "))) COSTA COFFEE",
+   "amount": -53.81,
+   "balance": 3535.32
+  },
+  {
+   "date": "2026-12-07",
+   "description": "DD TV LICENCE MBP",
+   "amount": -27.69,
+   "balance": null
+  },
+  {
+   "date": "2026-12-07",
+   "description": "BP J SMITH ROOM RENT",
+   "amount": -20.73,
+   "balance": 3486.9
+  },
+  {
+   "date": "2026-12-08",
+   "description": "))) TFL TRAVEL CH",
+   "amount": -49.1,
+   "balance": null
+  },
+  {
+   "date": "2026-12-08",
+   "description": "DD VIRGIN MEDIA",
+   "amount": -13.54,
+   "balance": null
+  },
+  {
+   "date": "2026-12-08",
+   "description": "VIS AMAZON.CO.UK",
+   "amount": -49.83,
+   "balance": 3374.43
+  },
+  {
+   "date": "2026-12-09",
+   "description": "DD BRITISH GAS",
+   "amount": -23.86,
+   "balance": null
+  },
+  {
+   "date": "2026-12-09",
+   "description": "VIS PRET A MANGER",
+   "amount": -53.13,
+   "balance": null
+  },
+  {
+   "date": "2026-12-09",
+   "description": "VIS PRET A MANGER",
+   "amount": -73.42,
+   "balance": 3224.02
+  },
+  {
+   "date": "2026-12-10",
+   "description": "DD TV LICENCE MBP",
+   "amount": -38.51,
+   "balance": null
+  },
+  {
+   "date": "2026-12-10",
+   "description": "DD VIRGIN MEDIA",
+   "amount": -26.89,
+   "balance": null
+  },
+  {
+   "date": "2026-12-10",
+   "description": "DD BRITISH GAS",
+   "amount": -71.67,
+   "balance": 3086.95
+  },
+  {
+   "date": "2026-12-11",
+   "description": "CR ORBIT LOGISTICS SALARY",
+   "amount": 2210.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-11",
+   "description": "VIS AMAZON.CO.UK",
+   "amount": -70.71,
+   "balance": null
+  },
+  {
+   "date": "2026-12-11",
+   "description": "BP J SMITH ROOM RENT",
+   "amount": -41.7,
+   "balance": 5184.54
+  },
+  {
+   "date": "2026-12-12",
+   "description": "VIS PRET A MANGER",
+   "amount": -47.79,
+   "balance": null
+  },
+  {
+   "date": "2026-12-12",
+   "description": "))) TFL TRAVEL CH",
+   "amount": -38.97,
+   "balance": 5097.78
+  },
+  {
+   "date": "2026-12-12",
+   "description": "))) TFL TRAVEL CH",
+   "amount": -33.91,
+   "balance": 5063.87
+  },
+  {
+   "date": "2026-12-13",
+   "description": "))) TFL TRAVEL CH",
+   "amount": -26.22,
+   "balance": null
+  },
+  {
+   "date": "2026-12-13",
+   "description": "DD BRITISH GAS",
+   "amount": -15.8,
+   "balance": null
+  },
+  {
+   "date": "2026-12-13",
+   "description": "DD TV LICENCE MBP",
+   "amount": -8.03,
+   "balance": 5013.82
+  },
+  {
+   "date": "2026-12-14",
+   "description": "DD TV LICENCE MBP",
+   "amount": -47.5,
+   "balance": null
+  },
+  {
+   "date": "2026-12-14",
+   "description": "DD VIRGIN MEDIA",
+   "amount": -48.16,
+   "balance": null
+  },
+  {
+   "date": "2026-12-14",
+   "description": "VIS AMAZON.CO.UK",
+   "amount": -84.13,
+   "balance": 4834.03
+  },
+  {
+   "date": "2026-12-15",
+   "description": "VIS AMAZON.CO.UK",
+   "amount": -85.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-15",
+   "description": "DD TV LICENCE MBP",
+   "amount": -69.06,
+   "balance": null
+  },
+  {
+   "date": "2026-12-15",
+   "description": "BP J SMITH ROOM RENT",
+   "amount": -86.98,
+   "balance": 4592.99
+  },
+  {
+   "date": "2026-12-16",
+   "description": "DD VIRGIN MEDIA",
+   "amount": -74.75,
+   "balance": null
+  },
+  {
+   "date": "2026-12-16",
+   "description": "))) TFL TRAVEL CH",
+   "amount": -7.73,
+   "balance": 4510.51
+  }
+ ],
+ "opening": 2140.66,
+ "closing": 4510.51,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Carried forward on every page; no summary box; closing = last carried forward",
+ "name": "a34_uk_carried_forward_every_page",
+ "doc": "HSBC-style UK statement over 3 pages with no summary box: each page ends 'BALANCE CARRIED FORWARD' and the next\n    starts 'BALANCE BROUGHT FORWARD'; date only on the first row of a day, balance only on the last row of a day,\n    payment type codes (VIS, DD, CR, ))), BP) at the start of the details."
+}

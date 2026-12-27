@@ -4,7 +4,7 @@
   "description": "Convert text-based PDF bank statements to CSV in the browser, with running-balance checks",
   "main": "index.js",
   "scripts": {
-    "test": "node tests/unit.mjs && node tests/regress.mjs && node tests/run.mjs && node tests/adversarial/run.mjs",
+    "test": "node tests/unit.mjs && node tests/regress.mjs && node tests/regress2.mjs && node tests/run.mjs && node tests/adversarial/run.mjs && node tests/adversarial2/run.mjs > /dev/null; node tests/adv2-gate.mjs",
     "build": "cp src/parse.js docs/parse.js"
   },
   "keywords": [],

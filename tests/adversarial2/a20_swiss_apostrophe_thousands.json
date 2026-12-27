@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-01",
+   "description": "Salary Alpenblick Engineering AG",
+   "amount": 7450.0,
+   "balance": 22270.35
+  },
+  {
+   "date": "2026-12-03",
+   "description": "Rent December Wohnbau Zug",
+   "amount": -2380.0,
+   "balance": 19890.35
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Debit card Migros Zug",
+   "amount": -84.55,
+   "balance": 19805.8
+  },
+  {
+   "date": "2026-12-11",
+   "description": "Health insurance Helvetia Kranken",
+   "amount": -412.7,
+   "balance": 19393.1
+  },
+  {
+   "date": "2026-12-16",
+   "description": "Transfer to savings",
+   "amount": -3000.0,
+   "balance": 16393.1
+  },
+  {
+   "date": "2026-12-22",
+   "description": "Debit card Coop Pronto",
+   "amount": -23.1,
+   "balance": 16370.0
+  },
+  {
+   "date": "2026-12-31",
+   "description": "Account fee",
+   "amount": -5.0,
+   "balance": 16365.0
+  }
+ ],
+ "opening": 14820.35,
+ "closing": 16365.0,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Swiss 1'234.56 amounts; value-date column between Credit and Balance",
+ "name": "a20_swiss_apostrophe_thousands",
+ "doc": "Swiss statement in English: 1'234.56 thousands separator, dd.mm.yyyy dates, Value date column right of Credit."
+}

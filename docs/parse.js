@@ -7,7 +7,12 @@ const MON_RE = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july
 
 // ---------------------------------------------------------------- lines and cells
 export function buildLines(items) {
-  const its = items.filter(i => i.str && i.str.trim() !== '').map(i => ({ ...i, h: i.h || 8 }));
+  // Drop exact duplicates drawn at the same spot ("fake bold" PDFs draw each word twice).
+  const seenAt = new Set();
+  const its = items.filter(i => i.str && i.str.trim() !== '').filter(i => {
+    const key = i.str + '|' + Math.round(i.x) + '|' + Math.round(i.y);
+    if (seenAt.has(key)) return false; seenAt.add(key); return true;
+  }).map(i => ({ ...i, h: i.h || 8 }));
   its.sort((a, b) => b.y - a.y || a.x - b.x);
   const lines = [];
   for (const it of its) {
@@ -40,7 +45,9 @@ export function buildLines(items) {
 
 // ---------------------------------------------------------------- dates
 export function parseDate(s, order = 'MDY') {
-  const t = s.trim().toLowerCase().replace(/,/g, '');
+  const t = s.trim().toLowerCase().replace(/,/g, '')
+    .replace(/^(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)[a-z]*\.?\s+/, '')
+    .replace(/\b(\d{1,2})(st|nd|rd|th)\b/g, '$1');
   let m;
   if ((m = t.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/))) return mk(+m[1], +m[2], +m[3]);
   if ((m = t.match(/^(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{2}|\d{4}))?$/))) {
@@ -59,7 +66,7 @@ export function parseDate(s, order = 'MDY') {
 // A cell may start with a date followed by other text ("12/03 Grocery Mart"). Split it.
 export function splitLeadingDate(text, order) {
   const words = text.split(' ');
-  for (let n = Math.min(3, words.length); n >= 1; n--) {
+  for (let n = Math.min(4, words.length); n >= 1; n--) {
     const d = parseDate(words.slice(0, n).join(' '), order);
     if (d) return { date: d, rest: words.slice(n).join(' ') };
   }
@@ -70,7 +77,7 @@ export function splitLeadingDate(text, order) {
 // Accepts: 1,234.56  -1,234.56  (1,234.56)  1,234.56-  +500.00  -.50  $12.30  -$12.30  $-12.30  12.00 CR  10.00 USD
 const AMT_RE = /^([-+(])?\s*([-+])?\s*([$£€₹]|rs\.?|inr)?\s*([-+])?\s*(\d{1,3}(?:[,.]\d{3})*|\d{1,2}(?:,\d{2})+,\d{3}|\d+)?([.,])(\d{2})\s*(\))?\s*(-)?\s*(cr|dr|db|od|d)?\.?\s*(usd|gbp|eur|cad|aud|inr)?$/i;
 export function parseAmount(s, decimalComma = false) {
-  const m = s.trim().match(AMT_RE);
+  const m = s.trim().replace(/\u2212/g, '-').replace(/^(.*\d)\s*\+$/, '+$1').match(AMT_RE);
   if (!m) return null;
   const [, lead, lead2, , lead3, intRaw = '', sep, dec, close, trail, markRaw] = m;
   if (decimalComma ? sep !== ',' : sep !== '.') return null;
@@ -104,7 +111,7 @@ function detectDateOrder(lines, amt) {
   const vote = (a, b) => { if (a > 12 && b <= 12) dmy++; if (b > 12 && a <= 12) mdy++; };
   for (const l of lines) {
     const first = l.cells[0]?.text.split(' ')[0] || '';
-    if (!amt(first)) {
+    if (!amt(first) && l.cells.some(c => amt(c.text))) {
       const m = first.match(/^(\d{1,2})[/-](\d{1,2})(?:[/-](\d{2}|\d{4}))?$/) || first.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/);
       if (m) vote(+m[1], +m[2]);
     }
@@ -123,9 +130,10 @@ const ROLE_WORDS = [
   ['date', /^(trans(action)?\.?\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
   ['balance', /^(running\s*|closing\s*|available\s*)?bal(ance)?\.?$|^(ending\s*)?daily\s*balance$|^balance\s*(after|remaining)?$/i],
   ['num', /^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
-  ['debit', /^(debits?|withdrawals?|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
+  ['debit', /^(debits?|withdrawals?|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|withdrawn|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
   ['credit', /^(credits?|deposits?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
   ['amount', /^(amount|transaction\s*amount|amt)$/i],
+  ['drcr', /^(dr\s*\/\s*cr|cr\s*\/\s*dr|type|d\/c|debit\s*\/\s*credit)$/i],
   ['description', /^(description|details?|transaction(s)?|transaction\s*(details|description)|particulars|payee|memo|narrative|narration|remarks|merchant|reference|description\s*of\s*transaction|merchant\s*name(\s*or\s*transaction\s*description)?)$/i],
 ];
 function normHeader(text) {
@@ -188,10 +196,24 @@ function mergeLines(group) {
   return { ...group[0], cells, text: cells.map(c => c.text).join('  ') };
 }
 
-function isTotal(text, date) {
+// "Total in £226.75  Total out £133.59", "Money in ... Money out ...", "Total deposits ... Total withdrawals ...".
+function findInOutTotals(lines, amt, decimalComma) {
+  const IN = /\b(total|money|paid)\s+(in|deposits(\s+and\s+(other\s+)?(credits|additions))?|credits|paid in)\b/i;
+  const OUT = /\b(total|money|paid)\s+(out|withdrawals(\s+and\s+(other\s+)?(debits|subtractions))?|debits|paid out)\b/i;
+  let tin = null, tout = null;
+  for (const l of lines.slice(0, 60)) {
+    if (tin == null) { const v = amountAfter(l.text, IN, amt, decimalComma); if (v != null) tin = Math.abs(v); }
+    if (tout == null) { const v = amountAfter(l.text, OUT, amt, decimalComma); if (v != null) tout = Math.abs(v); }
+  }
+  return { in: tin, out: tout };
+}
+
+function isTotal(text, date, amount, groupSum) {
   if (!text) return false;
   if (TOTAL_RE.test(text) && !date) return true;
-  if (/\btotals?\b/i.test(text) && !date) return true;
+  if (/\b(sub)?total:?$/i.test(text.trim()) && !date) return true;
+  // "TOTAL SERVICE STN" is a merchant; a total line's amount equals the sum of the rows above it.
+  if (/\btotals?\b/i.test(text) && !date && (amount == null || groupSum === 0 || Math.abs(amount - groupSum) < 0.005)) return true;
   if (/\btotal\s+(transactions|fees|interest|purchases|payments|charges|deposits|withdrawals|credits|debits|for this period|this period|new charges)\b/i.test(text)) return true;
   if (!date && /^(deposits|withdrawals|checks|cheques|debits|credits|fees|dividends|other)\b[a-z &]*\(\d+\)$/i.test(text)) return true;
   return false;
@@ -200,10 +222,19 @@ function isTotal(text, date) {
 // Opening and closing balances: "Opening balance 1,000.00", a horizontal summary with labels on one
 // line and amounts under them on the next, or "Balance as on <date>" lines (first = opening, last = closing).
 function findBalances(lines, amt, decimalComma) {
-  let opening = null, closing = null;
+  let opening = null, closing = null, cf = false; const openC = [], closeC = [];
+  const EXCLB = /(rewards?|points|miles|cash ?back|credit limit|available credit|minimum payment|past due|year-to-date|ytd)/i;
   for (const l of lines) {
+    if (EXCLB.test(l.text)) continue;
+    const first = l.cells[0]?.text || '';
+    if ((parseDate(first, 'MDY') || parseDate(first, 'DMY') || splitLeadingDate(first, 'MDY')) && l.cells.some(c => amt(c.text))) continue;
+    const oc = amountAfter(l.text, OPEN_RE, amt, decimalComma); if (oc != null) openC.push(oc);
+    const ccand = amountAfter(l.text, CLOSE_RE, amt, decimalComma, 'last'); if (ccand != null) closeC.push(ccand);
     if (opening == null) opening = amountAfter(l.text, OPEN_RE, amt, decimalComma);
-    if (closing == null) closing = amountAfter(l.text, CLOSE_RE, amt, decimalComma);
+    const c = amountAfter(l.text, CLOSE_RE, amt, decimalComma, 'last');
+    if (c == null) continue;
+    if (/carried\s+forward|c\/f/i.test(l.text)) { closing = c; cf = true; } // last carried-forward wins
+    else if (closing == null) closing = c;
   }
   for (let i = 0; i < lines.length - 1 && (opening == null || closing == null); i++) {
     const l = lines[i], next = lines[i + 1];
@@ -222,6 +253,7 @@ function findBalances(lines, amt, decimalComma) {
       }
       if (best && bd < 80) {
         const v = best.mark === 'DR' ? -Math.abs(best.value) : best.value;
+        if (isOpen) openC.push(v); if (isClose) closeC.push(v);
         if (isOpen && opening == null) opening = v;
         if (isClose && closing == null) closing = v;
       }
@@ -229,8 +261,8 @@ function findBalances(lines, amt, decimalComma) {
   }
   const asOn = [];
   for (const l of lines) { const v = amountAfter(l.text, /balance\s+as\s+(on|at|of)\b/i, amt, decimalComma); if (v != null) asOn.push(v); }
-  if (asOn.length >= 2) { if (opening == null) opening = asOn[0]; if (closing == null) closing = asOn[asOn.length - 1]; }
-  return { opening, closing };
+  if (asOn.length >= 2) { if (opening == null) opening = asOn[0]; if (closing == null) closing = asOn[asOn.length - 1]; openC.push(asOn[0]); closeC.push(asOn[asOn.length - 1]); }
+  return { opening, closing, openC, closeC };
 }
 
 // Description-only lines belong to the nearest transaction row, if they are closer than a row pitch.
@@ -275,7 +307,7 @@ const CLOSE_RE = /(closing|ending|new|end)\s+bal(ance)?\b|balance\s+(carried|c\/
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|continued|www\.|\.com\b|customer service|call us|statement continues|important information)/i;
-const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received)/i;
+const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received|interest (earned|paid)|dividends?)/i;
 const WD_WORDS = /(withdrawals|subtractions|debits|checks paid|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
 
 export function parseStatement(pages, opts = {}) {
@@ -290,19 +322,19 @@ export function parseStatement(pages, opts = {}) {
   const order = opts.dateOrder ?? det.order;
   const dateOrderGuessed = opts.dateOrder ? false : det.guessed;
 
-  let { opening, closing } = findBalances(allLines, amt, decimalComma);
+  let { opening, closing, openC, closeC } = findBalances(allLines, amt, decimalComma);
   const period = findPeriod(allLines, order);
 
   let header = null, prevHeader = null, recent = [], ignoring = false;
   const txns = [], unread = [], conts = [];
-  let lastDate = null, section = 0, titleSince = false, pendingDate = null;
+  let lastDate = null, section = 0, titleSince = false, pendingDate = null, groupSum = 0, badDates = 0, pendingSkipped = 0;
   for (let li = 0; li < allLines.length; li++) {
     const l = allLines[li];
     let h = findHeader(l), used = 0;
     // Headers that wrap onto two or three lines ("Transaction / Date", "Withdrawal / Amt."): keep the
     // version that finds the most columns.
     const plain = g => g.every(x => !x.cells.some(c => amt(c.text) || parseDate(c.text, order)));
-    if (plain([l]) && l.cells.some(c => roleOf(c.text) || /^(transaction|trans\.?|txn|posting|value|withdrawals?|deposits?|money|paid|debit|credit|closing|running|ending|available)$/i.test(c.text))) {
+    if (plain([l]) && l.cells.length >= 2 && l.cells.some(c => roleOf(c.text) || /^(transaction|trans\.?|txn|posting|value|withdrawals?|deposits?|money|paid|debit|credit|closing|running|ending|available)$/i.test(c.text))) {
       for (const k of [1, 2]) {
         const group = allLines.slice(li, li + k + 1);
         if (group.length !== k + 1 || !group.every(g => g.page === l.page) || l.y - group[k].y > l.h * 2.6 || !plain(group)) continue;
@@ -314,27 +346,32 @@ export function parseStatement(pages, opts = {}) {
       li += used;
       prevHeader = header && !header.ignore ? header : prevHeader;
       header = buildColumns(h.cells);
-      const above = recent.length ? recent[recent.length - 1] : null;
-      const aboveText = above && !above.cells.some(c => amt(c.text)) && !TOTAL_RE.test(above.text) && !/page \d/i.test(above.text) ? above.text : '';
+      let above = recent.length ? recent[recent.length - 1] : null;
+      if (above && recent.length > 1 && !above.cells.some(c => amt(c.text)) && /[.!?]$/.test(above.text.trim())) above = recent[recent.length - 2];
+      const headingLike = x => x.split(/\s+/).length <= 8 && !/[.!?]$/.test(x.trim()) && !/\bshown\b|\bmeans\b|\bincluded\b/i.test(x);
+      const aboveText = above && !above.cells.some(c => amt(c.text)) && !TOTAL_RE.test(above.text) && !/page \d/i.test(above.text) && headingLike(above.text) ? above.text : '';
       const titleText = (h.extra + ' ' + aboveText).trim();
-      header.ignore = /daily (ending )?balance|balance summary|daily balance/i.test(titleText) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
+      const ctx3 = recent.slice(-3).map(x => x.text).join(' ') + ' ' + h.extra;
+      header.pending = /\bpending\b|not yet posted|authori[sz]ations?\s+(pending|on hold)/i.test(ctx3);
+      header.ignore = header.pending || /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + ctx3) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
       ignoring = header.ignore;
       const dep = DEP_WORDS.test(titleText), wd = WD_WORDS.test(titleText) && !/received|thank you|^\s*payments\s*$/i.test(titleText);
       const same = prevHeader && sameLayout(prevHeader, header);
       if (dep !== wd) header.sectionSign = wd ? -1 : 1;
-      else header.sectionSign = same ? prevHeader.sectionSign : 0;
-      header.section = same && dep === wd ? prevHeader.section : ++section;
-      recent = []; titleSince = false; pendingDate = null;
+      else header.sectionSign = same && !aboveText.trim() ? prevHeader.sectionSign : 0; // inherit only across a page break with no heading
+      header.section = same && dep === wd && !aboveText.trim() ? prevHeader.section : ++section;
+      recent = []; titleSince = false; pendingDate = null; groupSum = 0;
       continue;
     }
     recent.push(l);
     if (!header) continue;
-    if (ignoring) { continue; }
+    if (ignoring) { if (header.pending && l.cells.some(c => amt(c.text))) pendingSkipped++; continue; }
     if (NOISE_RE.test(l.text)) continue;
 
     const row = readRow(l, header, order, amt);
     const lead = row.text || '';
-    if (isTotal(lead, row.date)) { titleSince = true; continue; }
+    if (row.badDate) { badDates++; unread.push({ page: l.page, text: l.text }); continue; }
+    if (isTotal(lead, row.date, row.kind === 'txn' ? Math.abs(rawSigned(row, 0)) : null, groupSum)) { titleSince = true; groupSum = 0; continue; }
     if (!row.date && (CLOSE_RE.test(lead) || CLOSE_RE.test(l.text)) && !row.move) continue;
     if (row.kind === 'skip') { if (row.balance != null && opening == null && txns.length === 0) opening = row.balance; continue; }
     if (row.kind === 'txn') {
@@ -344,13 +381,13 @@ export function parseStatement(pages, opts = {}) {
         unread.splice(unread.indexOf(pendingDate.unreadRef), 1);
       }
       if (!row.date && (Math.abs(rawSigned(row, 0)) < 0.005 || !/[a-z]/i.test(row.description))) continue; // undated $0.00 or wordless lines are summaries
-      if (!row.date && titleSince && period) row.date = period.end; // card interest and fee lines in a later section
+      if (!row.date && titleSince && period && /interest|fee|charge/i.test(row.description)) { row.date = period.end; row.yearInferred = true; } // card interest and fee lines
       if (!row.date) row.date = lastDate;
       if (!row.date) { unread.push({ page: l.page, text: l.text }); continue; }
       row.page = l.page; row.y = l.y; row.h = l.h; row.section = header.section; row.sectionSign = header.sectionSign;
       row.hasBalanceCol = header.numeric.some(c => c.role === 'balance');
       row.above = []; row.below = [];
-      txns.push(row); lastDate = row.date; titleSince = false; pendingDate = null;
+      txns.push(row); lastDate = row.date; titleSince = false; pendingDate = null; groupSum += Math.abs(rawSigned(row, 0));
       continue;
     }
     if (row.kind === 'cont') { if (!FOOTER_RE.test(row.text)) conts.push({ page: l.page, y: l.y, h: l.h, text: row.text, section: header.section }); continue; }
@@ -367,7 +404,7 @@ export function parseStatement(pages, opts = {}) {
 
   attachContinuations(txns, conts);
 
-  if (!txns.length) return { kind: 'no-rows', txns: [], lines: allLines, opening, closing, unread, generic: genericTable(allLines) };
+  if (!txns.length) return { kind: 'no-rows', txns: [], lines: allLines, opening, closing, unread, badDates, generic: genericTable(allLines) };
 
   // years
   const yearInfo = assignYears(txns, period, allLines, opts.year);
@@ -388,6 +425,13 @@ export function parseStatement(pages, opts = {}) {
   const anyCR = single.some(t => t.amountRaw.mark === 'CR'), anyDR = single.some(t => t.amountRaw.mark === 'DR');
   const unmarkedSign = anyCR && !anyDR ? -1 : anyDR && !anyCR ? 1 : 0;
   for (const t of txns) t.amount = rawSigned(t, unmarkedSign);
+  // A negative figure in a debit (or credit) column is a reversal when other rows in that column are positive.
+  const debVals = txns.filter(t => t.debit).map(t => t.debit.value), credVals = txns.filter(t => t.credit).map(t => t.credit.value);
+  const mixedDeb = debVals.some(v => v < 0) && debVals.some(v => v > 0), mixedCred = credVals.some(v => v < 0) && credVals.some(v => v > 0);
+  for (const t of txns) {
+    if (mixedDeb && t.debit && t.debit.value < 0 && !t.credit) t.amount = Math.abs(t.debit.value);
+    if (mixedCred && t.credit && t.credit.value < 0 && !t.debit) t.amount = -Math.abs(t.credit.value);
+  }
 
   const hasBalance = txns.some(t => t.balance != null);
   let flipped = false, newestFirst = false;
@@ -402,8 +446,37 @@ export function parseStatement(pages, opts = {}) {
   if (opts.flip) { flipped = !flipped; for (const t of txns) t.amount = -t.amount; }
 
   const orderAmbiguous = dateOrderGuessed && txns.some(t => t.dateNumeric && t.date.m <= 12 && t.date.d <= 12);
+  let outOfPeriod = 0;
+  if (period) { const lo = dnum(period.start) - 45, hi = dnum(period.end) + 15; outOfPeriod = txns.filter(t => { const v = dnum(t.date); return v < lo || v > hi; }).length; }
+  // When the order was guessed and the statement period is known, use the order that puts the rows inside it.
+  if (!opts.dateOrder && !opts._orderTried && txns.some(t => t.dateNumeric) && (outOfPeriod > 0 || badDates > 0)) {
+    const other = parseStatement(pages, { ...opts, dateOrder: order === 'MDY' ? 'DMY' : 'MDY', _orderTried: true });
+    if (other.kind === 'statement' && (other.outOfPeriod + other.badDates) < (outOfPeriod + badDates) && other.txns.length >= txns.length) return { ...other, dateOrderGuessed: false, dateOrderAuto: true };
+  }
+  const inOut = findInOutTotals(allLines, amt, decimalComma);
+  let inOutCheck = null;
+  if (inOut.in != null || inOut.out != null) {
+    const pos = round2(txns.filter(t => t.amount > 0).reduce((a, t) => a + t.amount, 0)), neg = round2(-txns.filter(t => t.amount < 0).reduce((a, t) => a + t.amount, 0));
+    inOutCheck = (inOut.in == null || Math.abs(pos - inOut.in) < 0.005) && (inOut.out == null || Math.abs(neg - inOut.out) < 0.005);
+  }
+  const looksLikeCard = !txns.some(t => t.balance != null) && (allLines.some(l => /credit card|card services|minimum payment|payment due|credit limit|available credit/i.test(l.text)) || txns.some(t => /payment.*thank you|thank you.*payment|autopay/i.test(t.description)));
+  // a16: a later table without balances whose every row repeats an earlier row is a summary, not new transactions
+  {
+    const seen = txns.filter(t => t.hasBalanceCol).map(t => iso(t.date) + '|' + Math.abs(round2(t.amount)));
+    const secs = new Map(); for (const t of txns) if (!t.hasBalanceCol) { if (!secs.has(t.section)) secs.set(t.section, []); secs.get(t.section).push(t); }
+    for (const list of secs.values()) if (seen.length && list.every(t => seen.includes(iso(t.date) + '|' + Math.abs(round2(t.amount))))) for (const t of list) txns.splice(txns.indexOf(t), 1);
+  }
+  {
+    const sum = round2(txns.reduce((a, t) => a + t.amount, 0));
+    const ok = (o, c) => o != null && c != null && Math.abs(o + sum - c) < 0.005;
+    if (!ok(opening, closing)) {
+      let found = null;
+      for (const o of new Set([opening, ...openC])) for (const c of new Set([closing, ...closeC])) if (!found && ok(o, c)) found = [o, c];
+      if (found) [opening, closing] = found;
+    }
+  }
   const out = txns.map(t => ({ date: iso(t.date), description: t.description, ref: t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
-  return { kind: 'statement', txns: out, opening, closing, flipped, decimalComma, dateOrder: order, dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric),
+  return { kind: 'statement', txns: out, opening, closing, flipped, decimalComma, dateOrder: order, dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, period, pendingSkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, unread, check: checkBalances(out, opening, closing, newestFirst), lines: allLines };
 }
 
@@ -422,16 +495,23 @@ function isDescending(txns) {
 }
 
 // Remove date tokens before looking for the balance amount, so "Opening balance 11/01 1,000.00" reads 1,000.00.
-function amountAfter(text, re, amt, decimalComma) {
-  const m = text.match(re);
-  if (!m) return null;
+// The amount printed after a balance label, looking only up to the next balance label, with date
+// tokens removed first ("Opening balance 11/01 1,000.00" reads 1,000.00; "$45.20" is not a date).
+function amountAfter(text, re, amt, decimalComma, which = 'first') {
+  const g = new RegExp(re.source, 'gi');
+  const hits = [...text.matchAll(g)];
+  if (!hits.length) return null;
+  const m = which === 'last' ? hits[hits.length - 1] : hits[0];
   let after = text.slice(m.index + m[0].length);
+  const stop = after.search(new RegExp(OPEN_RE.source + '|' + CLOSE_RE.source, 'i'));
+  if (stop > 0) after = after.slice(0, stop);
   after = after.replace(new RegExp('\\b' + MON_RE + '\\s+\\d{1,2}(st|nd|rd|th)?,?(\\s+\\d{4})?', 'gi'), ' ')
-    .replace(/\b\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?\b/g, ' ')
+    .replace(/\b\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b/g, ' ')
+    .replace(/\b\d{1,2}\.\d{1,2}\.\d{2,4}\b/g, ' ')
     .replace(/\b\d{4}-\d{2}-\d{2}\b/g, ' ');
   const tokRe = decimalComma
-    ? /[-+(]?[$£€]?-?(?:\d{1,3}(?:\.\d{3})+|\d+)?,\d{2}\)?-?(?:\s?(?:CR|DR))?/i
-    : /[-+(]?[$£€₹]?-?(?:\d{1,2}(?:,\d{2})+,\d{3}|\d{1,3}(?:,\d{3})+|\d+)?\.\d{2}\)?-?(?:\s?(?:CR|DR))?/i;
+    ? /[-+(\u2212]?[$£€]?[-\u2212]?(?:\d{1,3}(?:\.\d{3})+|\d+)?,\d{2}\)?-?(?:\s?(?:CR|DR|OD|D)\b)?/i
+    : /[-+(\u2212]?[$£€₹]?[-\u2212]?(?:\d{1,2}(?:,\d{2})+,\d{3}|\d{1,3}(?:,\d{3})+|\d+)?\.\d{2}\)?-?(?:\s?(?:CR|DR|OD|D)\b)?/i;
   const tok = after.match(tokRe);
   if (!tok) return null;
   const a = amt(tok[0]);
@@ -447,9 +527,19 @@ function buildColumns(cells) {
 }
 
 // Assign amount tokens to numeric columns keeping left-to-right order, minimising total distance.
-function assignNumbers(tokens, columns) {
+function assignNumbers(tokens, columns, allCols) {
   const k = tokens.length, m = columns.length;
   if (!k || k > m) return null;
+  // Spans: each numeric column owns [its left edge, the next column's left edge). A token belongs to the
+  // span containing its right edge. This handles left-aligned headers over right-aligned numbers.
+  if (allCols) {
+    const sorted = [...allCols].sort((a, b) => a.x0 - b.x0);
+    const span = c => { const i = sorted.indexOf(c); return [c.x0 - 12, i + 1 < sorted.length ? sorted[i + 1].x0 - 2 : Infinity]; };
+    const picks = tokens.map(t => columns.find(c => { const [lo, hi] = span(c); return t.x1 >= lo && t.x1 <= hi; }));
+    const ok = picks.every(Boolean) && new Set(picks).size === picks.length && picks.every((c, i) => i === 0 || c.x0 > picks[i - 1].x0);
+    const leftAligned = columns.some(c => tokens.some(t => t.x1 > c.x1 + 6));
+    if (ok && leftAligned) return picks;
+  }
   const dist = (t, c) => Math.min(Math.abs(t.x1 - c.x1), Math.abs((t.x0 + t.x1) / 2 - c.cx), Math.abs(t.x0 - c.x0));
   const INF = 1e9, dp = Array.from({ length: k + 1 }, () => new Array(m + 1).fill(INF));
   for (let j = 0; j <= m; j++) dp[0][j] = 0;
@@ -466,17 +556,21 @@ function readRow(l, header, order, amt) {
   const dateRight = header.date && header.desc && header.date.x0 > header.desc.x0; // e.g. CHECK NO. | DESCRIPTION | DATE PAID | AMOUNT
   const near = (c, col) => col && c.x0 < col.x1 + 30 && c.x1 > col.x0 - 20;
   const numCol = header.cols.find(c => c.role === 'num');
-  let date = null, dateNumeric = false; const desc = []; const numTokens = []; const refs = [];
+  let date = null, dateNumeric = false, drcrMark = null, badDate = false; const desc = []; const numTokens = []; const refs = [];
   const cells = splitTightCells(l.cells, numericLeft, amt);
   for (let i = 0; i < cells.length; i++) {
     const c = cells[i];
     const clean = c.text.replace(/[*#]+$/, '');
-    if (!date && (header.date ? near(c, header.date) && (dateRight || c.x0 < descLeft + 2) : i === 0)) {
+    const closerToDate2 = header.date2 && header.date && Math.abs((c.x0 + c.x1) / 2 - header.date2.cx) < Math.abs((c.x0 + c.x1) / 2 - header.date.cx);
+    if (!date && !closerToDate2 && (header.date ? near(c, header.date) && (dateRight || c.x0 < descLeft + 2) : i === 0)) {
       const whole = parseDate(clean, order);
       const d = whole ? { date: whole, rest: '' } : splitLeadingDate(c.text, order);
       if (d) { date = d.date; dateNumeric = /^\d{1,2}[/.-]\d{1,2}/.test(c.text); if (d.rest) desc.push(d.rest.replace(/^[*#]\s*/, '')); continue; }
     }
-    if (header.date2 && near(c, header.date2) && parseDate(clean, order)) continue;
+    if (header.date2 && (near(c, header.date2) || closerToDate2) && parseDate(clean, order)) continue;
+    const dc = header.cols.find(k => k.role === 'drcr');
+    if (dc && near(c, dc) && /^(dr|cr|d|c|debit|credit)\.?$/i.test(c.text)) { drcrMark = /^(cr|c|credit)/i.test(c.text) ? 'CR' : 'DR'; continue; }
+    if (!date && header.date && near(c, header.date) && /^\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?$/.test(clean) && !parseDate(clean, order)) { badDate = true; continue; }
     const a = amt(c.text);
     if (a && c.x1 > numericLeft - 40 && (c.x0 > descLeft - 2 || dateRight)) { numTokens.push({ ...c, a }); continue; }
     if (numCol && near(c, numCol) && !(header.desc && Math.min(c.x1, header.desc.x1 + 200) - Math.max(c.x0, header.desc.x0) > (c.x1 - c.x0) * 0.6 && Math.abs(c.x0 - header.desc.x0) < Math.abs(c.x0 - numCol.x0))) { refs.push(c.text); continue; }
@@ -488,19 +582,20 @@ function readRow(l, header, order, amt) {
   else if (!/[a-z0-9]/i.test(text) && ref) text = ref;
   let nums = {}, anyNum = numTokens.length > 0;
   if (numTokens.length) {
-    const cols = assignNumbers(numTokens, header.numeric);
+    const cols = assignNumbers(numTokens, header.numeric, header.cols);
     if (cols) cols.forEach((col, n) => { nums[col.role] = numTokens[n].a; });
     else return { kind: 'other', date, text: (text + ' ' + numTokens.map(t => t.text).join(' ')).trim(), anyNum: true };
+    if (drcrMark && nums.amount && !nums.amount.mark) nums.amount = { ...nums.amount, mark: drcrMark };
   }
   const move = nums.debit || nums.credit || nums.amount;
   const openRow = new RegExp('^(' + OPEN_RE.source + ')', 'i').test(text) || /^balance\s+(brought|b\/f|forward)/i.test(text);
-  if (openRow) return { kind: 'skip', date, text, move, balance: nums.balance ? signedBal(nums.balance) : null };
+  if (openRow && !move) return { kind: 'skip', date, text, move, balance: nums.balance ? signedBal(nums.balance) : null };
   if (move && (date || text)) {
-    return { kind: 'txn', date, dateNumeric, text, description: text, ref, move, debit: nums.debit, credit: nums.credit, amountRaw: nums.amount,
+    return { kind: 'txn', date, dateNumeric, badDate, text, description: text, ref, move, debit: nums.debit, credit: nums.credit, amountRaw: nums.amount,
       balance: nums.balance ? signedBal(nums.balance) : null };
   }
   if (!date && !anyNum && text && l.cells[0].x0 >= descLeft - 6 && l.cells[l.cells.length - 1].x1 <= numericLeft + 4) return { kind: 'cont', text };
-  return { kind: 'other', date, dateNumeric, text, anyNum, move };
+  return { kind: 'other', date, dateNumeric, text, anyNum, move, badDate };
 }
 
 // In tightly set tables, neighbouring amounts can merge into one text run ("900.00 1,415.44").
@@ -589,7 +684,7 @@ function findPeriod(lines, order) {
   const EXCL = /(maturity|matures|due|expir|since|birth|opened|renew|next statement|minimum payment|year-to-date|ytd)/i;
   const RANGE = /(period|cycle|from|through|thru|\bto\b|–|—|-|statement)/i;
   const SINGLE = /(statement|closing|ending|as of|period|date|cycle)/i;
-  const cand = lines.slice(0, 80).filter(l => !EXCL.test(l.text));
+  const cand = lines.slice(0, 80).map(l => ({ text: l.cells.filter(c => !EXCL.test(c.text)).map(c => c.text).join('  ') })).filter(l => l.text && !EXCL.test(l.text));
   for (const l of cand) {
     if (!RANGE.test(l.text)) continue;
     const ds = fullDatesIn(l.text, order).sort((a, b) => dnum(a) - dnum(b));
@@ -604,15 +699,20 @@ function findPeriod(lines, order) {
 }
 
 function assignYears(txns, period, lines, forcedYear) {
-  const missing = txns.some(t => !t.date.y);
-  if (!missing) return { source: 'dates', assumed: false };
-  if (forcedYear) {
-    // The user's chosen year is the year of the latest transaction; earlier months roll back a year.
-    const end = { y: forcedYear, m: Math.max(...txns.map(t => t.date.m)), d: 31 };
-    const wrap = txns.some(t => t.date.m === 12) && txns.some(t => t.date.m === 1);
-    for (const t of txns) if (!t.date.y) t.date = { ...t.date, y: wrap && t.date.m >= 7 ? forcedYear - 1 : forcedYear };
-    return { source: 'user', assumed: true, year: forcedYear, end };
+  for (const t of txns) if (!t.date.y) t.yearInferred = true;
+  const info = inferYears(txns, period, lines);
+  if (forcedYear && txns.some(t => t.yearInferred)) {
+    // The user's year is the year of the latest inferred date; every inferred date moves by the same amount.
+    const delta = forcedYear - Math.max(...txns.filter(t => t.yearInferred).map(t => t.date.y));
+    for (const t of txns) if (t.yearInferred) t.date = { ...t.date, y: t.date.y + delta };
+    return { source: 'user', assumed: true, year: forcedYear };
   }
+  return info;
+}
+
+function inferYears(txns, period, lines) {
+  const missing = txns.some(t => !t.date.y);
+  if (!missing) return txns.some(t => t.yearInferred) ? { source: 'period', assumed: true, year: period ? period.end.y : null } : { source: 'dates', assumed: false };
   if (period) {
     const lo = dnum(period.start) - 40, hi = dnum(period.end) + 20;
     for (const t of txns) {
@@ -627,15 +727,19 @@ function assignYears(txns, period, lines, forcedYear) {
     }
     return { source: 'period', assumed: true, year: period.end.y };
   }
-  // No statement period found: use the most common full-date year, rolling over at New Year in row order.
+  // No statement period: the latest row takes the most common full-date year; earlier rows roll back at New Year.
   const counts = {};
   for (const l of lines) for (const d of fullDatesIn(l.text, 'MDY')) counts[d.y] = (counts[d.y] || 0) + 1;
-  const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-  let year = best ? +best[0] : new Date().getFullYear(), prevM = null;
-  const base = year;
-  for (const t of txns) {
+  const best = Object.entries(counts).sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
+  const base = best ? +best[0] : new Date().getFullYear();
+  const desc = isDescending(txns);
+  const order = [...txns.keys()]; if (!desc) order.reverse(); // walk from the latest row backwards
+  let year = base, prevM = null;
+  for (const i of order) {
+    const t = txns[i];
     if (t.date.y) { year = t.date.y; prevM = t.date.m; continue; }
-    if (prevM != null) { if (t.date.m < prevM - 6) year++; else if (t.date.m > prevM + 6) year--; }
+    if (prevM != null && t.date.m > prevM + 6) year--;
+    else if (prevM != null && t.date.m < prevM - 6) year++;
     t.date = { ...t.date, y: year }; prevM = t.date.m;
   }
   return { source: best ? 'text' : 'today', assumed: true, year: base };

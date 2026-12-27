@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-01",
+   "description": "OnLine Transaction FROM E LEWIS",
+   "amount": 120.0,
+   "balance": 632.77
+  },
+  {
+   "date": "2026-12-03",
+   "description": "Card Transaction WAITROSE 0123",
+   "amount": -48.6,
+   "balance": 584.17
+  },
+  {
+   "date": "2026-12-07",
+   "description": "Direct Debit EE LIMITED",
+   "amount": -32.0,
+   "balance": 552.17
+  },
+  {
+   "date": "2026-12-12",
+   "description": "Automated Credit HARBOUR ARTS SALARY",
+   "amount": 2104.5,
+   "balance": 2656.67
+  },
+  {
+   "date": "2026-12-16",
+   "description": "Standing Order RENT 14 ELM ROAD",
+   "amount": -1100.0,
+   "balance": 1556.67
+  },
+  {
+   "date": "2026-12-24",
+   "description": "Cash Withdrawal LINK ATM 0442",
+   "amount": -60.0,
+   "balance": 1496.67
+  }
+ ],
+ "opening": 512.77,
+ "closing": 1496.67,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "'Withdrawn' column header word; summary on one line with Previous/New Balance",
+ "name": "a28_paid_in_withdrawn",
+ "doc": "NatWest-style headers: 'Paid In(£)' and 'Withdrawn(£)'; BROUGHT FORWARD row."
+}

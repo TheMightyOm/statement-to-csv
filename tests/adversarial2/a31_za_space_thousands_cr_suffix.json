@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "Magtape Credit Salary Kudu Mining",
+   "amount": 18250.0,
+   "balance": 26670.15
+  },
+  {
+   "date": "2026-12-03",
+   "description": "POS Purchase Checkers Sandton",
+   "amount": -1345.2,
+   "balance": 25324.95
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Debit Order Discovery Health",
+   "amount": -4210.0,
+   "balance": 21114.95
+  },
+  {
+   "date": "2026-12-09",
+   "description": "FNB App Payment To Landlord Rent",
+   "amount": -9500.0,
+   "balance": 11614.95
+  },
+  {
+   "date": "2026-12-14",
+   "description": "ATM Cash Rosebank Mall",
+   "amount": -1000.0,
+   "balance": 10614.95
+  },
+  {
+   "date": "2026-12-20",
+   "description": "Internet Pmt From T Mokoena",
+   "amount": 650.0,
+   "balance": 11264.95
+  },
+  {
+   "date": "2026-12-31",
+   "description": "#Monthly Account Fee",
+   "amount": -199.0,
+   "balance": 11065.95
+  }
+ ],
+ "opening": 8420.15,
+ "closing": 11065.95,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Space thousands with dot decimal; Cr-only marking; Accrued Bank Charges column (info only)",
+ "name": "a31_za_space_thousands_cr_suffix",
+ "doc": "FNB-style South African statement: '12 345.67Cr' (space thousands, dot decimal, Cr on credits, debits unmarked),\n    and an 'Accrued Bank Charges' column to the right of Balance."
+}

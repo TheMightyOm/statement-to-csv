@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-03",
+   "description": "ACH CREDIT PAYROLL ARBOR HEALTH",
+   "amount": 2050.0,
+   "balance": 3360.25
+  },
+  {
+   "date": "2026-12-06",
+   "description": "DEBIT CARD KROGER #0911",
+   "amount": -84.17,
+   "balance": 3276.08
+  },
+  {
+   "date": "2026-12-11",
+   "description": "ONLINE PMT CITY UTILITIES",
+   "amount": -132.5,
+   "balance": 3143.58
+  },
+  {
+   "date": "2026-12-17",
+   "description": "ACH CREDIT PAYROLL ARBOR HEALTH",
+   "amount": 2050.0,
+   "balance": 5193.58
+  },
+  {
+   "date": "2026-12-23",
+   "description": "ACH DEBIT MORTGAGE LAKEVIEW LN",
+   "amount": -1688.0,
+   "balance": 3505.58
+  },
+  {
+   "date": "2026-12-30",
+   "description": "DEBIT CARD AMAZON MKTPL",
+   "amount": -41.29,
+   "balance": 3464.29
+  }
+ ],
+ "opening": 1310.25,
+ "closing": 3464.29,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Year-end monthly summary table after transactions must not add rows",
+ "name": "a40_year_end_summary_table",
+ "doc": "December statement with a '2026 year-end summary' table after the transactions: one row per month with Date,\n    Deposits, Withdrawals and Ending balance. These monthly rows are not transactions."
+}

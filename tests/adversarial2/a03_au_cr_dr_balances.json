@@ -1,0 +1,72 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-03",
+   "description": "Coles 0418 Kew Card xx2291 Value Date: 30/11/2026",
+   "amount": -87.4,
+   "balance": 1153.15
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Transfer from J Nguyen Rent share",
+   "amount": 650.0,
+   "balance": 1803.15
+  },
+  {
+   "date": "2026-12-08",
+   "description": "Direct Debit 402118 Origin Energy",
+   "amount": -212.9,
+   "balance": 1590.25
+  },
+  {
+   "date": "2026-12-10",
+   "description": "Woolworths 3321 Hawthorn Card xx2291 Value Date: 08/12/2026",
+   "amount": -64.75,
+   "balance": 1525.5
+  },
+  {
+   "date": "2026-12-15",
+   "description": "Transfer to Savings NetBank",
+   "amount": -1500.0,
+   "balance": 25.5
+  },
+  {
+   "date": "2026-12-16",
+   "description": "Direct Debit 118822 Telstra",
+   "amount": -70.6,
+   "balance": -45.1
+  },
+  {
+   "date": "2026-12-18",
+   "description": "Salary ACME PTY LTD",
+   "amount": 3120.0,
+   "balance": 3074.9
+  },
+  {
+   "date": "2026-12-22",
+   "description": "BPAY Yarra Valley Water",
+   "amount": -188.35,
+   "balance": 2886.55
+  },
+  {
+   "date": "2026-12-27",
+   "description": "Myki Top Up Richmond",
+   "amount": -50.0,
+   "balance": 2836.55
+  },
+  {
+   "date": "2026-12-31",
+   "description": "Credit Interest",
+   "amount": 0.42,
+   "balance": 2836.97
+  }
+ ],
+ "opening": 1240.55,
+ "closing": 2836.97,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "AU: CR/DR balances with $, dd Mon dates, value-date continuation lines, in-table opening/closing rows",
+ "name": "a03_au_cr_dr_balances",
+ "doc": "Commonwealth-style Australian statement: Debit | Credit | Balance with '$1,153.15 CR' balances, '03 Dec' dates,\n    opening/closing rows in the table, card value-date continuation lines, horizontal summary with CR."
+}

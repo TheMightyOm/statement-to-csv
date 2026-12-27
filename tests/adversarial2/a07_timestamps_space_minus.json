@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-01",
+   "description": "POS PURCHASE CORNER MARKET 0042",
+   "amount": -18.37,
+   "balance": 301.63
+  },
+  {
+   "date": "2026-12-01",
+   "description": "ACH DEBIT CITY WATER UTIL",
+   "amount": -96.2,
+   "balance": 205.43
+  },
+  {
+   "date": "2026-12-03",
+   "description": "ATM WITHDRAWAL 1180 MAIN ST",
+   "amount": -260.0,
+   "balance": -54.57
+  },
+  {
+   "date": "2026-12-04",
+   "description": "OVERDRAFT FEE",
+   "amount": -25.0,
+   "balance": -79.57
+  },
+  {
+   "date": "2026-12-05",
+   "description": "ACH CREDIT PAYROLL BRIGHTLINE LOGISTICS",
+   "amount": 1500.0,
+   "balance": 1420.43
+  },
+  {
+   "date": "2026-12-11",
+   "description": "SHARE TRANSFER TO SAVINGS 01",
+   "amount": -300.0,
+   "balance": 1120.43
+  },
+  {
+   "date": "2026-12-19",
+   "description": "POS PURCHASE FUEL DEPOT 18",
+   "amount": -41.6,
+   "balance": 1078.83
+  },
+  {
+   "date": "2026-12-31",
+   "description": "DIVIDEND",
+   "amount": 0.31,
+   "balance": 1079.14
+  }
+ ],
+ "opening": 320.0,
+ "closing": 1079.14,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Time stamps in the date cell; '- 12.00' sign-space amounts; negative balances",
+ "name": "a07_timestamps_space_minus",
+ "doc": "Credit-union e-statement: date cells carry a time ('12/03/2026 14:22'), amounts '- 12.00' / '+ 1,500.00'\n    with a space after the sign, negative balances '- 45.00'."
+}

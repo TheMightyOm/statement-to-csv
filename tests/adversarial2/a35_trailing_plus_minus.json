@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-03",
+   "description": "Card payment Konzum Zagreb",
+   "amount": -45.0,
+   "balance": 565.0
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Salary Adria Shipping d.o.o.",
+   "amount": 1200.0,
+   "balance": 1765.0
+  },
+  {
+   "date": "2026-12-10",
+   "description": "Utility HEP Elektra",
+   "amount": -88.14,
+   "balance": 1676.86
+  },
+  {
+   "date": "2026-12-15",
+   "description": "Cash withdrawal ATM 0412",
+   "amount": -100.0,
+   "balance": 1576.86
+  },
+  {
+   "date": "2026-12-22",
+   "description": "Transfer from M. Kovac",
+   "amount": 75.0,
+   "balance": 1651.86
+  },
+  {
+   "date": "2026-12-31",
+   "description": "Account maintenance",
+   "amount": -3.5,
+   "balance": 1648.36
+  }
+ ],
+ "opening": 610.0,
+ "closing": 1648.36,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Trailing + for credits and trailing - for debits",
+ "name": "a35_trailing_plus_minus",
+ "doc": "Amounts with a trailing sign on both sides: '1,200.00+' and '45.00-'."
+}

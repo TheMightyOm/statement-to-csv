@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-01",
+   "description": "INTERNET PAYMENT - THANK YOU",
+   "amount": -820.1,
+   "balance": null
+  },
+  {
+   "date": "2026-12-03",
+   "description": "WEGMANS #071 ROCHESTER NY",
+   "amount": 96.42,
+   "balance": null
+  },
+  {
+   "date": "2026-12-06",
+   "description": "SUNOCO 0472 PITTSFORD NY",
+   "amount": 41.15,
+   "balance": null
+  },
+  {
+   "date": "2026-12-10",
+   "description": "HULU 877-8244858 CA",
+   "amount": 17.99,
+   "balance": null
+  },
+  {
+   "date": "2026-12-13",
+   "description": "BARNES & NOBLE #2210",
+   "amount": 58.3,
+   "balance": null
+  },
+  {
+   "date": "2026-12-18",
+   "description": "PANERA BREAD #601822",
+   "amount": 14.86,
+   "balance": null
+  },
+  {
+   "date": "2026-12-21",
+   "description": "BEST BUY 00011452",
+   "amount": 249.99,
+   "balance": null
+  },
+  {
+   "date": "2026-12-24",
+   "description": "AMC ONLINE #9640",
+   "amount": 33.69,
+   "balance": null
+  }
+ ],
+ "opening": 820.1,
+ "closing": 512.4,
+ "has_balance": false,
+ "exclude": [],
+ "card": true,
+ "notes": "Rewards box with Opening/New balance printed before the real account summary; Merchant Category column",
+ "name": "a18_card_category_column_rewards_box",
+ "doc": "Discover-style card: a Cashback rewards box (with its own 'Opening balance' / 'New balance') printed above the\n    account summary, and a Merchant Category column between description and amount."
+}

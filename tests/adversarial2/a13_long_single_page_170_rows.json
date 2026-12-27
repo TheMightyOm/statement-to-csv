@@ -1,0 +1,1032 @@
+{
+ "rows": [
+  {
+   "date": "2026-10-01",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -42.83,
+   "balance": 4957.17
+  },
+  {
+   "date": "2026-10-01",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -92.33,
+   "balance": 4864.84
+  },
+  {
+   "date": "2026-10-02",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -122.08,
+   "balance": 4742.76
+  },
+  {
+   "date": "2026-10-02",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -20.84,
+   "balance": 4721.92
+  },
+  {
+   "date": "2026-10-03",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -118.87,
+   "balance": 4603.05
+  },
+  {
+   "date": "2026-10-03",
+   "description": "DIRECT DEPOSIT HALCYON MEDIA PAYROLL",
+   "amount": 2310.0,
+   "balance": 6913.05
+  },
+  {
+   "date": "2026-10-04",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -7.11,
+   "balance": 6905.94
+  },
+  {
+   "date": "2026-10-04",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -117.76,
+   "balance": 6788.18
+  },
+  {
+   "date": "2026-10-05",
+   "description": "POS DEBIT USPS 2210",
+   "amount": -139.73,
+   "balance": 6648.45
+  },
+  {
+   "date": "2026-10-05",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -117.31,
+   "balance": 6531.14
+  },
+  {
+   "date": "2026-10-06",
+   "description": "ACH DEBIT GEICO AUTO",
+   "amount": -122.37,
+   "balance": 6408.77
+  },
+  {
+   "date": "2026-10-06",
+   "description": "MOBILE CHECK DEPOSIT",
+   "amount": 333.41,
+   "balance": 6742.18
+  },
+  {
+   "date": "2026-10-07",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -116.21,
+   "balance": 6625.97
+  },
+  {
+   "date": "2026-10-07",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -133.06,
+   "balance": 6492.91
+  },
+  {
+   "date": "2026-10-08",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -51.74,
+   "balance": 6441.17
+  },
+  {
+   "date": "2026-10-09",
+   "description": "ATM WITHDRAWAL",
+   "amount": -69.69,
+   "balance": 6371.48
+  },
+  {
+   "date": "2026-10-09",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -80.29,
+   "balance": 6291.19
+  },
+  {
+   "date": "2026-10-10",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -94.89,
+   "balance": 6196.3
+  },
+  {
+   "date": "2026-10-10",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -90.49,
+   "balance": 6105.81
+  },
+  {
+   "date": "2026-10-11",
+   "description": "ACH DEBIT GEICO AUTO",
+   "amount": -50.4,
+   "balance": 6055.41
+  },
+  {
+   "date": "2026-10-11",
+   "description": "POS DEBIT USPS 2210",
+   "amount": -112.36,
+   "balance": 5943.05
+  },
+  {
+   "date": "2026-10-12",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -97.66,
+   "balance": 5845.39
+  },
+  {
+   "date": "2026-10-12",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -86.73,
+   "balance": 5758.66
+  },
+  {
+   "date": "2026-10-13",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -63.33,
+   "balance": 5695.33
+  },
+  {
+   "date": "2026-10-13",
+   "description": "POS DEBIT TARGET T-1182",
+   "amount": -76.43,
+   "balance": 5618.9
+  },
+  {
+   "date": "2026-10-14",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -30.76,
+   "balance": 5588.14
+  },
+  {
+   "date": "2026-10-14",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -51.81,
+   "balance": 5536.33
+  },
+  {
+   "date": "2026-10-15",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -65.95,
+   "balance": 5470.38
+  },
+  {
+   "date": "2026-10-15",
+   "description": "DIRECT DEPOSIT HALCYON MEDIA PAYROLL",
+   "amount": 2310.0,
+   "balance": 7780.38
+  },
+  {
+   "date": "2026-10-16",
+   "description": "POS DEBIT USPS 2210",
+   "amount": -41.38,
+   "balance": 7739.0
+  },
+  {
+   "date": "2026-10-17",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -82.08,
+   "balance": 7656.92
+  },
+  {
+   "date": "2026-10-17",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -35.26,
+   "balance": 7621.66
+  },
+  {
+   "date": "2026-10-18",
+   "description": "ATM WITHDRAWAL",
+   "amount": -124.47,
+   "balance": 7497.19
+  },
+  {
+   "date": "2026-10-18",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -20.96,
+   "balance": 7476.23
+  },
+  {
+   "date": "2026-10-19",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -92.22,
+   "balance": 7384.01
+  },
+  {
+   "date": "2026-10-19",
+   "description": "POS DEBIT TARGET T-1182",
+   "amount": -56.39,
+   "balance": 7327.62
+  },
+  {
+   "date": "2026-10-20",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -130.82,
+   "balance": 7196.8
+  },
+  {
+   "date": "2026-10-20",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -33.81,
+   "balance": 7162.99
+  },
+  {
+   "date": "2026-10-21",
+   "description": "POS DEBIT TARGET T-1182",
+   "amount": -113.44,
+   "balance": 7049.55
+  },
+  {
+   "date": "2026-10-21",
+   "description": "POS DEBIT TARGET T-1182",
+   "amount": -90.55,
+   "balance": 6959.0
+  },
+  {
+   "date": "2026-10-22",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -103.44,
+   "balance": 6855.56
+  },
+  {
+   "date": "2026-10-22",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -124.41,
+   "balance": 6731.15
+  },
+  {
+   "date": "2026-10-23",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -30.82,
+   "balance": 6700.33
+  },
+  {
+   "date": "2026-10-24",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -74.29,
+   "balance": 6626.04
+  },
+  {
+   "date": "2026-10-24",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -126.5,
+   "balance": 6499.54
+  },
+  {
+   "date": "2026-10-25",
+   "description": "POS DEBIT USPS 2210",
+   "amount": -35.56,
+   "balance": 6463.98
+  },
+  {
+   "date": "2026-10-25",
+   "description": "POS DEBIT TARGET T-1182",
+   "amount": -32.01,
+   "balance": 6431.97
+  },
+  {
+   "date": "2026-10-26",
+   "description": "POS DEBIT USPS 2210",
+   "amount": -8.83,
+   "balance": 6423.14
+  },
+  {
+   "date": "2026-10-26",
+   "description": "MOBILE CHECK DEPOSIT",
+   "amount": 295.63,
+   "balance": 6718.77
+  },
+  {
+   "date": "2026-10-27",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -52.23,
+   "balance": 6666.54
+  },
+  {
+   "date": "2026-10-27",
+   "description": "POS DEBIT USPS 2210",
+   "amount": -49.76,
+   "balance": 6616.78
+  },
+  {
+   "date": "2026-10-28",
+   "description": "DIRECT DEPOSIT HALCYON MEDIA PAYROLL",
+   "amount": 2310.0,
+   "balance": 8926.78
+  },
+  {
+   "date": "2026-10-28",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -29.42,
+   "balance": 8897.36
+  },
+  {
+   "date": "2026-10-29",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -18.38,
+   "balance": 8878.98
+  },
+  {
+   "date": "2026-10-29",
+   "description": "ATM WITHDRAWAL",
+   "amount": -25.92,
+   "balance": 8853.06
+  },
+  {
+   "date": "2026-10-30",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -91.16,
+   "balance": 8761.9
+  },
+  {
+   "date": "2026-10-30",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -113.56,
+   "balance": 8648.34
+  },
+  {
+   "date": "2026-10-31",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -136.04,
+   "balance": 8512.3
+  },
+  {
+   "date": "2026-11-01",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -91.38,
+   "balance": 8420.92
+  },
+  {
+   "date": "2026-11-01",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -3.41,
+   "balance": 8417.51
+  },
+  {
+   "date": "2026-11-02",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -19.65,
+   "balance": 8397.86
+  },
+  {
+   "date": "2026-11-02",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -127.22,
+   "balance": 8270.64
+  },
+  {
+   "date": "2026-11-03",
+   "description": "POS DEBIT USPS 2210",
+   "amount": -84.82,
+   "balance": 8185.82
+  },
+  {
+   "date": "2026-11-03",
+   "description": "ACH DEBIT GEICO AUTO",
+   "amount": -131.56,
+   "balance": 8054.26
+  },
+  {
+   "date": "2026-11-04",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -53.24,
+   "balance": 8001.02
+  },
+  {
+   "date": "2026-11-04",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -3.78,
+   "balance": 7997.24
+  },
+  {
+   "date": "2026-11-05",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -24.24,
+   "balance": 7973.0
+  },
+  {
+   "date": "2026-11-05",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -135.86,
+   "balance": 7837.14
+  },
+  {
+   "date": "2026-11-06",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -115.94,
+   "balance": 7721.2
+  },
+  {
+   "date": "2026-11-06",
+   "description": "ATM WITHDRAWAL",
+   "amount": -94.72,
+   "balance": 7626.48
+  },
+  {
+   "date": "2026-11-07",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -112.44,
+   "balance": 7514.04
+  },
+  {
+   "date": "2026-11-08",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -71.69,
+   "balance": 7442.35
+  },
+  {
+   "date": "2026-11-08",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -104.16,
+   "balance": 7338.19
+  },
+  {
+   "date": "2026-11-09",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -61.27,
+   "balance": 7276.92
+  },
+  {
+   "date": "2026-11-09",
+   "description": "DIRECT DEPOSIT HALCYON MEDIA PAYROLL",
+   "amount": 2310.0,
+   "balance": 9586.92
+  },
+  {
+   "date": "2026-11-10",
+   "description": "ATM WITHDRAWAL",
+   "amount": -38.42,
+   "balance": 9548.5
+  },
+  {
+   "date": "2026-11-10",
+   "description": "POS DEBIT USPS 2210",
+   "amount": -35.3,
+   "balance": 9513.2
+  },
+  {
+   "date": "2026-11-11",
+   "description": "ATM WITHDRAWAL",
+   "amount": -84.12,
+   "balance": 9429.08
+  },
+  {
+   "date": "2026-11-11",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -30.93,
+   "balance": 9398.15
+  },
+  {
+   "date": "2026-11-12",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -61.28,
+   "balance": 9336.87
+  },
+  {
+   "date": "2026-11-12",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -57.48,
+   "balance": 9279.39
+  },
+  {
+   "date": "2026-11-13",
+   "description": "ACH DEBIT GEICO AUTO",
+   "amount": -12.4,
+   "balance": 9266.99
+  },
+  {
+   "date": "2026-11-13",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -85.17,
+   "balance": 9181.82
+  },
+  {
+   "date": "2026-11-14",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -92.51,
+   "balance": 9089.31
+  },
+  {
+   "date": "2026-11-14",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -29.09,
+   "balance": 9060.22
+  },
+  {
+   "date": "2026-11-15",
+   "description": "MOBILE CHECK DEPOSIT",
+   "amount": 218.26,
+   "balance": 9278.48
+  },
+  {
+   "date": "2026-11-16",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -56.39,
+   "balance": 9222.09
+  },
+  {
+   "date": "2026-11-16",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -42.65,
+   "balance": 9179.44
+  },
+  {
+   "date": "2026-11-17",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -133.36,
+   "balance": 9046.08
+  },
+  {
+   "date": "2026-11-17",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -121.31,
+   "balance": 8924.77
+  },
+  {
+   "date": "2026-11-18",
+   "description": "ACH DEBIT GEICO AUTO",
+   "amount": -53.49,
+   "balance": 8871.28
+  },
+  {
+   "date": "2026-11-18",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -32.9,
+   "balance": 8838.38
+  },
+  {
+   "date": "2026-11-19",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -85.64,
+   "balance": 8752.74
+  },
+  {
+   "date": "2026-11-19",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -7.57,
+   "balance": 8745.17
+  },
+  {
+   "date": "2026-11-20",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -16.65,
+   "balance": 8728.52
+  },
+  {
+   "date": "2026-11-20",
+   "description": "POS DEBIT TARGET T-1182",
+   "amount": -63.54,
+   "balance": 8664.98
+  },
+  {
+   "date": "2026-11-21",
+   "description": "POS DEBIT USPS 2210",
+   "amount": -138.61,
+   "balance": 8526.37
+  },
+  {
+   "date": "2026-11-21",
+   "description": "DIRECT DEPOSIT HALCYON MEDIA PAYROLL",
+   "amount": 2310.0,
+   "balance": 10836.37
+  },
+  {
+   "date": "2026-11-22",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -51.09,
+   "balance": 10785.28
+  },
+  {
+   "date": "2026-11-22",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -20.72,
+   "balance": 10764.56
+  },
+  {
+   "date": "2026-11-23",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -47.21,
+   "balance": 10717.35
+  },
+  {
+   "date": "2026-11-24",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -104.33,
+   "balance": 10613.02
+  },
+  {
+   "date": "2026-11-24",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -125.55,
+   "balance": 10487.47
+  },
+  {
+   "date": "2026-11-25",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -15.29,
+   "balance": 10472.18
+  },
+  {
+   "date": "2026-11-25",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -12.64,
+   "balance": 10459.54
+  },
+  {
+   "date": "2026-11-26",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -112.84,
+   "balance": 10346.7
+  },
+  {
+   "date": "2026-11-26",
+   "description": "ATM WITHDRAWAL",
+   "amount": -9.43,
+   "balance": 10337.27
+  },
+  {
+   "date": "2026-11-27",
+   "description": "ATM WITHDRAWAL",
+   "amount": -94.32,
+   "balance": 10242.95
+  },
+  {
+   "date": "2026-11-27",
+   "description": "ATM WITHDRAWAL",
+   "amount": -74.23,
+   "balance": 10168.72
+  },
+  {
+   "date": "2026-11-28",
+   "description": "POS DEBIT TARGET T-1182",
+   "amount": -29.72,
+   "balance": 10139.0
+  },
+  {
+   "date": "2026-11-28",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -88.02,
+   "balance": 10050.98
+  },
+  {
+   "date": "2026-11-29",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -125.97,
+   "balance": 9925.01
+  },
+  {
+   "date": "2026-11-29",
+   "description": "ACH DEBIT GEICO AUTO",
+   "amount": -87.02,
+   "balance": 9837.99
+  },
+  {
+   "date": "2026-11-30",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -107.12,
+   "balance": 9730.87
+  },
+  {
+   "date": "2026-12-01",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -76.1,
+   "balance": 9654.77
+  },
+  {
+   "date": "2026-12-01",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -23.41,
+   "balance": 9631.36
+  },
+  {
+   "date": "2026-12-02",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -43.81,
+   "balance": 9587.55
+  },
+  {
+   "date": "2026-12-02",
+   "description": "ACH DEBIT GEICO AUTO",
+   "amount": -54.06,
+   "balance": 9533.49
+  },
+  {
+   "date": "2026-12-03",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -25.88,
+   "balance": 9507.61
+  },
+  {
+   "date": "2026-12-03",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -17.68,
+   "balance": 9489.93
+  },
+  {
+   "date": "2026-12-04",
+   "description": "DIRECT DEPOSIT HALCYON MEDIA PAYROLL",
+   "amount": 2310.0,
+   "balance": 11799.93
+  },
+  {
+   "date": "2026-12-04",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -121.69,
+   "balance": 11678.24
+  },
+  {
+   "date": "2026-12-05",
+   "description": "MOBILE CHECK DEPOSIT",
+   "amount": 399.87,
+   "balance": 12078.11
+  },
+  {
+   "date": "2026-12-05",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -24.99,
+   "balance": 12053.12
+  },
+  {
+   "date": "2026-12-06",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -128.81,
+   "balance": 11924.31
+  },
+  {
+   "date": "2026-12-06",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -17.99,
+   "balance": 11906.32
+  },
+  {
+   "date": "2026-12-07",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -58.59,
+   "balance": 11847.73
+  },
+  {
+   "date": "2026-12-07",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -67.56,
+   "balance": 11780.17
+  },
+  {
+   "date": "2026-12-08",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -23.67,
+   "balance": 11756.5
+  },
+  {
+   "date": "2026-12-09",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -64.68,
+   "balance": 11691.82
+  },
+  {
+   "date": "2026-12-09",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -75.11,
+   "balance": 11616.71
+  },
+  {
+   "date": "2026-12-10",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -38.49,
+   "balance": 11578.22
+  },
+  {
+   "date": "2026-12-10",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -34.01,
+   "balance": 11544.21
+  },
+  {
+   "date": "2026-12-11",
+   "description": "ATM WITHDRAWAL",
+   "amount": -133.7,
+   "balance": 11410.51
+  },
+  {
+   "date": "2026-12-11",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -60.01,
+   "balance": 11350.5
+  },
+  {
+   "date": "2026-12-12",
+   "description": "POS DEBIT TARGET T-1182",
+   "amount": -59.06,
+   "balance": 11291.44
+  },
+  {
+   "date": "2026-12-12",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -66.17,
+   "balance": 11225.27
+  },
+  {
+   "date": "2026-12-13",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -66.45,
+   "balance": 11158.82
+  },
+  {
+   "date": "2026-12-13",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -100.83,
+   "balance": 11057.99
+  },
+  {
+   "date": "2026-12-14",
+   "description": "ATM WITHDRAWAL",
+   "amount": -6.98,
+   "balance": 11051.01
+  },
+  {
+   "date": "2026-12-14",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -69.02,
+   "balance": 10981.99
+  },
+  {
+   "date": "2026-12-15",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -27.48,
+   "balance": 10954.51
+  },
+  {
+   "date": "2026-12-16",
+   "description": "ACH DEBIT GEICO AUTO",
+   "amount": -3.75,
+   "balance": 10950.76
+  },
+  {
+   "date": "2026-12-16",
+   "description": "DIRECT DEPOSIT HALCYON MEDIA PAYROLL",
+   "amount": 2310.0,
+   "balance": 13260.76
+  },
+  {
+   "date": "2026-12-17",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -45.1,
+   "balance": 13215.66
+  },
+  {
+   "date": "2026-12-17",
+   "description": "POS DEBIT TARGET T-1182",
+   "amount": -81.25,
+   "balance": 13134.41
+  },
+  {
+   "date": "2026-12-18",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -32.36,
+   "balance": 13102.05
+  },
+  {
+   "date": "2026-12-18",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -6.7,
+   "balance": 13095.35
+  },
+  {
+   "date": "2026-12-19",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -6.02,
+   "balance": 13089.33
+  },
+  {
+   "date": "2026-12-19",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -43.85,
+   "balance": 13045.48
+  },
+  {
+   "date": "2026-12-20",
+   "description": "POS DEBIT USPS 2210",
+   "amount": -24.06,
+   "balance": 13021.42
+  },
+  {
+   "date": "2026-12-20",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -103.28,
+   "balance": 12918.14
+  },
+  {
+   "date": "2026-12-21",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -129.84,
+   "balance": 12788.3
+  },
+  {
+   "date": "2026-12-21",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -33.92,
+   "balance": 12754.38
+  },
+  {
+   "date": "2026-12-22",
+   "description": "POS DEBIT KROGER #448",
+   "amount": -86.3,
+   "balance": 12668.08
+  },
+  {
+   "date": "2026-12-22",
+   "description": "ATM WITHDRAWAL",
+   "amount": -46.34,
+   "balance": 12621.74
+  },
+  {
+   "date": "2026-12-23",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -4.31,
+   "balance": 12617.43
+  },
+  {
+   "date": "2026-12-24",
+   "description": "POS DEBIT TARGET T-1182",
+   "amount": -125.2,
+   "balance": 12492.23
+  },
+  {
+   "date": "2026-12-24",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -92.45,
+   "balance": 12399.78
+  },
+  {
+   "date": "2026-12-25",
+   "description": "MOBILE CHECK DEPOSIT",
+   "amount": 262.84,
+   "balance": 12662.62
+  },
+  {
+   "date": "2026-12-25",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -98.98,
+   "balance": 12563.64
+  },
+  {
+   "date": "2026-12-26",
+   "description": "POS DEBIT CHICK-FIL-A 0221",
+   "amount": -35.25,
+   "balance": 12528.39
+  },
+  {
+   "date": "2026-12-26",
+   "description": "ZELLE TO MORGAN P",
+   "amount": -104.45,
+   "balance": 12423.94
+  },
+  {
+   "date": "2026-12-27",
+   "description": "ACH DEBIT GEICO AUTO",
+   "amount": -53.55,
+   "balance": 12370.39
+  },
+  {
+   "date": "2026-12-27",
+   "description": "POS DEBIT SHELL 0091",
+   "amount": -130.67,
+   "balance": 12239.72
+  },
+  {
+   "date": "2026-12-28",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -116.89,
+   "balance": 12122.83
+  },
+  {
+   "date": "2026-12-28",
+   "description": "DIRECT DEPOSIT HALCYON MEDIA PAYROLL",
+   "amount": 2310.0,
+   "balance": 14432.83
+  },
+  {
+   "date": "2026-12-29",
+   "description": "ACH DEBIT SPECTRUM",
+   "amount": -101.75,
+   "balance": 14331.08
+  },
+  {
+   "date": "2026-12-29",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -83.93,
+   "balance": 14247.15
+  },
+  {
+   "date": "2026-12-30",
+   "description": "POS DEBIT CVS 8812",
+   "amount": -100.66,
+   "balance": 14146.49
+  }
+ ],
+ "opening": 5000.0,
+ "closing": 14146.49,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "170 rows on one 34-inch page",
+ "name": "a13_long_single_page_170_rows",
+ "doc": "One very tall page with 170 rows, quarter statement, MM/DD dates, running balance."
+}

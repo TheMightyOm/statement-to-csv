@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-01",
+   "description": "Card purchase - Fresh Fields Grocery",
+   "amount": -72.45,
+   "balance": 887.55
+  },
+  {
+   "date": "2026-12-04",
+   "description": "Salary - Tidewater Marine Services",
+   "amount": 1980.0,
+   "balance": 2867.55
+  },
+  {
+   "date": "2026-12-09",
+   "description": "Electricity - Coastal Power Co-op",
+   "amount": -110.3,
+   "balance": 2757.25
+  },
+  {
+   "date": "2026-12-14",
+   "description": "Cash withdrawal - Branch 18",
+   "amount": -200.0,
+   "balance": 2557.25
+  },
+  {
+   "date": "2026-12-20",
+   "description": "Transfer in - J. Okafor",
+   "amount": 150.0,
+   "balance": 2707.25
+  },
+  {
+   "date": "2026-12-28",
+   "description": "Insurance premium - Harbourline Mutual",
+   "amount": -96.1,
+   "balance": 2611.15
+  }
+ ],
+ "opening": 960.0,
+ "closing": 2611.15,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Debit/Credit columns left of Description",
+ "name": "a15_amount_columns_left_of_description",
+ "doc": "Debit and Credit columns sit LEFT of the description; Balance at the far right."
+}

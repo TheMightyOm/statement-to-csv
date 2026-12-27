@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "PURCHASE AUTHORIZED ON 12/01 SAFEWAY #1211 PORTLAND OR",
+   "amount": -54.21,
+   "balance": 687.97
+  },
+  {
+   "date": "2026-12-04",
+   "description": "ONLINE TRANSFER FROM SAVINGS REF #IB0K2Q",
+   "amount": 500.0,
+   "balance": 1187.97
+  },
+  {
+   "date": "2026-12-07",
+   "description": "RECURRING PAYMENT PORTLAND GENERAL ELEC",
+   "amount": -118.4,
+   "balance": 1069.57
+  },
+  {
+   "date": "2026-12-11",
+   "description": "ATM WITHDRAWAL 1500 SE HAWTHORNE BLVD",
+   "amount": -80.0,
+   "balance": 989.57
+  },
+  {
+   "date": "2026-12-15",
+   "description": "PAYROLL DEPOSIT FERNWOOD ROASTERS INC",
+   "amount": 1422.67,
+   "balance": 2412.24
+  },
+  {
+   "date": "2026-12-19",
+   "description": "CHECK 1182",
+   "amount": -300.0,
+   "balance": 2112.24
+  },
+  {
+   "date": "2026-12-23",
+   "description": "PURCHASE AUTHORIZED ON 12/22 POWELLS BOOKS PORTLAND OR",
+   "amount": -36.95,
+   "balance": 2075.29
+  },
+  {
+   "date": "2026-12-30",
+   "description": "MONTHLY SERVICE FEE",
+   "amount": -10.0,
+   "balance": 2065.29
+  }
+ ],
+ "opening": 742.18,
+ "closing": 2065.29,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Every word a separate PDF text item",
+ "name": "a14_every_word_separate_item",
+ "doc": "Every word is its own text run (inline-block spans), as some PDF generators emit. Header words too."
+}

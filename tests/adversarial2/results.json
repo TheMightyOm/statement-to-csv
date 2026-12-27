@@ -1,0 +1,1139 @@
+[
+ {
+  "name": "a01_card_cardholder_groups",
+  "cls": "PASS",
+  "rows": 14,
+  "expected": 14,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 0,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 1482.19,
+  "closing": 771.96
+ },
+ {
+  "name": "a02_wallet_gross_fee_net",
+  "cls": "MISSING",
+  "rows": 0,
+  "expected": 6,
+  "major": [
+   "kind=no-rows (generic table 7 rows)"
+  ],
+  "minor": [],
+  "flags": null,
+  "unread": [],
+  "opening": 412.3,
+  "closing": 368.46
+ },
+ {
+  "name": "a03_au_cr_dr_balances",
+  "cls": "MINOR",
+  "rows": 10,
+  "expected": 10,
+  "major": [],
+  "minor": [
+   "row 0 desc \"Coles 0418 Kew\" vs \"Coles 0418 Kew Card xx2291 Value Date: 30/11/2026\"",
+   "row 3 desc \"Woolworths 3321 Hawthorn\" vs \"Woolworths 3321 Hawthorn Card xx2291 Value Date: 08/12/2026\""
+  ],
+  "flags": {
+   "visible": false,
+   "warned": true,
+   "mismatches": 0,
+   "checked": 10,
+   "totalCheck": true,
+   "unread": 1,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [
+   "31 Dec 2026  CLOSING BALANCE  $2,836.97 CR"
+  ],
+  "opening": 1240.55,
+  "closing": 2836.97
+ },
+ {
+  "name": "a04_ca_bilingual_accents",
+  "cls": "PASS",
+  "rows": 9,
+  "expected": 9,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": true,
+   "mismatches": 0,
+   "checked": 7,
+   "totalCheck": true,
+   "unread": 1,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [
+   "31 Dec  Closing Balance  6,734.63"
+  ],
+  "opening": 2310.45,
+  "closing": 6734.63
+ },
+ {
+  "name": "a05_ca_french_space_thousands",
+  "cls": "MISSING",
+  "rows": 0,
+  "expected": 6,
+  "major": [
+   "kind=no-rows (generic table 8 rows)"
+  ],
+  "minor": [],
+  "flags": null,
+  "unread": [],
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "a06_brokerage_cash_activity",
+  "cls": "VISIBLE",
+  "rows": 4,
+  "expected": 6,
+  "major": [
+   "row count 4 vs expected 6",
+   "expected rows not produced (date amount): 2026-12-02 -1923.30 Bought AAPL APPLE INC | 2026-12-09 2090.50 Sold MSFT MICROSOFT CORP"
+  ],
+  "minor": [
+   "opening not found (expected 5000)",
+   "closing not found (expected 6210.84)"
+  ],
+  "flags": {
+   "visible": true,
+   "warned": true,
+   "mismatches": 1,
+   "checked": 3,
+   "totalCheck": null,
+   "unread": 2,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [
+   "12/02  Bought  AAPL APPLE INC  10.000  $192.33  -1,923.30  3,076.70",
+   "12/09  Sold  MSFT MICROSOFT CORP  -5.000  $418.10  2,090.50  5,208.47"
+  ],
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "a07_timestamps_space_minus",
+  "cls": "MINOR",
+  "rows": 8,
+  "expected": 8,
+  "major": [],
+  "minor": [
+   "row 0 desc \"08:14 POS PURCHASE CORNER MARKET 0042\" vs \"POS PURCHASE CORNER MARKET 0042\"",
+   "row 1 desc \"17:52 ACH DEBIT CITY WATER UTIL\" vs \"ACH DEBIT CITY WATER UTIL\"",
+   "row 2 desc \"14:22 ATM WITHDRAWAL 1180 MAIN ST\" vs \"ATM WITHDRAWAL 1180 MAIN ST\"",
+   "row 3 desc \"09:01 OVERDRAFT FEE\" vs \"OVERDRAFT FEE\"",
+   "row 4 desc \"06:30 ACH CREDIT PAYROLL BRIGHTLINE LOGISTICS\" vs \"ACH CREDIT PAYROLL BRIGHTLINE LOGISTICS\"",
+   "row 5 desc \"12:47 SHARE TRANSFER TO SAVINGS 01\" vs \"SHARE TRANSFER TO SAVINGS 01\"",
+   "row 6 desc \"19:05 POS PURCHASE FUEL DEPOT 18\" vs \"POS PURCHASE FUEL DEPOT 18\"",
+   "row 7 desc \"23:59 DIVIDEND\" vs \"DIVIDEND\""
+  ],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 8,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": 320,
+  "closing": 1079.14
+ },
+ {
+  "name": "a08_overdrawn_mixed_markers",
+  "cls": "PASS",
+  "rows": 7,
+  "expected": 7,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 7,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": -20,
+  "closing": -37.6
+ },
+ {
+  "name": "a09_reference_amountlike",
+  "cls": "PASS",
+  "rows": 8,
+  "expected": 8,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 8,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 12450,
+  "closing": 9642.87
+ },
+ {
+  "name": "a10_balance_words_in_descriptions",
+  "cls": "PASS",
+  "rows": 30,
+  "expected": 30,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 30,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 1850,
+  "closing": 3338.08
+ },
+ {
+  "name": "a11_landscape_booking_value_dates",
+  "cls": "PASS",
+  "rows": 9,
+  "expected": 9,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 9,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": 8420.15,
+  "closing": 10053.31
+ },
+ {
+  "name": "a12_pending_section_online_printout",
+  "cls": "PASS",
+  "rows": 12,
+  "expected": 12,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 0,
+   "totalCheck": null,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": true,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "a13_long_single_page_170_rows",
+  "cls": "PASS",
+  "rows": 170,
+  "expected": 170,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 170,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 5000,
+  "closing": 14146.49
+ },
+ {
+  "name": "a14_every_word_separate_item",
+  "cls": "PASS",
+  "rows": 8,
+  "expected": 8,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 8,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 742.18,
+  "closing": 2065.29
+ },
+ {
+  "name": "a15_amount_columns_left_of_description",
+  "cls": "MISSING",
+  "rows": 0,
+  "expected": 6,
+  "major": [
+   "kind=no-rows (generic table 7 rows)"
+  ],
+  "minor": [],
+  "flags": null,
+  "unread": [
+   "12/01/2026  72.45  Card purchase - Fresh Fields Grocery  887.55",
+   "12/04/2026  1,980.00  Salary - Tidewater Marine Services  2,867.55",
+   "12/09/2026  110.30  Electricity - Coastal Power Co-op  2,757.25",
+   "12/14/2026  200.00  Cash withdrawal - Branch 18  2,557.25",
+   "12/20/2026  150.00  Transfer in - J. Okafor  2,707.25",
+   "12/28/2026  96.10  Insurance premium - Harbourline Mutual  2,611.15"
+  ],
+  "opening": 960,
+  "closing": 2611.15
+ },
+ {
+  "name": "a16_fee_footnote_table",
+  "cls": "VISIBLE",
+  "rows": 7,
+  "expected": 7,
+  "major": [
+   "row 3 balance 32.3 vs -32.3",
+   "row 4 balance 67.3 vs -67.3",
+   "excluded item counted: \"Overdraft item fee\" (1)",
+   "excluded item counted: \"Monthly maintenance fee\" (1)"
+  ],
+  "minor": [],
+  "flags": {
+   "visible": true,
+   "warned": false,
+   "mismatches": 3,
+   "checked": 7,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 410,
+  "closing": 1130.7
+ },
+ {
+  "name": "a17_multi_currency_sections",
+  "cls": "PASS",
+  "rows": 7,
+  "expected": 7,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": true,
+   "warned": false,
+   "mismatches": 1,
+   "checked": 7,
+   "totalCheck": false,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": 1200,
+  "closing": 888.42
+ },
+ {
+  "name": "a18_card_category_column_rewards_box",
+  "cls": "MINOR",
+  "rows": 8,
+  "expected": 8,
+  "major": [],
+  "minor": [
+   "row 0 desc \"INTERNET PAYMENT - THANK YOU Payments and Credits\" vs \"INTERNET PAYMENT - THANK YOU\"",
+   "row 1 desc \"WEGMANS #071 ROCHESTER NY Supermarkets\" vs \"WEGMANS #071 ROCHESTER NY\"",
+   "row 2 desc \"SUNOCO 0472 PITTSFORD NY Gasoline\" vs \"SUNOCO 0472 PITTSFORD NY\"",
+   "row 3 desc \"HULU 877-8244858 CA Services\" vs \"HULU 877-8244858 CA\"",
+   "row 4 desc \"BARNES & NOBLE #2210 Merchandise\" vs \"BARNES & NOBLE #2210\"",
+   "row 5 desc \"PANERA BREAD #601822 Restaurants\" vs \"PANERA BREAD #601822\"",
+   "row 6 desc \"BEST BUY 00011452 Merchandise\" vs \"BEST BUY 00011452\"",
+   "row 7 desc \"AMC ONLINE #9640 Services\" vs \"AMC ONLINE #9640\""
+  ],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 0,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 820.1,
+  "closing": 512.4
+ },
+ {
+  "name": "a19_dr_cr_type_column",
+  "cls": "PASS",
+  "rows": 6,
+  "expected": 6,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 6,
+   "totalCheck": null,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": 2204.6,
+  "closing": null
+ },
+ {
+  "name": "a20_swiss_apostrophe_thousands",
+  "cls": "VISIBLE",
+  "rows": 3,
+  "expected": 7,
+  "major": [
+   "row count 3 vs expected 7",
+   "expected rows not produced (date amount): 2026-12-01 7450.00 Salary Alpenblick Engineering AG | 2026-12-03 -2380.00 Rent December Wohnbau Zug | 2026-12-16 -3000.00 Transfer to savings | 2026-12-22 -23.10 Debit card Coop Pronto",
+   "opening 820.35 vs expected 14820.35",
+   "closing 365 vs expected 16365"
+  ],
+  "minor": [],
+  "flags": {
+   "visible": true,
+   "warned": true,
+   "mismatches": 0,
+   "checked": 0,
+   "totalCheck": false,
+   "unread": 4,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [
+   "01.12.2026  Salary Alpenblick Engineering AG  7'450.00  01.12.2026  22'270.35",
+   "03.12.2026  Rent December Wohnbau Zug  2'380.00  03.12.2026  19'890.35",
+   "16.12.2026  Transfer to savings  3'000.00  16.12.2026  16'393.10",
+   "22.12.2026  Debit card Coop Pronto  23.10  21.12.2026  16'370.00"
+  ],
+  "opening": 820.35,
+  "closing": 365
+ },
+ {
+  "name": "a21_yen_no_decimals",
+  "cls": "MISSING",
+  "rows": 0,
+  "expected": 6,
+  "major": [
+   "kind=no-rows (generic table 7 rows)"
+  ],
+  "minor": [],
+  "flags": null,
+  "unread": [
+   "2026/12/01  Salary Kitsune Systems KK  385,000  867,000",
+   "2026/12/03  Rent Sakura Heights  98,000  769,000",
+   "2026/12/07  ATM withdrawal Lawson  20,000  749,000",
+   "2026/12/12  Card Lawson Shibuya  1,280  747,720",
+   "2026/12/20  Utilities Tokyo Gas  7,843  739,877",
+   "2026/12/27  Transfer from Yamada T  12,000  751,877"
+  ],
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "a22_card_foreign_amount_column",
+  "cls": "MINOR",
+  "rows": 7,
+  "expected": 7,
+  "major": [],
+  "minor": [
+   "row 1 desc \"HOTEL LE MARAIS PARIS 1.0874\" vs \"HOTEL LE MARAIS PARIS\"",
+   "row 2 desc \"RATP PARIS 1.0874\" vs \"RATP PARIS\"",
+   "row 5 desc \"LONDON UNDERGROUND TFL 1.2650\" vs \"LONDON UNDERGROUND TFL\""
+  ],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 0,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 312.44,
+  "closing": 572.98
+ },
+ {
+  "name": "a23_section_notes_and_interest",
+  "cls": "PASS",
+  "rows": 7,
+  "expected": 7,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 0,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 1000,
+  "closing": 2605.66
+ },
+ {
+  "name": "a24_uk_balance_on_date",
+  "cls": "MINOR",
+  "rows": 6,
+  "expected": 6,
+  "major": [],
+  "minor": [
+   "opening not found (expected 1000)",
+   "closing not found (expected 2284.44)"
+  ],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 5,
+   "totalCheck": null,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "a25_weekday_dates",
+  "cls": "PASS",
+  "rows": 6,
+  "expected": 6,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 6,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 640,
+  "closing": 2142.56
+ },
+ {
+  "name": "a26_colour_only_signs",
+  "cls": "SILENT",
+  "rows": 7,
+  "expected": 7,
+  "major": [
+   "expected rows not produced (date amount): 2026-12-04 -18.90 Deliveroo | 2026-12-06 -10.99 Netflix | 2026-12-15 -42.30 Amazon UK Marketplace | 2026-12-21 -61.40 Trainline",
+   "rows produced that are wrong/extra: 2026-12-04 18.90 Deliveroo | 2026-12-06 10.99 Netflix | 2026-12-15 42.30 Amazon UK Marketplace | 2026-12-21 61.40 Trainline"
+  ],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 0,
+   "totalCheck": null,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "a26b_colour_only_signs_no_note",
+  "cls": "SILENT",
+  "rows": 7,
+  "expected": 7,
+  "major": [
+   "expected rows not produced (date amount): 2026-12-04 -18.90 Deliveroo | 2026-12-06 -10.99 Netflix | 2026-12-15 -42.30 Amazon UK Marketplace | 2026-12-21 -61.40 Trainline",
+   "rows produced that are wrong/extra: 2026-12-04 18.90 Deliveroo | 2026-12-06 10.99 Netflix | 2026-12-15 42.30 Amazon UK Marketplace | 2026-12-21 61.40 Trainline"
+  ],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 0,
+   "totalCheck": null,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "a27_money_in_before_out_type_codes",
+  "cls": "MINOR",
+  "rows": 7,
+  "expected": 7,
+  "major": [],
+  "minor": [
+   "row 0 desc \"CO-OP GROUP 070512 DEB\" vs \"CO-OP GROUP 070512\"",
+   "row 1 desc \"NORTHERN RAIL PAYROLL BGC\" vs \"NORTHERN RAIL PAYROLL\"",
+   "row 2 desc \"BRITISH GAS DD\" vs \"BRITISH GAS\"",
+   "row 3 desc \"A JONES RENT SO\" vs \"A JONES RENT\"",
+   "row 4 desc \"M PATEL FPI\" vs \"M PATEL\"",
+   "row 5 desc \"GREGGS PLC 1180 DEB\" vs \"GREGGS PLC 1180\"",
+   "row 6 desc \"SKY DIGITAL DD\" vs \"SKY DIGITAL\"",
+   "opening not found (expected 1240.12)",
+   "closing not found (expected 2418.05)"
+  ],
+  "flags": {
+   "visible": false,
+   "warned": true,
+   "mismatches": 0,
+   "checked": 6,
+   "totalCheck": null,
+   "unread": 2,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [
+   "01 Dec 26  STATEMENT OPENING BALANCE  1,240.12",
+   "31 Dec 26  STATEMENT CLOSING BALANCE  2,418.05"
+  ],
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "a28_paid_in_withdrawn",
+  "cls": "PASS",
+  "rows": 6,
+  "expected": 6,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 6,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": 512.77,
+  "closing": 1496.67
+ },
+ {
+  "name": "a29_low_balances_under_100",
+  "cls": "PASS",
+  "rows": 4,
+  "expected": 4,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 0,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": 42.1,
+  "closing": 8.75
+ },
+ {
+  "name": "a30_unicode_minus",
+  "cls": "PASS",
+  "rows": 6,
+  "expected": 6,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 6,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": 85.4,
+  "closing": 1175.11
+ },
+ {
+  "name": "a31_za_space_thousands_cr_suffix",
+  "cls": "VISIBLE",
+  "rows": 7,
+  "expected": 7,
+  "major": [
+   "expected rows not produced (date amount): 2026-12-02 18250.00 Magtape Credit Salary Kudu Mining | 2026-12-03 -1345.20 POS Purchase Checkers Sandton | 2026-12-05 -4210.00 Debit Order Discovery Health | 2026-12-09 -9500.00 FNB App Payment To Landlord Rent | 2026-12-14 -1000.00 ATM Cash Rosebank Mall",
+   "rows produced that are wrong/extra: 2026-12-02 250.00 Magtape Credit Salary Kudu Mining 18 26 | 2026-12-03 -3.50 POS Purchase Checkers Sandton 1 25 | 2026-12-05 -210.00 Debit Order Discovery Health 4 21 | 2026-12-09 -4.95 FNB App Payment To Landlord Rent 9 11 | 2026-12-14 -11.00 ATM Cash Rosebank Mall 1 10",
+   "row 0 balance 670.15 vs 26670.15",
+   "row 1 balance 324.95 vs 25324.95",
+   "row 2 balance 114.95 vs 21114.95",
+   "row 3 balance 614.95 vs 11614.95",
+   "row 4 balance 614.95 vs 10614.95",
+   "row 5 balance 264.95 vs 11264.95",
+   "row 6 balance 65.95 vs 11065.95",
+   "opening 420.15 vs expected 8420.15",
+   "closing 65.95 vs expected 11065.95"
+  ],
+  "minor": [
+   "row 0 desc \"Magtape Credit Salary Kudu Mining 18 26\" vs \"Magtape Credit Salary Kudu Mining\"",
+   "row 1 desc \"POS Purchase Checkers Sandton 1 25\" vs \"POS Purchase Checkers Sandton\"",
+   "row 2 desc \"Debit Order Discovery Health 4 21\" vs \"Debit Order Discovery Health\"",
+   "row 3 desc \"FNB App Payment To Landlord Rent 9 11\" vs \"FNB App Payment To Landlord Rent\"",
+   "row 4 desc \"ATM Cash Rosebank Mall 1 10\" vs \"ATM Cash Rosebank Mall\"",
+   "row 5 desc \"Internet Pmt From T Mokoena 11\" vs \"Internet Pmt From T Mokoena\"",
+   "row 6 desc \"#Monthly Account Fee 11\" vs \"#Monthly Account Fee\""
+  ],
+  "flags": {
+   "visible": true,
+   "warned": false,
+   "mismatches": 4,
+   "checked": 7,
+   "totalCheck": false,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 420.15,
+  "closing": 65.95
+ },
+ {
+  "name": "a32_ledger_balance_header",
+  "cls": "PASS",
+  "rows": 6,
+  "expected": 6,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 6,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": 254300,
+  "closing": 428729.25
+ },
+ {
+  "name": "a33_fake_bold_double_drawn",
+  "cls": "VISIBLE",
+  "rows": 6,
+  "expected": 6,
+  "major": [
+   "expected rows not produced (date amount): 2026-12-05 1745.00 DIRECT DEPOSIT BLUE RIDGE TEXTILES | 2026-12-31 0.42 INTEREST PAID",
+   "rows produced that are wrong/extra: 2026-12-05 -1745.00 DIRECT DEPOSIT BLUE RIDGE TEXTILES | 2026-12-31 -0.42 INTEREST PAID"
+  ],
+  "minor": [
+   "row 0 desc \"POS DEBIT HARRIS TEETER #88BALANCE\" vs \"POS DEBIT HARRIS TEETER #88\"",
+   "opening not found (expected 1500)",
+   "closing not found (expected 2531.92)"
+  ],
+  "flags": {
+   "visible": true,
+   "warned": false,
+   "mismatches": 2,
+   "checked": 5,
+   "totalCheck": null,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": true,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "a34_uk_carried_forward_every_page",
+  "cls": "PASS",
+  "rows": 44,
+  "expected": 44,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 17,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": 2140.66,
+  "closing": 4510.51
+ },
+ {
+  "name": "a35_trailing_plus_minus",
+  "cls": "PASS",
+  "rows": 6,
+  "expected": 6,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 6,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": 610,
+  "closing": 1648.36
+ },
+ {
+  "name": "a36_value_date_before_transaction_date",
+  "cls": "MINOR",
+  "rows": 7,
+  "expected": 7,
+  "major": [],
+  "minor": [
+   "row 1 desc \"NEFT-SALARY- VERTEX SOFTLABS PVT LTD\" vs \"NEFT-SALARY-VERTEX SOFTLABS PVT LTD\""
+  ],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 7,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "dates",
+    "assumed": false
+   }
+  },
+  "unread": [],
+  "opening": 48250,
+  "closing": 97217.6
+ },
+ {
+  "name": "a37_card_post_date_before_trans_date",
+  "cls": "PASS",
+  "rows": 7,
+  "expected": 7,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 0,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 645.18,
+  "closing": 531.69
+ },
+ {
+  "name": "a38_side_by_side_deposits_withdrawals",
+  "cls": "MISSING",
+  "rows": 0,
+  "expected": 10,
+  "major": [
+   "kind=no-rows (generic table 7 rows)"
+  ],
+  "minor": [],
+  "flags": null,
+  "unread": [
+   "12/01  Payroll Mesa Verde Schools  1,840.00  12/02  Rent Canyon Ridge Apts  1,450.00",
+   "12/08  Mobile deposit  120.00  12/05  Smith's Food #4410  96.18",
+   "12/15  Payroll Mesa Verde Schools  1,840.00  12/09  Xcel Energy  88.40",
+   "12/22  Transfer from savings  300.00  12/14  Chevron 0412  51.22",
+   "12/19  Verizon Wireless  74.99",
+   "12/28  Costco #0118  212.60"
+  ],
+  "opening": 730,
+  "closing": 2856.61
+ },
+ {
+  "name": "a39_p2p_from_to_columns",
+  "cls": "MISSING",
+  "rows": 0,
+  "expected": 5,
+  "major": [
+   "kind=no-rows (generic table 6 rows)"
+  ],
+  "minor": [],
+  "flags": null,
+  "unread": [],
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "a40_year_end_summary_table",
+  "cls": "PASS",
+  "rows": 6,
+  "expected": 6,
+  "major": [],
+  "minor": [],
+  "flags": {
+   "visible": false,
+   "warned": false,
+   "mismatches": 0,
+   "checked": 6,
+   "totalCheck": true,
+   "unread": 0,
+   "dateOrderGuessed": false,
+   "flipped": false,
+   "newestFirst": false,
+   "year": {
+    "source": "period",
+    "assumed": true,
+    "year": 2026
+   }
+  },
+  "unread": [],
+  "opening": 1310.25,
+  "closing": 3464.29
+ }
+]

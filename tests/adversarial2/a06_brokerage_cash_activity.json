@@ -1,0 +1,49 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "Bought AAPL APPLE INC",
+   "amount": -1923.3,
+   "balance": 3076.7
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Dividend VTI VANGUARD TOTAL STOCK MKT",
+   "amount": 41.27,
+   "balance": 3117.97
+  },
+  {
+   "date": "2026-12-09",
+   "description": "Sold MSFT MICROSOFT CORP",
+   "amount": 2090.5,
+   "balance": 5208.47
+  },
+  {
+   "date": "2026-12-15",
+   "description": "Interest BANK SWEEP INTEREST",
+   "amount": 3.12,
+   "balance": 5211.59
+  },
+  {
+   "date": "2026-12-20",
+   "description": "Fee ADR CUSTODY FEE TSM",
+   "amount": -0.75,
+   "balance": 5210.84
+  },
+  {
+   "date": "2026-12-28",
+   "description": "Deposit ACH TRANSFER FROM CHECKING",
+   "amount": 1000.0,
+   "balance": 6210.84
+  }
+ ],
+ "opening": 5000.0,
+ "closing": 6210.84,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Brokerage: Quantity/Price numeric columns that are not money moves; 'Beginning cash balance' label",
+ "desc_note": "description = Transaction + Description columns",
+ "name": "a06_brokerage_cash_activity",
+ "doc": "Brokerage cash activity: Quantity and Price columns between description and amount."
+}

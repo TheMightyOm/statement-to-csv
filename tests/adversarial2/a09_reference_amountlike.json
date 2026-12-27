@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-01",
+   "description": "WIRE IN GALLOWAY SUPPLY CO",
+   "amount": 4200.0,
+   "balance": 16650.0
+  },
+  {
+   "date": "2026-12-03",
+   "description": "ACH PMT PAYROLL SVC",
+   "amount": -6180.55,
+   "balance": 10469.45
+  },
+  {
+   "date": "2026-12-05",
+   "description": "CHECK DEPOSIT",
+   "amount": 1180.0,
+   "balance": 11649.45
+  },
+  {
+   "date": "2026-12-08",
+   "description": "ACH DEBIT IRS USATAXPYMT",
+   "amount": -1422.18,
+   "balance": 10227.27
+  },
+  {
+   "date": "2026-12-12",
+   "description": "CARD 4471 OFFICE DEPOT",
+   "amount": -219.4,
+   "balance": 10007.87
+  },
+  {
+   "date": "2026-12-16",
+   "description": "WIRE IN NORTHFIELD DESIGN",
+   "amount": 2750.0,
+   "balance": 12757.87
+  },
+  {
+   "date": "2026-12-22",
+   "description": "ACH DEBIT LANDLORD LLC RENT",
+   "amount": -3100.0,
+   "balance": 9657.87
+  },
+  {
+   "date": "2026-12-30",
+   "description": "MONTHLY SERVICE FEE",
+   "amount": -15.0,
+   "balance": 9642.87
+  }
+ ],
+ "opening": 12450.0,
+ "closing": 9642.87,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Reference column with amount-like values (8812.40, 3100.00) adjacent to Debit",
+ "name": "a09_reference_amountlike",
+ "doc": "Business account with a Ref No. column right before Debit, holding amount-looking references like 8812.40."
+}

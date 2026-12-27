@@ -1,0 +1,67 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-01",
+   "description": "SEPA Credit Transfer Kranich Logistik GmbH Invoice 2026-118",
+   "amount": 3150.0,
+   "balance": 11570.15
+  },
+  {
+   "date": "2026-12-02",
+   "description": "Card payment REWE Markt Berlin-Mitte",
+   "amount": -64.88,
+   "balance": 11505.27
+  },
+  {
+   "date": "2026-12-04",
+   "description": "Cheque paid",
+   "amount": -500.0,
+   "balance": 11005.27
+  },
+  {
+   "date": "2026-12-08",
+   "description": "Direct debit Stadtwerke Energie",
+   "amount": -138.4,
+   "balance": 10866.87
+  },
+  {
+   "date": "2026-12-13",
+   "description": "SEPA Credit Transfer Vogel & Partner",
+   "amount": 920.0,
+   "balance": 11786.87
+  },
+  {
+   "date": "2026-12-17",
+   "description": "Standing order Rent Lindenstrasse 4",
+   "amount": -1450.0,
+   "balance": 10336.87
+  },
+  {
+   "date": "2026-12-21",
+   "description": "Cheque paid",
+   "amount": -275.5,
+   "balance": 10061.37
+  },
+  {
+   "date": "2026-12-28",
+   "description": "Account maintenance fee",
+   "amount": -9.9,
+   "balance": 10051.47
+  },
+  {
+   "date": "2026-12-31",
+   "description": "Credit interest",
+   "amount": 1.84,
+   "balance": 10053.31
+  }
+ ],
+ "opening": 8420.15,
+ "closing": 10053.31,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Landscape; 'Booking Date' (not a known header word) + 'Value Date'; Cheque No./Branch columns; expected date = booking date",
+ "desc_note": "cheque rows may legitimately read 'Cheque paid 004417'",
+ "name": "a11_landscape_booking_value_dates",
+ "doc": "Landscape page, German-bank-in-English layout: Booking Date | Value Date | Transaction Details | Cheque No. |\n    Branch | Debit | Credit | Balance; dd.mm.yyyy dates; value date differs from booking date."
+}

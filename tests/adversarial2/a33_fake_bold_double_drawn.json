@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "POS DEBIT HARRIS TEETER #88",
+   "amount": -61.12,
+   "balance": 1438.88
+  },
+  {
+   "date": "2026-12-05",
+   "description": "DIRECT DEPOSIT BLUE RIDGE TEXTILES",
+   "amount": 1745.0,
+   "balance": 3183.88
+  },
+  {
+   "date": "2026-12-09",
+   "description": "CHECK 2210",
+   "amount": -400.0,
+   "balance": 2783.88
+  },
+  {
+   "date": "2026-12-14",
+   "description": "ACH DEBIT DUKE ENERGY",
+   "amount": -152.38,
+   "balance": 2631.5
+  },
+  {
+   "date": "2026-12-22",
+   "description": "ATM WITHDRAWAL 5 POINTS",
+   "amount": -100.0,
+   "balance": 2531.5
+  },
+  {
+   "date": "2026-12-31",
+   "description": "INTEREST PAID",
+   "amount": 0.42,
+   "balance": 2531.92
+  }
+ ],
+ "opening": 1500.0,
+ "closing": 2531.92,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "Fake bold: header and balance lines double-drawn 0.4pt apart",
+ "name": "a33_fake_bold_double_drawn",
+ "doc": "Header row, opening/closing lines and the summary drawn twice with a 0.4pt offset (fake bold, as line-printer\n    style generators do), so pdf.js returns every bold word twice at almost the same spot."
+}

@@ -1,0 +1,88 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-29",
+   "description": "AMAZON MKTPLACE PMTS",
+   "amount": -42.19,
+   "balance": null
+  },
+  {
+   "date": "2026-12-28",
+   "description": "ONLINE TRANSFER TO SAVINGS ...6612",
+   "amount": -250.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-26",
+   "description": "PAYROLL DIRECT DEP CEDAR & OAK LLC",
+   "amount": 1876.34,
+   "balance": null
+  },
+  {
+   "date": "2026-12-24",
+   "description": "WHOLEFDS OAK 10442",
+   "amount": -88.13,
+   "balance": null
+  },
+  {
+   "date": "2026-12-22",
+   "description": "PG&E WEB ONLINE",
+   "amount": -134.77,
+   "balance": null
+  },
+  {
+   "date": "2026-12-20",
+   "description": "ATM WITHDRAWAL 2201 BROADWAY",
+   "amount": -100.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-17",
+   "description": "NETFLIX.COM",
+   "amount": -15.49,
+   "balance": null
+  },
+  {
+   "date": "2026-12-15",
+   "description": "VENMO CASHOUT",
+   "amount": 64.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-12",
+   "description": "SHELL OIL 57442",
+   "amount": -51.08,
+   "balance": null
+  },
+  {
+   "date": "2026-12-11",
+   "description": "PAYROLL DIRECT DEP CEDAR & OAK LLC",
+   "amount": 1876.34,
+   "balance": null
+  },
+  {
+   "date": "2026-12-08",
+   "description": "RENT PAYMENT AVALON PROPERTY",
+   "amount": -2100.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-03",
+   "description": "TRADER JOE'S #212",
+   "amount": -73.55,
+   "balance": null
+  }
+ ],
+ "opening": null,
+ "closing": null,
+ "has_balance": false,
+ "exclude": [
+  "BLUE BOTTLE",
+  "LYFT *RIDE",
+  "ZELLE FROM PARK"
+ ],
+ "card": false,
+ "notes": "Pending section (same columns) must be excluded; newest first; no balances anywhere",
+ "name": "a12_pending_section_online_printout",
+ "doc": "Online-banking activity printout: 'Current balance' / 'Available balance' only (no opening/closing, no\n    running balance), a Pending section above Posted with the same columns. Pending rows must not be counted."
+}

@@ -1,0 +1,36 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "CAMPUS DINING HALL CARD",
+   "amount": -12.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-05",
+   "description": "TRANSFER FROM PARENT ACCT",
+   "amount": 100.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-11",
+   "description": "BOOKSTORE TEXTBOOK",
+   "amount": -63.35,
+   "balance": null
+  },
+  {
+   "date": "2026-12-19",
+   "description": "BUS PASS RENEWAL",
+   "amount": -58.0,
+   "balance": null
+  }
+ ],
+ "opening": 42.1,
+ "closing": 8.75,
+ "has_balance": false,
+ "exclude": [],
+ "card": false,
+ "notes": "Opening/closing below 100 look like dd.dd dates to the summary reader",
+ "name": "a29_low_balances_under_100",
+ "doc": "Student account whose opening and closing balances are under 100 (42.10 and 8.75); signed amounts, no running balance."
+}

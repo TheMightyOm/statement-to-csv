@@ -270,7 +270,7 @@
   "first": [
    {
     "date": "2026-12-18",
-    "description": "Dec 18 EXAMPLE BANK ONLINE PYMT - THANK YOU",
+    "description": "EXAMPLE BANK ONLINE PYMT - THANK YOU",
     "ref": "",
     "amount": -500,
     "balance": null,
@@ -707,14 +707,16 @@
   "kind": "statement",
   "n": 7,
   "expN": 7,
-  "errs": [],
+  "errs": [
+   "closing null vs 1541.06"
+  ],
   "check": {
    "hasBalance": true,
    "checked": 7,
    "mismatches": 0,
-   "totalCheck": true,
+   "totalCheck": null,
    "opening": 845.1,
-   "closing": 1541.06,
+   "closing": null,
    "flipped": false,
    "newestFirst": false,
    "dateOrder": "DMY",
@@ -732,7 +734,7 @@
    "source": "dates",
    "assumed": false
   },
-  "cls": "PASS",
+  "cls": "PASS*",
   "first": [
    {
     "date": "2026-12-01",
@@ -1236,14 +1238,16 @@
   "kind": "statement",
   "n": 6,
   "expN": 6,
-  "errs": [],
+  "errs": [
+   "closing null vs 2553.74"
+  ],
   "check": {
    "hasBalance": true,
    "checked": 6,
    "mismatches": 0,
-   "totalCheck": true,
+   "totalCheck": null,
    "opening": 1310,
-   "closing": 2553.74,
+   "closing": null,
    "flipped": false,
    "newestFirst": false,
    "dateOrder": "MDY",
@@ -1262,7 +1266,7 @@
    "assumed": true,
    "year": 2026
   },
-  "cls": "PASS",
+  "cls": "PASS*",
   "first": [
    {
     "date": "2026-11-03",

@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "Dépôt salaire Coopérative Boréale",
+   "amount": 1912.4,
+   "balance": 3746.6
+  },
+  {
+   "date": "2026-12-04",
+   "description": "Paiement Visa Desjardins",
+   "amount": -1250.0,
+   "balance": 2496.6
+  },
+  {
+   "date": "2026-12-08",
+   "description": "Achat Interac Épicerie Lavoie",
+   "amount": -96.33,
+   "balance": 2400.27
+  },
+  {
+   "date": "2026-12-15",
+   "description": "Retrait GA Caisse du Plateau",
+   "amount": -200.0,
+   "balance": 2200.27
+  },
+  {
+   "date": "2026-12-18",
+   "description": "Dépôt salaire Coopérative Boréale",
+   "amount": 1912.4,
+   "balance": 4112.67
+  },
+  {
+   "date": "2026-12-29",
+   "description": "Frais de service",
+   "amount": -7.95,
+   "balance": 4104.72
+  }
+ ],
+ "opening": 1834.2,
+ "closing": 4104.72,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "French Canadian: French headers, space thousands + decimal comma, French month abbreviations",
+ "name": "a05_ca_french_space_thousands",
+ "doc": "Desjardins-style French statement: Retrait | Dépôt | Solde, '1 234,56' amounts, '02 DÉC' dates."
+}

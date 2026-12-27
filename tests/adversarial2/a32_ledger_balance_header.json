@@ -1,0 +1,48 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "TRF FROM ADEBAYO O/SALARY DEC",
+   "amount": 385000.0,
+   "balance": 639300.0
+  },
+  {
+   "date": "2026-12-04",
+   "description": "POS PURCHASE SHOPRITE IKEJA",
+   "amount": -18450.75,
+   "balance": 620849.25
+  },
+  {
+   "date": "2026-12-09",
+   "description": "ATM WDL LEKKI PHASE 1",
+   "amount": -40000.0,
+   "balance": 580849.25
+  },
+  {
+   "date": "2026-12-15",
+   "description": "TRF TO IKEDI CONSTRUCTION LTD",
+   "amount": -150000.0,
+   "balance": 430849.25
+  },
+  {
+   "date": "2026-12-21",
+   "description": "AIRTIME PURCHASE MTN",
+   "amount": -2000.0,
+   "balance": 428849.25
+  },
+  {
+   "date": "2026-12-31",
+   "description": "SMS ALERT CHARGES DEC",
+   "amount": -120.0,
+   "balance": 428729.25
+  }
+ ],
+ "opening": 254300.0,
+ "closing": 428729.25,
+ "has_balance": true,
+ "exclude": [],
+ "card": false,
+ "notes": "'Ledger Balance' header; dd-Mon-yyyy dates",
+ "name": "a32_ledger_balance_header",
+ "doc": "West-African-style statement whose balance column is headed 'Ledger Balance'; Trans. Date and Value Date."
+}

@@ -1,0 +1,96 @@
+{
+ "rows": [
+  {
+   "date": "2026-12-05",
+   "description": "ONLINE PAYMENT, THANK YOU",
+   "amount": -1482.19,
+   "balance": null
+  },
+  {
+   "date": "2026-12-09",
+   "description": "RETURN HOMEGOODS #0412 BURLINGTON MA",
+   "amount": -36.5,
+   "balance": null
+  },
+  {
+   "date": "2026-11-28",
+   "description": "TRADER JOE'S #519 CAMBRIDGE MA",
+   "amount": 64.18,
+   "balance": null
+  },
+  {
+   "date": "2026-12-02",
+   "description": "SHELL OIL 5744 SOMERVILLE MA",
+   "amount": 48.2,
+   "balance": null
+  },
+  {
+   "date": "2026-12-07",
+   "description": "NETFLIX.COM LOS GATOS CA",
+   "amount": 15.49,
+   "balance": null
+  },
+  {
+   "date": "2026-12-12",
+   "description": "AMTRAK .COM 2210 WASHINGTON DC",
+   "amount": 189.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-18",
+   "description": "STAR MARKET 4410 BOSTON MA",
+   "amount": 112.63,
+   "balance": null
+  },
+  {
+   "date": "2026-12-22",
+   "description": "AMAZON MKTPL*ZR48T19 SEATTLE WA",
+   "amount": 182.6,
+   "balance": null
+  },
+  {
+   "date": "2026-12-01",
+   "description": "DUNKIN #348812 MEDFORD MA",
+   "amount": 7.45,
+   "balance": null
+  },
+  {
+   "date": "2026-12-06",
+   "description": "STEAM GAMES 425-889-9642 WA",
+   "amount": 29.99,
+   "balance": null
+  },
+  {
+   "date": "2026-12-14",
+   "description": "CVS/PHARMACY #01231 MEDFORD MA",
+   "amount": 23.17,
+   "balance": null
+  },
+  {
+   "date": "2026-12-20",
+   "description": "UBER *TRIP HELP.UBER.COM CA",
+   "amount": 31.8,
+   "balance": null
+  },
+  {
+   "date": "2026-12-24",
+   "description": "TARGET 00011452 EVERETT MA",
+   "amount": 95.53,
+   "balance": null
+  },
+  {
+   "date": "2026-12-26",
+   "description": "INTEREST CHARGED TO STANDARD PURCH",
+   "amount": 8.42,
+   "balance": null
+  }
+ ],
+ "opening": 1482.19,
+ "closing": 771.96,
+ "has_balance": false,
+ "exclude": [],
+ "card": true,
+ "notes": "Card: vertical summary, cardholder groups with subtotals, fees/interest sections, YTD totals",
+ "name": "a01_card_cardholder_groups",
+ "doc": "Citi-style card: vertical summary with Payments/Credits/Purchases, transactions grouped by\n    cardholder with per-cardholder totals, separate Fees and Interest sections."
+}
