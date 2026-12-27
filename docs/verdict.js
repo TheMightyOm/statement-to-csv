@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=84e81034';
+import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=51155771';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -25,11 +25,13 @@ export const isCardPayment = d => PAY.test(d) && !NOT_PAY.test(d);
 // The statement's own arithmetic comes first when the card stays on one side of zero; payment wording is next.
 export function chargeEvidence(txns, opening, closing, newestFirst) {
   const c = checkBalances(txns, opening, closing, newestFirst);
-  const bal = c.totalCheck === true && opening != null && closing != null && (opening >= 0) === (closing >= 0) && !(opening === 0 && closing === 0) ? closing + opening >= 0 : null;
+  const bal = c.totalCheck === true && opening != null && closing != null && opening >= 0 && closing >= 0 && !(opening === 0 && closing === 0) ? closing + opening >= 0 : null;
+  const inCredit = opening != null && closing != null && opening < 0 && closing < 0; // in credit at both ends: the balances say nothing about the sign
   const pays = txns.filter(x => isCardPayment(x.description));
   const byPay = pays.length ? pays.filter(x => x.amount < 0).length >= pays.length / 2 : null;
   if (bal != null) return { positive: bal, conflict: byPay != null && byPay !== bal };
   if (byPay != null) return { positive: byPay, conflict: false };
+  if (inCredit) return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: true };
   const refunds = txns.filter(x => REFUND.test(x.description) && !NOT_PAY.test(x.description));
   if (refunds.length) return { positive: refunds.filter(x => x.amount < 0).length >= refunds.length / 2, conflict: false };
   return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: false };
@@ -56,7 +58,9 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
     const missing = opening == null && closing == null ? 'opening and closing balances' : opening == null ? 'opening balance' : 'closing balance';
     return { kind: 'bad', text: `Partly verified: ${unc} row${unc === 1 ? " can't" : "s can't"} be checked because the ${missing} ${opening == null && closing == null ? "weren't" : "wasn't"} found. Enter ${opening == null && closing == null ? 'them' : 'it'} below to check every row.`, check: c };
   }
-  if (((c.hasBalance && c.checked) || c.totalCheck === true) && res.liabilityHint && (res.balanceSign || 1) === 1) return { kind: 'bad', text: 'Amounts verified as printed. This looks like a loan, line of credit or card account: if money out should be negative in your software, press Flip signs.', check: c };
+  const ok = (c.hasBalance && c.checked) || c.totalCheck === true;
+  if (ok && res.liabilityHint && !res.userFlipped) return { kind: 'bad', text: 'Amounts verified as printed. This looks like a loan, line of credit or card account: check the signs suit your software, or press Flip signs.', check: c };
+  if (ok && res.userFlipped && !res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but you flipped the signs: money in is now negative and money out positive. Press Flip signs again to undo.', check: c };
   if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}. Dates and descriptions aren't checked.`, check: c };
   if (inOut === true) return { kind: 'good', text: 'Verified: money in and money out match the totals printed on the statement.', check: c };
   return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.", check: c };

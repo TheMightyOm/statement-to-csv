@@ -296,9 +296,7 @@
   "name": "c18-us-newest-first-running",
   "status": "CORRECT-bad",
   "verdict": "Partly verified: 1 row can't be checked because the opening balance wasn't found. Enter it below to check every row.",
-  "warn": [
-   "orderGuessed"
-  ],
+  "warn": [],
   "diffs": [],
   "card": null,
   "sign": 1,
@@ -436,11 +434,9 @@
  },
  {
   "name": "c26-us-chase-checks-paid",
-  "status": "CORRECT-amber",
-  "verdict": "Amounts verified, but check the dates",
-  "warn": [
-   "orderGuessed"
-  ],
+  "status": "CORRECT-green",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
+  "warn": [],
   "diffs": [],
   "card": null,
   "sign": 1,
@@ -476,11 +472,9 @@
  },
  {
   "name": "c29-us-short-period-ambig",
-  "status": "CORRECT-amber",
-  "verdict": "Amounts verified, but check the dates",
-  "warn": [
-   "orderGuessed"
-  ],
+  "status": "CORRECT-green",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
+  "warn": [],
   "diffs": [],
   "card": null,
   "sign": 1,
@@ -807,9 +801,7 @@
   "name": "c18-us-newest-first-running-nw",
   "status": "CORRECT-bad",
   "verdict": "Partly verified: 1 row can't be checked because the opening balance wasn't found. Enter it below to check every row.",
-  "warn": [
-   "orderGuessed"
-  ],
+  "warn": [],
   "diffs": [],
   "card": null,
   "sign": 1,
@@ -947,11 +939,9 @@
  },
  {
   "name": "c26-us-chase-checks-paid-nw",
-  "status": "CORRECT-amber",
-  "verdict": "Amounts verified, but check the dates",
-  "warn": [
-   "orderGuessed"
-  ],
+  "status": "CORRECT-green",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
+  "warn": [],
   "diffs": [],
   "card": null,
   "sign": 1,
@@ -987,11 +977,9 @@
  },
  {
   "name": "c29-us-short-period-ambig-nw",
-  "status": "CORRECT-amber",
-  "verdict": "Amounts verified, but check the dates",
-  "warn": [
-   "orderGuessed"
-  ],
+  "status": "CORRECT-green",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
+  "warn": [],
   "diffs": [],
   "card": null,
   "sign": 1,

@@ -727,7 +727,7 @@
    "descErr": 0
   },
   "unread": 0,
-  "dateOrderGuessed": true,
+  "dateOrderGuessed": false,
   "year": {
    "source": "dates",
    "assumed": false
@@ -1198,7 +1198,7 @@
    "descErr": 0
   },
   "unread": 0,
-  "dateOrderGuessed": true,
+  "dateOrderGuessed": false,
   "year": {
    "source": "dates",
    "assumed": false

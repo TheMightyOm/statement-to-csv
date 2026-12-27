@@ -190,9 +190,7 @@
   "name": "P12-au-numeric-dmy-days-le-12",
   "cls": "PASS",
   "verdict": "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.",
-  "warnings": [
-   "dateOrderAmbiguous"
-  ],
+  "warnings": [],
   "card": null,
   "sign": 1,
   "opening": 5000,

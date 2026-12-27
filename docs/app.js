@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=84e81034';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=84e81034';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=84e81034';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=51155771';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=51155771';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=51155771';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=84e81034';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=51155771';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -176,13 +176,13 @@ function renderSummary() {
   const term = (k, v) => { const s = el('span', 'term'); s.append(el('span', 'k', k), el('span', 'v', v)); return s; };
   const n = state.txns.length;
   if (state.opening != null) {
-    eq.append(term('Opening', fmt(state.opening)), el('span', 'op', (state.checkSign || 1) === -1 ? '\u2212' : '+'), term(`${n} transaction${n === 1 ? '' : 's'}`, fmt(c.sum)), el('span', 'op', '='), term(c.totalCheck === true ? 'Closing' : 'Closing (calculated)', fmt(state.opening + (state.checkSign || 1) * c.sum)));
+    eq.append(term('Opening', fmt(state.opening)), el('span', 'op', (state.checkSign || 1) * c.sum < 0 ? '\u2212' : '+'), term(`${n} transaction${n === 1 ? '' : 's'}`, fmt(Math.abs(c.sum))), el('span', 'op', '='), term(c.totalCheck === true ? 'Closing' : 'Closing (calculated)', fmt(state.opening + (state.checkSign || 1) * c.sum)));
     if (c.totalCheck === true) eq.append(el('span', 'ok', 'Total matches'));
     else if (c.totalCheck === false) eq.append(el('span', 'bad', `${state.userClosing !== undefined ? 'You entered' : 'Statement says'} ${fmt(state.closing)}`));
   } else {
     eq.append(term(`${n} transaction${n === 1 ? '' : 's'} total`, fmt(c.sum)));
   }
-  const v = verdict({ txns: state.txns, opening: state.opening, closing: state.closing, newestFirst: state.newestFirst, res: { ...r, balanceSign: state.checkSign || 1 }, typed: state.userOpening !== undefined || state.userClosing !== undefined });
+  const v = verdict({ txns: state.txns, opening: state.opening, closing: state.closing, newestFirst: state.newestFirst, res: { ...r, balanceSign: state.checkSign || 1, userFlipped: !!state.flipped }, typed: state.userOpening !== undefined || state.userClosing !== undefined });
   const blank = state.txns.filter(x => x.added && (x.description === 'New row' || !x.description || x.amount === 0)).length;
   if (blank && v.kind !== 'bad') { v.kind = 'bad'; v.text = `Check needed: ${blank === 1 ? 'the row you added is' : blank + ' rows you added are'} still blank.`; }
   // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
@@ -197,8 +197,8 @@ function renderSummary() {
   note.className = 'check-note';
   note.textContent = '';
   if (c.hasBalance && c.checked) {
-    if (!c.mismatches.length) note.textContent = `All ${c.checked} printed balances match the running total.`;
-    else if (c.mismatches.length === c.checked && c.checked > 1) note.textContent = r.looksLikeCard ? 'None of the printed balances match. Compare a few rows with your statement.' : 'None of the printed balances match. The signs may be reversed: try Flip signs.';
+    if (!c.mismatches.length) note.textContent = (c.checked === 1 ? 'The printed balance matches the running total.' : c.checked === 2 ? 'Both printed balances match the running total.' : `All ${c.checked} printed balances match the running total.`);
+    else if (c.mismatches.length === c.checked && c.checked > 1) note.textContent = r.looksLikeCard ? 'None of the printed balances match. Compare a few rows with your statement.' : 'None of the printed balances match. Compare a few rows with your statement.';
     else note.textContent = "Mismatched rows are marked below: check the amount and its sign, or a row above may be missing.";
   } else if (c.totalCheck === false) {
     const flippedOk = Math.abs(state.opening - c.sum - state.closing) < 0.005;
@@ -207,7 +207,7 @@ function renderSummary() {
     const missing = state.txns.findIndex(x => Math.abs(Math.abs(x.amount) - Math.abs(diff)) < 0.005);
     if (!flippedOk && suspect >= 0) { note.textContent = `The difference (${fmt(diff)}) is twice row ${suspect + 1}'s amount: that row's sign is probably wrong.`; }
     else if (!flippedOk && missing >= 0) { note.textContent = `The difference (${fmt(diff)}) equals row ${missing + 1}'s amount: check whether that row is doubled or has the wrong sign, or a row of that size is missing.`; }
-    else note.textContent = flippedOk && !r.looksLikeCard ? 'The total matches the closing balance only with every sign reversed: use Flip signs.' : 'A row may be missing or have the wrong sign. Compare with your statement before importing.';
+    else note.textContent = flippedOk && !r.looksLikeCard ? 'The total matches the closing balance only with every sign reversed. Check the opening and closing balances (one may have the wrong sign), then compare a few rows with your statement.' : 'A row may be missing or have the wrong sign. Compare with your statement before importing.';
   }
 
   // Date and coverage warnings: things the balance check cannot see.
@@ -360,7 +360,7 @@ function syncDateControl() {
   sel.disabled = false;
   iso.disabled = f === 'xero' || f === 'quickbooks';
   if ((f === 'xero' || f === 'quickbooks') && sel.value === 'ISO') sel.value = state.res && state.res.dateOrder === 'DMY' ? 'DMY' : 'MDY';
-  note.textContent = f === 'quickbooks' ? 'QuickBooks: 12/31/2026 for US companies, 31/12/2026 for UK, Canadian and Australian ones.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 (UK, AU, NZ) or 12/31/2026 (US)." : '';
+  note.textContent = f === 'quickbooks' ? 'QuickBooks: 12/31/2026 for US companies, 31/12/2026 for UK, Canadian and Australian ones.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 for UK, AU and NZ, 12/31/2026 for US. Canadian organisations can use either: check Xero's organisation settings." : '';
   note.hidden = !note.textContent;
 }
 $('format').addEventListener('change', syncDateControl);

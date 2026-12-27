@@ -1,0 +1,67 @@
+flagged  P01-us-sections-deductions-wording       rows 9/9 dates DIFF verdict=bad card=weak warn=[]
+         Check needed: the rows don't add up to the closing balance.
+         got  2026-11-03|-84.12 2026-11-05|1625.00 2026-11-06|112.40 2026-11-10|-100.00 2026-11-15|89.99 2026-11-19|1625.00 2026-11-22|-46.19 2026-11-28|1500.00 2026-11-30|54.61
+         want 2026-11-03|-84.12 2026-11-05|1625.00 2026-11-06|-112.40 2026-11-10|-100.00 2026-11-15|-89.99 2026-11-19|1625.00 2026-11-22|-46.19 2026-11-28|-1500.00 2026-11-30|-54.61
+correct  P02-cu-trailing-minus                    rows 6/6 dates ok verdict=good card=- warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P03-us-card-sale-post                    rows 8/8 dates ok verdict=good card=strong warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P04-uk-card-cr-credits                   rows 8/8 dates ok verdict=good card=strong warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P05-ca-td-date-right                     rows 6/6 dates ok verdict=bad card=- warn=[year guessed]
+         Amounts verified, but check the dates
+correct  P06-au-cr-dr-balances-equation           rows 6/6 dates ok verdict=good card=- warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P07-in-sbi-value-date-lakh               rows 6/6 dates ok verdict=good card=- warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P08-us-heloc-signed                      rows 3/3 dates ok verdict=good card=- followed=flip warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P09-loan-split-owed                      rows 3/3 dates ok verdict=bad card=- warn=[order guessed]
+         Amounts verified, but check the dates
+flagged  P10-uk-total-fitness-page2               rows 8/9 dates DIFF verdict=bad card=- warn=[]
+         Check needed: 1 row doesn't match the running balance; the rows don't add up to the closing balance.
+         got  2026-11-03|-38.45 2026-11-03|-64.00 2026-11-07|2400.00 2026-11-10|-6.20 2026-11-10|-850.00 2026-11-15|-20.00 2026-11-15|-3.10 2026-11-28|-2.72
+         want 2026-11-03|-38.45 2026-11-03|-64.00 2026-11-07|2400.00 2026-11-10|-35.00 2026-11-10|-6.20 2026-11-10|-850.00 2026-11-15|-20.00 2026-11-15|-3.10 2026-11-28|-2.72
+correct  P11-us-amex-sections                     rows 6/6 dates ok verdict=good card=strong warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P12-us-wf-two-line-header                rows 7/7 dates ok verdict=good card=- warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P13-uk-fintech-summary-table             rows 5/5 dates ok verdict=good card=- warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P14-us-card-new-balance-merchant         rows 6/6 dates ok verdict=good card=strong warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P18-us-checking-loan-advert              rows 5/5 dates ok verdict=bad card=- warn=[]
+         Amounts verified as printed. This looks like a loan, line of credit or card account: if money out should be negative in your software, press Flip signs.
+correct  P19-au-anz-page-totals                   rows 6/6 dates ok verdict=good card=- warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P20-uk-history-inout-only                rows 5/5 dates ok verdict=good card=- warn=[]
+         Verified: money in and money out match the totals printed on the statement.
+correct  P21-in-hdfc-summary-after                rows 5/5 dates ok verdict=good card=- warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+flagged  P22-us-storecard-all-positive            rows 4/4 dates DIFF verdict=bad card=strong warn=[]
+         Check needed: the rows don't add up to the closing balance.
+         got  2026-10-28|-212.40 2026-11-03|-215.55 2026-11-08|410.00 2026-11-12|-39.99
+         want 2026-10-28|-212.40 2026-11-03|-215.55 2026-11-08|410.00 2026-11-12|39.99
+correct  P23-us-register-plus-checks-summary      rows 4/4 dates ok verdict=good card=- warn=[summarySkipped 2]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+SILENT   P25-uk-card-in-credit-both-ends          rows 2/2 dates DIFF verdict=good card=strong warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+         got  2026-11-03|18.40 2026-11-10|11.60
+         want 2026-11-03|-18.40 2026-11-10|-11.60
+SILENT   P26-us-card-credit-balance-minus         rows 2/2 dates DIFF verdict=good card=strong warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+         got  2026-11-03|61.22 2026-11-17|34.95
+         want 2026-11-03|-61.22 2026-11-17|-34.95
+SILENT   P27-loan-0pct-payments-positive          rows 2/2 dates DIFF verdict=good card=- warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+         got  2026-11-02|-150.00 2026-11-16|-150.00
+         want 2026-11-02|150.00 2026-11-16|150.00
+correct  P15-us-overdraft-dollar-two-line         rows 6/6 dates ok verdict=good card=- warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P16-uk-nationwide-pound-headers          rows 5/5 dates ok verdict=good card=- warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct  P17-ca-card-trans-post-activity          rows 6/6 dates ok verdict=none card=strong warn=[]
+         Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.
+correct  P24-us-loc-split-columns                 rows 3/3 dates ok verdict=good card=- warn=[]
+         Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+cert17: 21 correct, 3 flagged, 3 silent

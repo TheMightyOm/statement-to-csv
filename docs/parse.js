@@ -224,7 +224,7 @@ function isTotal(text, date, amount, groupSum) {
   if (/\b(sub)?total:?$/i.test(text.trim()) && !date) return true;
   if (/totals?\s+(at|to)\s+end\s+of\s+(page|period|statement)|page\s+totals?/i.test(text)) return true;
   // "TOTAL SERVICE STN" is a merchant; a total line's amount equals the sum of the rows above it.
-  if (/\btotals?\b/i.test(text) && !date && (amount == null || groupSum === 0 || Math.abs(amount - groupSum) < 0.005)) return true;
+  if (/\btotals?\b/i.test(text) && !date && (amount == null || (groupSum === 0 && /(^|\s)(sub-?)?totals?(\s+(for|of|this|debits|credits|withdrawals|deposits|deductions|fees|interest|charges|payments|purchases|amount|period|transactions|new|balance|activity)\b|\s*[:$£€(\-]|\s+\d|\s*$)/i.test(text)) || Math.abs(amount - groupSum) < 0.005)) return true;
   if (/\btotal\s+(transactions|fees|interest|purchases|payments|charges|deposits|withdrawals|credits|debits|for this period|this period|new charges)\b/i.test(text)) return true;
   if (!date && /^(deposits|withdrawals|checks|cheques|debits|credits|fees|dividends|other)\b[a-z &]*\(\d+\)$/i.test(text)) return true;
   return false;
@@ -337,7 +337,7 @@ const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call 
 export const PAY_RE = /payment\s*[-\u2013]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b/i;
 export const NOT_PAY_RE = /\bfee\b|charge|interest|protection|insurance|paymentus/i;
 const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received|interest (earned|paid)|dividends?)/i;
-const WD_WORDS = /(withdrawals|subtractions|debits|checks paid|\bchecks\b|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
+const WD_WORDS = /(withdrawals|subtractions|deductions|debits|checks paid|\bchecks\b|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
 
 export function parseStatement(pages, opts = {}) {
   const allLines = [];
@@ -491,8 +491,9 @@ export function parseStatement(pages, opts = {}) {
     const tries = [[1, false], [-1, false], [1, true], [-1, true]].map(([sg, desc]) => ({ sg, desc, m: scoreBalance(txns, opening, sg, desc).matched }));
     const best = tries.reduce((a, b) => (b.m > a.m ? b : a));
     newestFirst = best.desc;
-    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !l.cells.some(c => amt(c.text) && c.x0 > 300 && /\d{2}$/.test(c.text) && false) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed/i.test(l.text) && !/\b(pmt|payment)\b/i.test(l.text); });
+    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !l.cells.some(c => amt(c.text) && c.x0 > 300 && /\d{2}$/.test(c.text) && false) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed/i.test(l.text) && !/\b(pmt|payment)\b/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help/i.test(l.text); });
     if (best.sg === -1 && txns.some(t => t.debit || t.credit)) { balanceSign = -1; liabilityHint = true; } // money owed: keep the printed column signs and say so // money owed: the printed columns already give the direction
+    else if (best.sg === -1 && liabilityWords) { balanceSign = -1; liabilityHint = true; } // a loan printed the other way: keep the signs and say so
     else if (best.sg === -1) { flipped = true; for (const t of txns) t.amount = -t.amount; }
     else if (liabilityWords && !txns.some(t => t.debit || t.credit) && txns.filter(t => t.balance != null).every(t => t.balance >= 0)) {
       liabilityHint = true; // never flip on words alone: keep the printed signs and let the page ask
@@ -506,13 +507,18 @@ export function parseStatement(pages, opts = {}) {
   }
   if (opts.flip) { flipped = !flipped; for (const t of txns) t.amount = -t.amount; }
 
-  const orderAmbiguous = dateOrderGuessed && txns.some(t => t.dateNumeric && t.date.m <= 12 && t.date.d <= 12);
+  let orderAmbiguous = dateOrderGuessed && txns.some(t => t.dateNumeric && t.date.m <= 12 && t.date.d <= 12);
   let outOfPeriod = 0;
   if (period) { const lo = dnum(period.start) - 45, hi = dnum(period.end) + 15; outOfPeriod = txns.filter(t => { const v = dnum(t.date); return v < lo || v > hi; }).length; }
   // When the order was guessed and the statement period is known, use the order that puts the rows inside it.
   if (!opts.dateOrder && !opts._orderTried && txns.some(t => t.dateNumeric) && (outOfPeriod > 0 || badDates > 0)) {
     const other = parseStatement(pages, { ...opts, dateOrder: order === 'MDY' ? 'DMY' : 'MDY', _orderTried: true });
     if (other.kind === 'statement' && (other.outOfPeriod + other.badDates) < (outOfPeriod + badDates) && other.txns.length >= txns.length) return { ...other, dateOrderGuessed: false, dateOrderAuto: true };
+  }
+  // A guessed order is settled when the statement period rules the other order out.
+  if (orderAmbiguous && period && !outOfPeriod && !badDates && !opts._orderTried) {
+    const other = parseStatement(pages, { ...opts, dateOrder: order === 'MDY' ? 'DMY' : 'MDY', _orderTried: true });
+    if (other.kind === 'statement' && other.outOfPeriod + other.badDates > 0) orderAmbiguous = false;
   }
   const inOut = findInOutTotals(allLines, amt, decimalComma);
   let inOutCheck = null;
