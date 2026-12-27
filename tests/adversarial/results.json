@@ -1,20 +1,17 @@
 [
  {
-  "name": "A15-posting-date-only",
+  "name": "A01-sectioned-checking",
   "kind": "statement",
-  "n": 7,
-  "expN": 7,
-  "errs": [
-   "row 2: amount 89.99 != -89.99",
-   "row 3: amount 400 != -400"
-  ],
+  "n": 13,
+  "expN": 13,
+  "errs": [],
   "check": {
    "hasBalance": false,
    "checked": 0,
    "mismatches": 0,
-   "totalCheck": false,
-   "opening": 2210,
-   "closing": 4808.53,
+   "totalCheck": true,
+   "opening": 4210.55,
+   "closing": 6093.5,
    "flipped": false,
    "newestFirst": false,
    "dateOrder": "MDY",
@@ -22,7 +19,7 @@
   },
   "counts": {
    "dateErr": 0,
-   "amtErr": 2,
+   "amtErr": 0,
    "balErr": 0,
    "descErr": 0
   },
@@ -33,11 +30,832 @@
    "assumed": true,
    "year": 2026
   },
-  "cls": "VISIBLE",
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-03",
+    "description": "Payroll Deposit Example Corp PPD ID: 0000000001",
+    "ref": "",
+    "amount": 2150,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-11-17",
+    "description": "Payroll Deposit Example Corp PPD ID: 0000000001",
+    "ref": "",
+    "amount": 2150,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-11-21",
+    "description": "Remote Online Deposit 1",
+    "ref": "",
+    "amount": 300,
+    "balance": null,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A02-detail-zip-year",
+  "kind": "statement",
+  "n": 19,
+  "expN": 19,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 19,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 1820.4,
+   "closing": 2694.74,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 1,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2026
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-02",
+    "description": "Card Purchase 11/01 Coffee Example Anytown ST Card 0000",
+    "ref": "",
+    "amount": -4.75,
+    "balance": 1815.65,
+    "page": 1
+   },
+   {
+    "date": "2026-11-03",
+    "description": "Online Transfer To Sav ...0000 Transaction#: 12345678 11/03 50.00 Ref",
+    "ref": "",
+    "amount": -50,
+    "balance": 1765.65,
+    "page": 1
+   },
+   {
+    "date": "2026-11-03",
+    "description": "Zelle Payment From Sample Friend 0000000005",
+    "ref": "",
+    "amount": 45,
+    "balance": 1810.65,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A03-boa-signed-sections",
+  "kind": "statement",
+  "n": 10,
+  "expN": 10,
+  "errs": [],
+  "check": {
+   "hasBalance": false,
+   "checked": 0,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 2534.18,
+   "closing": 5192.97,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "dates",
+   "assumed": false
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-03",
+    "description": "EXAMPLE CORP DES:PAYROLL ID:000000001 INDN:SAMPLE,ALEX CO ID:0000000001 PPD",
+    "ref": "",
+    "amount": 1875.4,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-11-17",
+    "description": "EXAMPLE CORP DES:PAYROLL ID:000000001 INDN:SAMPLE,ALEX CO ID:0000000001 PPD",
+    "ref": "",
+    "amount": 1875.4,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-11-20",
+    "description": "Online Banking transfer from SAV 0000 Confirmation# 0000000001",
+    "ref": "",
+    "amount": 400,
+    "balance": null,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A04-wf-daily-balance",
+  "kind": "statement",
+  "n": 11,
+  "expN": 11,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 8,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 3000,
+   "closing": 5504.25,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "cosmetic": 1,
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2026
+  },
+  "cls": "PASS (cosmetic)",
+  "first": [
+   {
+    "date": "2026-11-02",
+    "description": "Purchase authorized on 10/31 Corner Cafe Anytown ST S000000000000001 Card 0000",
+    "ref": "",
+    "amount": -8.45,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-11-02",
+    "description": "Purchase authorized on 11/01 Example Gas 0042 Anytown ST S000000000000002 Card 0000",
+    "ref": "",
+    "amount": -44.1,
+    "balance": 2947.45,
+    "page": 1
+   },
+   {
+    "date": "2026-11-03",
+    "description": "Example Corp Payroll 111326 0000000001 Sample, Alex",
+    "ref": "",
+    "amount": 2250,
+    "balance": 5197.45,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A05-card-horizontal-summary",
+  "kind": "statement",
+  "n": 7,
+  "expN": 7,
+  "errs": [],
+  "check": {
+   "hasBalance": false,
+   "checked": 0,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 1045.18,
+   "closing": 1171.73,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2027
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-12-18",
+    "description": "Dec 18 EXAMPLE BANK ONLINE PYMT - THANK YOU",
+    "ref": "",
+    "amount": -500,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-12-06",
+    "description": "CORNER MARKET ANYTOWN ST",
+    "ref": "",
+    "amount": 72.14,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-12-11",
+    "description": "EXAMPLE AIRLINES 0000000000000 ANYTOWN ST",
+    "ref": "",
+    "amount": 289.6,
+    "balance": null,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A06-card-posting-star-fees",
+  "kind": "statement",
+  "n": 7,
+  "expN": 7,
+  "errs": [],
+  "check": {
+   "hasBalance": false,
+   "checked": 0,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 820,
+   "closing": 470.89,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "dates",
+   "assumed": false
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-20",
+    "description": "AUTOPAY PAYMENT RECEIVED - THANK YOU",
+    "ref": "",
+    "amount": -820,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-11-16",
+    "description": "EXAMPLE GROCERS 000000 ANYTOWN ST",
+    "ref": "",
+    "amount": 112.4,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-11-19",
+    "description": "EXAMPLE RIDESHARE HELP.EXAMPLE.COM CA",
+    "ref": "",
+    "amount": 23.75,
+    "balance": null,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A07-uk-paidout-overdrawn-D",
+  "kind": "statement",
+  "n": 11,
+  "expN": 11,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 6,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 312.4,
+   "closing": 1591.64,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "DMY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 1,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "dates",
+   "assumed": false
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-02",
+    "description": "VIS EXAMPLE COFFEE LONDON",
+    "ref": "",
+    "amount": -3.2,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-11-02",
+    "description": "))) EXAMPLE SUPERMARKET",
+    "ref": "",
+    "amount": -24.67,
+    "balance": 284.53,
+    "page": 1
+   },
+   {
+    "date": "2026-11-03",
+    "description": "DD EXAMPLE ENERGY LTD",
+    "ref": "",
+    "amount": -96,
+    "balance": null,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A08-two-line-header-units",
+  "kind": "statement",
+  "n": 8,
+  "expN": 8,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 8,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 980.25,
+   "closing": 2878.14,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "dates",
+   "assumed": false
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-01",
+    "description": "Deposit Example Payroll",
+    "ref": "",
+    "amount": 1420,
+    "balance": 2400.25,
+    "page": 1
+   },
+   {
+    "date": "2026-11-03",
+    "description": "POS Purchase Example Grocer #12 Anytown",
+    "ref": "",
+    "amount": -76.31,
+    "balance": 2323.94,
+    "page": 1
+   },
+   {
+    "date": "2026-11-06",
+    "description": "Share Draft #00311",
+    "ref": "",
+    "amount": -450,
+    "balance": 1873.94,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A09-european-comma-decimal",
+  "kind": "statement",
+  "n": 8,
+  "expN": 8,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 8,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 2345.67,
+   "closing": 3863.28,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "DMY",
+   "decimalComma": true
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "dates",
+   "assumed": false
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-02",
+    "description": "SEPA Direct Debit Example Insurance N.V. Ref. 000001",
+    "ref": "",
+    "amount": -48.2,
+    "balance": 2297.47,
+    "page": 1
+   },
+   {
+    "date": "2026-11-03",
+    "description": "Card payment Example Supermarkt Amsterdam",
+    "ref": "",
+    "amount": -63.45,
+    "balance": 2234.02,
+    "page": 1
+   },
+   {
+    "date": "2026-11-05",
+    "description": "Salary Example B.V. November",
+    "ref": "",
+    "amount": 3120,
+    "balance": 5354.02,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A10-tight-no-borders",
+  "kind": "statement",
+  "n": 8,
+  "expN": 8,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 8,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 640,
+   "closing": 1256.07,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2026
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-01",
+    "description": "POS DEBIT EXAMPLE HARDWARE STORE #0042 ANYTOWN ST 000000",
+    "ref": "",
+    "amount": -124.56,
+    "balance": 515.44,
+    "page": 1
+   },
+   {
+    "date": "2026-11-02",
+    "description": "DEPOSIT",
+    "ref": "",
+    "amount": 900,
+    "balance": 1415.44,
+    "page": 1
+   },
+   {
+    "date": "2026-11-04",
+    "description": "ACH DEBIT EXAMPLE CREDIT CARD SVCS AUTOPAY PAYMENT 000000000",
+    "ref": "",
+    "amount": -250,
+    "balance": 1165.44,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A11-fintech-middle-valign",
+  "kind": "statement",
+  "n": 7,
+  "expN": 7,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 7,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 1204.33,
+   "closing": 2959.51,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "DMY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "dates",
+   "assumed": false
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-03",
+    "description": "Card payment to EXAMPLE SUPERMARKET LIMITED, 12 SAMPLE ROAD, EXAMPLETON, GB",
+    "ref": "",
+    "amount": -42.18,
+    "balance": 1162.15,
+    "page": 1
+   },
+   {
+    "date": "2026-11-04",
+    "description": "Card payment to CAFE EXEMPLE, PARIS, FR. Amount: EUR 18.50. Conversion rate: 1.1388. Fee: 0.00",
+    "ref": "",
+    "amount": -16.25,
+    "balance": 1145.9,
+    "page": 1
+   },
+   {
+    "date": "2026-11-07",
+    "description": "Transfer from SAMPLE EMPLOYER LTD, reference: NOVEMBER SALARY PAYROLL 000123",
+    "ref": "",
+    "amount": 2310,
+    "balance": 3455.9,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A12-newest-first-new-year",
+  "kind": "statement",
+  "n": 7,
+  "expN": 7,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 7,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 1500,
+   "closing": 2878.06,
+   "flipped": false,
+   "newestFirst": true,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2027
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2027-01-11",
+    "description": "DEBIT CARD EXAMPLE GROCER",
+    "ref": "",
+    "amount": -133.19,
+    "balance": 2878.06,
+    "page": 1
+   },
+   {
+    "date": "2027-01-05",
+    "description": "ACH EXAMPLE RENT LLC",
+    "ref": "",
+    "amount": -1650,
+    "balance": 3011.25,
+    "page": 1
+   },
+   {
+    "date": "2027-01-02",
+    "description": "PAYROLL EXAMPLE CORP",
+    "ref": "",
+    "amount": 1980,
+    "balance": 4661.25,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A13-uk-interim-ddmm-ambiguous",
+  "kind": "statement",
+  "n": 7,
+  "expN": 7,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 7,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 845.1,
+   "closing": 1541.06,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "DMY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 1,
+  "dateOrderGuessed": true,
+  "year": {
+   "source": "dates",
+   "assumed": false
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-12-01",
+    "description": "EXAMPLE SUPERMARKET",
+    "ref": "",
+    "amount": -31.2,
+    "balance": 813.9,
+    "page": 1
+   },
+   {
+    "date": "2026-12-02",
+    "description": "EXAMPLE EMPLOYER LTD",
+    "ref": "",
+    "amount": 1650,
+    "balance": 2463.9,
+    "page": 1
+   },
+   {
+    "date": "2026-12-03",
+    "description": "EXAMPLE ENERGY DD",
+    "ref": "",
+    "amount": -88,
+    "balance": 2375.9,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A14-cu-trailing-minus-summary-after",
+  "kind": "statement",
+  "n": 8,
+  "expN": 8,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 8,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 5120,
+   "closing": 5274.8,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2026
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-01",
+    "description": "TRANSFER 11/01 50.00 REF 8841 TO SHARE 0001",
+    "ref": "",
+    "amount": -50,
+    "balance": 5070,
+    "page": 1
+   },
+   {
+    "date": "2026-11-03",
+    "description": "ATM SURCHARGE REFUND",
+    "ref": "",
+    "amount": 0,
+    "balance": 5070,
+    "page": 1
+   },
+   {
+    "date": "2026-11-04",
+    "description": "POS EUR 41.50 @ 1.0843 CAFE EXEMPLE PARIS",
+    "ref": "",
+    "amount": -45,
+    "balance": 5025,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A15-posting-date-only",
+  "kind": "statement",
+  "n": 7,
+  "expN": 7,
+  "errs": [],
+  "check": {
+   "hasBalance": false,
+   "checked": 0,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 2210,
+   "closing": 4808.53,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2026
+  },
+  "cls": "PASS",
   "first": [
    {
     "date": "2026-11-03",
     "description": "ACH DEPOSIT, EXAMPLE CORP PAYROLL 0000000001",
+    "ref": "",
     "amount": 1600,
     "balance": null,
     "page": 1
@@ -45,6 +863,7 @@
    {
     "date": "2026-11-17",
     "description": "ACH DEPOSIT, EXAMPLE CORP PAYROLL 0000000001",
+    "ref": "",
     "amount": 1600,
     "balance": null,
     "page": 1
@@ -52,7 +871,479 @@
    {
     "date": "2026-11-05",
     "description": "ELECTRONIC PMT-WEB, EXAMPLE CABLE CO 000000",
-    "amount": 89.99,
+    "ref": "",
+    "amount": -89.99,
+    "balance": null,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A16-india-lakh-grouping",
+  "kind": "statement",
+  "n": 6,
+  "expN": 6,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 6,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 123456.78,
+   "closing": 258301.28,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "DMY",
+   "decimalComma": false
+  },
+  "cosmetic": 4,
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "dates",
+   "assumed": false
+  },
+  "cls": "PASS (cosmetic)",
+  "first": [
+   {
+    "date": "2026-11-02",
+    "description": "UPI-EXAMPLE GROCERY- EXAMPLE@OKBANK-000000000001- PAYMENT",
+    "ref": "0000412345678901",
+    "amount": -845,
+    "balance": 122611.78,
+    "page": 1
+   },
+   {
+    "date": "2026-11-05",
+    "description": "NEFT CR-EXMP0000001-EXAMPLE TECH PVT LTD-SALARY NOV",
+    "ref": "EXMPN00000000001",
+    "amount": 185000,
+    "balance": 307611.78,
+    "page": 1
+   },
+   {
+    "date": "2026-11-07",
+    "description": "ACH D- EXAMPLE MUTUAL FUND- SIP000001",
+    "ref": "0000000000000002",
+    "amount": -10000,
+    "balance": 297611.78,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A17-line-printer-monospace",
+  "kind": "statement",
+  "n": 7,
+  "expN": 7,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 7,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 1234.56,
+   "closing": 3443.2,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2026
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-02",
+    "description": "POS WITHDRAWAL EXAMPLE GROCERY #12",
+    "ref": "",
+    "amount": -45.12,
+    "balance": 1189.44,
+    "page": 1
+   },
+   {
+    "date": "2026-11-04",
+    "description": "ACH DEPOSIT EXAMPLE CORP PAYROLL",
+    "ref": "",
+    "amount": 1512.88,
+    "balance": 2702.32,
+    "page": 1
+   },
+   {
+    "date": "2026-11-09",
+    "description": "SHARE DRAFT 000417",
+    "ref": "",
+    "amount": -300,
+    "balance": 2402.32,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A18-india-sbi-lakh",
+  "kind": "statement",
+  "n": 6,
+  "expN": 6,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 6,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 123456.78,
+   "closing": 258301.28,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "cosmetic": 3,
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "dates",
+   "assumed": false
+  },
+  "cls": "PASS (cosmetic)",
+  "first": [
+   {
+    "date": "2026-11-02",
+    "description": "TO TRANSFER- UPI/DR/000000000001/EXAMPLE STORE",
+    "ref": "TRANSFER",
+    "amount": -845,
+    "balance": 122611.78,
+    "page": 1
+   },
+   {
+    "date": "2026-11-05",
+    "description": "BY TRANSFER- NEFT*EXMP0000001*EXAMPLE TECH PVT LTD",
+    "ref": "TRANSFER",
+    "amount": 185000,
+    "balance": 307611.78,
+    "page": 1
+   },
+   {
+    "date": "2026-11-07",
+    "description": "DEBIT-ACHDr EXAMPLE MF SIP000001",
+    "ref": "TRANSFER",
+    "amount": -10000,
+    "balance": 297611.78,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A19-inline-group-subheadings",
+  "kind": "statement",
+  "n": 7,
+  "expN": 7,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 7,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 2200,
+   "closing": 3856.35,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2026
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-03",
+    "description": "EXAMPLE CORP PAYROLL PPD",
+    "ref": "",
+    "amount": 1900,
+    "balance": 4100,
+    "page": 1
+   },
+   {
+    "date": "2026-11-04",
+    "description": "CHECKCARD 1103 EXAMPLE DINER ANYTOWN ST",
+    "ref": "",
+    "amount": -31.4,
+    "balance": 4068.6,
+    "page": 1
+   },
+   {
+    "date": "2026-11-06",
+    "description": "CHECKCARD 1105 EXAMPLE BOOKS ANYTOWN ST",
+    "ref": "",
+    "amount": -18.25,
+    "balance": 4050.35,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A20-combined-checking-savings",
+  "kind": "statement",
+  "n": 6,
+  "expN": 6,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 6,
+   "mismatches": 1,
+   "totalCheck": false,
+   "opening": 1500,
+   "closing": 2966.7,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2026
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-03",
+    "description": "PAYROLL EXAMPLE CORP",
+    "ref": "",
+    "amount": 2100,
+    "balance": 3600,
+    "page": 1
+   },
+   {
+    "date": "2026-11-05",
+    "description": "CARD PURCHASE EXAMPLE GROCER",
+    "ref": "",
+    "amount": -88.2,
+    "balance": 3511.8,
+    "page": 1
+   },
+   {
+    "date": "2026-11-15",
+    "description": "TRANSFER TO SAVINGS 0002",
+    "ref": "",
+    "amount": -500,
+    "balance": 3011.8,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A21-uk-interim-ddmm-small-amounts",
+  "kind": "statement",
+  "n": 7,
+  "expN": 7,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 7,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 412.66,
+   "closing": 402.76,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "DMY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 0,
+  "dateOrderGuessed": true,
+  "year": {
+   "source": "dates",
+   "assumed": false
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-12-01",
+    "description": "EXAMPLE NEWSAGENT",
+    "ref": "",
+    "amount": -2.85,
+    "balance": 409.81,
+    "page": 1
+   },
+   {
+    "date": "2026-12-02",
+    "description": "EXAMPLE COFFEE",
+    "ref": "",
+    "amount": -3.45,
+    "balance": 406.36,
+    "page": 1
+   },
+   {
+    "date": "2026-12-03",
+    "description": "EXAMPLE BUS FARE",
+    "ref": "",
+    "amount": -1.75,
+    "balance": 404.61,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A22-cu-certificate-maturity-year",
+  "kind": "statement",
+  "n": 6,
+  "expN": 6,
+  "errs": [],
+  "check": {
+   "hasBalance": true,
+   "checked": 6,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 1310,
+   "closing": 2553.74,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 1,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2026
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-03",
+    "description": "ACH DEPOSIT EXAMPLE CORP PAYROLL",
+    "ref": "",
+    "amount": 1488.2,
+    "balance": 2798.2,
+    "page": 1
+   },
+   {
+    "date": "2026-11-06",
+    "description": "POS EXAMPLE GROCERY ANYTOWN",
+    "ref": "",
+    "amount": -93.18,
+    "balance": 2705.02,
+    "page": 1
+   },
+   {
+    "date": "2026-11-12",
+    "description": "SHARE DRAFT 000522",
+    "ref": "",
+    "amount": -640,
+    "balance": 2065.02,
+    "page": 1
+   }
+  ]
+ },
+ {
+  "name": "A24-section-continues-page2",
+  "kind": "statement",
+  "n": 25,
+  "expN": 25,
+  "errs": [],
+  "check": {
+   "hasBalance": false,
+   "checked": 0,
+   "mismatches": 0,
+   "totalCheck": true,
+   "opening": 3020,
+   "closing": 4256.79,
+   "flipped": false,
+   "newestFirst": false,
+   "dateOrder": "MDY",
+   "decimalComma": false
+  },
+  "counts": {
+   "dateErr": 0,
+   "amtErr": 0,
+   "balErr": 0,
+   "descErr": 0
+  },
+  "unread": 1,
+  "dateOrderGuessed": false,
+  "year": {
+   "source": "period",
+   "assumed": true,
+   "year": 2026
+  },
+  "cls": "PASS",
+  "first": [
+   {
+    "date": "2026-11-03",
+    "description": "Payroll Deposit Example Corp PPD",
+    "ref": "",
+    "amount": 1900,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-11-02",
+    "description": "Card Purchase 11/02 Example Merchant 1 Anytown ST Card 0000",
+    "ref": "",
+    "amount": -12.5,
+    "balance": null,
+    "page": 1
+   },
+   {
+    "date": "2026-11-04",
+    "description": "Card Purchase 11/04 Example Merchant 2 Anytown ST Card 0000",
+    "ref": "",
+    "amount": -33.1,
     "balance": null,
     "page": 1
    }

@@ -31,7 +31,7 @@
   },
   {
    "date": "2026-08-08",
-   "description": "1004 Check",
+   "description": "Check 1004",
    "amount": 1050.17,
    "balance": 980.41
   },
@@ -85,7 +85,7 @@
   },
   {
    "date": "2026-08-20",
-   "description": "1013 Check",
+   "description": "Check 1013",
    "amount": 937.57,
    "balance": null
   },
@@ -139,7 +139,7 @@
   },
   {
    "date": "2026-09-03",
-   "description": "1022 Check",
+   "description": "Check 1022",
    "amount": -869.58,
    "balance": -4256.06
   },
@@ -193,7 +193,7 @@
   },
   {
    "date": "2026-09-14",
-   "description": "1031 Check",
+   "description": "Check 1031",
    "amount": 834.33,
    "balance": -1505.02
   },

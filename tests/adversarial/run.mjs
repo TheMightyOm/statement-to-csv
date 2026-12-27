@@ -66,3 +66,6 @@ for (const r of results) {
   if (r.note) console.log('    note: ' + r.note);
 }
 fs.writeFileSync(new URL('./results.json', import.meta.url), JSON.stringify(results, null, 1));
+const notPass = results.filter(r => !r.cls.startsWith('PASS'));
+console.log(`adversarial: ${results.length - notPass.length}/${results.length} pass`);
+if (notPass.length) process.exitCode = 1;

@@ -31,7 +31,7 @@ write_html("L11-daily-ending-balance", header("Eleventh Sample Bank", "August 1,
            "<table><tr><th>Date</th><th>Number</th><th>Description</th><th class='n'>Deposits/ Additions</th><th class='n'>Withdrawals/ Subtractions</th><th class='n'>Ending daily balance</th></tr>"
            + "".join(out) + "</table>")
 exp = {"name": "L11-daily-ending-balance", "opening": 950.25, "closing": close, "has_balance": True, "partial_balance": True,
-       "rows": [{"date": f"{r['y']:04d}-{r['m']:02d}-{r['d']:02d}", "description": r['desc'] if r['desc'] != "Check" else str(1000 + i) + " Check",
+       "rows": [{"date": f"{r['y']:04d}-{r['m']:02d}-{r['d']:02d}", "description": r['desc'] if r['desc'] != "Check" else "Check " + str(1000 + i),
                  "amount": r['amount'], **({"balance": r['balance']} if r['_bal_shown'] else {"balance": None})} for i, r in enumerate(rows)]}
 json.dump(exp, open(os.path.join(OUT, "L11-daily-ending-balance.json"), "w"), indent=1)
 
