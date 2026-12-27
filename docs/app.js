@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=b75a9c8c';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=b75a9c8c';
-import { verdict, chargesArePositive as chargesPositive, isCardPayment } from './verdict.js?v=b75a9c8c';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=28bb8e64';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=28bb8e64';
+import { verdict, chargesArePositive as chargesPositive, isCardPayment } from './verdict.js?v=28bb8e64';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=b75a9c8c';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=28bb8e64';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -210,7 +210,7 @@ function renderSummary() {
 
   // Date and coverage warnings: things the balance check cannot see.
   const w = [];
-  if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}. Switch the date order above.`);
+  if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}.${r.numericDates ? ' Switch the date order above.' : ' Check the unread lines listed above.'}`);
   if (r.outOfPeriod) w.push(`${r.outOfPeriod} date${r.outOfPeriod === 1 ? ' falls' : 's fall'} outside the statement period. Check the year and the date order.`);
   const today = new Date().toISOString().slice(0, 10);
   const future = state.txns.filter(x => x.date > today).length;
@@ -263,13 +263,15 @@ function edit(field, text, i, cls) {
   box.setAttribute('role', 'textbox');
   box.setAttribute('aria-label', `${field} of row ${i + 1}`);
   box.dataset.key = `${i}:${field}`;
+  box.addEventListener('focus', () => { if (state.txns[i] && state.txns[i].added) { const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } });
   box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); state.refocus = box.dataset.key; box.blur(); } if (e.key === 'Escape') { box.textContent = text; box.blur(); } });
   box.addEventListener('blur', e => {
     const v = box.textContent.trim();
     if (v === text) return;
     const x = state.txns[i];
     if (field === 'amount') {
-      const a = parseAmount(v.replace(/\u2212/g, '-'));
+      const vv = v.replace(/\u2212/g, '-').replace(/^(-?[\d,]+)$/, '$1.00');
+      const a = parseAmount(vv);
       if (!a) { box.textContent = text; setTimeout(() => box.focus(), 0); status(`"${v}" isn't an amount, so the previous value was kept. Use a number with two decimals, like -12.50.`, true); return; }
       x.amount = (a.mark === 'DR' ? -Math.abs(a.value) : a.mark === 'CR' ? Math.abs(a.value) : a.value) * (state.cardSign || 1);
     } else if (field === 'date') {
@@ -338,6 +340,7 @@ function readBalanceInput(v) {
 }
 for (const [id, key, user] of [['open-in', 'opening', 'userOpening'], ['close-in', 'closing', 'userClosing']]) {
   $(id).addEventListener('change', e => {
+    if (!e.target.value.trim()) { state[user] = undefined; state[key] = key === 'opening' ? state.res.opening : state.res.closing; e.target.value = state[key] == null ? '' : state[key].toFixed(2); e.target.classList.remove('bad-input'); renderSummary(); renderTable(); status('Restored the balance printed on the statement.'); return; }
     const a = readBalanceInput(e.target.value);
     e.target.classList.toggle('bad-input', !a);
     e.target.setAttribute('aria-invalid', String(!a));
