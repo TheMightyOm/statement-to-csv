@@ -176,6 +176,9 @@ function splitHeaderCells(line) {
     }
     if (found.length) out.push(...found); else out.push({ ...c, role: null });
   }
+  // Lines of credit: beside an Advances column, a bare "Payments" column is money paid in.
+  if (out.some(c => c.role === 'debit' && /advance/i.test(c.text)) && !out.some(c => c.role === 'credit'))
+    for (const c of out) if (!c.role && /^payments?(\s*received)?$/i.test(normHeader(c.text))) c.role = 'credit';
   return out;
 }
 
@@ -487,15 +490,17 @@ export function parseStatement(pages, opts = {}) {
 
   const hasBalance = txns.some(t => t.balance != null);
   let flipped = false, newestFirst = false, balanceSign = 1, liabilityHint = false;
+  // A deposit account named in a summary line (not an ad, not a payment instruction): loan words there are overdraft boxes or ads.
+  const depositAccount = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !/\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch|about)|pre-?approved|switch to|borrow/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited|linked)\b/i.test(l.text) && /checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|\bbsb\b|\bifsc\b/i.test(l.text); });
   if (hasBalance) {
     const tries = [[1, false], [-1, false], [1, true], [-1, true]].map(([sg, desc]) => ({ sg, desc, m: scoreBalance(txns, opening, sg, desc).matched }));
     const best = tries.reduce((a, b) => (b.m > a.m ? b : a));
     newestFirst = best.desc;
     const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !l.cells.some(c => amt(c.text) && c.x0 > 300 && /\d{2}$/.test(c.text) && false) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed/i.test(l.text) && !/\b(pmt|payment)\b/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help/i.test(l.text); });
     if (best.sg === -1 && txns.some(t => t.debit || t.credit)) { balanceSign = -1; liabilityHint = true; } // money owed: keep the printed column signs and say so // money owed: the printed columns already give the direction
-    else if (best.sg === -1 && liabilityWords) { balanceSign = -1; liabilityHint = true; } // a loan printed the other way: keep the signs and say so
+    else if (best.sg === -1 && liabilityWords && !depositAccount) { balanceSign = -1; liabilityHint = true; } // a loan printed the other way: keep the signs and say so
     else if (best.sg === -1) { flipped = true; for (const t of txns) t.amount = -t.amount; }
-    else if (liabilityWords && !txns.some(t => t.debit || t.credit) && txns.filter(t => t.balance != null).every(t => t.balance >= 0)) {
+    else if (liabilityWords && !depositAccount && !txns.some(t => t.debit || t.credit) && txns.filter(t => t.balance != null).every(t => t.balance >= 0)) {
       liabilityHint = true; // never flip on words alone: keep the printed signs and let the page ask
     }
   } else {
@@ -536,7 +541,9 @@ export function parseStatement(pages, opts = {}) {
   const splitCols = txns.some(t => t.debit || t.credit);
   const bankLike = bankWords || (splitCols && txns.some(t => t.balance != null)) || (splitCols && !summaryLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
   const cardShaped = !txns.some(t => t.balance != null) && !splitCols;
-  const cardStrong = (!bankLike || cardShaped) && summaryLines.some(l => CARD_TERMS.test(l.text));
+  // On a bank-looking statement, one card phrase (an ad, an overdraft box) is not enough: need two different card terms on short labelled lines.
+  const labelledTerms = new Set(summaryLines.filter(l => l.text.length < 90 && l.cells.some(c => amt(c.text) != null || parseDate(c.text, order))).map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()));
+  const cardStrong = (!bankLike && summaryLines.some(l => CARD_TERMS.test(l.text))) || (bankLike && cardShaped && labelledTerms.size >= 2 && [...labelledTerms].some(t => !/credit limit|available credit/.test(t))); // overdraft lines also print a limit and available credit; only bills print a minimum payment or due date
   const payRows = !txns.some(t => t.balance != null) && txns.some(t => PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description) && /thank\s*you|autopay|payment\s+received/i.test(t.description));
   const cardWeak = !cardStrong && !bankLike && (summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1 || payRows);
   const looksLikeCard = (cardStrong || cardWeak) && balanceSign === 1;

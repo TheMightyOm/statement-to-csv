@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=51155771';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=51155771';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=51155771';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=7d049a9d';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=7d049a9d';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=7d049a9d';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=51155771';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=7d049a9d';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -188,6 +188,13 @@ function renderSummary() {
   // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
   const today0 = new Date().toISOString().slice(0, 10);
   const dateDoubt = r.badDates || r.outOfPeriod || r.dateOrderGuessed || state.txns.some(x => x.date > today0) || (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today'));
+  if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank') {
+    // Safety net: a row that reads like a deposit should never carry the charge sign.
+    const DEP = /\b(deposit|payroll|salary|direct dep|interest (paid|earned)|dividend|transfer from|mobile deposit)\b/i;
+    const chargeSign = chargesPositive(state.txns, state.opening, state.closing, state.newestFirst) ? 1 : -1; // in the table's own signs
+    const bad = state.txns.findIndex(x => DEP.test(x.description || '') && !isCardPayment(x.description || '') && Math.sign(x.amount) === chargeSign);
+    if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's a bank account".`; }
+  }
   if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank' && chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).conflict) { v.kind = 'bad'; v.text = "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
@@ -360,7 +367,7 @@ function syncDateControl() {
   sel.disabled = false;
   iso.disabled = f === 'xero' || f === 'quickbooks';
   if ((f === 'xero' || f === 'quickbooks') && sel.value === 'ISO') sel.value = state.res && state.res.dateOrder === 'DMY' ? 'DMY' : 'MDY';
-  note.textContent = f === 'quickbooks' ? 'QuickBooks: 12/31/2026 for US companies, 31/12/2026 for UK, Canadian and Australian ones.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 for UK, AU and NZ, 12/31/2026 for US. Canadian organisations can use either: check Xero's organisation settings." : '';
+  note.textContent = f === 'quickbooks' ? 'QuickBooks: 12/31/2026 for US companies, 31/12/2026 for UK, Australian and (usually) Canadian ones. Match your QuickBooks date setting.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 for UK, AU, NZ and most Canadian organisations, 12/31/2026 for US. Check your Xero region settings." : '';
   note.hidden = !note.textContent;
 }
 $('format').addEventListener('change', syncDateControl);
@@ -370,7 +377,7 @@ $('add-row').addEventListener('click', () => {
   state.txns.push({ date: last ? last.date : new Date().toISOString().slice(0, 10), description: 'New row', amount: 0, balance: null, ref: '', added: true });
   renderAll();
   const cells = document.querySelectorAll('#table tbody tr:last-child .ed');
-  if (cells[1]) cells[1].focus();
+  if (cells[0]) cells[0].focus();
   status('Added a row at the end. Type its date (it moves into place), description and amount. If the statement prints no closing balance, type it below to verify the total.');
 });
 
