@@ -229,7 +229,7 @@ function isTotal(text, date, amount, groupSum) {
   if (/totals?\s+(at|to)\s+end\s+of\s+(page|period|statement)|page\s+totals?/i.test(text)) return true;
   // "TOTAL SERVICE STN" is a merchant; a total line's amount equals the sum of the rows above it.
   if (/\btotals?\b/i.test(text) && !date && (amount == null || (groupSum === 0 && /(^|\s)(sub-?)?totals?(\s+(for|of|this|debits|credits|withdrawals|deposits|deductions|fees|interest|charges|payments|purchases|amount|period|transactions|new|balance|activity)\b|\s*[:$£€(\-]|\s+\d|\s*$)/i.test(text)) || Math.abs(amount - groupSum) < 0.005)) return true;
-  if (/\btotal\s+(transactions|fees|interest|purchases|payments|charges|deposits|withdrawals|credits|debits|for this period|this period|new charges)\b/i.test(text)) return true;
+  if (!date && /\btotal\s+(transactions|fees|interest|purchases|payments|charges|deposits|withdrawals|credits|debits|for this period|this period|new charges)\b/i.test(text)) return true;
   if (!date && /^(deposits|withdrawals|checks|cheques|debits|credits|fees|dividends|other)\b[a-z &]*\(\d+\)$/i.test(text)) return true;
   return false;
 }
@@ -356,8 +356,8 @@ function attachContinuations(txns, conts) {
 }
 
 // ---------------------------------------------------------------- main
-const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|starting|start)\s+(statement\s+|monthly\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
-const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+)?bal(ance)?\b|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
+const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|starting|start)\s+(statement\s+|monthly\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
+const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+)?bal(ance)?\b|balance\s+this\s+statement|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;

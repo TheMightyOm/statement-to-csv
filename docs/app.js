@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=be488553';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=be488553';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=be488553';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=bcec4aae';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=bcec4aae';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=bcec4aae';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=be488553';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=bcec4aae';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -195,7 +195,7 @@ function renderSummary() {
     const bad = state.txns.findIndex(x => DEP.test(x.description || '') && !isCardPayment(x.description || '') && Math.sign(x.amount) === chargeSign);
     if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's a bank account".`; }
   }
-  if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank' && chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).conflict) { v.kind = 'bad'; v.text = "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
+  if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank' && chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).reason === 'credit' ? 'Check the card charges: this card was in credit at both ends, so the balances can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
   $('flip').hidden = !!r.looksLikeCard; // always available outside card statements
@@ -280,7 +280,11 @@ function edit(field, text, i, cls) {
   box.setAttribute('role', 'textbox');
   box.setAttribute('aria-label', `${field} of row ${i + 1}`);
   box.dataset.key = `${i}:${field}`;
-  box.addEventListener('focus', () => setTimeout(() => { if (document.activeElement === box && state.txns[i]) { const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } }, 0));
+  // Spreadsheet-style editing: a freshly focused cell has all its text selected, and the first key typed replaces it.
+  const selectAll = () => { if (document.activeElement !== box) return; const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+  box.addEventListener('focus', () => { box.dataset.fresh = '1'; selectAll(); setTimeout(selectAll, 0); });
+  box.addEventListener('mouseup', () => { if (box.dataset.fresh === '1') { selectAll(); box.dataset.fresh = '2'; } else delete box.dataset.fresh; });
+  box.addEventListener('keydown', e => { if (box.dataset.fresh && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { selectAll(); delete box.dataset.fresh; } else if (/^(Arrow|Home|End|Backspace|Delete)/.test(e.key)) delete box.dataset.fresh; });
   box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); state.refocus = box.dataset.key; box.blur(); } if (e.key === 'Escape') { box.textContent = text; box.blur(); } });
   box.addEventListener('blur', e => {
     const v = box.textContent.trim();
@@ -307,7 +311,7 @@ function edit(field, text, i, cls) {
       focusKey = `${at}:description`; // keep the user on the row they're filling in
     }
     renderAll();
-    if (focusKey) { const n = document.querySelector(`[data-key="${focusKey}"]`); if (n) { n.focus({ preventScroll: true }); const rg = document.createRange(); rg.selectNodeContents(n); rg.collapse(false); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); } }
+    if (focusKey) { const n = document.querySelector(`[data-key="${focusKey}"]`); if (n) { n.focus({ preventScroll: true }); const rg = document.createRange(); rg.selectNodeContents(n); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); } }
   });
   td.append(box);
   return td;

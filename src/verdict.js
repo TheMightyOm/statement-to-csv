@@ -31,7 +31,7 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
   const byPay = pays.length ? pays.filter(x => x.amount < 0).length >= pays.length / 2 : null;
   if (bal != null) return { positive: bal, conflict: byPay != null && byPay !== bal };
   if (byPay != null) return { positive: byPay, conflict: false };
-  if (inCredit) return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: true };
+  if (inCredit) return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: true, reason: 'credit' };
   const refunds = txns.filter(x => REFUND.test(x.description) && !NOT_PAY.test(x.description));
   if (refunds.length) return { positive: refunds.filter(x => x.amount < 0).length >= refunds.length / 2, conflict: false };
   return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: false };
@@ -50,8 +50,11 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   const problems = [];
   if (c.mismatches.length) problems.push(`${c.mismatches.length} row${c.mismatches.length === 1 ? " doesn't" : "s don't"} match the running balance`);
   if (c.totalCheck === false) problems.push("the rows don't add up to the closing balance");
-  if (inOut === false) problems.push(`money in and out don't match the statement's totals (in ${fmt(res.inOut.in)}, out ${fmt(res.inOut.out)})`);
-  if (unreadAmounts && c.totalCheck !== true) problems.push(`${unreadAmounts} table line${unreadAmounts === 1 ? ' with an amount was' : 's with amounts were'} not read`);
+  if (inOut === false) problems.push(`money in and out don't match the statement's totals (${[res.inOut.in != null ? `in ${fmt(res.inOut.in)}` : '', res.inOut.out != null ? `out ${fmt(res.inOut.out)}` : ''].filter(Boolean).join(', ')})`);
+  // When the total reconciles, a stray amount (a footnote) is harmless, but an unread line that starts with a date is a missed row.
+  const DATED = /^\s*(\d{1,2}[\/.\-]\d{1,2}|\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3}|[A-Za-z]{3}\.?\s+\d{1,2}\b)/;
+  const unreadDated = (res.unread || []).filter(u => /\d[.,]\d{2}\b/.test(u.text) && DATED.test(u.text)).length;
+  if (c.totalCheck === true ? unreadDated : unreadAmounts) problems.push(`${c.totalCheck === true ? unreadDated : unreadAmounts} table line${(c.totalCheck === true ? unreadDated : unreadAmounts) === 1 ? ' with an amount was' : 's with amounts were'} not read`);
   if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.', check: c };
   const unc = uncoveredRows(txns, opening, closing, newestFirst, c);
   if (c.hasBalance && c.checked && unc > 0) {
@@ -62,6 +65,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   if (ok && res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Check one payment and one advance or charge in the table before importing; Flip signs swaps them.', check: c };
   if (ok && res.userFlipped && !res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but you flipped the signs: money in is now negative and money out positive. Press Flip signs again to undo.', check: c };
   if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}. Dates and descriptions aren't checked.`, check: c };
-  if (inOut === true) return { kind: 'good', text: 'Verified: money in and money out match the totals printed on the statement.', check: c };
+  if (inOut === true && res.inOut.in != null && res.inOut.out != null) return { kind: 'good', text: 'Verified: money in and money out match the totals printed on the statement.', check: c };
+  if (inOut === true) return { kind: 'bad', text: `Partly verified: money ${res.inOut.in != null ? 'in' : 'out'} matches the statement's total, but no money-${res.inOut.in != null ? 'out' : 'in'} total was found, so the other rows can't be checked. Enter the opening and closing balance below to check everything.`, check: c };
   return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.", check: c };
 }
