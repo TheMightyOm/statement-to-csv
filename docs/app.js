@@ -7,7 +7,11 @@ const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
 const $ = id => document.getElementById(id);
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const state = { name: 'statement', bytes: null, pages: null, opts: {}, res: null, txns: [], opening: null, closing: null, newestFirst: false, flipped: false, generic: null, mismatch: new Set(), loadId: 0 };
+const state = {
+  name: 'statement', bytes: null, pages: null, opts: {}, res: null, txns: [], opening: null, closing: null,
+  userOpening: undefined, userClosing: undefined, newestFirst: false, flipped: false, cardChoice: null, cardSign: 1,
+  generic: null, mismatch: new Set(), loadId: 0, lastRemoved: null,
+};
 
 // ---------------------------------------------------------------- file input
 $('file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); });
@@ -63,7 +67,7 @@ async function open(id, password) {
     }
     await doc.destroy();
     if (id !== state.loadId) return;
-    state.pages = pages; state.opts = {};
+    state.pages = pages; state.opts = {}; state.userOpening = undefined; state.userClosing = undefined; state.cardChoice = null;
     show(parseStatement(pages), true);
   } catch (e) {
     status('Something went wrong while reading this PDF. Please report the layout using the link below (without attaching the file).', true);
@@ -82,11 +86,19 @@ function show(res, fresh) {
     renderGeneric(); $('generic').hidden = false; return;
   }
   state.txns = res.txns.map(t => ({ ...t }));
-  state.opening = res.opening; state.closing = res.closing; state.newestFirst = res.newestFirst; state.flipped = false;
-  $('flip').setAttribute('aria-pressed', 'false');
-  $('open-in').value = res.opening == null ? '' : res.opening.toFixed(2);
-  $('close-in').value = res.closing == null ? '' : res.closing.toFixed(2);
+  state.opening = state.userOpening !== undefined ? state.userOpening : res.opening;
+  state.closing = state.userClosing !== undefined ? state.userClosing : res.closing;
+  state.newestFirst = res.newestFirst;
+  state.lastRemoved = null;
+  if (state.flipped) for (const x of state.txns) x.amount = -x.amount; // keep a flip across re-reads
+  $('flip').setAttribute('aria-pressed', String(state.flipped));
+  $('open-in').value = state.opening == null ? '' : state.opening.toFixed(2);
+  $('close-in').value = state.closing == null ? '' : state.closing.toFixed(2);
   for (const id of ['open-in', 'close-in']) $(id).classList.remove('bad-input');
+  // Credit card statements: the user decides how charges appear in the file.
+  $('card-choice').hidden = !res.looksLikeCard;
+  if (res.looksLikeCard) for (const r of document.querySelectorAll('input[name="charges"]')) r.checked = r.value === state.cardChoice;
+  state.cardSign = cardSignFor();
   if (fresh) status(`Read ${state.txns.length} transactions from ${state.name}.pdf.`);
   $('result').hidden = false;
   renderAssumptions();
@@ -100,17 +112,15 @@ function renderAll() { renderSummary(); renderTable(); }
 function renderAssumptions() {
   const r = state.res;
   const box = $('assume'); box.replaceChildren();
-  // Date order (only matters for numeric dates like 03/04)
   if (r.numericDates) {
-  const order = el('label', '', 'Dates read as ');
-  const sel = el('select'); sel.id = 'order-sel';
-  for (const [v, t] of [['MDY', 'month/day (US)'], ['DMY', 'day/month (UK)']]) { const o = el('option', '', t); o.value = v; sel.append(o); }
-  sel.value = r.dateOrder;
-  sel.addEventListener('change', () => reparse({ dateOrder: sel.value }));
-  order.append(sel);
-  box.append(order);
+    const order = el('label', '', 'Dates read as ');
+    const sel = el('select'); sel.id = 'order-sel';
+    for (const [v, t] of [['MDY', 'month/day (US)'], ['DMY', 'day/month (UK)']]) { const o = el('option', '', t); o.value = v; sel.append(o); }
+    sel.value = r.dateOrder;
+    sel.addEventListener('change', () => reparse({ dateOrder: sel.value }));
+    order.append(sel);
+    box.append(order);
   }
-  // Year
   if (r.year && r.year.assumed) {
     const yl = el('label', '', r.year.source === 'period' ? 'Year from the statement period, latest ' : 'Year assumed, latest ');
     const yi = el('input'); yi.id = 'year-in'; yi.inputMode = 'numeric'; yi.value = String(Math.max(...state.txns.map(t => +t.date.slice(0, 4))));
@@ -119,11 +129,6 @@ function renderAssumptions() {
     yl.append(yi);
     box.append(yl);
   }
-  if (r.dateOrderGuessed) {
-    const p = el('p', 'warn-inline', "This statement's dates could be month/day or day/month. Check a few dates against your statement and switch if needed.");
-    box.append(p);
-  }
-  // Unread lines
   const u = $('unread'); u.replaceChildren();
   if (r.unread && r.unread.length) {
     const sum = el('summary', '', `${r.unread.length} line${r.unread.length === 1 ? '' : 's'} in the table ${r.unread.length === 1 ? "wasn't" : "weren't"} read as transactions. Check them against your statement.`);
@@ -135,13 +140,29 @@ function renderAssumptions() {
 
 function reparse(change) {
   state.opts = { ...state.opts, ...change };
-  const res = parseStatement(state.pages, state.opts);
+  let res;
+  try { res = parseStatement(state.pages, state.opts); }
+  catch (e) { console.error(e); status('That setting could not be applied to this statement. The previous result is still shown.', true); return; }
   show(res, false);
-  status('Re-read the statement with your setting. Any edits you made were reset.');
+  status('Re-read the statement with your setting. Row edits and removed rows were reset; balances you typed and Flip signs were kept.');
+}
+
+// The verdict: verified only when the statement's own printed numbers agree with the rows.
+function verdictFor(c) {
+  const r = state.res;
+  const problems = [];
+  if (c.mismatches.length) problems.push(`${c.mismatches.length} row${c.mismatches.length === 1 ? " doesn't" : "s don't"} match the running balance`);
+  if (c.totalCheck === false) problems.push("the rows don't add up to the closing balance");
+  if (r.inOutCheck === false) problems.push("money in and out don't match the statement's totals");
+  const checked = (c.hasBalance && c.checked > 0) || c.totalCheck === true || r.inOutCheck === true;
+  if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.' };
+  if (checked) return { kind: 'good', text: 'Verified: the amounts agree with the balances printed on the statement.' };
+  return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand." };
 }
 
 function renderSummary() {
   const c = checkBalances(state.txns, state.opening, state.closing, state.newestFirst);
+  const r = state.res;
   const eq = $('equation'); eq.replaceChildren();
   const term = (k, v) => { const s = el('span', 'term'); s.append(el('span', 'k', k), el('span', 'v', v)); return s; };
   const n = state.txns.length;
@@ -152,38 +173,43 @@ function renderSummary() {
   } else {
     eq.append(term(`${n} transaction${n === 1 ? '' : 's'} total`, fmt(c.sum)));
   }
+  const v = verdictFor(c);
+  const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
 
   const note = $('check-note');
   note.className = 'check-note';
-  const unread = state.res.unread?.length ? ` ${state.res.unread.length} unread line${state.res.unread.length === 1 ? '' : 's'} may explain it.` : '';
+  note.textContent = '';
   if (c.hasBalance && c.checked) {
-    if (!c.mismatches.length) { note.textContent = `All ${c.checked} printed balances match the running total.`; note.classList.add('good'); }
-    else if (c.mismatches.length === c.checked && c.checked > 1) { note.textContent = `None of the printed balances match. The signs may be reversed: try Flip signs.`; note.classList.add('warn'); }
-    else { note.textContent = `${c.mismatches.length} row${c.mismatches.length === 1 ? " doesn't" : "s don't"} match the running balance. They're marked below: check the amount and its sign, or a row above it may be missing.${unread}`; note.classList.add('warn'); }
-  } else if (c.totalCheck === true) {
-    note.textContent = 'The transactions add up to the closing balance. This statement has no running balance column, so rows are not checked one by one.'; note.classList.add('good');
+    if (!c.mismatches.length) note.textContent = `All ${c.checked} printed balances match the running total.`;
+    else if (c.mismatches.length === c.checked && c.checked > 1) note.textContent = 'None of the printed balances match. The signs may be reversed: try Flip signs.';
+    else note.textContent = "Mismatched rows are marked below: check the amount and its sign, or a row above may be missing.";
   } else if (c.totalCheck === false) {
     const flippedOk = Math.abs(state.opening - c.sum - state.closing) < 0.005;
-    note.textContent = flippedOk
-      ? "The total matches the closing balance only with every sign reversed: use Flip signs."
-      : `The transactions don't add up to the closing balance. A row may be missing or have the wrong sign. Compare with your statement before importing.${unread}`;
-    note.classList.add('warn');
-  } else {
-    note.textContent = "This statement has no running balance, and its opening and closing balances weren't found. Enter them below to check the total.";
+    note.textContent = flippedOk ? 'The total matches the closing balance only with every sign reversed: use Flip signs.' : 'A row may be missing or have the wrong sign. Compare with your statement before importing.';
   }
-  if (!c.hasBalance && state.txns.some(x => /payment|thank you/i.test(x.description))) {
-    note.textContent += ' Card statement? Charges are kept as printed. QuickBooks and Xero usually expect charges as negative amounts: use Flip signs if yours are positive.';
-  }
+
+  // Date and coverage warnings: things the balance check cannot see.
+  const w = [];
+  if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}. Switch the date order above.`);
+  if (r.outOfPeriod) w.push(`${r.outOfPeriod} date${r.outOfPeriod === 1 ? ' falls' : 's fall'} outside the statement period. Check the year and the date order.`);
+  const today = new Date().toISOString().slice(0, 10);
+  const future = state.txns.filter(x => x.date > today).length;
+  if (future) w.push(`${future} date${future === 1 ? ' is' : 's are'} in the future. Check the year.`);
+  if (r.dateOrderGuessed) w.push("These dates could be month/day or day/month. Check a few against your statement.");
+  if (r.pendingSkipped) w.push(`${r.pendingSkipped} pending transaction${r.pendingSkipped === 1 ? ' was' : 's were'} left out, because they haven't posted yet.`);
+  if (r.unread?.length) w.push(`${r.unread.length} table line${r.unread.length === 1 ? " wasn't" : "s weren't"} read. They're listed above.`);
+  const ul = $('warnings'); ul.replaceChildren(...w.map(t => el('li', '', t))); ul.hidden = !w.length;
   state.mismatch = new Set(c.mismatches);
 }
 
 function renderTable() {
   const t = $('table'); t.replaceChildren();
   const hasBal = state.txns.some(x => x.balance != null);
+  t.classList.toggle('no-bal', !hasBal);
   const head = el('tr');
-  head.append(el('th', 'n', '#'), el('th', '', 'Date'), el('th', '', 'Description'), el('th', 'n', 'Amount'));
-  if (hasBal) head.append(el('th', 'n', 'Balance'));
-  head.append(el('th', '', el('span', 'sr', 'Remove')));
+  head.append(el('th', 'n idx', '#'), el('th', 'date', 'Date'), el('th', 'desc', 'Description'), el('th', 'n amt', 'Amount'));
+  if (hasBal) head.append(el('th', 'n bal', 'Balance'));
+  head.append(el('th', 'del', el('span', 'sr', 'Remove')));
   t.append(el('thead', '', head));
   const body = el('tbody');
   state.txns.forEach((x, i) => {
@@ -192,12 +218,12 @@ function renderTable() {
     const idx = el('td', 'idx n', String(i + 1));
     if (bad) idx.append(el('span', 'sr', ' (balance does not match)'));
     tr.append(idx);
-    tr.append(edit('date', x.date, i, 'date'), edit('description', x.description, i, ''), edit('amount', fmt(x.amount), i, 'n'));
-    if (hasBal) tr.append(el('td', 'n', fmt(x.balance)));
+    tr.append(edit('date', x.date, i, 'date'), edit('description', x.description, i, 'desc'), edit('amount', fmt(x.amount * (state.cardSign || 1)), i, 'n amt'));
+    if (hasBal) tr.append(el('td', 'n bal', x.balance == null ? '' : fmt(x.balance)));
     const del = el('td', 'del'); const b = el('button', '', '\u00d7'); b.type = 'button'; b.title = 'Remove this row'; b.setAttribute('aria-label', `Remove row ${i + 1}`);
     b.addEventListener('click', () => {
-      const [row] = state.txns.splice(i, 1); renderAll();
-      status(`Removed row ${i + 1}.`, false, { label: 'Undo', run: () => { state.txns.splice(i, 0, row); renderAll(); status(`Restored row ${i + 1}.`); } });
+      const [row] = state.txns.splice(i, 1); state.lastRemoved = { i, row }; renderAll();
+      status(`Removed row ${i + 1}.`, false, { label: 'Undo', run: () => { if (!state.lastRemoved) return; state.txns.splice(state.lastRemoved.i, 0, state.lastRemoved.row); state.lastRemoved = null; renderAll(); status(`Restored row ${i + 1}.`); } });
     });
     del.append(b); tr.append(del);
     body.append(tr);
@@ -213,20 +239,22 @@ function edit(field, text, i, cls) {
   td.setAttribute('role', 'textbox');
   td.setAttribute('aria-label', `${field} of row ${i + 1}`);
   td.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); td.blur(); } if (e.key === 'Escape') { td.textContent = text; td.blur(); } });
-  td.addEventListener('blur', () => {
+  td.addEventListener('blur', e => {
     const v = td.textContent.trim();
     if (v === text) return;
     const x = state.txns[i];
     if (field === 'amount') {
       const a = parseAmount(v.replace(/\u2212/g, '-'));
       if (!a) { td.textContent = text; status(`"${v}" isn't an amount, so the previous value was kept. Use a number with two decimals, like -12.50.`, true); return; }
-      x.amount = a.mark === 'DR' ? -Math.abs(a.value) : a.mark === 'CR' ? Math.abs(a.value) : a.value;
+      x.amount = (a.mark === 'DR' ? -Math.abs(a.value) : a.mark === 'CR' ? Math.abs(a.value) : a.value) * (state.cardSign || 1);
     } else if (field === 'date') {
       const d = parseDate(v, state.res.dateOrder);
       if (!d || !d.y) { td.textContent = text; status(`"${v}" isn't a full date, so the previous date was kept. Use 2026-12-31.`, true); return; }
       x.date = `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
     } else x.description = v;
     status('Saved your change.');
+    // If the click that ended the edit was on a Remove button, don't rebuild the table under it.
+    if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('td.del')) { renderSummary(); return; }
     renderAll();
   });
   return td;
@@ -240,34 +268,78 @@ function renderGeneric() {
 }
 
 // ---------------------------------------------------------------- controls
-$('flip').addEventListener('click', () => {
+function flipAll() {
   state.flipped = !state.flipped;
   $('flip').setAttribute('aria-pressed', String(state.flipped));
   for (const x of state.txns) x.amount = -x.amount;
+  if (state.lastRemoved) state.lastRemoved.row.amount = -state.lastRemoved.row.amount;
+}
+$('flip').addEventListener('click', () => {
+  flipAll();
   renderAll();
   status(state.flipped ? 'Signs flipped: money in and money out are swapped.' : 'Signs restored.');
 });
-for (const [id, key] of [['open-in', 'opening'], ['close-in', 'closing']]) {
+
+// Card statements: the choice changes how amounts are shown and exported, not the checks, which always
+// use the statement's own signs. Charges are the most common kind of row.
+function cardSignFor() {
+  if (!state.res.looksLikeCard || !state.cardChoice) return 1;
+  const pos = state.txns.filter(x => x.amount > 0).length, neg = state.txns.filter(x => x.amount < 0).length;
+  const chargesPositive = pos >= neg;
+  return (state.cardChoice === 'negative') === chargesPositive ? -1 : 1;
+}
+for (const r of document.querySelectorAll('input[name="charges"]')) r.addEventListener('change', () => {
+  state.cardChoice = r.value; state.cardSign = cardSignFor(); renderTable();
+  status(r.value === 'negative' ? 'Card charges will be shown and exported as negative amounts.' : 'Card charges will be shown and exported as positive amounts, as printed.');
+});
+
+function readBalanceInput(v) {
+  v = v.trim().replace(/\u2212/g, '-');
+  if (!v) return { value: null };
+  const a = parseAmount(v) || parseAmount(v.replace(/(\d)$/, '$1.00')) || (/^-?[\d,]+$/.test(v) ? { value: +v.replace(/,/g, '') } : null);
+  if (!a) return null;
+  return { value: a.mark === 'DR' ? -Math.abs(a.value) : a.value };
+}
+for (const [id, key, user] of [['open-in', 'opening', 'userOpening'], ['close-in', 'closing', 'userClosing']]) {
   $(id).addEventListener('change', e => {
-    const v = e.target.value.trim().replace(/\u2212/g, '-');
-    const a = v ? parseAmount(v) || (/^-?\d+$/.test(v) ? { value: +v } : null) : null;
-    const bad = !!(v && !a);
-    e.target.classList.toggle('bad-input', bad);
-    e.target.toggleAttribute('aria-invalid', bad);
-    if (bad) { status(`"${v}" isn't an amount. Use a number like 1250.00.`, true); return; }
-    state[key] = a ? a.value : null;
+    const a = readBalanceInput(e.target.value);
+    e.target.classList.toggle('bad-input', !a);
+    e.target.toggleAttribute('aria-invalid', !a);
+    if (!a) { status(`"${e.target.value}" isn't an amount. Use a number like 1,250.00.`, true); return; }
+    state[key] = a.value; state[user] = a.value;
     renderSummary(); renderTable();
   });
 }
+
 function syncDateControl() {
-  const qb = $('format').value === 'quickbooks';
-  $('datefmt').disabled = qb;
-  $('date-note').hidden = !qb;
+  const f = $('format').value, sel = $('datefmt'), note = $('date-note');
+  const iso = sel.querySelector('option[value="ISO"]');
+  sel.disabled = f === 'quickbooks';
+  iso.disabled = f === 'xero';
+  if (f === 'xero' && sel.value === 'ISO') sel.value = 'DMY';
+  note.textContent = f === 'quickbooks' ? 'QuickBooks uses 12/31/2026 dates.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 (UK, AU, NZ) or 12/31/2026 (US)." : '';
+  note.hidden = !note.textContent;
 }
 $('format').addEventListener('change', syncDateControl);
+
+$('add-row').addEventListener('click', () => {
+  const last = state.txns[state.txns.length - 1];
+  state.txns.push({ date: last ? last.date : new Date().toISOString().slice(0, 10), description: 'New row', amount: 0, balance: null, ref: '' });
+  renderAll();
+  const cells = document.querySelectorAll('#table tbody tr:last-child td[contenteditable]');
+  if (cells[1]) cells[1].focus();
+  status('Added a row at the end. Type its date, description and amount.');
+});
+
 $('download').addEventListener('click', () => {
+  if (state.res.looksLikeCard && !state.cardChoice) {
+    status('Choose how card charges should appear in the file first (above the format box).', true);
+    $('card-choice').querySelector('input').focus();
+    return;
+  }
   const f = $('format').value;
-  const csv = toCSV(state.txns, f, $('datefmt').value);
+  const sign = state.cardSign || 1;
+  const csv = toCSV(state.txns.map(x => ({ ...x, amount: x.amount * sign })), f, $('datefmt').value);
   save(csv, `${state.name}${f === 'standard' ? '' : '-' + f}.csv`, f === 'standard' || f === 'split');
 });
 $('download-generic').addEventListener('click', () => save(tableToCSV(state.generic), `${state.name}-table.csv`, true));

@@ -55,7 +55,9 @@
     <div id="result" class="result" hidden>
       <div class="summary">
         <div id="equation" class="equation"></div>
+        <p id="verdict" class="verdict"></p>
         <p id="check-note" class="check-note"></p>
+        <ul id="warnings" class="warnings" hidden></ul>
         <details id="unread" class="unread" hidden></details>
         <div class="settings">
           <div id="assume" class="assume"></div>
@@ -66,6 +68,11 @@
           </div>
         </div>
       </div>
+      <fieldset id="card-choice" class="card-choice" hidden>
+        <legend>This looks like a credit card statement. In the file, card charges should be:</legend>
+        <label><input type="radio" name="charges" value="negative"> Negative amounts (money out). Usual for QuickBooks and Xero.</label>
+        <label><input type="radio" name="charges" value="positive"> Positive amounts, as printed on the statement.</label>
+      </fieldset>
       <div class="controls">
         <label>Format
           <select id="format">
@@ -83,11 +90,12 @@
           </select>
         </label>
         <button id="flip" type="button" class="quiet">Flip signs</button>
-        <span id="date-note" class="date-note" hidden>QuickBooks uses 12/31/2026 dates.</span>
+        <span id="date-note" class="date-note" hidden></span>
         <button id="download" type="button" class="primary">Download CSV</button>
       </div>
       <p class="hint">Importing into an accounting app? See the <a href="quickbooks/">QuickBooks</a> or <a href="xero/">Xero</a> guide. Click any date, description or amount to correct it. The balance check updates as you edit.</p>
       <div class="table-wrap"><table id="table"></table></div>
+      <p><button id="add-row" type="button" class="quiet">Add a missing row</button></p>
     </div>
 
     <div id="generic" class="result" hidden>

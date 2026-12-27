@@ -791,7 +791,7 @@ export function toCSV(txns, format = 'standard', dateFormat = 'ISO') {
     for (const t of txns) rows.push([fmtDate(t.date, 'MDY'), cell(t.description, true), money(t.amount)]);
   } else if (format === 'xero') {
     rows.push(['*Date', '*Amount', 'Payee', 'Description', 'Reference']);
-    for (const t of txns) rows.push([fmtDate(t.date, dateFormat === 'ISO' ? 'DMY' : dateFormat), money(t.amount), '', cell(t.description, true), '']);
+    for (const t of txns) rows.push([fmtDate(t.date, dateFormat === 'ISO' ? 'DMY' : dateFormat), money(t.amount), '', cell(t.description, true), cell(t.ref || '', true)]);
   } else if (format === 'split') {
     rows.push(['Date', 'Description', 'Debit', 'Credit', ...(hasBal ? ['Balance'] : [])]);
     for (const t of txns) rows.push([fmtDate(t.date, dateFormat), cell(t.description, true), t.amount < 0 ? money(-t.amount) : '', t.amount > 0 ? money(t.amount) : '', ...(hasBal ? [money(t.balance)] : [])]);
