@@ -1070,32 +1070,22 @@
  },
  {
   "name": "a38_side_by_side_deposits_withdrawals",
-  "cls": "VISIBLE",
-  "rows": 6,
+  "cls": "MISSING",
+  "rows": 0,
   "expected": 10,
   "major": [
-   "row count 6 vs expected 10",
-   "expected rows not produced (date amount): 2026-12-01 1840.00 Payroll Mesa Verde Schools | 2026-12-08 120.00 Mobile deposit | 2026-12-15 1840.00 Payroll Mesa Verde Schools | 2026-12-22 300.00 Transfer from savings | 2026-12-02 -1450.00 Rent Canyon Ridge Apts | 2026-12-05 -96.18 Smith's Food #4410 ...+4",
-   "rows produced that are wrong/extra: 2026-12-01 1450.00 Payroll Mesa Verde Schools 12/02 Rent Canyon Ridge Apts | 2026-12-08 96.18 Mobile deposit 12/05 Smith's Food #4410 | 2026-12-15 88.40 Payroll Mesa Verde Schools 12/09 Xcel Energy | 2026-12-22 51.22 Transfer from savings 12/14 Chevron 0412 | 2026-12-22 74.99 12/19 Verizon Wireless | 2026-12-22 212.60 12/28 Costco #0118"
+   "kind=no-rows (generic table 7 rows)"
   ],
   "minor": [],
-  "flags": {
-   "visible": true,
-   "warned": false,
-   "mismatches": 0,
-   "checked": 0,
-   "totalCheck": false,
-   "unread": 0,
-   "dateOrderGuessed": false,
-   "flipped": false,
-   "newestFirst": false,
-   "year": {
-    "source": "period",
-    "assumed": true,
-    "year": 2026
-   }
-  },
-  "unread": [],
+  "flags": null,
+  "unread": [
+   "12/01  Payroll Mesa Verde Schools  1,840.00  12/02  Rent Canyon Ridge Apts  1,450.00",
+   "12/08  Mobile deposit  120.00  12/05  Smith's Food #4410  96.18",
+   "12/15  Payroll Mesa Verde Schools  1,840.00  12/09  Xcel Energy  88.40",
+   "12/22  Transfer from savings  300.00  12/14  Chevron 0412  51.22",
+   "12/19  Verizon Wireless  74.99",
+   "12/28  Costco #0118  212.60"
+  ],
   "opening": 730,
   "closing": 2856.61
  },

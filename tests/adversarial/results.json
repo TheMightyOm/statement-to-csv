@@ -708,15 +708,14 @@
   "n": 7,
   "expN": 7,
   "errs": [
-   "opening null vs 845.1",
    "closing null vs 1541.06"
   ],
   "check": {
    "hasBalance": true,
-   "checked": 6,
+   "checked": 7,
    "mismatches": 0,
    "totalCheck": null,
-   "opening": null,
+   "opening": 845.1,
    "closing": null,
    "flipped": false,
    "newestFirst": false,

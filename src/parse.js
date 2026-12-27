@@ -69,7 +69,12 @@ export function splitLeadingDate(text, order) {
   const words = text.split(' ');
   for (let n = Math.min(4, words.length); n >= 1; n--) {
     const d = parseDate(words.slice(0, n).join(' '), order);
-    if (d) return { date: d, rest: words.slice(n).join(' ') };
+    if (!d) continue;
+    if (n > 1 && n < words.length && /^\d{2}$/.test(words[n - 1]) && /^[A-Za-z]/.test(words[n] || '')) {
+      const shorter = parseDate(words.slice(0, n - 1).join(' '), order);
+      if (shorter) return { date: shorter, rest: words.slice(n - 1).join(' ') };
+    }
+    return { date: d, rest: words.slice(n).join(' ') };
   }
   return null;
 }
@@ -135,7 +140,7 @@ const ROLE_WORDS = [
   ['credit', /^(credits?|deposits?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
   ['amount', /^(amount|transaction\s*amount|amt)$/i],
   ['drcr', /^(dr\s*\/\s*cr|cr\s*\/\s*dr|type|d\/c|debit\s*\/\s*credit)$/i],
-  ['description', /^(description|details?|transaction(s)?|transaction\s*(details|description)|particulars|payee|memo|narrative|narration|remarks|merchant|reference|description\s*of\s*transaction|merchant\s*name(\s*or\s*transaction\s*description)?|[a-z ]{0,30}\b(details|description))$/i],
+  ['description', /^(description|details?|transaction(s)?|transaction\s*(details|description)|particulars|payee|memo|narrative|narration|remarks|merchant|reference|description\s*of\s*transaction|merchant\s*name(\s*or\s*transaction\s*description)?|(?!.*\b(date|amount|balance|debit|credit)\b)[a-z ]{0,30}\b(details|description))$/i],
 ];
 function normHeader(text) {
   return text.replace(/\((?:£|\$|€|gbp|usd|eur|cad|aud)\)/gi, ' ').replace(/[£$€]/g, ' ').replace(/[:*]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -180,6 +185,7 @@ function findHeader(line) {
   if (!cells.some(c => c.role === 'date') && cells.some(c => c.role === 'date2')) cells.find(c => c.role === 'date2').role = 'date';
   const roles = cells.map(c => c.role).filter(Boolean);
   const numeric = roles.filter(r => ['debit', 'credit', 'amount', 'balance'].includes(r)).length;
+  if (cells.length === 2 && roles.includes('date') && roles.includes('balance')) return { cells: cells.filter(c => c.role), extra: '' }; // daily balance table
   if (!roles.includes('date') || numeric < 1 || cells.length < 3) return null;
   const other = cells.filter(c => !c.role);
   if (other.length > 2) return null;
@@ -309,8 +315,8 @@ function attachContinuations(txns, conts) {
 }
 
 // ---------------------------------------------------------------- main
-const OPEN_RE = /(opening|beginning|previous|starting|start)\s+bal(ance)?\b|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
-const CLOSE_RE = /(closing|ending|new|end)\s+bal(ance)?\b|balance\s+(carried|c\/f)|carried\s+forward/i;
+const OPEN_RE = /(opening|beginning|previous|starting|start)\s+(statement\s+)?bal(ance)?\b|last\s+statement\s+balance|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
+const CLOSE_RE = /(closing|ending|new|end)\s+(statement\s+)?bal(ance)?\b|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|continued|www\.|\.com\b|customer service|call us|statement continues|important information)/i;
@@ -364,14 +370,14 @@ export function parseStatement(pages, opts = {}) {
       const ctx3 = recent.slice(-3).map(x => x.text).join(' ') + ' ' + h.extra;
       const headingCtx = recent.slice(-3).filter(x => !x.cells.some(c => amt(c.text)) && x.text.split(/\s+/).length <= 6 && !/[.!?]$/.test(x.text.trim())).map(x => x.text).join(' ') + ' ' + h.extra;
       header.pending = /\bpending\b|not yet posted|authori[sz]ations?\s+(pending|on hold)/i.test(headingCtx);
-      header.ignore = header.pending || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
+      header.ignore = header.pending || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
       ignoring = header.ignore;
       const dep = DEP_WORDS.test(titleText), wd = WD_WORDS.test(titleText) && !/received|thank you|^\s*payments\s*$/i.test(titleText);
       const same = prevHeader && sameLayout(prevHeader, header);
       if (dep !== wd) header.sectionSign = wd ? -1 : 1;
       else header.sectionSign = same && !aboveText.trim() ? prevHeader.sectionSign : 0; // inherit only across a page break with no heading
       header.section = same && dep === wd && !aboveText.trim() ? prevHeader.section : ++section;
-      recent = []; titleSince = false; pendingDate = null; groupSum = 0;
+      recent = []; titleSince = !!aboveText.trim(); pendingDate = null; groupSum = 0;
       continue;
     }
     recent.push(l);
@@ -383,16 +389,16 @@ export function parseStatement(pages, opts = {}) {
     const lead = row.text || '';
     if (row.badDate) { badDates++; unread.push({ page: l.page, text: l.text }); continue; }
     if (isTotal(lead, row.date, row.kind === 'txn' ? Math.abs(rawSigned(row, 0)) : null, groupSum)) { titleSince = true; groupSum = 0; continue; }
-    if ((CLOSE_RE.test(lead) || CLOSE_RE.test(l.text) || /balance\s+(forward|brought|carried)/i.test(lead)) && !row.move) continue;
+    if ((CLOSE_RE.test(lead) || CLOSE_RE.test(l.text) || /balance\s+carried|carried\s+forward/i.test(lead)) && !row.move && !OPEN_RE.test(lead)) continue;
     if (row.date && !row.anyNum && /page \d|statement (date|period)|account (number|no)/i.test(l.text)) continue;
-    if (row.kind === 'skip') { if (row.balance != null && opening == null && txns.length === 0) opening = row.balance; continue; }
+    if (row.kind === 'skip') { if (row.balance != null && opening == null && txns.length === 0) opening = row.balance; if (row.date) lastDate = row.date; continue; }
     if (row.kind === 'txn') {
       if (!row.date && pendingDate && pendingDate.page === l.page && pendingDate.y - l.y <= l.h * 2.6) {
         // Date and description on one line, amount on the next (vertically centred cells).
         row.date = pendingDate.date; row.description = (pendingDate.text + ' ' + row.description).trim(); row.dateNumeric = pendingDate.dateNumeric;
         unread.splice(unread.indexOf(pendingDate.unreadRef), 1);
       }
-      if (!row.date && (Math.abs(rawSigned(row, 0)) < 0.005 || !/[a-z]/i.test(row.description))) continue; // undated $0.00 or wordless lines are summaries
+      if (!row.date && (Math.abs(rawSigned(row, 0)) < 0.005 || row.wordless || !/[a-z]/i.test(row.description))) continue; // undated $0.00 or wordless lines are summaries
       if (!row.date && titleSince && period && /interest|fee|charge/i.test(row.description)) { row.date = period.end; row.yearInferred = true; } // card interest and fee lines
       if (!row.date) row.date = lastDate;
       if (!row.date) { unread.push({ page: l.page, text: l.text }); continue; }
@@ -475,7 +481,14 @@ export function parseStatement(pages, opts = {}) {
     const pos = round2(txns.filter(t => t.amount > 0).reduce((a, t) => a + t.amount, 0)), neg = round2(-txns.filter(t => t.amount < 0).reduce((a, t) => a + t.amount, 0));
     inOutCheck = (inOut.in == null || Math.abs(pos - inOut.in) < 0.005) && (inOut.out == null || Math.abs(neg - inOut.out) < 0.005);
   }
-  const looksLikeCard = !txns.some(t => t.balance != null) && (allLines.some(l => /credit card|card services|minimum (re)?payment|payment due|credit limit|available credit|\bvisa\b|mastercard|american express|\bamex\b|card used|card ending|cardholder|cardmember/i.test(l.text)) || txns.some(t => /payment.*thank you|thank you.*payment|autopay/i.test(t.description)));
+  // Card statements: strong card-account terms, or weaker clues (card network, "interest charged", "purchases")
+  // in summary lines. Merchant names in transaction rows never count. Weak clues only make the page ask.
+  const CARD_TERMS = /minimum (re)?payment|credit limit|payment due date|available credit|credit card statement|card services|cash advance limit|cardmember agreement|statement balance.*due/i;
+  const CARD_HINTS = /\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?/i;
+  const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)); });
+  const cardStrong = summaryLines.some(l => CARD_TERMS.test(l.text));
+  const cardWeak = !cardStrong && summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1;
+  const looksLikeCard = cardStrong || cardWeak;
   // a16: a later table without balances whose every row repeats an earlier row is a summary, not new transactions
   {
     const norm = d => (d || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 12);
@@ -493,7 +506,7 @@ export function parseStatement(pages, opts = {}) {
     }
   }
   const out = txns.map(t => ({ date: iso(t.date), description: t.description, ref: t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
-  return { kind: 'statement', txns: out, opening, closing, flipped, decimalComma, dateOrder: order, dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  return { kind: 'statement', txns: out, opening, closing, flipped, decimalComma, dateOrder: order, dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, unread, check: checkBalances(out, opening, closing, newestFirst), lines: allLines };
 }
 
@@ -537,7 +550,7 @@ function amountAfter(text, re, amt, decimalComma, which = 'first') {
 }
 
 function buildColumns(cells) {
-  const cols = cells.map(c => ({ role: c.role, x0: c.x0, x1: c.x1, cx: (c.x0 + c.x1) / 2 }));
+  const cols = cells.map(c => ({ role: c.role, text: c.text, x0: c.x0, x1: c.x1, cx: (c.x0 + c.x1) / 2 }));
   cols.sort((a, b) => a.x0 - b.x0);
   return { cols, date: cols.find(c => c.role === 'date'), date2: cols.find(c => c.role === 'date2'), desc: cols.find(c => c.role === 'description'),
     numeric: cols.filter(c => ['debit', 'credit', 'amount', 'balance'].includes(c.role)) };
@@ -598,6 +611,8 @@ function readRow(l, header, order, amt) {
   const words = text.replace(/\b(cr|dr)\b/gi, '');
   if (ref && (!/[a-z]/i.test(words) || /^(check|cheque|chq)$/i.test(words.trim())) && /^\d+$/.test(ref) && numCol) text = 'Check ' + ref;
   else if (!/[a-z0-9]/i.test(text) && ref) text = ref;
+  else if (ref && /[a-z]{2,}/i.test(ref) && numCol && /^(your\s+)?ref(erence)?$/i.test(normHeader(numCol.text || ''))) text = (text + ' ' + ref).trim(); // a plain "Reference" column holds words
+  const wordless = !/[a-z]/i.test(words);
   let nums = {}, anyNum = numTokens.length > 0;
   if (numTokens.length) {
     const cols = assignNumbers(numTokens, header.numeric, header.cols);
@@ -610,7 +625,7 @@ function readRow(l, header, order, amt) {
   if (openRow && !move) return { kind: 'skip', date, text, move, balance: nums.balance ? signedBal(nums.balance) : null };
   if (openRow && move && !nums.balance && new RegExp('^(' + OPEN_RE.source + ')\\s*(forward)?$', 'i').test(text)) return { kind: 'skip', date, text, move, balance: signedBal(move) };
   if (move && (date || text)) {
-    return { kind: 'txn', date, dateNumeric, badDate, text, description: text, ref, move, debit: nums.debit, credit: nums.credit, amountRaw: nums.amount,
+    return { kind: 'txn', date, dateNumeric, badDate, wordless, text, description: text, ref, move, debit: nums.debit, credit: nums.credit, amountRaw: nums.amount,
       balance: nums.balance ? signedBal(nums.balance) : null };
   }
   if (!date && !anyNum && text && l.cells[0].x0 >= descLeft - 6 && l.cells[l.cells.length - 1].x1 <= numericLeft + 4) return { kind: 'cont', text };

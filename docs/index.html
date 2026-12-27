@@ -20,6 +20,7 @@
     <a href="#limits">What it reads</a>
     <a href="#privacy">Privacy</a>
     <a href="quickbooks/">QuickBooks guide</a>
+    <a href="xero/">Xero guide</a>
     <a href="https://github.com/TheMightyOm/statement-to-csv">Source code</a>
   </nav>
 </header>
@@ -70,9 +71,10 @@
         </div>
       </div>
       <fieldset id="card-choice" class="card-choice" hidden>
-        <legend>This looks like a credit card statement. In the file, card charges should be:</legend>
-        <label><input type="radio" name="charges" value="negative"> Negative amounts (money out). Usual for QuickBooks and Xero.</label>
-        <label><input type="radio" name="charges" value="positive"> Positive amounts, as printed on the statement.</label>
+        <legend id="card-q">This looks like a credit card statement. In the file, card charges should be:</legend>
+        <label><input type="radio" name="charges" value="negative"> Card charges as negative amounts (money out). Usual for QuickBooks and Xero.</label>
+        <label><input type="radio" name="charges" value="positive"> Card charges as positive amounts, as printed on the statement.</label>
+        <label><input type="radio" name="charges" value="bank"> It's not a card statement: keep every amount as shown.</label>
       </fieldset>
       <div class="controls">
         <label>Format
@@ -100,7 +102,7 @@
     </div>
 
     <div id="generic" class="result" hidden>
-      <p class="check-note warn">No transaction table was found, so this shows every row of text that lines up in columns. You can still download it.</p>
+      <p class="check-note warn">No transaction table was found, so this shows every row of text that lines up in columns. You can still download it. If this is a bank or card statement, <a href="https://github.com/TheMightyOm/statement-to-csv/issues/new?template=layout-request.yml">tell us about the layout</a> or email <a href="mailto:help@pistash.co?subject=Statement%20to%20CSV%20layout">help@pistash.co</a> (describe it; don't attach the statement).</p>
       <div class="controls"><button id="download-generic" type="button" class="primary">Download CSV</button></div>
       <div class="table-wrap"><table id="gtable"></table></div>
     </div>
@@ -148,8 +150,8 @@
     <h2 id="pro-h">For bookkeepers: a batch version</h2>
     <p>We're considering a paid version for people who convert many statements a month: drop in a folder of PDFs, get one combined file, and export QBO or OFX for direct import. It would be a one-time purchase of about $29, with no subscription.</p>
     <p><strong class="notice">It isn't for sale yet.</strong> If you would buy it, tell us what you need. Replies are read, and they decide whether it gets built.</p>
-    <p><a class="btn" href="https://github.com/TheMightyOm/statement-to-csv/issues/new?template=batch-interest.yml">I'd use the batch version</a></p>
-    <p class="small">This opens a short public form on GitHub (free account needed). Or <a href="mailto:help@pistash.co?subject=Statement%20to%20CSV%20batch%20version&amp;body=I%20convert%20about%20___%20statements%20a%20month.%0AI%20would%20pay%20%2429%20once%3A%20yes%20%2F%20only%20at%20a%20lower%20price%20%2F%20no%0AWhat%20I%20need%3A%20">send a two-line email</a> with how many statements you convert a month. The decision to build it will be made at the end of January 2027, based on these replies.</p>
+    <p class="btn-row"><a class="btn" href="https://github.com/TheMightyOm/statement-to-csv/issues/new?template=batch-interest.yml">Tell us on GitHub</a> <a class="btn" href="mailto:help@pistash.co?subject=Statement%20to%20CSV%20batch%20version&amp;body=I%20convert%20about%20___%20statements%20a%20month.%0AI%20would%20pay%20%2429%20once%3A%20yes%20%2F%20only%20at%20a%20lower%20price%20%2F%20no%0AWhat%20I%20need%3A%20">Tell us by email</a></p>
+    <p class="small">GitHub opens a short public form (free account needed). Or <a href="mailto:help@pistash.co?subject=Statement%20to%20CSV%20batch%20version&amp;body=I%20convert%20about%20___%20statements%20a%20month.%0AI%20would%20pay%20%2429%20once%3A%20yes%20%2F%20only%20at%20a%20lower%20price%20%2F%20no%0AWhat%20I%20need%3A%20">send a two-line email</a> with how many statements you convert a month. The decision to build it will be made at the end of January 2027, based on these replies.</p>
   </section>
 
   <section id="privacy" class="info" aria-labelledby="privacy-h">

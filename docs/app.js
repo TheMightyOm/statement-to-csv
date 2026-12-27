@@ -53,10 +53,11 @@ async function load(file, note = '') {
 
 async function open(id, password) {
   status('Reading the PDF on your computer\u2026');
-  let doc;
+  let doc, task;
   try {
     // pdf.js may take ownership of the buffer, so give it a copy each time.
-    doc = await pdfjsLib.getDocument({ data: state.bytes.slice(), password, worker, isEvalSupported: false, verbosity: 0 }).promise;
+    task = pdfjsLib.getDocument({ data: state.bytes.slice(), password, worker, isEvalSupported: false, verbosity: 0 });
+    doc = await task.promise;
   } catch (e) {
     if (id !== state.loadId) return;
     if (e && e.name === 'PasswordException') {
@@ -74,9 +75,9 @@ async function open(id, password) {
       const tc = await (await doc.getPage(i)).getTextContent();
       pages.push({ items: tc.items.map(it => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: it.height || Math.abs(it.transform[3]) })) });
     }
-    await doc.destroy();
+    await task.destroy(); // releases this document; the shared worker stays up
     if (id !== state.loadId) return;
-    state.pages = pages; state.opts = {}; state.userOpening = undefined; state.userClosing = undefined; state.cardChoice = null;
+    state.pages = pages; state.opts = {}; state.userOpening = undefined; state.userClosing = undefined; state.cardChoice = null; state.flipped = false;
     show(parseStatement(pages), true);
   } catch (e) {
     status('Something went wrong while reading this PDF. Please report the layout using the link below (without attaching the file).', true);
@@ -107,7 +108,10 @@ function show(res, fresh) {
   // Credit card statements: the user decides how charges appear in the file.
   $('card-choice').hidden = !res.looksLikeCard;
   $('flip').hidden = !!res.looksLikeCard;
-  if (res.looksLikeCard) for (const r of document.querySelectorAll('input[name="charges"]')) r.checked = r.value === state.cardChoice;
+  if (res.looksLikeCard) {
+    for (const r of document.querySelectorAll('input[name="charges"]')) r.checked = r.value === state.cardChoice;
+    $('card-q').textContent = res.cardConfidence === 'strong' ? 'This looks like a credit card statement. In the file, card charges should be:' : 'Is this a credit card statement? Choose how amounts should appear in the file:';
+  }
   state.cardSign = cardSignFor();
   if (fresh) { $('datefmt').value = $('format').value === 'xero' ? (res.dateOrder === 'DMY' ? 'DMY' : 'MDY') : 'ISO'; status(`Read ${state.txns.length} transaction${state.txns.length === 1 ? '' : 's'} from ${state.name}.pdf.`); }
   $('result').hidden = false;
@@ -141,7 +145,7 @@ function renderAssumptions() {
   }
   const u = $('unread'); u.replaceChildren();
   if (r.unread && r.unread.length) {
-    const sum = el('summary', '', `${r.unread.length} line${r.unread.length === 1 ? '' : 's'} in the table ${r.unread.length === 1 ? "wasn't" : "weren't"} read as transactions. Check them against your statement.`);
+    const sum = el('summary', '', r.unread.length === 1 ? '1 line in the table wasn\'t read as a transaction. Check it against your statement.' : `${r.unread.length} lines in the table weren't read as transactions. Check them against your statement.`);
     const ul = el('ul');
     for (const x of r.unread.slice(0, 50)) ul.append(el('li', '', `Page ${x.page}: ${x.text}`));
     u.append(sum, ul); u.hidden = false;
@@ -165,7 +169,7 @@ function renderSummary() {
   const n = state.txns.length;
   if (state.opening != null) {
     eq.append(term('Opening', fmt(state.opening)), el('span', 'op', '+'), term(`${n} transaction${n === 1 ? '' : 's'}`, fmt(c.sum)), el('span', 'op', '='), term('Closing', fmt(state.opening + c.sum)));
-    if (c.totalCheck === true) eq.append(el('span', 'ok', 'Balances'));
+    if (c.totalCheck === true) eq.append(el('span', 'ok', 'Total matches'));
     else if (c.totalCheck === false) eq.append(el('span', 'bad', `Statement says ${fmt(state.closing)}`));
   } else {
     eq.append(term(`${n} transaction${n === 1 ? '' : 's'} total`, fmt(c.sum)));
@@ -178,11 +182,11 @@ function renderSummary() {
   note.textContent = '';
   if (c.hasBalance && c.checked) {
     if (!c.mismatches.length) note.textContent = `All ${c.checked} printed balances match the running total.`;
-    else if (c.mismatches.length === c.checked && c.checked > 1) note.textContent = 'None of the printed balances match. The signs may be reversed: try Flip signs.';
+    else if (c.mismatches.length === c.checked && c.checked > 1) note.textContent = r.looksLikeCard ? 'None of the printed balances match. Compare a few rows with your statement.' : 'None of the printed balances match. The signs may be reversed: try Flip signs.';
     else note.textContent = "Mismatched rows are marked below: check the amount and its sign, or a row above may be missing.";
   } else if (c.totalCheck === false) {
     const flippedOk = Math.abs(state.opening - c.sum - state.closing) < 0.005;
-    note.textContent = flippedOk ? 'The total matches the closing balance only with every sign reversed: use Flip signs.' : 'A row may be missing or have the wrong sign. Compare with your statement before importing.';
+    note.textContent = flippedOk && !r.looksLikeCard ? 'The total matches the closing balance only with every sign reversed: use Flip signs.' : 'A row may be missing or have the wrong sign. Compare with your statement before importing.';
   }
 
   // Date and coverage warnings: things the balance check cannot see.
@@ -215,7 +219,7 @@ function renderTable() {
     const bad = state.mismatch.has(i);
     const tr = el('tr', bad ? 'mismatch' : '');
     const idx = el('td', 'idx n', String(i + 1));
-    if (bad) idx.append(el('span', 'sr', ' (balance does not match)'));
+    if (bad) idx.append(el('span', 'flag', ' \u26a0 doesn\'t match'));
     tr.append(idx);
     tr.append(edit('date', x.date, i, 'date'), edit('description', x.description, i, 'desc'), edit('amount', fmt(x.amount * (state.cardSign || 1)), i, 'n amt'));
     if (hasBal) tr.append(el('td', 'n bal', x.balance == null ? '' : fmt(x.balance)));
@@ -238,6 +242,7 @@ function edit(field, text, i, cls) {
   box.spellcheck = false;
   box.setAttribute('role', 'textbox');
   box.setAttribute('aria-label', `${field} of row ${i + 1}`);
+  box.dataset.key = `${i}:${field}`;
   box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); box.blur(); } if (e.key === 'Escape') { box.textContent = text; box.blur(); } });
   box.addEventListener('blur', e => {
     const v = box.textContent.trim();
@@ -255,7 +260,15 @@ function edit(field, text, i, cls) {
     status('Saved your change.');
     // If the click that ended the edit was on a Remove button, don't rebuild the table under it.
     if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('td.del')) { renderSummary(); return; }
+    if (field === 'date' && x.added) { // put an added row where its date belongs
+      state.txns.splice(i, 1);
+      let at = state.txns.findIndex(y => (state.newestFirst ? y.date < x.date : y.date > x.date));
+      if (at < 0) at = state.txns.length;
+      state.txns.splice(at, 0, x);
+    }
+    const nextKey = e.relatedTarget && e.relatedTarget.dataset ? e.relatedTarget.dataset.key : null;
     renderAll();
+    if (nextKey) { const n = document.querySelector(`[data-key="${nextKey}"]`); if (n) n.focus(); }
   });
   td.append(box);
   return td;
@@ -284,12 +297,12 @@ $('flip').addEventListener('click', () => {
 // Card statements: the choice changes how amounts are shown and exported, not the checks, which always
 // use the statement's own signs. Charges are the most common kind of row.
 function cardSignFor() {
-  if (!state.res.looksLikeCard || !state.cardChoice) return 1;
+  if (!state.res.looksLikeCard || !state.cardChoice || state.cardChoice === 'bank') return 1;
   return (state.cardChoice === 'negative') === chargesPositive(state.txns, state.opening, state.closing, state.newestFirst) ? -1 : 1;
 }
 for (const r of document.querySelectorAll('input[name="charges"]')) r.addEventListener('change', () => {
-  state.cardChoice = r.value; state.cardSign = cardSignFor(); renderTable();
-  status(r.value === 'negative' ? 'Card charges will be shown and exported as negative amounts.' : 'Card charges will be shown and exported as positive amounts, as printed.');
+  state.cardChoice = r.value; state.cardSign = cardSignFor(); renderAll();
+  status(r.value === 'negative' ? 'Card charges will be shown and exported as negative amounts.' : r.value === 'positive' ? 'Card charges will be shown and exported as positive amounts, as printed.' : 'Every amount will be exported as shown.');
 });
 
 function readBalanceInput(v) {
@@ -323,11 +336,11 @@ $('format').addEventListener('change', syncDateControl);
 
 $('add-row').addEventListener('click', () => {
   const last = state.txns[state.txns.length - 1];
-  state.txns.push({ date: last ? last.date : new Date().toISOString().slice(0, 10), description: 'New row', amount: 0, balance: null, ref: '' });
+  state.txns.push({ date: last ? last.date : new Date().toISOString().slice(0, 10), description: 'New row', amount: 0, balance: null, ref: '', added: true });
   renderAll();
   const cells = document.querySelectorAll('#table tbody tr:last-child .ed');
   if (cells[1]) cells[1].focus();
-  status('Added a row at the end. Type its date, description and amount.');
+  status('Added a row at the end. Type its date (it moves into place), description and amount.');
 });
 
 $('download').addEventListener('click', () => {

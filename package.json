@@ -4,14 +4,14 @@
   "description": "Convert text-based PDF bank statements to CSV in the browser, with running-balance checks",
   "main": "index.js",
   "scripts": {
-    "test": "node tests/unit.mjs && node tests/regress.mjs && node tests/regress2.mjs && node tests/regress3.mjs && node tests/regress4.mjs && node tests/verdict.test.mjs && node tests/run.mjs && node tests/adversarial/run.mjs && (rm -f tests/adversarial2/results.json; node tests/adversarial2/run.mjs > /dev/null || true) && node tests/adv2-gate.mjs && (node tests/adversarial3/run.mjs > tests/adversarial3/last.txt 2>&1 || true) && node tests/adv3-gate.mjs && node tests/check-build.mjs",
+    "test": "node tests/unit.mjs && node tests/regress.mjs && node tests/regress2.mjs && node tests/regress3.mjs && node tests/regress4.mjs && node tests/regress5.mjs && node tests/verdict.test.mjs && node tests/run.mjs && node tests/adversarial/run.mjs && (rm -f tests/adversarial2/results.json; node tests/adversarial2/run.mjs > /dev/null || true) && node tests/adv2-gate.mjs && (node tests/adversarial3/run.mjs > tests/adversarial3/last.txt 2>&1 || true) && node tests/adv3-gate.mjs && node tests/check-build.mjs",
     "build": "cp src/parse.js docs/parse.js && cp src/verdict.js docs/verdict.js"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "pdfjs-dist": "^5.7.284"
+    "pdfjs-dist": "^6.5.438"
   },
   "type": "module"
 }
