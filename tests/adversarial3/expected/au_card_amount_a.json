@@ -1,0 +1,52 @@
+{
+ "name": "au_card_amount_a",
+ "region": "AU",
+ "kind": "card",
+ "notes": "ANZ-like card: \"Date Processed\" before \"Date of Transaction\", Card Used column with 4-digit numbers, \"Amount ($A)\" header, CR-marked credits.",
+ "opening": 760.25,
+ "closing": 152.52,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "post": "2026-11-03",
+   "amount": 760.25,
+   "desc": "PAYMENT THANKYOU"
+  },
+  {
+   "date": "2026-11-04",
+   "post": "2026-11-05",
+   "amount": -66.18,
+   "desc": "COLES 0742"
+  },
+  {
+   "date": "2026-11-06",
+   "post": "2026-11-07",
+   "amount": -18.9,
+   "desc": "UBER *TRIP"
+  },
+  {
+   "date": "2026-11-11",
+   "post": "2026-11-12",
+   "amount": -412,
+   "desc": "QANTAS AIRWAYS"
+  },
+  {
+   "date": "2026-11-15",
+   "post": "2026-11-17",
+   "amount": 412,
+   "desc": "QANTAS AIRWAYS"
+  },
+  {
+   "date": "2026-11-19",
+   "post": "2026-11-20",
+   "amount": -39.95,
+   "desc": "BUNNINGS 482000"
+  },
+  {
+   "date": "2026-11-24",
+   "post": "2026-11-25",
+   "amount": -27.49,
+   "desc": "AMAZON AU"
+  }
+ ]
+}

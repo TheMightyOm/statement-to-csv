@@ -1,0 +1,64 @@
+{
+ "name": "ca_card_td",
+ "region": "CA",
+ "kind": "card",
+ "notes": "TD-like card: TRANSACTION/POSTING DATE two-line headers, \"ACTIVITY DESCRIPTION\" header, PREVIOUS STATEMENT BALANCE and NEW BALANCE as rows inside the table with amounts, FX lines, duplicate PRESTO rows, return.",
+ "opening": 845.12,
+ "closing": 213.1,
+ "txns": [
+  {
+   "date": "2026-10-24",
+   "post": "2026-10-25",
+   "amount": -3.47,
+   "desc": "TIM HORTONS"
+  },
+  {
+   "date": "2026-10-27",
+   "post": "2026-10-27",
+   "amount": 845.12,
+   "desc": "PAYMENT -"
+  },
+  {
+   "date": "2026-10-29",
+   "post": "2026-10-31",
+   "amount": -46.36,
+   "desc": "AMAZON.COM*RT56KD1 AMZN.COM/BI"
+  },
+  {
+   "date": "2026-11-02",
+   "post": "2026-11-03",
+   "amount": -3.35,
+   "desc": "PRESTO FARE/F4KD12"
+  },
+  {
+   "date": "2026-11-02",
+   "post": "2026-11-03",
+   "amount": -3.35,
+   "desc": "PRESTO FARE/F4KD12"
+  },
+  {
+   "date": "2026-11-09",
+   "post": "2026-11-10",
+   "amount": -187.64,
+   "desc": "COSTCO WHOLESALE"
+  },
+  {
+   "date": "2026-11-14",
+   "post": "2026-11-14",
+   "amount": -1.16,
+   "desc": "FOREIGN TRANSACTION"
+  },
+  {
+   "date": "2026-11-18",
+   "post": "2026-11-19",
+   "amount": 64.1,
+   "desc": "WAYFAIR*WF12345 800-501-0000"
+  },
+  {
+   "date": "2026-11-20",
+   "post": "2026-11-21",
+   "amount": -31.87,
+   "desc": "SHOPPERS DRUG"
+  }
+ ]
+}

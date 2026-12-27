@@ -1,0 +1,71 @@
+{
+ "name": "us_zero_reversal",
+ "region": "US",
+ "kind": "bank",
+ "notes": "Debit/Credit/Balance: purchase reversal as negative in Debits, returned deposit as negative in Credits, $0.00 balance inquiry row, duplicate transfers, fee + refund; dated Beginning/Ending Balance rows.",
+ "opening": 812.4,
+ "closing": 1512.47,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -23.5,
+   "desc": "POS PURCHASE"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 23.5,
+   "desc": "POS PURCHASE"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 0,
+   "desc": "ATM BALANCE",
+   "optional": true
+  },
+  {
+   "date": "2026-11-06",
+   "amount": 1200,
+   "desc": "ACH CREDIT"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": -100,
+   "desc": "TRANSFER TO"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": -100,
+   "desc": "TRANSFER TO"
+  },
+  {
+   "date": "2026-11-10",
+   "amount": -300,
+   "desc": "CHECK 2231"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": 150,
+   "desc": "MOBILE DEPOSIT"
+  },
+  {
+   "date": "2026-11-14",
+   "amount": -150,
+   "desc": "DEPOSITED ITEM"
+  },
+  {
+   "date": "2026-11-14",
+   "amount": -12,
+   "desc": "RETURNED DEPOSIT"
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 12,
+   "desc": "RETURNED DEPOSIT"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": 0.07,
+   "desc": "INTEREST PAID"
+  }
+ ]
+}

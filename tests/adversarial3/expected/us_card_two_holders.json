@@ -1,0 +1,45 @@
+{
+ "name": "us_card_two_holders",
+ "region": "US",
+ "kind": "card",
+ "notes": "Capital One-like: \"- $1,412.08\" credits, per-cardholder sub-tables with name-prefixed totals, \"Interest Charge on Purchases $0.00\" undated line.",
+ "opening": 1412.08,
+ "closing": 209.64,
+ "txns": [
+  {
+   "date": "2026-11-05",
+   "amount": 1412.08,
+   "desc": "CAPITAL PAYMENT"
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 33.12,
+   "desc": "WALMART.COM 8009256278"
+  },
+  {
+   "date": "2026-11-02",
+   "amount": -33.12,
+   "desc": "WALMART.COM 8009256278"
+  },
+  {
+   "date": "2026-11-07",
+   "amount": -88.45,
+   "desc": "KROGER #0341"
+  },
+  {
+   "date": "2026-11-19",
+   "amount": -45,
+   "desc": "SHELL OIL"
+  },
+  {
+   "date": "2026-11-08",
+   "amount": -64.2,
+   "desc": "SEPHORA 0412"
+  },
+  {
+   "date": "2026-11-21",
+   "amount": -11.99,
+   "desc": "SPOTIFY P2D3FA4B9"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "name": "us_online_newest",
+ "region": "US",
+ "kind": "bank",
+ "notes": "Online-banking printout: newest first, \"Oct 31, 2026\" dates, Type column with DEBIT/CREDIT/CHECK, signed amounts, duplicate Amazon rows and refund; no opening/closing labels.",
+ "opening": 3120,
+ "closing": 4999.89,
+ "txns": [
+  {
+   "date": "2026-10-31",
+   "amount": -8,
+   "desc": "MONTHLY SERVICE"
+  },
+  {
+   "date": "2026-10-26",
+   "amount": 42.17,
+   "desc": "AMAZON.COM REFUND"
+  },
+  {
+   "date": "2026-10-21",
+   "amount": -1675.4,
+   "desc": "MORTGAGE PMT"
+  },
+  {
+   "date": "2026-10-19",
+   "amount": 1810.33,
+   "desc": "ACME LOGISTICS"
+  },
+  {
+   "date": "2026-10-13",
+   "amount": -42.17,
+   "desc": "AMAZON.COM*RT56KD1 SEATTLE"
+  },
+  {
+   "date": "2026-10-13",
+   "amount": -42.17,
+   "desc": "AMAZON.COM*RT56KD1 SEATTLE"
+  },
+  {
+   "date": "2026-10-08",
+   "amount": -300,
+   "desc": "CHECK 1207"
+  },
+  {
+   "date": "2026-10-05",
+   "amount": -151.02,
+   "desc": "CITY OF"
+  },
+  {
+   "date": "2026-10-05",
+   "amount": 1810.33,
+   "desc": "ACME LOGISTICS"
+  },
+  {
+   "date": "2026-10-02",
+   "amount": -64.18,
+   "desc": "HEB #023"
+  },
+  {
+   "date": "2026-10-01",
+   "amount": 500,
+   "desc": "ONLINE TRANSFER"
+  }
+ ]
+}

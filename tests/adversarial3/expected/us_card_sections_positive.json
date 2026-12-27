@@ -1,0 +1,52 @@
+{
+ "name": "us_card_sections_positive",
+ "region": "US",
+ "kind": "card",
+ "notes": "Citi-like card: \"Sale Date\" header, every amount printed positive, payments/credits vs purchases told apart only by section heading.",
+ "opening": 980,
+ "closing": 473.68,
+ "txns": [
+  {
+   "date": "2026-11-06",
+   "post": "2026-11-07",
+   "amount": 980,
+   "desc": "ONLINE PAYMENT,"
+  },
+  {
+   "date": "2026-11-12",
+   "post": "2026-11-13",
+   "amount": 64.99,
+   "desc": "BEST BUY"
+  },
+  {
+   "date": "2026-10-28",
+   "post": "2026-10-29",
+   "amount": -64.99,
+   "desc": "BEST BUY"
+  },
+  {
+   "date": "2026-11-01",
+   "post": "2026-11-02",
+   "amount": -102.33,
+   "desc": "WHOLE FOODS"
+  },
+  {
+   "date": "2026-11-09",
+   "post": "2026-11-10",
+   "amount": -287.96,
+   "desc": "SOUTHWES 5262345678901"
+  },
+  {
+   "date": "2026-11-17",
+   "post": "2026-11-18",
+   "amount": -71.4,
+   "desc": "H-E-B #023"
+  },
+  {
+   "date": "2026-11-21",
+   "post": "2026-11-22",
+   "amount": -11.99,
+   "desc": "SPOTIFY USA"
+  }
+ ]
+}

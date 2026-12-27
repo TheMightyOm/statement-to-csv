@@ -1,0 +1,66 @@
+{
+ "name": "uk_fintech",
+ "region": "UK",
+ "kind": "bank",
+ "notes": "Fintech style: (GBP) headers, signed amounts, a Unicode minus, FX description line containing \"EUR -18.40.\", £0.00 card check, pots, duplicates.",
+ "opening": 523.1,
+ "closing": 1712.13,
+ "txns": [
+  {
+   "date": "2026-11-01",
+   "amount": -100,
+   "desc": "Transfer to"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -15.9,
+   "desc": "UBER* EATS"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 0,
+   "desc": "Active card",
+   "optional": true
+  },
+  {
+   "date": "2026-11-07",
+   "amount": -23.66,
+   "desc": "Lidl GB"
+  },
+  {
+   "date": "2026-11-14",
+   "amount": 2140,
+   "desc": "Acme Logistics"
+  },
+  {
+   "date": "2026-11-14",
+   "amount": 40,
+   "desc": "Transfer from"
+  },
+  {
+   "date": "2026-11-15",
+   "amount": -96,
+   "desc": "Bills pot"
+  },
+  {
+   "date": "2026-11-19",
+   "amount": -21.45,
+   "desc": "Deliveroo London"
+  },
+  {
+   "date": "2026-11-19",
+   "amount": -21.45,
+   "desc": "Deliveroo London"
+  },
+  {
+   "date": "2026-11-22",
+   "amount": -725,
+   "desc": "J Smith"
+  },
+  {
+   "date": "2026-11-28",
+   "amount": 12.49,
+   "desc": "Amazon refund"
+  }
+ ]
+}

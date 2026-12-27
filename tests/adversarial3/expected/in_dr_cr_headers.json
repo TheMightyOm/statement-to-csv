@@ -1,0 +1,35 @@
+{
+ "name": "in_dr_cr_headers",
+ "region": "IN",
+ "kind": "bank",
+ "notes": "Kotak-like: \"Withdrawal (Dr)\" / \"Deposit (Cr)\" headers, balances printed \"12,345.00(Cr)\", row-number column.",
+ "opening": 18200.5,
+ "closing": 50173.5,
+ "txns": [
+  {
+   "date": "2026-11-01",
+   "amount": -340,
+   "desc": "UPI/RAJ STORES/612311223344/UPI"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": 56000,
+   "desc": "NEFT ACME"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": -22000,
+   "desc": "IMPS-612399988877-LANDLORD-RENT"
+  },
+  {
+   "date": "2026-11-19",
+   "amount": -1899,
+   "desc": "PCD/1234/AMAZON PAY/BANGALORE"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": 212,
+   "desc": "INT.PD 01-09-2026"
+  }
+ ]
+}

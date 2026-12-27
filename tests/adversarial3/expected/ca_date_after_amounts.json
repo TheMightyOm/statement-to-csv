@@ -1,0 +1,40 @@
+{
+ "name": "ca_date_after_amounts",
+ "region": "CA",
+ "kind": "bank",
+ "notes": "TD-Canada-like chequing: DESCRIPTION | CHEQUE/DEBIT | DEPOSIT/CREDIT | DATE | BALANCE, date column right of the amounts, \"NOV03\"-style dates.",
+ "opening": 1500,
+ "closing": 2607.52,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -64.2,
+   "desc": "POINT OF"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 2110,
+   "desc": "PAYROLL DEPOSIT"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -81.33,
+   "desc": "BILL PAYMENT"
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 60,
+   "desc": "INTERAC E-TRANSFER"
+  },
+  {
+   "date": "2026-11-23",
+   "amount": -900,
+   "desc": "CHEQUE 104"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": -16.95,
+   "desc": "SERVICE CHARGE"
+  }
+ ]
+}

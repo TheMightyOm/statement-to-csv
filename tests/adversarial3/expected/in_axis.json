@@ -1,0 +1,45 @@
+{
+ "name": "in_axis",
+ "region": "IN",
+ "kind": "bank",
+ "notes": "Axis-like: DD-MM-YYYY, Init.Br branch-code column after Balance, OPENING BALANCE row without date, TRANSACTION TOTAL row with debit and credit totals, CLOSING BALANCE row, interest narration containing a date range.",
+ "opening": 54210.3,
+ "closing": 96502.3,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -1850,
+   "desc": "UPI/P2A/612300011122/SURESH/HDFC/Groceries"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 98000,
+   "desc": "NEFT/CITIN26411999/ACME LOGISTICS"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": -6500,
+   "desc": "ECS/HDFC LIFE"
+  },
+  {
+   "date": "2026-11-11",
+   "amount": -8000,
+   "desc": "ATM-CASH/AXIS BANK"
+  },
+  {
+   "date": "2026-11-11",
+   "amount": -8000,
+   "desc": "ATM-CASH/AXIS BANK"
+  },
+  {
+   "date": "2026-11-18",
+   "amount": 642,
+   "desc": "Int.Pd:01-08-2026 to"
+  },
+  {
+   "date": "2026-11-26",
+   "amount": -32000,
+   "desc": "IMPS/P2A/612399988877/LANDLORD/RENT NOV"
+  }
+ ]
+}

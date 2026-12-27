@@ -1,0 +1,130 @@
+{
+ "name": "us_wells_daily",
+ "region": "US",
+ "kind": "bank",
+ "notes": "Wells-style: two-line headers, balance only on last row of each day, wrapped descriptions, check numbers, duplicate same-day Zelle rows, purchase + same-day return, Totals row.",
+ "opening": 1234.56,
+ "closing": 2800.08,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -41.2,
+   "desc": "Purchase authorized"
+  },
+  {
+   "date": "2026-11-02",
+   "amount": -24.99,
+   "desc": "Recurring Payment"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 1810.33,
+   "desc": "Acme Logistics"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": -200,
+   "desc": "Online Transfer"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -425,
+   "desc": "Check"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": -18.76,
+   "desc": "Purchase authorized"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -650,
+   "desc": "Zelle to"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -85.12,
+   "desc": "ATT Payment"
+  },
+  {
+   "date": "2026-11-10",
+   "amount": -163.48,
+   "desc": "Purchase authorized"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -50,
+   "desc": "Zelle to"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -50,
+   "desc": "Zelle to"
+  },
+  {
+   "date": "2026-11-13",
+   "amount": 260,
+   "desc": "Mobile Deposit"
+  },
+  {
+   "date": "2026-11-16",
+   "amount": -29.99,
+   "desc": "Purchase authorized"
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 29.99,
+   "desc": "Purchase Return"
+  },
+  {
+   "date": "2026-11-17",
+   "amount": 1810.33,
+   "desc": "Acme Logistics"
+  },
+  {
+   "date": "2026-11-18",
+   "amount": -120,
+   "desc": "Check"
+  },
+  {
+   "date": "2026-11-19",
+   "amount": -38.41,
+   "desc": "Purchase authorized"
+  },
+  {
+   "date": "2026-11-20",
+   "amount": -64.7,
+   "desc": "Texas Gas"
+  },
+  {
+   "date": "2026-11-23",
+   "amount": -97.15,
+   "desc": "Purchase authorized"
+  },
+  {
+   "date": "2026-11-23",
+   "amount": -100,
+   "desc": "ATM Withdrawal"
+  },
+  {
+   "date": "2026-11-24",
+   "amount": 300,
+   "desc": "Online Transfer"
+  },
+  {
+   "date": "2026-11-25",
+   "amount": -76.33,
+   "desc": "Purchase authorized"
+  },
+  {
+   "date": "2026-11-27",
+   "amount": -400,
+   "desc": "Capital One"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": -10,
+   "desc": "Monthly Service"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "name": "au_cr_balances",
+ "region": "AU",
+ "kind": "bank",
+ "notes": "CBA-like: \"$1,234.56 CR\" balances, dated OPENING/CLOSING BALANCE rows, horizontal summary with \"- Total debits + Total credits =\", value-date lines with DD/MM/YYYY, duplicate Opal rows.",
+ "opening": 1234.56,
+ "closing": 2900.26,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -84.3,
+   "desc": "Woolworths 3021"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -620,
+   "desc": "Transfer To"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": 2650,
+   "desc": "Salary Acme"
+  },
+  {
+   "date": "2026-11-08",
+   "amount": -15.2,
+   "desc": "Opal Transport"
+  },
+  {
+   "date": "2026-11-08",
+   "amount": -15.2,
+   "desc": "Opal Transport"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -188.45,
+   "desc": "Direct Debit"
+  },
+  {
+   "date": "2026-11-17",
+   "amount": -102.77,
+   "desc": "Coles 0742"
+  },
+  {
+   "date": "2026-11-20",
+   "amount": 45,
+   "desc": "Fast Transfer"
+  },
+  {
+   "date": "2026-11-28",
+   "amount": -4,
+   "desc": "Account Fee"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": 0.62,
+   "desc": "Credit Interest"
+  }
+ ]
+}

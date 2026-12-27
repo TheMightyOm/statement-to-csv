@@ -1,0 +1,50 @@
+{
+ "name": "in_card_rupee",
+ "region": "IN",
+ "kind": "card",
+ "notes": "ICICI-like card: \"Amount (in₹)\" header, SerNo., Reward Points, Intl.# amount column (\"USD 7.79\"), every amount marked Dr or CR, duplicate Swiggy rows, GST row.",
+ "opening": 18450,
+ "closing": 15619.82,
+ "txns": [
+  {
+   "date": "2026-10-21",
+   "amount": 18450,
+   "desc": "BBPS Payment"
+  },
+  {
+   "date": "2026-10-24",
+   "amount": -2499,
+   "desc": "AMAZON PAY"
+  },
+  {
+   "date": "2026-10-29",
+   "amount": -649,
+   "desc": "NETFLIX.COM LOS"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -612.5,
+   "desc": "SWIGGY BANGALORE"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -612.5,
+   "desc": "SWIGGY BANGALORE"
+  },
+  {
+   "date": "2026-11-08",
+   "amount": -14230,
+   "desc": "MAKEMYTRIP INDIA"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": 3100,
+   "desc": "MAKEMYTRIP INDIA"
+  },
+  {
+   "date": "2026-11-15",
+   "amount": -116.82,
+   "desc": "IGST-CI@18%"
+  }
+ ]
+}

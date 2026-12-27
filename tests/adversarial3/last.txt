@@ -1,0 +1,55 @@
+PASS    au_card_amount_a  verdict=Verified warnings=[] rows=7/7 open=760.25 close=152.52 | card prompt shown; parser sign as printed; app export sign x-1
+PASS    au_cr_balances  verdict=Verified warnings=[] rows=10/10 open=1234.56 close=2900.26
+PASS    ca_amounts_deducted [app now: Partly verified, PASS]  verdict=Verified warnings=[unread=1] rows=6/6 open=null close=null
+PASS    ca_amounts_withdrawn  verdict=Verified warnings=[] rows=6/6 open=1500 close=2607.52
+PASS    ca_card_refnum  verdict=Verified warnings=[] rows=7/7 open=512.4 close=204.54 | card prompt shown; parser sign as printed; app export sign x-1
+PASS    ca_card_small_amounts  verdict=Verified warnings=[] rows=8/8 open=230 close=95.94 | card prompt shown; parser sign as printed; app export sign x-1
+VISIBLE ca_card_td  verdict=Not verified warnings=[unread=1] rows=10/9 open=null close=213.1 | card prompt shown; parser sign as printed; app export sign x-1
+     ERR  extra row: 2026-11-20 -213.1 "NEW BALANCE"
+PASS    ca_cheques_debits  verdict=Verified warnings=[] rows=11/11 open=1820.44 close=2319.28
+VISIBLE ca_date_after_amounts  verdict=Check needed (1 balance mismatches) warnings=[badDates=1, unread=1] rows=5/6 open=1500 close=null
+     ERR  missing row 3: 2026-11-16 60 INTERAC E-TRANSFER
+PASS    ca_withdrawals_deposits  verdict=Verified warnings=[] rows=14/14 open=1020 close=2491.21
+PASS    in_axis  verdict=Verified warnings=[] rows=7/7 open=54210.3 close=96502.3
+PASS    in_card_rupee  verdict=Not verified warnings=[] rows=8/8 open=null close=null | card prompt shown; parser sign money-in +; app export sign x1
+PASS    in_dr_cr_headers  verdict=Verified warnings=[] rows=5/5 open=18200.5 close=50173.5
+VISIBLE in_hdfc  verdict=Check needed (1 balance mismatches, total != closing) warnings=[] rows=12/11 open=102345.67 close=101889.67
+     ERR  extra row: 2026-11-28 68615.6 "Check 4"
+PASS    in_inr_headers  verdict=Not verified warnings=[] rows=5/5 open=null close=null
+PASS    in_sbi [app now: Partly verified, PASS]  verdict=Verified warnings=[] rows=7/7 open=null close=null
+PASS    in_value_date_small  verdict=Verified warnings=[] rows=5/5 open=3200 close=2993.01
+VISIBLE uk_bf_sameday [app now: Partly verified, VISIBLE]  verdict=Verified warnings=[unread=2] rows=4/6 open=null close=null
+     ERR  missing row 0: 2026-11-01 -36.4 VIS TESCO
+     ERR  missing row 1: 2026-11-01 -32 DD VODAFONE
+PASS    uk_building_society  verdict=Verified warnings=[unread=1] rows=8/8 open=2875.4 close=4148.54
+PASS    uk_card_cr  verdict=Verified warnings=[] rows=10/10 open=1045.2 close=250.76 | card prompt shown; parser sign as printed; app export sign x-1
+PASS    uk_counterparty  verdict=Verified warnings=[] rows=7/7 open=310 close=1245.45
+PASS    uk_fintech  verdict=Verified warnings=[] rows=11/11 open=523.1 close=1712.13
+PASS    uk_in_before_out  verdict=Verified warnings=[unread=1] rows=7/7 open=905 close=null
+PASS    uk_moneyout_moneyin  verdict=Verified warnings=[] rows=17/17 open=1234.56 close=2235.28
+PASS    uk_paidout_overdrawn  verdict=Verified warnings=[] rows=14/14 open=412.5 close=-169.4
+PASS    uk_type_codes  verdict=Verified warnings=[unread=1] rows=7/7 open=410 close=1970.27
+PASS    uk_yearcross  verdict=Verified warnings=[] rows=7/7 open=640 close=1642.66
+MISSING us_amount_before_desc  kind=no-rows
+PASS    us_boa_sections [app now: Verified, PASS]  verdict=Check needed (in/out totals differ) warnings=[] rows=13/13 open=2345.67 close=4454.27
+PASS    us_card_amex  verdict=Verified warnings=[] rows=9/9 open=2104.33 close=1209.65 | card prompt shown; parser sign as printed; app export sign x-1
+PASS    us_card_refund_heavy  verdict=Verified warnings=[] rows=5/5 open=600 close=-26.28 | card prompt shown; parser sign as printed; app export sign x-1
+VISIBLE us_card_sections_positive  verdict=Check needed (total != closing) warnings=[outOfPeriod=3] rows=7/7 open=980 close=473.68 | card prompt shown; parser sign as printed; app export sign x1
+     ERR  row 0 sign -980 != 980 (ONLINE PAYMENT,)
+     ERR  row 1 sign -64.99 != 64.99 (BEST BUY)
+PASS    us_card_sockdrawer  verdict=Verified warnings=[] rows=3/3 open=15.99 close=-9.01 | card prompt shown; parser sign as printed; app export sign x-1
+PASS    us_card_two_cols  verdict=Verified warnings=[] rows=7/7 open=455.1 close=533.83 | card prompt shown; parser sign as printed; app export sign x-1
+PASS    us_card_two_holders  verdict=Verified warnings=[] rows=7/7 open=1412.08 close=209.64 | card prompt shown; parser sign as printed; app export sign x-1
+MISSING us_card_yearcross  kind=no-rows
+PASS    us_card_yearcross_1line  verdict=Verified warnings=[] rows=12/12 open=1284.1 close=1133.26 | card prompt shown; parser sign as printed; app export sign x-1
+PASS    us_combined_accounts  verdict=Check needed (1 balance mismatches, total != closing) warnings=[] rows=7/7 open=1000 close=2450
+PASS    us_cu_mono  verdict=Verified warnings=[] rows=10/10 open=1502.33 close=null
+PASS    us_online_newest [app now: Partly verified, PASS]  verdict=Verified warnings=[] rows=11/11 open=null close=null
+PASS    us_sections_checking  verdict=Verified warnings=[unread=1] rows=16/16 open=4210.55 close=6571.68
+PASS    us_valign  verdict=Verified warnings=[] rows=10/10 open=640 close=2702.14
+PASS    us_wells_daily  verdict=Verified warnings=[] rows=24/24 open=1234.56 close=2800.08
+PASS    us_yearcross_checking  verdict=Verified warnings=[] rows=10/10 open=2210 close=4043.25
+PASS    us_zero_reversal  verdict=Verified warnings=[] rows=12/12 open=812.4 close=null
+
+45 layouts: PASS 38  VISIBLE 5  SILENT 0  MISSING 2
+with the current docs/app.js verdict: PASS 38  VISIBLE 5  SILENT 0  MISSING 2

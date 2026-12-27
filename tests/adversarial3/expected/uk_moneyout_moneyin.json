@@ -1,0 +1,95 @@
+{
+ "name": "uk_moneyout_moneyin",
+ "region": "UK",
+ "kind": "bank",
+ "notes": "Barclays-like: date only on first row of the day, balance only at end of day, 2-line descriptions with \"On 01 Nov\", c/f and b/f rows across pages, duplicate TFL rows, refund.",
+ "opening": 1234.56,
+ "closing": 2235.28,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -42.18,
+   "desc": "Card Payment"
+  },
+  {
+   "date": "2026-11-02",
+   "amount": -3.95,
+   "desc": "Card Payment"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -38,
+   "desc": "Direct Debit"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -146,
+   "desc": "Direct Debit"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -650,
+   "desc": "Bill Payment"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": -7.4,
+   "desc": "Card Payment"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": -7.4,
+   "desc": "Card Payment"
+  },
+  {
+   "date": "2026-11-10",
+   "amount": 2310.45,
+   "desc": "Received From"
+  },
+  {
+   "date": "2026-11-11",
+   "amount": -61.27,
+   "desc": "Card Payment"
+  },
+  {
+   "date": "2026-11-13",
+   "amount": -200,
+   "desc": "Standing Order"
+  },
+  {
+   "date": "2026-11-17",
+   "amount": -24.99,
+   "desc": "Card Payment"
+  },
+  {
+   "date": "2026-11-18",
+   "amount": 24.99,
+   "desc": "Refund From"
+  },
+  {
+   "date": "2026-11-20",
+   "amount": -40,
+   "desc": "Cash Machine"
+  },
+  {
+   "date": "2026-11-24",
+   "amount": -96,
+   "desc": "Direct Debit"
+  },
+  {
+   "date": "2026-11-26",
+   "amount": -6.85,
+   "desc": "Card Payment"
+  },
+  {
+   "date": "2026-11-27",
+   "amount": -10.99,
+   "desc": "Card Payment"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": 0.31,
+   "desc": "Interest Paid"
+  }
+ ]
+}

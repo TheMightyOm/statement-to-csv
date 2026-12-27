@@ -1,0 +1,55 @@
+{
+ "name": "us_card_amex",
+ "region": "US",
+ "kind": "card",
+ "notes": "Amex-style: \"11/02/26*\" date, \"$\" signed amounts, multi-line descriptions incl. foreign spend lines with decimals, duplicate Apple rows, separate payment/credit and charges tables.",
+ "opening": 2104.33,
+ "closing": 1209.65,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": 2104.33,
+   "desc": "AUTOPAY PAYMENT"
+  },
+  {
+   "date": "2026-11-10",
+   "amount": 50,
+   "desc": "AMAZON MARKETPLACE"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -87.12,
+   "desc": "WHOLEFDS MKT"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -18.4,
+   "desc": "LYFT *RIDE"
+  },
+  {
+   "date": "2026-11-08",
+   "amount": -532.02,
+   "desc": "BRITISH AIRWAYS"
+  },
+  {
+   "date": "2026-11-14",
+   "amount": -189.33,
+   "desc": "HILTON GARDEN"
+  },
+  {
+   "date": "2026-11-20",
+   "amount": -412.8,
+   "desc": "DELTA AIR"
+  },
+  {
+   "date": "2026-11-25",
+   "amount": -9.99,
+   "desc": "APPLE.COM/BILL 866-712-7753"
+  },
+  {
+   "date": "2026-11-25",
+   "amount": -9.99,
+   "desc": "APPLE.COM/BILL 866-712-7753"
+  }
+ ]
+}

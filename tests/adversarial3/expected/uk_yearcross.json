@@ -1,0 +1,45 @@
+{
+ "name": "uk_yearcross",
+ "region": "UK",
+ "kind": "bank",
+ "notes": "UK statement crossing New Year with \"D Mon\" dates.",
+ "opening": 640,
+ "closing": 1642.66,
+ "txns": [
+  {
+   "date": "2025-12-16",
+   "amount": -59.99,
+   "desc": "CARD PAYMENT"
+  },
+  {
+   "date": "2025-12-20",
+   "amount": 1720,
+   "desc": "FASTER PAYMENT"
+  },
+  {
+   "date": "2025-12-24",
+   "amount": -84.25,
+   "desc": "CARD PAYMENT"
+  },
+  {
+   "date": "2025-12-29",
+   "amount": -77,
+   "desc": "DIRECT DEBIT"
+  },
+  {
+   "date": "2026-01-02",
+   "amount": -151,
+   "desc": "DIRECT DEBIT"
+  },
+  {
+   "date": "2026-01-06",
+   "amount": -45.1,
+   "desc": "CARD PAYMENT"
+  },
+  {
+   "date": "2026-01-13",
+   "amount": -300,
+   "desc": "STANDING ORDER"
+  }
+ ]
+}

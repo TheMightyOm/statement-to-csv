@@ -1,0 +1,45 @@
+{
+ "name": "uk_in_before_out",
+ "region": "UK",
+ "kind": "bank",
+ "notes": "Santander-like: Money in column before Money out, ordinal dates \"3rd Nov\", descriptions containing \"48.62 GBP\" and DD-MM-YYYY dates, \"Total money in:\" summary.",
+ "opening": 905,
+ "closing": 2411.39,
+ "txns": [
+  {
+   "date": "2026-11-01",
+   "amount": -48.62,
+   "desc": "CARD PAYMENT"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -54,
+   "desc": "DIRECT DEBIT"
+  },
+  {
+   "date": "2026-11-07",
+   "amount": 2050,
+   "desc": "BANK GIRO"
+  },
+  {
+   "date": "2026-11-08",
+   "amount": 35,
+   "desc": "FASTER PAYMENTS"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -400,
+   "desc": "STANDING ORDER"
+  },
+  {
+   "date": "2026-11-21",
+   "amount": -15.99,
+   "desc": "CARD PAYMENT"
+  },
+  {
+   "date": "2026-11-28",
+   "amount": -60,
+   "desc": "CASH WITHDRAWAL"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "name": "ca_card_refnum",
+ "region": "CA",
+ "kind": "card",
+ "notes": "Scotia-like card: REF.# sequence column, TRANS./POST DATE two-line headers, credits with trailing minus, duplicate Sobeys rows and a return.",
+ "opening": 512.4,
+ "closing": 204.54,
+ "txns": [
+  {
+   "date": "2026-10-27",
+   "post": "2026-10-28",
+   "amount": 512.4,
+   "desc": "PAYMENT FROM"
+  },
+  {
+   "date": "2026-10-29",
+   "post": "2026-10-30",
+   "amount": -6.12,
+   "desc": "TIM HORTONS"
+  },
+  {
+   "date": "2026-11-03",
+   "post": "2026-11-04",
+   "amount": -118.43,
+   "desc": "SOBEYS #712"
+  },
+  {
+   "date": "2026-11-03",
+   "post": "2026-11-04",
+   "amount": -118.43,
+   "desc": "SOBEYS #712"
+  },
+  {
+   "date": "2026-11-09",
+   "post": "2026-11-10",
+   "amount": -61,
+   "desc": "IRVING OIL"
+  },
+  {
+   "date": "2026-11-14",
+   "post": "2026-11-15",
+   "amount": 118.43,
+   "desc": "SOBEYS #712"
+  },
+  {
+   "date": "2026-11-20",
+   "post": "2026-11-20",
+   "amount": -18.99,
+   "desc": "NETFLIX.COM 866-716-0414"
+  }
+ ]
+}

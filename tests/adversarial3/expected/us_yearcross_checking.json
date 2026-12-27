@@ -1,0 +1,60 @@
+{
+ "name": "us_yearcross_checking",
+ "region": "US",
+ "kind": "bank",
+ "notes": "Checking statement crossing New Year with MM/DD dates; \"Previous Balance\" summary label.",
+ "opening": 2210,
+ "closing": 4043.25,
+ "txns": [
+  {
+   "date": "2025-12-16",
+   "amount": -84.12,
+   "desc": "DEBIT CARD"
+  },
+  {
+   "date": "2025-12-19",
+   "amount": 1950,
+   "desc": "DIRECT DEP"
+  },
+  {
+   "date": "2025-12-22",
+   "amount": -212.4,
+   "desc": "DEBIT CARD"
+  },
+  {
+   "date": "2025-12-26",
+   "amount": -118.77,
+   "desc": "ONLINE BILL"
+  },
+  {
+   "date": "2025-12-31",
+   "amount": 1.12,
+   "desc": "INTEREST PAYMENT"
+  },
+  {
+   "date": "2026-01-02",
+   "amount": 1950,
+   "desc": "DIRECT DEP"
+  },
+  {
+   "date": "2026-01-05",
+   "amount": -1450,
+   "desc": "CHECK #3310"
+  },
+  {
+   "date": "2026-01-09",
+   "amount": -96.58,
+   "desc": "DEBIT CARD"
+  },
+  {
+   "date": "2026-01-12",
+   "amount": -100,
+   "desc": "ATM WITHDRAWAL"
+  },
+  {
+   "date": "2026-01-15",
+   "amount": -6,
+   "desc": "SERVICE CHARGE"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "name": "uk_type_codes",
+ "region": "UK",
+ "kind": "bank",
+ "notes": "Lloyds-like: Type column (DEB, DD, BGC, FPO, FPI, CPT, CHG), Money In before Money Out, \"STATEMENT OPENING/CLOSING BALANCE\" rows.",
+ "opening": 410,
+ "closing": 1970.27,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -42.18,
+   "desc": "TESCO STORES"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -38,
+   "desc": "THAMES WATER"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": 2310.45,
+   "desc": "ACME LOGISTICS"
+  },
+  {
+   "date": "2026-11-07",
+   "amount": -650,
+   "desc": "J SMITH"
+  },
+  {
+   "date": "2026-11-10",
+   "amount": 25,
+   "desc": "J DOE"
+  },
+  {
+   "date": "2026-11-20",
+   "amount": -40,
+   "desc": "LLOYDS BANK"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": -5,
+   "desc": "ARRANGED OVERDRAFT"
+  }
+ ]
+}

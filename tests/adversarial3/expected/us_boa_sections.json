@@ -1,0 +1,75 @@
+{
+ "name": "us_boa_sections",
+ "region": "US",
+ "kind": "bank",
+ "notes": "BoA-style: withdrawals printed negative, deposits positive; two-line descriptions with long reference digits; check section with Check # only (one with *); fee and fee waiver on same day; daily ledger balances grid.",
+ "opening": 2345.67,
+ "closing": 4454.27,
+ "txns": [
+  {
+   "date": "2026-11-05",
+   "amount": 1925,
+   "desc": "ACME LOGISTICS"
+  },
+  {
+   "date": "2026-11-19",
+   "amount": 1925,
+   "desc": "ACME LOGISTICS"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -87.45,
+   "desc": "CHECKCARD 1102"
+  },
+  {
+   "date": "2026-11-07",
+   "amount": -500,
+   "desc": "ONLINE BANKING"
+  },
+  {
+   "date": "2026-11-10",
+   "amount": -96.4,
+   "desc": "VERIZON WIRELESS"
+  },
+  {
+   "date": "2026-11-14",
+   "amount": -34.99,
+   "desc": "CHECKCARD 1113"
+  },
+  {
+   "date": "2026-11-21",
+   "amount": -160,
+   "desc": "BKOFAMERICA ATM"
+  },
+  {
+   "date": "2026-11-24",
+   "amount": -75,
+   "desc": "ZELLE TRANSFER"
+  },
+  {
+   "date": "2026-11-28",
+   "amount": -212.56,
+   "desc": "PURCHASE 1127"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": -250,
+   "desc": "1041"
+  },
+  {
+   "date": "2026-11-19",
+   "amount": -325,
+   "desc": "1043"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": -12,
+   "desc": "Monthly Maintenance"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": 12,
+   "desc": "Monthly Maintenance"
+  }
+ ]
+}

@@ -52,11 +52,11 @@
   ],
   "flags": {
    "visible": false,
-   "warned": true,
+   "warned": false,
    "mismatches": 0,
    "checked": 10,
    "totalCheck": true,
-   "unread": 1,
+   "unread": 0,
    "dateOrderGuessed": false,
    "flipped": false,
    "newestFirst": false,
@@ -66,9 +66,7 @@
     "year": 2026
    }
   },
-  "unread": [
-   "31 Dec 2026  CLOSING BALANCE  $2,836.97 CR"
-  ],
+  "unread": [],
   "opening": 1240.55,
   "closing": 2836.97
  },
@@ -81,11 +79,11 @@
   "minor": [],
   "flags": {
    "visible": false,
-   "warned": true,
+   "warned": false,
    "mismatches": 0,
    "checked": 7,
    "totalCheck": true,
-   "unread": 1,
+   "unread": 0,
    "dateOrderGuessed": false,
    "flipped": false,
    "newestFirst": false,
@@ -95,9 +93,7 @@
     "year": 2026
    }
   },
-  "unread": [
-   "31 Dec  Closing Balance  6,734.63"
-  ],
+  "unread": [],
   "opening": 2310.45,
   "closing": 6734.63
  },
@@ -517,11 +513,11 @@
  {
   "name": "a20_swiss_apostrophe_thousands",
   "cls": "VISIBLE",
-  "rows": 3,
+  "rows": 4,
   "expected": 7,
   "major": [
-   "row count 3 vs expected 7",
-   "expected rows not produced (date amount): 2026-12-01 7450.00 Salary Alpenblick Engineering AG | 2026-12-03 -2380.00 Rent December Wohnbau Zug | 2026-12-16 -3000.00 Transfer to savings | 2026-12-22 -23.10 Debit card Coop Pronto",
+   "row count 4 vs expected 7",
+   "expected rows not produced (date amount): 2026-12-01 7450.00 Salary Alpenblick Engineering AG | 2026-12-03 -2380.00 Rent December Wohnbau Zug | 2026-12-16 -3000.00 Transfer to savings",
    "opening 820.35 vs expected 14820.35",
    "closing 365 vs expected 16365"
   ],
@@ -532,7 +528,7 @@
    "mismatches": 0,
    "checked": 0,
    "totalCheck": false,
-   "unread": 4,
+   "unread": 3,
    "dateOrderGuessed": false,
    "flipped": false,
    "newestFirst": false,
@@ -544,8 +540,7 @@
   "unread": [
    "01.12.2026  Salary Alpenblick Engineering AG  7'450.00  01.12.2026  22'270.35",
    "03.12.2026  Rent December Wohnbau Zug  2'380.00  03.12.2026  19'890.35",
-   "16.12.2026  Transfer to savings  3'000.00  16.12.2026  16'393.10",
-   "22.12.2026  Debit card Coop Pronto  23.10  21.12.2026  16'370.00"
+   "16.12.2026  Transfer to savings  3'000.00  16.12.2026  16'393.10"
   ],
   "opening": 820.35,
   "closing": 365
@@ -766,7 +761,7 @@
    "mismatches": 0,
    "checked": 6,
    "totalCheck": null,
-   "unread": 2,
+   "unread": 1,
    "dateOrderGuessed": false,
    "flipped": false,
    "newestFirst": false,
@@ -776,8 +771,7 @@
    }
   },
   "unread": [
-   "01 Dec 26  STATEMENT OPENING BALANCE  1,240.12",
-   "31 Dec 26  STATEMENT CLOSING BALANCE  2,418.05"
+   "01 Dec 26  STATEMENT OPENING BALANCE  1,240.12"
   ],
   "opening": null,
   "closing": null

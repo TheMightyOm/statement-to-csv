@@ -1,0 +1,35 @@
+{
+ "name": "us_amount_before_desc",
+ "region": "US",
+ "kind": "bank",
+ "notes": "PNC-like: Date posted | Amount | Transaction description | Reference number (amount column left of the description), signed amounts, plus a balance column.",
+ "opening": 950,
+ "closing": 2755.73,
+ "txns": [
+  {
+   "date": "2026-11-03",
+   "amount": 1810.33,
+   "desc": "ACH Credit"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -76.4,
+   "desc": "Debit Card"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -118.2,
+   "desc": "Web Pmt"
+  },
+  {
+   "date": "2026-11-19",
+   "amount": 250,
+   "desc": "Deposit"
+  },
+  {
+   "date": "2026-11-24",
+   "amount": -60,
+   "desc": "ATM Withdrawal"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "name": "ca_cheques_debits",
+ "region": "CA",
+ "kind": "bank",
+ "notes": "RBC-like: \"Cheques & Debits ($)\" and \"Deposits & Credits ($)\" headers, date once per day, end-of-day balance, duplicate Loblaws rows, two-line e-Transfer rows.",
+ "opening": 1820.44,
+ "closing": 2319.28,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -4.85,
+   "desc": "Interac purchase"
+  },
+  {
+   "date": "2026-11-02",
+   "amount": -120,
+   "desc": "e-Transfer sent"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 2410,
+   "desc": "Payroll Deposit"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": -950,
+   "desc": "Cheque -"
+  },
+  {
+   "date": "2026-11-10",
+   "amount": -142.3,
+   "desc": "Online Banking"
+  },
+  {
+   "date": "2026-11-13",
+   "amount": -96.71,
+   "desc": "Interac purchase"
+  },
+  {
+   "date": "2026-11-13",
+   "amount": -96.71,
+   "desc": "Interac purchase"
+  },
+  {
+   "date": "2026-11-18",
+   "amount": -54.99,
+   "desc": "Misc Payment"
+  },
+  {
+   "date": "2026-11-21",
+   "amount": 60,
+   "desc": "e-Transfer received"
+  },
+  {
+   "date": "2026-11-27",
+   "amount": -488.65,
+   "desc": "Insurance DESJARDINS"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": -16.95,
+   "desc": "Monthly fee"
+  }
+ ]
+}

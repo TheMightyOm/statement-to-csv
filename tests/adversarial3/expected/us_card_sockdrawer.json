@@ -1,0 +1,25 @@
+{
+ "name": "us_card_sockdrawer",
+ "region": "US",
+ "kind": "card",
+ "notes": "Lightly used card: payment, cash-back credit and a single charge; credits printed negative.",
+ "opening": 15.99,
+ "closing": -9.01,
+ "txns": [
+  {
+   "date": "2026-11-04",
+   "amount": 15.99,
+   "desc": "AUTOPAY PAYMENT"
+  },
+  {
+   "date": "2026-11-10",
+   "amount": 25,
+   "desc": "CASH BACK"
+  },
+  {
+   "date": "2026-11-18",
+   "amount": -15.99,
+   "desc": "NETFLIX.COM 866-579-7172"
+  }
+ ]
+}

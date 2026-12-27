@@ -1,0 +1,45 @@
+{
+ "name": "uk_counterparty",
+ "region": "UK",
+ "kind": "bank",
+ "notes": "Starling-like: Date / Counter Party / Reference / Type / Amount (GBP) / Balance (GBP); same-day charge and refund of the same amount.",
+ "opening": 310,
+ "closing": 1245.45,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -12.35,
+   "desc": "TESCO STORES"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -400,
+   "desc": "J SMITH"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": 1625.8,
+   "desc": "ACME LOGISTICS"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -28,
+   "desc": "EE LIMITED"
+  },
+  {
+   "date": "2026-11-15",
+   "amount": -12.99,
+   "desc": "STEAM GAMES"
+  },
+  {
+   "date": "2026-11-15",
+   "amount": 12.99,
+   "desc": "STEAM GAMES"
+  },
+  {
+   "date": "2026-11-22",
+   "amount": -250,
+   "desc": "R EXAMPLE"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "name": "us_card_yearcross",
+ "region": "US",
+ "kind": "card",
+ "notes": "Chase-card style: period 12/14/25 - 01/13/26 with MM/DD dates crossing New Year; payment and return negative; FX detail lines (one starts with a date); duplicate Costco rows; fee and interest subsections with totals; APR table after activity.",
+ "opening": 1284.1,
+ "closing": 1133.26,
+ "txns": [
+  {
+   "date": "2025-12-21",
+   "amount": 1284.1,
+   "desc": "AUTOMATIC PAYMENT"
+  },
+  {
+   "date": "2026-01-04",
+   "amount": 50,
+   "desc": "AMAZON MKTPL*RT4KD1"
+  },
+  {
+   "date": "2025-12-15",
+   "amount": -6.45,
+   "desc": "STARBUCKS STORE"
+  },
+  {
+   "date": "2025-12-18",
+   "amount": -23.18,
+   "desc": "UBER *TRIP"
+  },
+  {
+   "date": "2025-12-24",
+   "amount": -142.66,
+   "desc": "TARGET 00012345"
+  },
+  {
+   "date": "2025-12-27",
+   "amount": -130.5,
+   "desc": "HOTEL LISBOA"
+  },
+  {
+   "date": "2025-12-31",
+   "amount": -210.34,
+   "desc": "COSTCO WHSE"
+  },
+  {
+   "date": "2025-12-31",
+   "amount": -210.34,
+   "desc": "COSTCO WHSE"
+  },
+  {
+   "date": "2026-01-02",
+   "amount": -389.2,
+   "desc": "DELTA AIR"
+  },
+  {
+   "date": "2026-01-09",
+   "amount": -52.4,
+   "desc": "SHELL OIL"
+  },
+  {
+   "date": "2025-12-27",
+   "amount": -3.92,
+   "desc": "FOREIGN TRANSACTION"
+  },
+  {
+   "date": "2026-01-13",
+   "amount": -14.27,
+   "desc": "PURCHASE INTEREST"
+  }
+ ]
+}

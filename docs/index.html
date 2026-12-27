@@ -55,7 +55,7 @@
     <div id="result" class="result" hidden>
       <div class="summary">
         <div id="equation" class="equation"></div>
-        <p id="verdict" class="verdict"></p>
+        <p id="verdict" class="verdict" aria-live="polite"></p>
         <p id="check-note" class="check-note"></p>
         <ul id="warnings" class="warnings" hidden></ul>
         <details id="unread" class="unread" hidden></details>
@@ -127,6 +127,8 @@
           <li>Amounts written without decimals (for example yen), or with spaces or apostrophes as thousands separators</li>
           <li>Deposits and withdrawals printed as two tables side by side, and side-by-side "checks paid" grids</li>
           <li>Wallet and payment-app exports with gross, fee and net columns</li>
+          <li>Amount columns printed to the left of the description, and brokerage or investment statements</li>
+          <li>Statements that mix several currencies in one table</li>
           <li>Statements in languages other than English (not tested yet)</li>
         </ul>
         <p class="small">It has been tested on more than 75 synthetic statements modelled on common US, UK, Canadian, Australian and Indian layouts. Real statements vary, so every result says whether it could be verified against the balances printed on the statement. If a balance doesn't match, the row is highlighted so you can fix it before you download. Always compare the totals with your statement before importing into your books.</p>

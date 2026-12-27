@@ -1,0 +1,909 @@
+[
+ {
+  "name": "au_card_amount_a",
+  "region": "AU",
+  "kind": "card",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Check needed",
+  "appWarn": [],
+  "verdict": "Check needed",
+  "problems": [
+   "total != closing"
+  ],
+  "warns": [],
+  "errs": [],
+  "notes": [
+   "row 0 uses post date 2026-11-03 (trans 2026-11-02)",
+   "row 1 uses post date 2026-11-05 (trans 2026-11-04)",
+   "row 2 uses post date 2026-11-07 (trans 2026-11-06)",
+   "row 3 uses post date 2026-11-12 (trans 2026-11-11)",
+   "row 4 uses post date 2026-11-17 (trans 2026-11-15)",
+   "row 5 uses post date 2026-11-20 (trans 2026-11-19)",
+   "row 6 uses post date 2026-11-25 (trans 2026-11-24)"
+  ],
+  "cardNote": "card prompt NOT shown",
+  "rows": 7,
+  "opening": 760.25,
+  "closing": 152.52
+ },
+ {
+  "name": "au_cr_balances",
+  "region": "AU",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 10,
+  "opening": 1234.56,
+  "closing": 2900.26
+ },
+ {
+  "name": "ca_amounts_deducted",
+  "cls": "MISSING",
+  "detail": "kind=no-rows"
+ },
+ {
+  "name": "ca_amounts_withdrawn",
+  "region": "CA",
+  "kind": "bank",
+  "cls": "VISIBLE",
+  "clsApp": "VISIBLE",
+  "appVerdict": "Check needed",
+  "appWarn": [],
+  "verdict": "Check needed",
+  "problems": [
+   "2 balance mismatches",
+   "total != closing"
+  ],
+  "warns": [],
+  "errs": [
+   "row 1 sign -2110 != 2110 (Payroll deposit)",
+   "row 3 sign -60 != 60 (Interac e-Transfer)"
+  ],
+  "notes": [],
+  "cardNote": "",
+  "rows": 6,
+  "opening": 1500,
+  "closing": 2607.52
+ },
+ {
+  "name": "ca_card_refnum",
+  "region": "CA",
+  "kind": "card",
+  "cls": "VISIBLE",
+  "clsApp": "VISIBLE",
+  "appVerdict": "Check needed",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Check needed",
+  "problems": [
+   "total != closing"
+  ],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [
+   "missing row 1: 2026-10-29 -6.12 TIM HORTONS"
+  ],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign as printed; app export sign x-1",
+  "rows": 6,
+  "opening": 512.4,
+  "closing": 204.54
+ },
+ {
+  "name": "ca_card_small_amounts",
+  "region": "CA",
+  "kind": "card",
+  "cls": "VISIBLE",
+  "clsApp": "VISIBLE",
+  "appVerdict": "Check needed",
+  "appWarn": [
+   "unread=4"
+  ],
+  "verdict": "Check needed",
+  "problems": [
+   "total != closing"
+  ],
+  "warns": [
+   "unread=4"
+  ],
+  "errs": [
+   "missing row 1: 2026-11-03 -4.2 TIM HORTONS",
+   "missing row 3: 2026-11-08 -6.12 SECOND CUP",
+   "missing row 4: 2026-11-12 -12.25 IMPARK00012345 OTTAWA",
+   "missing row 7: 2026-11-22 -10.05 SHOPPERS DRUG"
+  ],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign money-in +; app export sign x1",
+  "rows": 4,
+  "opening": 230,
+  "closing": 95.94
+ },
+ {
+  "name": "ca_card_td",
+  "region": "CA",
+  "kind": "card",
+  "cls": "VISIBLE",
+  "clsApp": "VISIBLE",
+  "appVerdict": "Not verified",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Not verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [
+   "extra row: 2026-11-20 -213.1 \"NEW BALANCE\""
+  ],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign as printed; app export sign x-1",
+  "rows": 10,
+  "opening": null,
+  "closing": 213.1
+ },
+ {
+  "name": "ca_cheques_debits",
+  "region": "CA",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 11,
+  "opening": 1820.44,
+  "closing": 2319.28
+ },
+ {
+  "name": "ca_date_after_amounts",
+  "cls": "MISSING",
+  "detail": "kind=no-rows"
+ },
+ {
+  "name": "ca_withdrawals_deposits",
+  "region": "CA",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 14,
+  "opening": 1020,
+  "closing": 2491.21
+ },
+ {
+  "name": "in_axis",
+  "region": "IN",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 7,
+  "opening": 54210.3,
+  "closing": 96502.3
+ },
+ {
+  "name": "in_card_rupee",
+  "region": "IN",
+  "kind": "card",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Not verified",
+  "appWarn": [],
+  "verdict": "Not verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign money-in +; app export sign x1",
+  "rows": 8,
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "in_dr_cr_headers",
+  "region": "IN",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [
+   "row 2 desc \"3 IMPS-612399988877-LANDLORD- 51,860.50(Cr) RENT\" lacks \"IMPS-612399988877-LANDLORD-RENT\""
+  ],
+  "cardNote": "",
+  "rows": 5,
+  "opening": 18200.5,
+  "closing": 50173.5
+ },
+ {
+  "name": "in_hdfc",
+  "region": "IN",
+  "kind": "bank",
+  "cls": "VISIBLE",
+  "clsApp": "VISIBLE",
+  "appVerdict": "Check needed",
+  "appWarn": [],
+  "verdict": "Check needed",
+  "problems": [
+   "1 balance mismatches",
+   "total != closing"
+  ],
+  "warns": [],
+  "errs": [
+   "extra row: 2026-11-28 68615.6 \"Check 4\""
+  ],
+  "notes": [
+   "row 0 desc \"UPI-SWIGGY-SWIGGY8@YBL- 01/11/26 YESB0YBLUPI- 612345678901-PAYMENT FRO\" lacks \"UPI-SWIGGY-SWIGGY8@YBL-YESB0YBLUPI-\"",
+   "row 3 desc \"UPI-RAMESH KUMAR- 05/11/26 RAMESH.K@OKSBI- SBIN0001234-612998877665-RE\" lacks \"UPI-RAMESH KUMAR-RAMESH.K@OKSBI-\"",
+   "row 4 desc \"UPI-RAMESH KUMAR- 05/11/26 RAMESH.K@OKSBI- SBIN0001234-612998877666-RE\" lacks \"UPI-RAMESH KUMAR-RAMESH.K@OKSBI-\"",
+   "row 6 desc \"ATW-416021XXXXXX1234- 12/11/26 S1ANMU12-MUMBAI\" lacks \"ATW-416021XXXXXX1234-S1ANMU12-MUMBAI\"",
+   "row 7 desc \"IMPS-612311112222-PRIYA 15/11/26 SHARMA-HDFC- XXXXXXXX4321-DINNER\" lacks \"IMPS-612311112222-PRIYA SHARMA-HDFC-\"",
+   "row 8 desc \"BIL/ONL/000123456789/TATA 20/11/26 POWER/ MUMBAI\" lacks \"BIL/ONL/000123456789/TATA POWER/\"",
+   "row 10 desc \"UPI-AMAZON PAY-AMAZON@APL- 28/11/26 UTIB0000100- 613456789012-REFUND\" lacks \"UPI-AMAZON PAY-AMAZON@APL-UTIB0000100-\""
+  ],
+  "cardNote": "",
+  "rows": 12,
+  "opening": 102345.67,
+  "closing": 101889.67
+ },
+ {
+  "name": "in_inr_headers",
+  "region": "IN",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Not verified",
+  "appWarn": [],
+  "verdict": "Not verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [
+   "row 0 desc \"1 UPI/612300011122/Groceries/SURESH/HDFC 39,250 Bank\" lacks \"UPI/612300011122/Groceries/SURESH/HDFC Bank\""
+  ],
+  "cardNote": "",
+  "rows": 5,
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "in_sbi",
+  "region": "IN",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Partly verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [
+   "row 0 desc \"BY TRANSFER-\" lacks \"BY TRANSFER-NEFT*HDFC0000001*N306261234567*ACME\"",
+   "row 1 desc \"LOGISTICS PVT TO TRANSFER-\" lacks \"TO TRANSFER-UPI/DR/612345000111/RAMESH\""
+  ],
+  "cardNote": "",
+  "rows": 7,
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "in_value_date_small",
+  "region": "IN",
+  "kind": "bank",
+  "cls": "VISIBLE",
+  "clsApp": "VISIBLE",
+  "appVerdict": "Check needed",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Check needed",
+  "problems": [
+   "total != closing"
+  ],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [
+   "missing row 4: 2026-11-30 9.08 CREDIT INTEREST"
+  ],
+  "notes": [
+   "row 0 desc \"TO TRANSFER- UPI/DR/612345000111/CHAI POINT/YESB/chaipoint@ybl/Tea\" lacks \"TO TRANSFER-UPI/DR/612345000111/CHAI\"",
+   "row 1 desc \"BY TRANSFER- UPI/CR/612345000222/RAVI K/SBIN/ravi@oksbi/Split\" lacks \"BY TRANSFER-UPI/CR/612345000222/RAVI\"",
+   "row 3 desc \"TO TRANSFER-\" lacks \"TO TRANSFER-UPI/DR/612345000333/METRO\""
+  ],
+  "cardNote": "",
+  "rows": 4,
+  "opening": 3200,
+  "closing": 2993.01
+ },
+ {
+  "name": "uk_bf_sameday",
+  "region": "UK",
+  "kind": "bank",
+  "cls": "VISIBLE",
+  "clsApp": "VISIBLE",
+  "appVerdict": "Check needed",
+  "appWarn": [
+   "unread=3"
+  ],
+  "verdict": "Check needed",
+  "problems": [
+   "1 balance mismatches"
+  ],
+  "warns": [
+   "unread=3"
+  ],
+  "errs": [
+   "missing row 0: 2026-11-01 -36.4 VIS TESCO",
+   "missing row 1: 2026-11-01 -32 DD VODAFONE"
+  ],
+  "notes": [],
+  "cardNote": "",
+  "rows": 4,
+  "opening": 980,
+  "closing": null
+ },
+ {
+  "name": "uk_building_society",
+  "region": "UK",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 8,
+  "opening": 2875.4,
+  "closing": 4148.54
+ },
+ {
+  "name": "uk_card_cr",
+  "region": "UK",
+  "kind": "card",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Check needed",
+  "appWarn": [],
+  "verdict": "Check needed",
+  "problems": [
+   "total != closing"
+  ],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign money-in +; app export sign x1",
+  "rows": 10,
+  "opening": 1045.2,
+  "closing": 250.76
+ },
+ {
+  "name": "uk_counterparty",
+  "region": "UK",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 7,
+  "opening": 310,
+  "closing": 1245.45
+ },
+ {
+  "name": "uk_fintech",
+  "region": "UK",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 11,
+  "opening": 523.1,
+  "closing": 1712.13
+ },
+ {
+  "name": "uk_in_before_out",
+  "region": "UK",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=2"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=2"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 7,
+  "opening": 905,
+  "closing": null
+ },
+ {
+  "name": "uk_moneyout_moneyin",
+  "region": "UK",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 17,
+  "opening": 1234.56,
+  "closing": 2235.28
+ },
+ {
+  "name": "uk_paidout_overdrawn",
+  "region": "UK",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 14,
+  "opening": 412.5,
+  "closing": -169.4
+ },
+ {
+  "name": "uk_type_codes",
+  "region": "UK",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 7,
+  "opening": 410,
+  "closing": 1970.27
+ },
+ {
+  "name": "uk_yearcross",
+  "region": "UK",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 7,
+  "opening": 640,
+  "closing": 1642.66
+ },
+ {
+  "name": "us_amount_before_desc",
+  "cls": "MISSING",
+  "detail": "kind=no-rows"
+ },
+ {
+  "name": "us_boa_sections",
+  "region": "US",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Check needed",
+  "problems": [
+   "in/out totals differ"
+  ],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 13,
+  "opening": 2345.67,
+  "closing": 4454.27
+ },
+ {
+  "name": "us_card_amex",
+  "region": "US",
+  "kind": "card",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign as printed; app export sign x-1",
+  "rows": 9,
+  "opening": 2104.33,
+  "closing": 1209.65
+ },
+ {
+  "name": "us_card_refund_heavy",
+  "region": "US",
+  "kind": "card",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign as printed; app export sign x-1",
+  "rows": 5,
+  "opening": 600,
+  "closing": -26.28
+ },
+ {
+  "name": "us_card_sections_positive",
+  "region": "US",
+  "kind": "card",
+  "cls": "VISIBLE",
+  "clsApp": "VISIBLE",
+  "appVerdict": "Check needed",
+  "appWarn": [
+   "outOfPeriod=3"
+  ],
+  "verdict": "Check needed",
+  "problems": [
+   "total != closing"
+  ],
+  "warns": [
+   "outOfPeriod=3"
+  ],
+  "errs": [
+   "row 0 sign -980 != 980 (ONLINE PAYMENT,)",
+   "row 1 sign -64.99 != 64.99 (BEST BUY)"
+  ],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign as printed; app export sign x1",
+  "rows": 7,
+  "opening": 980,
+  "closing": 473.68
+ },
+ {
+  "name": "us_card_sockdrawer",
+  "region": "US",
+  "kind": "card",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign as printed; app export sign x-1",
+  "rows": 3,
+  "opening": 15.99,
+  "closing": -9.01
+ },
+ {
+  "name": "us_card_two_cols",
+  "region": "US",
+  "kind": "card",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Check needed",
+  "appWarn": [],
+  "verdict": "Check needed",
+  "problems": [
+   "total != closing"
+  ],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign money-in +; app export sign x1",
+  "rows": 7,
+  "opening": 455.1,
+  "closing": 533.83
+ },
+ {
+  "name": "us_card_two_holders",
+  "region": "US",
+  "kind": "card",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign as printed; app export sign x-1",
+  "rows": 7,
+  "opening": 1412.08,
+  "closing": 209.64
+ },
+ {
+  "name": "us_card_yearcross",
+  "cls": "MISSING",
+  "detail": "kind=no-rows"
+ },
+ {
+  "name": "us_card_yearcross_1line",
+  "region": "US",
+  "kind": "card",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "card prompt shown; parser sign as printed; app export sign x-1",
+  "rows": 12,
+  "opening": 1284.1,
+  "closing": 1133.26
+ },
+ {
+  "name": "us_combined_accounts",
+  "region": "US",
+  "kind": "bank",
+  "cls": "SILENT",
+  "clsApp": "SILENT",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [
+   "missing row 5: 2026-11-04 200 TRANSFER FROM",
+   "missing row 6: 2026-11-30 0.41 INTEREST PAID"
+  ],
+  "notes": [],
+  "cardNote": "",
+  "rows": 5,
+  "opening": 1000,
+  "closing": 2450
+ },
+ {
+  "name": "us_cu_mono",
+  "region": "US",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 10,
+  "opening": 1502.33,
+  "closing": null
+ },
+ {
+  "name": "us_online_newest",
+  "region": "US",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Partly verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 11,
+  "opening": null,
+  "closing": null
+ },
+ {
+  "name": "us_sections_checking",
+  "region": "US",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 16,
+  "opening": 4210.55,
+  "closing": 6571.68
+ },
+ {
+  "name": "us_valign",
+  "region": "US",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 10,
+  "opening": 640,
+  "closing": 2702.14
+ },
+ {
+  "name": "us_wells_daily",
+  "region": "US",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=1",
+   "yearGuessed"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 24,
+  "opening": 1234.56,
+  "closing": 2800.08
+ },
+ {
+  "name": "us_yearcross_checking",
+  "region": "US",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 10,
+  "opening": 2210,
+  "closing": 4043.25
+ },
+ {
+  "name": "us_zero_reversal",
+  "region": "US",
+  "kind": "bank",
+  "cls": "PASS",
+  "clsApp": "PASS",
+  "appVerdict": "Verified",
+  "appWarn": [
+   "unread=1"
+  ],
+  "verdict": "Verified",
+  "problems": [],
+  "warns": [
+   "unread=1"
+  ],
+  "errs": [],
+  "notes": [],
+  "cardNote": "",
+  "rows": 12,
+  "opening": 812.4,
+  "closing": null
+ }
+]

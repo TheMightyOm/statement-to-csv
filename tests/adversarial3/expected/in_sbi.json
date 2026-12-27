@@ -1,0 +1,45 @@
+{
+ "name": "in_sbi",
+ "region": "IN",
+ "kind": "bank",
+ "notes": "SBI-like: Txn Date / Value Date (\"2 Nov 2026\"), long wrapped descriptions in cell, \"Ref No./Cheque No.\" column with text values, opening only as one \"Balance as on\" line, no closing line.",
+ "opening": 25000,
+ "closing": 59263,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": 62000,
+   "desc": "BY TRANSFER-NEFT*HDFC0000001*N306261234567*ACME"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -15000,
+   "desc": "TO TRANSFER-UPI/DR/612345000111/RAMESH"
+  },
+  {
+   "date": "2026-11-07",
+   "amount": -5000,
+   "desc": "ATM WDL-ATM"
+  },
+  {
+   "date": "2026-11-10",
+   "amount": -4321,
+   "desc": "DEBIT-ACHDr NACH00000000012345"
+  },
+  {
+   "date": "2026-11-16",
+   "amount": -12000,
+   "desc": "TO TRANSFER-INB"
+  },
+  {
+   "date": "2026-11-21",
+   "amount": 8500,
+   "desc": "BY CLEARING-CHQ"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": 84,
+   "desc": "CREDIT INTEREST"
+  }
+ ]
+}

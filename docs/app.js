@@ -97,6 +97,7 @@ function show(res, fresh) {
   for (const id of ['open-in', 'close-in']) $(id).classList.remove('bad-input');
   // Credit card statements: the user decides how charges appear in the file.
   $('card-choice').hidden = !res.looksLikeCard;
+  $('flip').hidden = !!res.looksLikeCard;
   if (res.looksLikeCard) for (const r of document.querySelectorAll('input[name="charges"]')) r.checked = r.value === state.cardChoice;
   state.cardSign = cardSignFor();
   if (fresh) status(`Read ${state.txns.length} transactions from ${state.name}.pdf.`);
@@ -147,16 +148,30 @@ function reparse(change) {
   status('Re-read the statement with your setting. Row edits and removed rows were reset; balances you typed and Flip signs were kept.');
 }
 
-// The verdict: verified only when the statement's own printed numbers agree with the rows.
+// The verdict: "Verified" only when every row is covered by numbers the statement prints (or the user typed).
 function verdictFor(c) {
   const r = state.res;
+  const typed = state.userOpening !== undefined || state.userClosing !== undefined;
+  const source = typed ? 'the balances you entered' : 'the balances printed on the statement';
+  // Money in / money out totals from the statement's summary, recomputed from the current rows.
+  let inOut = null;
+  if (r.inOut && (r.inOut.in != null || r.inOut.out != null) && !(c.hasBalance && c.checked) && c.totalCheck == null) {
+    const pos = state.txns.filter(x => x.amount > 0).reduce((a, x) => a + x.amount, 0), neg = -state.txns.filter(x => x.amount < 0).reduce((a, x) => a + x.amount, 0);
+    inOut = (r.inOut.in == null || Math.abs(pos - r.inOut.in) < 0.005) && (r.inOut.out == null || Math.abs(neg - r.inOut.out) < 0.005);
+  }
   const problems = [];
   if (c.mismatches.length) problems.push(`${c.mismatches.length} row${c.mismatches.length === 1 ? " doesn't" : "s don't"} match the running balance`);
   if (c.totalCheck === false) problems.push("the rows don't add up to the closing balance");
-  if (r.inOutCheck === false) problems.push("money in and out don't match the statement's totals");
-  const checked = (c.hasBalance && c.checked > 0) || c.totalCheck === true || r.inOutCheck === true;
+  if (inOut === false) problems.push(`money in and out don't match the statement's totals (in ${fmt(r.inOut.in)}, out ${fmt(r.inOut.out)})`);
   if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.' };
-  if (checked) return { kind: 'good', text: 'Verified: the amounts agree with the balances printed on the statement.' };
+  // Running balance with no opening balance: rows before the first printed balance are not covered.
+  // Rows up to and including the first printed balance (in date order) can't be checked without an opening balance.
+  const withBal = state.txns.map((x, i) => (x.balance != null ? i : -1)).filter(i => i >= 0);
+  let uncovered = 0;
+  if (c.hasBalance && state.opening == null && c.totalCheck !== true && withBal.length) uncovered = state.newestFirst ? state.txns.length - withBal[withBal.length - 1] : withBal[0] + 1;
+  if (c.hasBalance && c.checked && uncovered > 0) return { kind: 'bad', text: `Partly verified: ${uncovered} row${uncovered === 1 ? " can't" : "s can't"} be checked because the opening balance wasn't found. Enter it below to check every row.` };
+  if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}.` };
+  if (inOut === true) return { kind: 'good', text: "Verified: money in and money out match the totals printed on the statement." };
   return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand." };
 }
 
@@ -195,6 +210,8 @@ function renderSummary() {
   const today = new Date().toISOString().slice(0, 10);
   const future = state.txns.filter(x => x.date > today).length;
   if (future) w.push(`${future} date${future === 1 ? ' is' : 's are'} in the future. Check the year.`);
+  if (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today')) w.push("No statement period was found, so the year was guessed. Check it, and change it above if needed.");
+  if (r.summarySkipped) w.push(`${r.summarySkipped} row${r.summarySkipped === 1 ? ' was' : 's were'} left out because they repeat rows already listed (a fee or summary table).`);
   if (r.dateOrderGuessed) w.push("These dates could be month/day or day/month. Check a few against your statement.");
   if (r.pendingSkipped) w.push(`${r.pendingSkipped} pending transaction${r.pendingSkipped === 1 ? ' was' : 's were'} left out, because they haven't posted yet.`);
   if (r.unread?.length) w.push(`${r.unread.length} table line${r.unread.length === 1 ? " wasn't" : "s weren't"} read. They're listed above.`);
@@ -236,7 +253,6 @@ function edit(field, text, i, cls) {
   try { td.contentEditable = 'plaintext-only'; } catch { td.contentEditable = 'true'; }
   if (td.contentEditable !== 'plaintext-only') td.contentEditable = 'true';
   td.spellcheck = false;
-  td.setAttribute('role', 'textbox');
   td.setAttribute('aria-label', `${field} of row ${i + 1}`);
   td.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); td.blur(); } if (e.key === 'Escape') { td.textContent = text; td.blur(); } });
   td.addEventListener('blur', e => {
@@ -282,11 +298,19 @@ $('flip').addEventListener('click', () => {
 
 // Card statements: the choice changes how amounts are shown and exported, not the checks, which always
 // use the statement's own signs. Charges are the most common kind of row.
+function chargesArePositive() {
+  // 1. If the rows reconcile with the card's previous and new balance, charges are the positive rows.
+  const c = checkBalances(state.txns, state.opening, state.closing, state.newestFirst);
+  if (c.totalCheck === true) return true; // a card's balance grows with charges
+  // 2. Otherwise payments ("PAYMENT", "THANK YOU", "AUTOPAY", "CREDIT") have the opposite sign to charges.
+  const pays = state.txns.filter(x => /payment|thank you|autopay|credit|refund|return/i.test(x.description));
+  if (pays.length) return pays.filter(x => x.amount < 0).length >= pays.length / 2;
+  // 3. Last resort: charges are the most common kind of row.
+  return state.txns.filter(x => x.amount > 0).length >= state.txns.filter(x => x.amount < 0).length;
+}
 function cardSignFor() {
   if (!state.res.looksLikeCard || !state.cardChoice) return 1;
-  const pos = state.txns.filter(x => x.amount > 0).length, neg = state.txns.filter(x => x.amount < 0).length;
-  const chargesPositive = pos >= neg;
-  return (state.cardChoice === 'negative') === chargesPositive ? -1 : 1;
+  return (state.cardChoice === 'negative') === chargesArePositive() ? -1 : 1;
 }
 for (const r of document.querySelectorAll('input[name="charges"]')) r.addEventListener('change', () => {
   state.cardChoice = r.value; state.cardSign = cardSignFor(); renderTable();
@@ -316,7 +340,7 @@ function syncDateControl() {
   const iso = sel.querySelector('option[value="ISO"]');
   sel.disabled = f === 'quickbooks';
   iso.disabled = f === 'xero';
-  if (f === 'xero' && sel.value === 'ISO') sel.value = 'DMY';
+  if (f === 'xero' && sel.value === 'ISO') sel.value = state.res && state.res.dateOrder === 'MDY' && !/£|€/.test(JSON.stringify(state.res.inOut || '')) ? 'MDY' : 'DMY';
   note.textContent = f === 'quickbooks' ? 'QuickBooks uses 12/31/2026 dates.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 (UK, AU, NZ) or 12/31/2026 (US)." : '';
   note.hidden = !note.textContent;
 }
@@ -335,6 +359,13 @@ $('download').addEventListener('click', () => {
   if (state.res.looksLikeCard && !state.cardChoice) {
     status('Choose how card charges should appear in the file first (above the format box).', true);
     $('card-choice').querySelector('input').focus();
+    return;
+  }
+  const v = $('verdict').classList.contains('bad');
+  const blank = state.txns.some(x => x.description === 'New row' || (x.amount === 0 && !x.description));
+  if ((v || blank) && !state.downloadAnyway) {
+    status(v ? "This result still needs checking (see above). Download it anyway?" : 'A row you added is still blank. Download anyway?', true,
+      { label: 'Download anyway', run: () => { state.downloadAnyway = true; $('download').click(); state.downloadAnyway = false; } });
     return;
   }
   const f = $('format').value;

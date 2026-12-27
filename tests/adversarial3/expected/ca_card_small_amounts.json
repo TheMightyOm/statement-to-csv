@@ -1,0 +1,58 @@
+{
+ "name": "ca_card_small_amounts",
+ "region": "CA",
+ "kind": "card",
+ "notes": "BMO-like card: TRANS DATE / POSTING DATE, \"Nov. 3\" dates, unprefixed small amounts (4.20, 6.12, 12.25, 1.39, 10.05) that also look like M.D dates, CR payment.",
+ "opening": 230,
+ "closing": 95.94,
+ "txns": [
+  {
+   "date": "2026-11-01",
+   "post": "2026-11-02",
+   "amount": 230,
+   "desc": "PAYMENT RECEIVED"
+  },
+  {
+   "date": "2026-11-03",
+   "post": "2026-11-04",
+   "amount": -4.2,
+   "desc": "TIM HORTONS"
+  },
+  {
+   "date": "2026-11-05",
+   "post": "2026-11-06",
+   "amount": -3.5,
+   "desc": "OC TRANSPO"
+  },
+  {
+   "date": "2026-11-08",
+   "post": "2026-11-09",
+   "amount": -6.12,
+   "desc": "SECOND CUP"
+  },
+  {
+   "date": "2026-11-12",
+   "post": "2026-11-13",
+   "amount": -12.25,
+   "desc": "IMPARK00012345 OTTAWA"
+  },
+  {
+   "date": "2026-11-15",
+   "post": "2026-11-16",
+   "amount": -58.43,
+   "desc": "LOBLAWS #1077"
+  },
+  {
+   "date": "2026-11-19",
+   "post": "2026-11-19",
+   "amount": -1.39,
+   "desc": "APPLE.COM/BILL 866-712-7753"
+  },
+  {
+   "date": "2026-11-22",
+   "post": "2026-11-23",
+   "amount": -10.05,
+   "desc": "SHOPPERS DRUG"
+  }
+ ]
+}

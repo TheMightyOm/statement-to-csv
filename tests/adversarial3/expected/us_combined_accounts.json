@@ -1,0 +1,45 @@
+{
+ "name": "us_combined_accounts",
+ "region": "US",
+ "kind": "bank",
+ "notes": "Credit-union combined statement: checking table, then a savings table preceded by a two-line \"Balance Summary\". Expected output: both accounts' rows (or a visible problem).",
+ "opening": 1000,
+ "closing": 2450,
+ "txns": [
+  {
+   "date": "2026-11-03",
+   "amount": 2000,
+   "desc": "PAYROLL ACME"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": -200,
+   "desc": "TRANSFER TO"
+  },
+  {
+   "date": "2026-11-10",
+   "amount": -48.2,
+   "desc": "POS CORNER"
+  },
+  {
+   "date": "2026-11-18",
+   "amount": -61.8,
+   "desc": "ACH CITY"
+  },
+  {
+   "date": "2026-11-25",
+   "amount": -240,
+   "desc": "CHECK 0112"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 200,
+   "desc": "TRANSFER FROM"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": 0.41,
+   "desc": "INTEREST PAID"
+  }
+ ]
+}

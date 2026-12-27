@@ -1,0 +1,60 @@
+{
+ "name": "us_cu_mono",
+ "region": "US",
+ "kind": "bank",
+ "notes": "Mainframe monospace layout in <pre>; dated PREVIOUS BALANCE/NEW BALANCE rows; descriptions starting with digits after the date; \".42\" amount without leading zero; TOTAL DEPOSITS/WITHDRAWALS line.",
+ "opening": 1502.33,
+ "closing": 3188.53,
+ "txns": [
+  {
+   "date": "2026-11-03",
+   "amount": -45.99,
+   "desc": "POS WITHDRAWAL"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 1205,
+   "desc": "ACH DEPOSIT"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": -12.48,
+   "desc": "7-ELEVEN 34211"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -220,
+   "desc": "SHARE DRAFT"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -60,
+   "desc": "ATM WITHDRAWAL"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -2.5,
+   "desc": "ATM FEE"
+  },
+  {
+   "date": "2026-11-18",
+   "amount": 1205,
+   "desc": "ACH DEPOSIT"
+  },
+  {
+   "date": "2026-11-20",
+   "amount": -133.25,
+   "desc": "ACH WITHDRAWAL"
+  },
+  {
+   "date": "2026-11-23",
+   "amount": -250,
+   "desc": "TRANSFER TO"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": 0.42,
+   "desc": "DIVIDEND EARNED"
+  }
+ ]
+}

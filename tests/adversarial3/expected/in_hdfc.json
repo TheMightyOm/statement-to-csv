@@ -1,0 +1,65 @@
+{
+ "name": "in_hdfc",
+ "region": "IN",
+ "kind": "bank",
+ "notes": "HDFC-like: DD/MM/YY, Indian lakh grouping, Chq./Ref.No. and Value Dt columns, 2-line UPI narrations, near-duplicate rent rows, horizontal end summary with Dr/Cr counts.",
+ "opening": 102345.67,
+ "closing": 170961.27,
+ "txns": [
+  {
+   "date": "2026-11-01",
+   "amount": -456,
+   "desc": "UPI-SWIGGY-SWIGGY8@YBL-YESB0YBLUPI-"
+  },
+  {
+   "date": "2026-11-02",
+   "amount": 145000,
+   "desc": "NEFT CR-ICIC0000104-ACME"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -12450,
+   "desc": "ACH D-"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -25000,
+   "desc": "UPI-RAMESH KUMAR-RAMESH.K@OKSBI-"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -25000,
+   "desc": "UPI-RAMESH KUMAR-RAMESH.K@OKSBI-"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -3218.4,
+   "desc": "POS 416021XXXXXX1234"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -10000,
+   "desc": "ATW-416021XXXXXX1234-S1ANMU12-MUMBAI"
+  },
+  {
+   "date": "2026-11-15",
+   "amount": 1200,
+   "desc": "IMPS-612311112222-PRIYA SHARMA-HDFC-"
+  },
+  {
+   "date": "2026-11-20",
+   "amount": -2871,
+   "desc": "BIL/ONL/000123456789/TATA POWER/"
+  },
+  {
+   "date": "2026-11-25",
+   "amount": 512,
+   "desc": "CREDIT INTEREST"
+  },
+  {
+   "date": "2026-11-28",
+   "amount": 899,
+   "desc": "UPI-AMAZON PAY-AMAZON@APL-UTIB0000100-"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "name": "ca_withdrawals_deposits",
+ "region": "CA",
+ "kind": "bank",
+ "notes": "CIBC-like: \"Mon D\" dates once per day, NSF fee and reversal, duplicate Rogers rows, 2 pages with repeated header, dated opening/closing rows with $ balances.",
+ "opening": 1020,
+ "closing": 2491.21,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": 150,
+   "desc": "E-TRANSFER 105338921477"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -64.2,
+   "desc": "POINT OF"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -95,
+   "desc": "PREAUTHORIZED DEBIT"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -95,
+   "desc": "PREAUTHORIZED DEBIT"
+  },
+  {
+   "date": "2026-11-06",
+   "amount": -45,
+   "desc": "NSF FEE"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": 45,
+   "desc": "FEE REVERSAL"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": 1765.55,
+   "desc": "PAY ACME"
+  },
+  {
+   "date": "2026-11-13",
+   "amount": -81.33,
+   "desc": "INTERNET BILL"
+  },
+  {
+   "date": "2026-11-16",
+   "amount": -100,
+   "desc": "ABM WITHDRAWAL"
+  },
+  {
+   "date": "2026-11-19",
+   "amount": -58.41,
+   "desc": "POINT OF"
+  },
+  {
+   "date": "2026-11-23",
+   "amount": -500,
+   "desc": "INTERNET TRANSFER"
+  },
+  {
+   "date": "2026-11-26",
+   "amount": 1765.55,
+   "desc": "PAY ACME"
+  },
+  {
+   "date": "2026-11-27",
+   "amount": -1200,
+   "desc": "CHEQUE 104"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": -15.95,
+   "desc": "SERVICE CHARGE"
+  }
+ ]
+}

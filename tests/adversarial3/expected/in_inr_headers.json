@@ -1,0 +1,35 @@
+{
+ "name": "in_inr_headers",
+ "region": "IN",
+ "kind": "bank",
+ "notes": "ICICI-savings-like: \"Withdrawal Amount (INR )\", \"Deposit Amount (INR )\", \"Balance (INR )\" headers, 0.00 in the unused amount column, S No. column, B/F row.",
+ "opening": 40500,
+ "closing": 104098,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -1250,
+   "desc": "UPI/612300011122/Groceries/SURESH/HDFC Bank"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 72000,
+   "desc": "NEFT-CITIN26411999-ACME LOGISTICS"
+  },
+  {
+   "date": "2026-11-08",
+   "amount": -5000,
+   "desc": "ATM/CASH WDL/04-11-26/S1BW001234"
+  },
+  {
+   "date": "2026-11-14",
+   "amount": -2280,
+   "desc": "BIL/INFT/EDC1234567/TATA POWER"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": 128,
+   "desc": "Int.Pd:01-11-2026 to"
+  }
+ ]
+}

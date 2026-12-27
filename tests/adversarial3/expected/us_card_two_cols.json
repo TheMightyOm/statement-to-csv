@@ -1,0 +1,53 @@
+{
+ "name": "us_card_two_cols",
+ "region": "US",
+ "kind": "card",
+ "notes": "Wells-card-like: Trans/Post dates, alphanumeric Reference Number column, separate Credits and Charges columns, grouped by section (not date order), a $0.00 interest row.",
+ "opening": 455.1,
+ "closing": 533.83,
+ "txns": [
+  {
+   "date": "2026-11-04",
+   "post": "2026-11-04",
+   "amount": 455.1,
+   "desc": "ONLINE PAYMENT"
+  },
+  {
+   "date": "2026-11-15",
+   "post": "2026-11-16",
+   "amount": 12.99,
+   "desc": "KING SOOPERS"
+  },
+  {
+   "date": "2026-11-02",
+   "post": "2026-11-03",
+   "amount": -73.28,
+   "desc": "SAFEWAY #1612"
+  },
+  {
+   "date": "2026-11-07",
+   "post": "2026-11-08",
+   "amount": -96.14,
+   "desc": "XCEL ENERGY-PSCO"
+  },
+  {
+   "date": "2026-11-11",
+   "post": "2026-11-12",
+   "amount": -58.8,
+   "desc": "KING SOOPERS"
+  },
+  {
+   "date": "2026-11-22",
+   "post": "2026-11-23",
+   "amount": -318.6,
+   "desc": "UNITED 0162345678901"
+  },
+  {
+   "date": "2026-11-28",
+   "post": "2026-11-28",
+   "amount": 0,
+   "desc": "INTEREST CHARGE",
+   "optional": true
+  }
+ ]
+}

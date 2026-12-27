@@ -1,0 +1,50 @@
+{
+ "name": "uk_building_society",
+ "region": "UK",
+ "kind": "bank",
+ "notes": "Nationwide-like: £Out/£In/£Balance headers, horizontal summary, first row \"Balance from statement 41 dated 31/10/2026\", purchase + refund same amount.",
+ "opening": 2875.4,
+ "closing": 4148.54,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -18.2,
+   "desc": "Contactless Payment"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": -31.5,
+   "desc": "Direct Debit"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": 1980,
+   "desc": "Bank credit"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -149,
+   "desc": "Visa purchase"
+  },
+  {
+   "date": "2026-11-16",
+   "amount": -500,
+   "desc": "Transfer to"
+  },
+  {
+   "date": "2026-11-23",
+   "amount": 149,
+   "desc": "Visa purchase"
+  },
+  {
+   "date": "2026-11-25",
+   "amount": -158,
+   "desc": "Direct Debit"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": 0.84,
+   "desc": "Interest"
+  }
+ ]
+}

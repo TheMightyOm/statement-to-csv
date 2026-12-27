@@ -1,0 +1,90 @@
+{
+ "name": "us_sections_checking",
+ "region": "US",
+ "kind": "bank",
+ "notes": "Chase-style sections, all amounts printed positive, sign only from section titles; section continues across a page with \"(continued)\" title; duplicate Netflix rows; \"Total Wine\" merchant; daily ending balance grid.",
+ "opening": 4210.55,
+ "closing": 6571.68,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": 2150,
+   "desc": "Direct Deposit"
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 2150,
+   "desc": "Direct Deposit"
+  },
+  {
+   "date": "2026-11-20",
+   "amount": 125,
+   "desc": "Remote Online"
+  },
+  {
+   "date": "2026-11-03",
+   "amount": -86.42,
+   "desc": "Card Purchase"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -48.1,
+   "desc": "Card Purchase"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -200,
+   "desc": "ATM Withdrawal"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -15.49,
+   "desc": "Card Purchase"
+  },
+  {
+   "date": "2026-11-12",
+   "amount": -15.49,
+   "desc": "Card Purchase"
+  },
+  {
+   "date": "2026-11-18",
+   "amount": -132.87,
+   "desc": "Card Purchase"
+  },
+  {
+   "date": "2026-11-23",
+   "amount": -64.33,
+   "desc": "Card Purchase"
+  },
+  {
+   "date": "2026-11-27",
+   "amount": -11.99,
+   "desc": "Recurring Card"
+  },
+  {
+   "date": "2026-11-01",
+   "amount": -300,
+   "desc": "Zelle Payment"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": -142.18,
+   "desc": "Austin Energy"
+  },
+  {
+   "date": "2026-11-15",
+   "amount": -385,
+   "desc": "Capital Fin"
+  },
+  {
+   "date": "2026-11-28",
+   "amount": -650,
+   "desc": "Online Payment"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": -12,
+   "desc": "Monthly Service"
+  }
+ ]
+}

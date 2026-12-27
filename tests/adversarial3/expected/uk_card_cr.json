@@ -1,0 +1,60 @@
+{
+ "name": "uk_card_cr",
+ "region": "UK",
+ "kind": "card",
+ "notes": "UK card: only credits marked CR, FX detail line with decimals, non-sterling fee, duplicate Pret rows, statement crossing months.",
+ "opening": 1045.2,
+ "closing": 250.76,
+ "txns": [
+  {
+   "date": "2026-10-21",
+   "amount": 1045.2,
+   "desc": "Payment received"
+  },
+  {
+   "date": "2026-10-23",
+   "amount": -54.12,
+   "desc": "TESCO STORES"
+  },
+  {
+   "date": "2026-10-25",
+   "amount": -7.4,
+   "desc": "TFL TRAVEL"
+  },
+  {
+   "date": "2026-10-28",
+   "amount": -20.22,
+   "desc": "AMAZON.COM SEATTLE"
+  },
+  {
+   "date": "2026-10-28",
+   "amount": -0.56,
+   "desc": "Non-sterling transaction"
+  },
+  {
+   "date": "2026-11-02",
+   "amount": 19.99,
+   "desc": "AMAZON.CO.UK REFUND"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -6.85,
+   "desc": "PRET A"
+  },
+  {
+   "date": "2026-11-05",
+   "amount": -6.85,
+   "desc": "PRET A"
+  },
+  {
+   "date": "2026-11-11",
+   "amount": -132.98,
+   "desc": "EASYJET LUTON"
+  },
+  {
+   "date": "2026-11-15",
+   "amount": -41.77,
+   "desc": "SAINSBURYS 0234"
+  }
+ ]
+}

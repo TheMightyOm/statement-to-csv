@@ -82,7 +82,7 @@
    "balErr": 0,
    "descErr": 0
   },
-  "unread": 1,
+  "unread": 0,
   "dateOrderGuessed": false,
   "year": {
    "source": "period",
@@ -376,7 +376,7 @@
    "balErr": 0,
    "descErr": 0
   },
-  "unread": 1,
+  "unread": 0,
   "dateOrderGuessed": false,
   "year": {
    "source": "dates",
@@ -708,14 +708,15 @@
   "n": 7,
   "expN": 7,
   "errs": [
+   "opening null vs 845.1",
    "closing null vs 1541.06"
   ],
   "check": {
    "hasBalance": true,
-   "checked": 7,
+   "checked": 6,
    "mismatches": 0,
    "totalCheck": null,
-   "opening": 845.1,
+   "opening": null,
    "closing": null,
    "flipped": false,
    "newestFirst": false,
@@ -728,7 +729,7 @@
    "balErr": 0,
    "descErr": 0
   },
-  "unread": 1,
+  "unread": 0,
   "dateOrderGuessed": true,
   "year": {
    "source": "dates",
@@ -1259,7 +1260,7 @@
    "balErr": 0,
    "descErr": 0
   },
-  "unread": 1,
+  "unread": 0,
   "dateOrderGuessed": false,
   "year": {
    "source": "period",
@@ -1318,7 +1319,7 @@
    "balErr": 0,
    "descErr": 0
   },
-  "unread": 1,
+  "unread": 0,
   "dateOrderGuessed": false,
   "year": {
    "source": "period",

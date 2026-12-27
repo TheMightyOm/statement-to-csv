@@ -1,0 +1,40 @@
+{
+ "name": "us_card_refund_heavy",
+ "region": "US",
+ "kind": "card",
+ "notes": "Discover-style card with more credits (payment + 2 returns) than charges; negative new balance (credit balance). Tests the app's card sign choice, which assumes charges are the most common row.",
+ "opening": 600,
+ "closing": -26.28,
+ "txns": [
+  {
+   "date": "2026-11-08",
+   "post": "2026-11-08",
+   "amount": 600,
+   "desc": "INTERNET PAYMENT"
+  },
+  {
+   "date": "2026-11-12",
+   "post": "2026-11-13",
+   "amount": 189.95,
+   "desc": "REI #45"
+  },
+  {
+   "date": "2026-11-19",
+   "post": "2026-11-20",
+   "amount": 74.5,
+   "desc": "NORDSTROM #0412"
+  },
+  {
+   "date": "2026-11-03",
+   "post": "2026-11-04",
+   "amount": -189.95,
+   "desc": "REI #45"
+  },
+  {
+   "date": "2026-11-21",
+   "post": "2026-11-22",
+   "amount": -48.22,
+   "desc": "CHEVRON 0204512"
+  }
+ ]
+}

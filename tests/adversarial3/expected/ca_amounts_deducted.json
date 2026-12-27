@@ -1,0 +1,40 @@
+{
+ "name": "ca_amounts_deducted",
+ "region": "CA",
+ "kind": "bank",
+ "notes": "BMO-like chequing: \"Amounts deducted from your account ($)\" / \"Amounts added to your account ($)\" headers.",
+ "opening": 1500,
+ "closing": 2607.52,
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "amount": -64.2,
+   "desc": "Point of"
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 2110,
+   "desc": "Payroll deposit"
+  },
+  {
+   "date": "2026-11-09",
+   "amount": -81.33,
+   "desc": "Bill payment"
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 60,
+   "desc": "Interac e-Transfer"
+  },
+  {
+   "date": "2026-11-23",
+   "amount": -900,
+   "desc": "Cheque 104"
+  },
+  {
+   "date": "2026-11-30",
+   "amount": -16.95,
+   "desc": "Service charge"
+  }
+ ]
+}
