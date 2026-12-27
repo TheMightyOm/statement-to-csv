@@ -1,0 +1,88 @@
+{
+ "layout": "US sectioned checking (Chase-like): summary box with instance counts, DEPOSITS / CHECKS PAID / ATM & DEBIT CARD WITHDRAWALS / ELECTRONIC WITHDRAWALS / FEES sections with unsigned amounts, DAILY ENDING BALANCE grid (DATE AMOUNT x3)",
+ "opening": 4210.55,
+ "closing": 6093.5,
+ "has_balance": false,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-03",
+   "description": "Payroll Deposit Example Corp PPD ID: 0000000001",
+   "amount": 2150.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-17",
+   "description": "Payroll Deposit Example Corp PPD ID: 0000000001",
+   "amount": 2150.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-21",
+   "description": "Remote Online Deposit 1",
+   "amount": 300.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-08",
+   "description": "Check 1041",
+   "amount": -120.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-15",
+   "description": "Check 1042",
+   "amount": -85.5,
+   "balance": null
+  },
+  {
+   "date": "2026-11-02",
+   "description": "Card Purchase 11/01 Corner Grocery Anytown ST Card 0000",
+   "amount": -54.21,
+   "balance": null
+  },
+  {
+   "date": "2026-11-05",
+   "description": "Card Purchase 11/04 Fuel Stop 22 Anytown ST Card 0000",
+   "amount": -38.9,
+   "balance": null
+  },
+  {
+   "date": "2026-11-12",
+   "description": "ATM Withdrawal 11/12 100 Main St Anytown ST Card 0000",
+   "amount": -200.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-26",
+   "description": "Card Purchase 11/25 Online Books Example.com Card 0000",
+   "amount": -23.99,
+   "balance": null
+  },
+  {
+   "date": "2026-11-07",
+   "description": "Example Power Co Utility Pmt PPD ID: 0000000002",
+   "amount": -132.45,
+   "balance": null
+  },
+  {
+   "date": "2026-11-14",
+   "description": "Zelle Payment To Sample Roommate 0000000003",
+   "amount": -600.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-28",
+   "description": "Example Mortgage Co Mtg Pmt PPD ID: 0000000004",
+   "amount": -1450.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-30",
+   "description": "Monthly Service Fee",
+   "amount": -12.0,
+   "balance": null
+  }
+ ],
+ "name": "A01-sectioned-checking"
+}

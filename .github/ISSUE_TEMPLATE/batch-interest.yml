@@ -1,0 +1,58 @@
+name: I'd use the batch version
+description: Tell us if you'd buy a one-time batch version for converting many statements. It isn't for sale yet; this helps us decide whether to build it.
+title: "Batch version interest"
+labels: ["batch-interest"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The batch version isn't for sale yet and nothing will be charged. Issues are public, so don't include personal or client details.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Which best describes you?
+      options:
+        - Bookkeeper or accountant
+        - Small business owner
+        - Personal finances
+        - Developer
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: volume
+    attributes:
+      label: How many statements do you convert in a typical month?
+      options:
+        - 1 to 5
+        - 6 to 20
+        - 21 to 100
+        - More than 100
+    validations:
+      required: true
+  - type: checkboxes
+    id: needs
+    attributes:
+      label: What would you need?
+      options:
+        - label: Convert many PDFs at once into one file
+        - label: QBO export (QuickBooks Desktop/Online Web Connect)
+        - label: OFX export
+        - label: Remember the settings for each bank
+        - label: Scanned statements (OCR)
+  - type: dropdown
+    id: price
+    attributes:
+      label: Would you pay about $29, one time, for it?
+      options:
+        - Yes, at $29
+        - Yes, but only at a lower price
+        - Yes, and I'd pay more for scanned statement support
+        - No, I'd only use a free tool
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? (optional)
+      description: What do you use today, and what's annoying about it?

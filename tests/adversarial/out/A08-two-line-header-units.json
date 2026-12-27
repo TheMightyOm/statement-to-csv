@@ -1,0 +1,58 @@
+{
+ "layout": "Credit union: two-line header with labels wrapping (\"Transaction\"/\"Date\", \"Withdrawals\"/\"($)\", \"Deposits\"/\"($)\", \"Balance\"/\"($)\"), bottom-aligned",
+ "opening": 980.25,
+ "closing": 2878.14,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-01",
+   "description": "Deposit Example Payroll",
+   "amount": 1420.0,
+   "balance": 2400.25
+  },
+  {
+   "date": "2026-11-03",
+   "description": "POS Purchase Example Grocer #12 Anytown",
+   "amount": -76.31,
+   "balance": 2323.94
+  },
+  {
+   "date": "2026-11-06",
+   "description": "Share Draft #00311",
+   "amount": -450.0,
+   "balance": 1873.94
+  },
+  {
+   "date": "2026-11-10",
+   "description": "ACH Debit Example Phone Co",
+   "amount": -64.99,
+   "balance": 1808.95
+  },
+  {
+   "date": "2026-11-15",
+   "description": "Deposit Example Payroll",
+   "amount": 1420.0,
+   "balance": 3228.95
+  },
+  {
+   "date": "2026-11-19",
+   "description": "Withdrawal Transfer To Share 01",
+   "amount": -300.0,
+   "balance": 2928.95
+  },
+  {
+   "date": "2026-11-25",
+   "description": "POS Purchase Example Fuel Anytown",
+   "amount": -51.22,
+   "balance": 2877.73
+  },
+  {
+   "date": "2026-11-30",
+   "description": "Dividend Earned",
+   "amount": 0.41,
+   "balance": 2878.14
+  }
+ ],
+ "name": "A08-two-line-header-units"
+}

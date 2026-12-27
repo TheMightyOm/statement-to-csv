@@ -1,0 +1,52 @@
+{
+ "layout": "Checking with Debits / Credits / Balance and group sub-headings (\"Card account # XXXX XXXX XXXX 0000\", \"Online and mobile banking\", \"Other\") printed in the description column between rows",
+ "opening": 2200.0,
+ "closing": 3856.35,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-03",
+   "description": "EXAMPLE CORP PAYROLL PPD",
+   "amount": 1900.0,
+   "balance": 4100.0
+  },
+  {
+   "date": "2026-11-04",
+   "description": "CHECKCARD 1103 EXAMPLE DINER ANYTOWN ST",
+   "amount": -31.4,
+   "balance": 4068.6
+  },
+  {
+   "date": "2026-11-06",
+   "description": "CHECKCARD 1105 EXAMPLE BOOKS ANYTOWN ST",
+   "amount": -18.25,
+   "balance": 4050.35
+  },
+  {
+   "date": "2026-11-12",
+   "description": "CHECKCARD 1111 EXAMPLE FUEL ANYTOWN ST",
+   "amount": -52.0,
+   "balance": 3998.35
+  },
+  {
+   "date": "2026-11-15",
+   "description": "Online transfer to SAV 0000 Conf# 000001",
+   "amount": -250.0,
+   "balance": 3748.35
+  },
+  {
+   "date": "2026-11-20",
+   "description": "Mobile check deposit",
+   "amount": 120.0,
+   "balance": 3868.35
+  },
+  {
+   "date": "2026-11-30",
+   "description": "Monthly maintenance fee",
+   "amount": -12.0,
+   "balance": 3856.35
+  }
+ ],
+ "name": "A19-inline-group-subheadings"
+}

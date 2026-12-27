@@ -1,0 +1,46 @@
+{
+ "layout": "SBI-like Indian statement (English): Txn Date | Value Date | Description | Ref No./Cheque No. | Debit | Credit | Balance; \"2 Nov 2026\" dates; lakh grouping (1,85,000.00 / 3,07,611.78); \"Balance as on <date> :\" opening/closing",
+ "opening": 123456.78,
+ "closing": 258301.28,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "description": "TO TRANSFER-UPI/DR/000000000001/EXAMPLE STORE",
+   "amount": -845.0,
+   "balance": 122611.78
+  },
+  {
+   "date": "2026-11-05",
+   "description": "BY TRANSFER-NEFT*EXMP0000001*EXAMPLE TECH PVT LTD",
+   "amount": 185000.0,
+   "balance": 307611.78
+  },
+  {
+   "date": "2026-11-07",
+   "description": "DEBIT-ACHDr EXAMPLE MF SIP000001",
+   "amount": -10000.0,
+   "balance": 297611.78
+  },
+  {
+   "date": "2026-11-15",
+   "description": "TO TRANSFER-UPI/DR/000000000003/EXAMPLE FUELS",
+   "amount": -2310.5,
+   "balance": 295301.28
+  },
+  {
+   "date": "2026-11-21",
+   "description": "TO TRANSFER-IMPS/000000000004/A SAMPLE/RENT",
+   "amount": -32000.0,
+   "balance": 263301.28
+  },
+  {
+   "date": "2026-11-28",
+   "description": "ATM WDL-ATM CASH 0000 EXAMPLE NAGAR",
+   "amount": -5000.0,
+   "balance": 258301.28
+  }
+ ],
+ "name": "A18-india-sbi-lakh"
+}

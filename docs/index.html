@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Statement to CSV: convert PDF bank statements to CSV in your browser</title>
+<meta name="description" content="Free, open-source tool that converts text-based PDF bank and credit card statements to CSV for Excel, Google Sheets, QuickBooks or Xero. Runs entirely in your browser and checks the result against the statement's balances.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E222A'/%3E%3Cpath d='M8 11h16M8 16h16M8 21h10' stroke='%234CC38A' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the converter</a>
+<header class="top">
+  <a class="brand" href="./">Statement to CSV</a>
+  <nav aria-label="Page sections">
+    <a href="#limits">What it reads</a>
+    <a href="#privacy">Privacy</a>
+    <a href="https://github.com/TheMightyOm/statement-to-csv">Source code</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <h1 id="h1">Turn a PDF bank statement into a spreadsheet, and see whether it balances.</h1>
+    <p class="lede">Drop in a statement and get a CSV for Excel, Google Sheets, QuickBooks or Xero. When the statement prints a running balance, each row is checked against it; the total is checked against the opening and closing balances. The file is read on your computer and never uploaded.</p>
+    <div class="proof" aria-hidden="true">
+      <span class="term"><span class="k">Opening</span><span class="v">15,000.00</span></span>
+      <span class="op">+</span>
+      <span class="term"><span class="k">24 transactions</span><span class="v">&minus;12,431.61</span></span>
+      <span class="op">=</span>
+      <span class="term"><span class="k">Closing</span><span class="v">2,568.39</span></span>
+      <span class="ok">Balances</span>
+    </div>
+    <p class="proof-cap">An example check from a sample statement. Yours appears below once you add a file.</p>
+  </section>
+
+  <section id="tool" class="tool" aria-labelledby="tool-h">
+    <h2 id="tool-h" class="sr">Converter</h2>
+    <label class="drop" id="drop" for="file">
+      <input id="file" type="file" accept="application/pdf,.pdf">
+      <span class="drop-main">Choose a PDF statement</span>
+      <span class="drop-sub">or drag it here. Text-based PDFs from online banking work best.</span>
+    </label>
+    <form id="pw" class="pw" hidden>
+      <label for="pw-input">This PDF is password-protected. Enter its password to open it here. The password stays on your computer.</label>
+      <div class="pw-row"><input id="pw-input" type="password" autocomplete="off"><button type="submit">Open PDF</button></div>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div id="result" class="result" hidden>
+      <div class="summary">
+        <div id="equation" class="equation"></div>
+        <p id="check-note" class="check-note"></p>
+        <details id="unread" class="unread" hidden></details>
+        <div class="settings">
+          <div id="assume" class="assume"></div>
+          <div class="balances">
+            <span>Statement balances</span>
+            <label>Opening <input id="open-in" inputmode="decimal" placeholder="not found"></label>
+            <label>Closing <input id="close-in" inputmode="decimal" placeholder="not found"></label>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <label>Format
+          <select id="format">
+            <option value="standard">Excel or Google Sheets (date, description, amount, balance)</option>
+            <option value="split">Separate debit and credit columns</option>
+            <option value="quickbooks">QuickBooks Online bank upload (3 columns)</option>
+            <option value="xero">Xero bank statement import</option>
+          </select>
+        </label>
+        <label>Dates
+          <select id="datefmt">
+            <option value="ISO">2026-12-31</option>
+            <option value="MDY">12/31/2026</option>
+            <option value="DMY">31/12/2026</option>
+          </select>
+        </label>
+        <button id="flip" type="button" class="quiet">Flip signs</button>
+        <span id="date-note" class="date-note" hidden>QuickBooks uses 12/31/2026 dates.</span>
+        <button id="download" type="button" class="primary">Download CSV</button>
+      </div>
+      <p class="hint">Click any date, description or amount to correct it. The balance check updates as you edit.</p>
+      <div class="table-wrap"><table id="table"></table></div>
+    </div>
+
+    <div id="generic" class="result" hidden>
+      <p class="check-note warn">No transaction table was found, so this shows every row of text that lines up in columns. You can still download it.</p>
+      <div class="controls"><button id="download-generic" type="button" class="primary">Download CSV</button></div>
+      <div class="table-wrap"><table id="gtable"></table></div>
+    </div>
+  </section>
+
+  <section id="limits" class="info" aria-labelledby="limits-h">
+    <h2 id="limits-h">What it reads</h2>
+    <div class="cols">
+      <div>
+        <h3>Built for</h3>
+        <ul>
+          <li>PDF statements downloaded from online banking, credit card and credit union sites</li>
+          <li>Separate debit and credit columns, or one signed amount column</li>
+          <li>Negatives shown as -12.00, (12.00), 12.00- or 12.00 DR</li>
+          <li>US and UK date styles, dates without a year, and statements that cross New Year</li>
+          <li>Descriptions that wrap onto a second line, and multi-page statements</li>
+          <li>Password-protected PDFs, if you know the password</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Doesn't work with</h3>
+        <ul>
+          <li>Scanned paper statements or photos. These have no text to read</li>
+          <li>Side-by-side "checks paid" grids</li>
+          <li>Statements in languages other than English (not tested yet)</li>
+        </ul>
+        <p class="small">It has been tested on synthetic statements modelled on common US and UK layouts. Real statements vary, so check the result. If a balance doesn't match, the row is highlighted so you can fix it before you download. Always compare the totals with your statement before importing into your books.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" aria-labelledby="help-h">
+    <h2 id="help-h">Statement not converting?</h2>
+    <p>Describe the layout and we'll work on support for it. Please don't attach a real statement or account numbers: a description of the column names and how amounts are shown is enough.</p>
+    <p class="small">The button opens a public GitHub issue, which needs a free GitHub account. Prefer email? Write to <a href="mailto:help@pistash.co?subject=Statement%20to%20CSV%20layout">help@pistash.co</a>.</p>
+    <p><a class="btn" href="https://github.com/TheMightyOm/statement-to-csv/issues/new?template=layout-request.yml">Report a layout</a></p>
+  </section>
+
+  <section class="info pro" aria-labelledby="pro-h">
+    <h2 id="pro-h">For bookkeepers: a batch version</h2>
+    <p>We're considering a paid version for people who convert many statements a month: drop in a folder of PDFs, get one combined file, and export QBO or OFX for direct import. It would be a one-time purchase of about $29, with no subscription.</p>
+    <p><strong class="notice">It isn't for sale yet.</strong> If you would buy it, tell us what you need. Replies are read, and they decide whether it gets built.</p>
+    <p><a class="btn" href="https://github.com/TheMightyOm/statement-to-csv/issues/new?template=batch-interest.yml">I'd use the batch version</a></p>
+    <p class="small">This opens a short public form on GitHub (free account needed). Or email <a href="mailto:help@pistash.co?subject=Statement%20to%20CSV%20batch%20version">help@pistash.co</a> with how many statements you convert a month.</p>
+  </section>
+
+  <section id="privacy" class="info" aria-labelledby="privacy-h">
+    <h2 id="privacy-h">Privacy</h2>
+    <p>Your statement is opened by code running in this browser tab. Nothing is uploaded, stored or sent anywhere, and the page has no analytics, cookies or trackers. Its security policy blocks connections to any other site.</p>
+    <p>To check for yourself: open your browser's developer tools, go to the Network tab, and convert a file. You'll see no requests. Or load this page, disconnect from the internet, and use it offline.</p>
+    <p>The full source code is public on <a href="https://github.com/TheMightyOm/statement-to-csv">GitHub</a> under the MIT license. PDF reading uses Mozilla's open-source pdf.js.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Statement to CSV is free and open source, made by <a href="https://github.com/TheMightyOm">TheMightyOm</a>. It is a conversion tool, not accounting or tax advice. Contact: <a href="mailto:help@pistash.co?subject=Statement%20to%20CSV">help@pistash.co</a> or <a href="https://github.com/TheMightyOm/statement-to-csv/issues">GitHub issues</a>.</p>
+</footer>
+</body>
+</html>

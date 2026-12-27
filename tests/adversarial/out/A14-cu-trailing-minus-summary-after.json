@@ -1,0 +1,58 @@
+{
+ "layout": "Credit union: trailing-minus amounts, zero-amount rows, description containing \"PREVIOUS BALANCE 1,200.00\", FX detail in description, Beginning Balance row inside table, summary block (deposits/withdrawals counts and totals) printed directly AFTER the table",
+ "opening": 5120.0,
+ "closing": 5274.8,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-01",
+   "description": "TRANSFER 11/01 50.00 REF 8841 TO SHARE 0001",
+   "amount": -50.0,
+   "balance": 5070.0
+  },
+  {
+   "date": "2026-11-03",
+   "description": "ATM SURCHARGE REFUND",
+   "amount": 0.0,
+   "balance": 5070.0
+  },
+  {
+   "date": "2026-11-04",
+   "description": "POS EUR 41.50 @ 1.0843 CAFE EXEMPLE PARIS",
+   "amount": -45.0,
+   "balance": 5025.0
+  },
+  {
+   "date": "2026-11-04",
+   "description": "FOREIGN TRANSACTION FEE 1.00%",
+   "amount": -0.45,
+   "balance": 5024.55
+  },
+  {
+   "date": "2026-11-10",
+   "description": "LOAN PMT - PREVIOUS BALANCE 1,200.00 PAID IN FULL",
+   "amount": -1200.0,
+   "balance": 3824.55
+  },
+  {
+   "date": "2026-11-14",
+   "description": "PAYROLL EXAMPLE CORP",
+   "amount": 1760.25,
+   "balance": 5584.8
+  },
+  {
+   "date": "2026-11-20",
+   "description": "COURTESY PAY FEE WAIVED",
+   "amount": 0.0,
+   "balance": 5584.8
+  },
+  {
+   "date": "2026-11-26",
+   "description": "CHECK 3307",
+   "amount": -310.0,
+   "balance": 5274.8
+  }
+ ],
+ "name": "A14-cu-trailing-minus-summary-after"
+}

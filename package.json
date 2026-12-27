@@ -1,0 +1,17 @@
+{
+  "name": "statement-to-csv",
+  "version": "1.0.0",
+  "description": "Convert text-based PDF bank statements to CSV in the browser, with running-balance checks",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tests/unit.mjs && node tests/regress.mjs && node tests/run.mjs",
+    "build": "cp src/parse.js docs/parse.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "pdfjs-dist": "^5.7.284"
+  },
+  "type": "module"
+}

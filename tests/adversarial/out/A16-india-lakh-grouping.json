@@ -1,0 +1,47 @@
+{
+ "layout": "Indian-bank style (English): Date | Narration | Chq./Ref.No. | Value Dt | Withdrawal Amt. | Deposit Amt. | Closing Balance; DD/MM/YY; lakh grouping 1,23,456.78; horizontal summary after table",
+ "opening": 123456.78,
+ "closing": 258301.28,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "description": "UPI-EXAMPLE GROCERY-EXAMPLE@OKBANK-000000000001-PAYMENT",
+   "amount": -845.0,
+   "balance": 122611.78
+  },
+  {
+   "date": "2026-11-05",
+   "description": "NEFT CR-EXMP0000001-EXAMPLE TECH PVT LTD-SALARY NOV",
+   "amount": 185000.0,
+   "balance": 307611.78
+  },
+  {
+   "date": "2026-11-07",
+   "description": "ACH D- EXAMPLE MUTUAL FUND-SIP000001",
+   "amount": -10000.0,
+   "balance": 297611.78
+  },
+  {
+   "date": "2026-11-15",
+   "description": "POS 000000XXXXXX0000 EXAMPLE FUELS",
+   "amount": -2310.5,
+   "balance": 295301.28
+  },
+  {
+   "date": "2026-11-21",
+   "description": "IMPS-000000000004-A SAMPLE-EXMP-XXXXXXX0000-RENT",
+   "amount": -32000.0,
+   "balance": 263301.28
+  },
+  {
+   "date": "2026-11-28",
+   "description": "ATW-000000XXXXXX0000-S0000000-EXAMPLE NAGAR",
+   "amount": -5000.0,
+   "balance": 258301.28
+  }
+ ],
+ "desc_note": "Description should be the Narration; ref number / value date in description accepted as minor.",
+ "name": "A16-india-lakh-grouping"
+}

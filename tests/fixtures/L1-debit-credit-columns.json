@@ -1,0 +1,429 @@
+{
+ "name": "L1-debit-credit-columns",
+ "opening": 2450.0,
+ "closing": -26991.92,
+ "has_balance": true,
+ "notes": "",
+ "rows": [
+  {
+   "date": "2026-10-01",
+   "description": "Grocery Mart #112",
+   "amount": -443.07,
+   "balance": 2006.93
+  },
+  {
+   "date": "2026-10-02",
+   "description": "Coffee Corner",
+   "amount": -1064.12,
+   "balance": 942.81
+  },
+  {
+   "date": "2026-10-02",
+   "description": "Grocery Mart #112",
+   "amount": -395.89,
+   "balance": 546.92
+  },
+  {
+   "date": "2026-10-05",
+   "description": "Parking Garage",
+   "amount": -1011.56,
+   "balance": -464.64
+  },
+  {
+   "date": "2026-10-08",
+   "description": "Pharmacy 22",
+   "amount": -810.23,
+   "balance": -1274.87
+  },
+  {
+   "date": "2026-10-09",
+   "description": "Grocery Mart #112",
+   "amount": -1257.56,
+   "balance": -2532.43
+  },
+  {
+   "date": "2026-10-10",
+   "description": "Card Refund Book Shop",
+   "amount": 389.92,
+   "balance": -2142.51
+  },
+  {
+   "date": "2026-10-11",
+   "description": "Coffee Corner",
+   "amount": -685.73,
+   "balance": -2828.24
+  },
+  {
+   "date": "2026-10-12",
+   "description": "Mobile Deposit",
+   "amount": 1453.41,
+   "balance": -1374.83
+  },
+  {
+   "date": "2026-10-14",
+   "description": "Streaming Service",
+   "amount": -1751.69,
+   "balance": -3126.52
+  },
+  {
+   "date": "2026-10-16",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1493.44,
+   "balance": -1633.08
+  },
+  {
+   "date": "2026-10-19",
+   "description": "Mobile Deposit",
+   "amount": 1269.12,
+   "balance": -363.96
+  },
+  {
+   "date": "2026-10-19",
+   "description": "Insurance Premium",
+   "amount": -1773.44,
+   "balance": -2137.4
+  },
+  {
+   "date": "2026-10-20",
+   "description": "Coffee Corner",
+   "amount": 502.52,
+   "balance": -1634.88
+  },
+  {
+   "date": "2026-10-21",
+   "description": "Fuel Stop 0042",
+   "amount": -641.42,
+   "balance": -2276.3
+  },
+  {
+   "date": "2026-10-22",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 962.85,
+   "balance": -1313.45
+  },
+  {
+   "date": "2026-10-23",
+   "description": "Fuel Stop 0042",
+   "amount": 684.88,
+   "balance": -628.57
+  },
+  {
+   "date": "2026-10-26",
+   "description": "Insurance Premium",
+   "amount": -1517.6,
+   "balance": -2146.17
+  },
+  {
+   "date": "2026-10-26",
+   "description": "Insurance Premium",
+   "amount": -1449.67,
+   "balance": -3595.84
+  },
+  {
+   "date": "2026-10-28",
+   "description": "Card Refund Book Shop",
+   "amount": 382.14,
+   "balance": -3213.7
+  },
+  {
+   "date": "2026-11-03",
+   "description": "Monthly Service Fee",
+   "amount": -1180.82,
+   "balance": -4394.52
+  },
+  {
+   "date": "2026-11-05",
+   "description": "Restaurant Supply Co",
+   "amount": -478.99,
+   "balance": -4873.51
+  },
+  {
+   "date": "2026-11-06",
+   "description": "Streaming Service",
+   "amount": -1345.38,
+   "balance": -6218.89
+  },
+  {
+   "date": "2026-11-08",
+   "description": "Office Supplies Plus",
+   "amount": 653.51,
+   "balance": -5565.38
+  },
+  {
+   "date": "2026-11-09",
+   "description": "Interest Paid",
+   "amount": 166.36,
+   "balance": -5399.02
+  },
+  {
+   "date": "2026-11-09",
+   "description": "Coffee Corner",
+   "amount": -1130.52,
+   "balance": -6529.54
+  },
+  {
+   "date": "2026-11-11",
+   "description": "Parking Garage",
+   "amount": -694.43,
+   "balance": -7223.97
+  },
+  {
+   "date": "2026-11-14",
+   "description": "Restaurant Supply Co",
+   "amount": -1748.03,
+   "balance": -8972.0
+  },
+  {
+   "date": "2026-11-14",
+   "description": "Coffee Corner",
+   "amount": -1384.17,
+   "balance": -10356.17
+  },
+  {
+   "date": "2026-11-15",
+   "description": "Coffee Corner",
+   "amount": -784.27,
+   "balance": -11140.44
+  },
+  {
+   "date": "2026-11-17",
+   "description": "Grocery Mart #112",
+   "amount": -1749.48,
+   "balance": -12889.92
+  },
+  {
+   "date": "2026-11-18",
+   "description": "Interest Paid",
+   "amount": 1567.32,
+   "balance": -11322.6
+  },
+  {
+   "date": "2026-11-19",
+   "description": "Interest Paid",
+   "amount": 277.65,
+   "balance": -11044.95
+  },
+  {
+   "date": "2026-11-20",
+   "description": "Streaming Service",
+   "amount": -1079.3,
+   "balance": -12124.25
+  },
+  {
+   "date": "2026-11-22",
+   "description": "Grocery Mart #112",
+   "amount": -1672.59,
+   "balance": -13796.84
+  },
+  {
+   "date": "2026-11-23",
+   "description": "Insurance Premium",
+   "amount": -435.85,
+   "balance": -14232.69
+  },
+  {
+   "date": "2026-11-26",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1318.24,
+   "balance": -12914.45
+  },
+  {
+   "date": "2026-11-26",
+   "description": "Streaming Service",
+   "amount": -233.72,
+   "balance": -13148.17
+  },
+  {
+   "date": "2026-11-28",
+   "description": "Streaming Service",
+   "amount": -479.31,
+   "balance": -13627.48
+  },
+  {
+   "date": "2026-12-03",
+   "description": "Pharmacy 22",
+   "amount": -1672.26,
+   "balance": -15299.74
+  },
+  {
+   "date": "2026-12-04",
+   "description": "ATM Withdrawal Main St",
+   "amount": 1791.28,
+   "balance": -13508.46
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Restaurant Supply Co",
+   "amount": 220.44,
+   "balance": -13288.02
+  },
+  {
+   "date": "2026-12-06",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 40.8,
+   "balance": -13247.22
+  },
+  {
+   "date": "2026-12-09",
+   "description": "Insurance Premium",
+   "amount": -15.92,
+   "balance": -13263.14
+  },
+  {
+   "date": "2026-12-09",
+   "description": "Insurance Premium",
+   "amount": -1630.04,
+   "balance": -14893.18
+  },
+  {
+   "date": "2026-12-10",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 503.42,
+   "balance": -14389.76
+  },
+  {
+   "date": "2026-12-12",
+   "description": "Hardware Depot",
+   "amount": -1302.86,
+   "balance": -15692.62
+  },
+  {
+   "date": "2026-12-15",
+   "description": "Office Supplies Plus",
+   "amount": 439.67,
+   "balance": -15252.95
+  },
+  {
+   "date": "2026-12-17",
+   "description": "Pharmacy 22",
+   "amount": -172.5,
+   "balance": -15425.45
+  },
+  {
+   "date": "2026-12-19",
+   "description": "Mobile Deposit",
+   "amount": 741.75,
+   "balance": -14683.7
+  },
+  {
+   "date": "2026-12-19",
+   "description": "Coffee Corner",
+   "amount": -726.51,
+   "balance": -15410.21
+  },
+  {
+   "date": "2026-12-20",
+   "description": "Coffee Corner",
+   "amount": -347.29,
+   "balance": -15757.5
+  },
+  {
+   "date": "2026-12-23",
+   "description": "Restaurant Supply Co",
+   "amount": -761.12,
+   "balance": -16518.62
+  },
+  {
+   "date": "2026-12-24",
+   "description": "Restaurant Supply Co",
+   "amount": -1574.45,
+   "balance": -18093.07
+  },
+  {
+   "date": "2026-12-24",
+   "description": "Restaurant Supply Co",
+   "amount": -93.91,
+   "balance": -18186.98
+  },
+  {
+   "date": "2026-12-27",
+   "description": "Grocery Mart #112",
+   "amount": -1667.68,
+   "balance": -19854.66
+  },
+  {
+   "date": "2026-12-28",
+   "description": "Fuel Stop 0042",
+   "amount": 875.7,
+   "balance": -18978.96
+  },
+  {
+   "date": "2027-01-01",
+   "description": "Electric Company",
+   "amount": -298.85,
+   "balance": -19277.81
+  },
+  {
+   "date": "2027-01-01",
+   "description": "Electric Company",
+   "amount": -1667.95,
+   "balance": -20945.76
+  },
+  {
+   "date": "2027-01-03",
+   "description": "ATM Withdrawal Main St",
+   "amount": 1254.77,
+   "balance": -19690.99
+  },
+  {
+   "date": "2027-01-06",
+   "description": "Transfer from Checking",
+   "amount": 344.25,
+   "balance": -19346.74
+  },
+  {
+   "date": "2027-01-07",
+   "description": "City Water Utility",
+   "amount": -1347.11,
+   "balance": -20693.85
+  },
+  {
+   "date": "2027-01-07",
+   "description": "City Water Utility",
+   "amount": 906.62,
+   "balance": -19787.23
+  },
+  {
+   "date": "2027-01-10",
+   "description": "Fuel Stop 0042",
+   "amount": -1729.52,
+   "balance": -21516.75
+  },
+  {
+   "date": "2027-01-10",
+   "description": "Fuel Stop 0042",
+   "amount": -1072.28,
+   "balance": -22589.03
+  },
+  {
+   "date": "2027-01-11",
+   "description": "Electric Company",
+   "amount": -1695.05,
+   "balance": -24284.08
+  },
+  {
+   "date": "2027-01-14",
+   "description": "Insurance Premium",
+   "amount": -1116.03,
+   "balance": -25400.11
+  },
+  {
+   "date": "2027-01-16",
+   "description": "Office Supplies Plus",
+   "amount": -1682.67,
+   "balance": -27082.78
+  },
+  {
+   "date": "2027-01-17",
+   "description": "Monthly Service Fee",
+   "amount": -480.31,
+   "balance": -27563.09
+  },
+  {
+   "date": "2027-01-18",
+   "description": "ATM Withdrawal Main St",
+   "amount": 571.17,
+   "balance": -26991.92
+  }
+ ]
+}

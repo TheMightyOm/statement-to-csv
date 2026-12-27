@@ -1,0 +1,139 @@
+{
+ "name": "L10-sections-positive-amounts",
+ "opening": 5000.0,
+ "closing": 9700.68,
+ "has_balance": false,
+ "notes": "sections: deposits then withdrawals; balance check only via totals",
+ "rows": [
+  {
+   "date": "2026-04-03",
+   "description": "Streaming Service",
+   "amount": 814.94
+  },
+  {
+   "date": "2026-04-09",
+   "description": "Parking Garage",
+   "amount": 1736.67
+  },
+  {
+   "date": "2026-04-15",
+   "description": "Transfer from Checking",
+   "amount": 1193.42
+  },
+  {
+   "date": "2026-04-17",
+   "description": "Card Refund Book Shop",
+   "amount": 1795.79
+  },
+  {
+   "date": "2026-04-17",
+   "description": "Card Refund Book Shop",
+   "amount": 1365.11
+  },
+  {
+   "date": "2026-04-22",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1525.62
+  },
+  {
+   "date": "2026-04-22",
+   "description": "Transfer from Checking",
+   "amount": 1764.71
+  },
+  {
+   "date": "2026-04-25",
+   "description": "Card Refund Book Shop",
+   "amount": 159.6
+  },
+  {
+   "date": "2026-04-26",
+   "description": "Grocery Mart #112",
+   "amount": 1365.2
+  },
+  {
+   "date": "2026-04-26",
+   "description": "City Water Utility",
+   "amount": 1435.25
+  },
+  {
+   "date": "2026-04-28",
+   "description": "Online Transfer to Savings",
+   "amount": 1159.76
+  },
+  {
+   "date": "2026-04-28",
+   "description": "Electric Company",
+   "amount": 1782.12
+  },
+  {
+   "date": "2026-04-28",
+   "description": "Card Refund Book Shop",
+   "amount": 1796.23
+  },
+  {
+   "date": "2026-04-06",
+   "description": "Hardware Depot",
+   "amount": -1447.61
+  },
+  {
+   "date": "2026-04-08",
+   "description": "Parking Garage",
+   "amount": -172.14
+  },
+  {
+   "date": "2026-04-09",
+   "description": "Online Transfer to Savings",
+   "amount": -971.03
+  },
+  {
+   "date": "2026-04-12",
+   "description": "Fuel Stop 0042",
+   "amount": -1497.57
+  },
+  {
+   "date": "2026-04-12",
+   "description": "City Water Utility",
+   "amount": -344.8
+  },
+  {
+   "date": "2026-04-13",
+   "description": "Parking Garage",
+   "amount": -1401.26
+  },
+  {
+   "date": "2026-04-14",
+   "description": "Restaurant Supply Co",
+   "amount": -935.87
+  },
+  {
+   "date": "2026-04-20",
+   "description": "ATM Withdrawal Main St",
+   "amount": -129.19
+  },
+  {
+   "date": "2026-04-20",
+   "description": "Electric Company",
+   "amount": -1524.31
+  },
+  {
+   "date": "2026-04-22",
+   "description": "Hardware Depot",
+   "amount": -1668.89
+  },
+  {
+   "date": "2026-04-24",
+   "description": "Pharmacy 22",
+   "amount": -1020.54
+  },
+  {
+   "date": "2026-04-26",
+   "description": "Online Transfer to Savings",
+   "amount": -1273.51
+  },
+  {
+   "date": "2026-04-27",
+   "description": "Streaming Service",
+   "amount": -807.02
+  }
+ ]
+}

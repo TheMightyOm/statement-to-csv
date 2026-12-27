@@ -1,0 +1,369 @@
+{
+ "name": "L8-uk-dmy-once-per-day",
+ "opening": 1875.5,
+ "closing": 1805.03,
+ "has_balance": true,
+ "notes": "",
+ "rows": [
+  {
+   "date": "2026-02-05",
+   "description": "Streaming Service",
+   "amount": -1272.39,
+   "balance": 603.11
+  },
+  {
+   "date": "2026-02-06",
+   "description": "Electric Company",
+   "amount": -274.2,
+   "balance": 328.91
+  },
+  {
+   "date": "2026-02-07",
+   "description": "Online Transfer to Savings",
+   "amount": -1186.35,
+   "balance": -857.44
+  },
+  {
+   "date": "2026-02-07",
+   "description": "Transfer from Checking",
+   "amount": 475.16,
+   "balance": -382.28
+  },
+  {
+   "date": "2026-02-07",
+   "description": "Online Transfer to Savings",
+   "amount": 963.66,
+   "balance": 581.38
+  },
+  {
+   "date": "2026-02-10",
+   "description": "Office Supplies Plus",
+   "amount": -1715.72,
+   "balance": -1134.34
+  },
+  {
+   "date": "2026-02-13",
+   "description": "Parking Garage",
+   "amount": -823.59,
+   "balance": -1957.93
+  },
+  {
+   "date": "2026-02-16",
+   "description": "Electric Company",
+   "amount": 719.96,
+   "balance": -1237.97
+  },
+  {
+   "date": "2026-02-16",
+   "description": "Transfer from Checking",
+   "amount": 114.86,
+   "balance": -1123.11
+  },
+  {
+   "date": "2026-02-16",
+   "description": "Hardware Depot",
+   "amount": 294.66,
+   "balance": -828.45
+  },
+  {
+   "date": "2026-02-17",
+   "description": "Parking Garage",
+   "amount": -186.98,
+   "balance": -1015.43
+  },
+  {
+   "date": "2026-02-20",
+   "description": "Online Transfer to Savings",
+   "amount": -1708.26,
+   "balance": -2723.69
+  },
+  {
+   "date": "2026-02-23",
+   "description": "Grocery Mart #112",
+   "amount": -1574.18,
+   "balance": -4297.87
+  },
+  {
+   "date": "2026-02-26",
+   "description": "Electric Company",
+   "amount": -1143.03,
+   "balance": -5440.9
+  },
+  {
+   "date": "2026-02-27",
+   "description": "Parking Garage",
+   "amount": -855.05,
+   "balance": -6295.95
+  },
+  {
+   "date": "2026-02-27",
+   "description": "Transfer from Checking",
+   "amount": 866.27,
+   "balance": -5429.68
+  },
+  {
+   "date": "2026-02-28",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 186.63,
+   "balance": -5243.05
+  },
+  {
+   "date": "2026-03-01",
+   "description": "Card Refund Book Shop",
+   "amount": 1492.45,
+   "balance": -3750.6
+  },
+  {
+   "date": "2026-03-02",
+   "description": "Interest Paid",
+   "amount": 371.77,
+   "balance": -3378.83
+  },
+  {
+   "date": "2026-03-05",
+   "description": "Mobile Deposit",
+   "amount": 1243.05,
+   "balance": -2135.78
+  },
+  {
+   "date": "2026-03-05",
+   "description": "Interest Paid",
+   "amount": 1761.37,
+   "balance": -374.41
+  },
+  {
+   "date": "2026-03-05",
+   "description": "Card Refund Book Shop",
+   "amount": 1635.14,
+   "balance": 1260.73
+  },
+  {
+   "date": "2026-03-06",
+   "description": "Insurance Premium",
+   "amount": -1146.69,
+   "balance": 114.04
+  },
+  {
+   "date": "2026-03-09",
+   "description": "Hardware Depot",
+   "amount": -1473.54,
+   "balance": -1359.5
+  },
+  {
+   "date": "2026-03-10",
+   "description": "Hardware Depot",
+   "amount": 641.95,
+   "balance": -717.55
+  },
+  {
+   "date": "2026-03-10",
+   "description": "Grocery Mart #112",
+   "amount": -851.62,
+   "balance": -1569.17
+  },
+  {
+   "date": "2026-03-11",
+   "description": "Parking Garage",
+   "amount": -806.67,
+   "balance": -2375.84
+  },
+  {
+   "date": "2026-03-12",
+   "description": "Mobile Deposit",
+   "amount": 399.17,
+   "balance": -1976.67
+  },
+  {
+   "date": "2026-03-13",
+   "description": "Transfer from Checking",
+   "amount": 609.91,
+   "balance": -1366.76
+  },
+  {
+   "date": "2026-03-15",
+   "description": "Parking Garage",
+   "amount": -864.61,
+   "balance": -2231.37
+  },
+  {
+   "date": "2026-03-16",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1637.87,
+   "balance": -593.5
+  },
+  {
+   "date": "2026-03-17",
+   "description": "Transfer from Checking",
+   "amount": 782.76,
+   "balance": 189.26
+  },
+  {
+   "date": "2026-03-18",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 835.3,
+   "balance": 1024.56
+  },
+  {
+   "date": "2026-03-18",
+   "description": "Fuel Stop 0042",
+   "amount": -1787.62,
+   "balance": -763.06
+  },
+  {
+   "date": "2026-03-18",
+   "description": "Online Transfer to Savings",
+   "amount": 1452.28,
+   "balance": 689.22
+  },
+  {
+   "date": "2026-03-19",
+   "description": "Parking Garage",
+   "amount": 1184.11,
+   "balance": 1873.33
+  },
+  {
+   "date": "2026-03-20",
+   "description": "Online Transfer to Savings",
+   "amount": -41.45,
+   "balance": 1831.88
+  },
+  {
+   "date": "2026-03-20",
+   "description": "Interest Paid",
+   "amount": 782.56,
+   "balance": 2614.44
+  },
+  {
+   "date": "2026-03-21",
+   "description": "Hardware Depot",
+   "amount": -455.55,
+   "balance": 2158.89
+  },
+  {
+   "date": "2026-03-22",
+   "description": "Interest Paid",
+   "amount": 1375.33,
+   "balance": 3534.22
+  },
+  {
+   "date": "2026-03-23",
+   "description": "Card Refund Book Shop",
+   "amount": 1502.05,
+   "balance": 5036.27
+  },
+  {
+   "date": "2026-03-23",
+   "description": "Mobile Deposit",
+   "amount": 1193.47,
+   "balance": 6229.74
+  },
+  {
+   "date": "2026-03-26",
+   "description": "Pharmacy 22",
+   "amount": -958.69,
+   "balance": 5271.05
+  },
+  {
+   "date": "2026-04-01",
+   "description": "Interest Paid",
+   "amount": 1571.43,
+   "balance": 6842.48
+  },
+  {
+   "date": "2026-04-02",
+   "description": "Parking Garage",
+   "amount": -1397.54,
+   "balance": 5444.94
+  },
+  {
+   "date": "2026-04-03",
+   "description": "Fuel Stop 0042",
+   "amount": -853.87,
+   "balance": 4591.07
+  },
+  {
+   "date": "2026-04-03",
+   "description": "Streaming Service",
+   "amount": -588.79,
+   "balance": 4002.28
+  },
+  {
+   "date": "2026-04-06",
+   "description": "Interest Paid",
+   "amount": 1412.34,
+   "balance": 5414.62
+  },
+  {
+   "date": "2026-04-06",
+   "description": "Streaming Service",
+   "amount": -449.54,
+   "balance": 4965.08
+  },
+  {
+   "date": "2026-04-07",
+   "description": "City Water Utility",
+   "amount": -915.36,
+   "balance": 4049.72
+  },
+  {
+   "date": "2026-04-10",
+   "description": "Grocery Mart #112",
+   "amount": -799.52,
+   "balance": 3250.2
+  },
+  {
+   "date": "2026-04-13",
+   "description": "Interest Paid",
+   "amount": 1247.84,
+   "balance": 4498.04
+  },
+  {
+   "date": "2026-04-15",
+   "description": "Interest Paid",
+   "amount": 915.43,
+   "balance": 5413.47
+  },
+  {
+   "date": "2026-04-16",
+   "description": "Interest Paid",
+   "amount": 1661.24,
+   "balance": 7074.71
+  },
+  {
+   "date": "2026-04-17",
+   "description": "Restaurant Supply Co",
+   "amount": -751.7,
+   "balance": 6323.01
+  },
+  {
+   "date": "2026-04-19",
+   "description": "Restaurant Supply Co",
+   "amount": -133.37,
+   "balance": 6189.64
+  },
+  {
+   "date": "2026-04-20",
+   "description": "Pharmacy 22",
+   "amount": -385.2,
+   "balance": 5804.44
+  },
+  {
+   "date": "2026-04-21",
+   "description": "Coffee Corner",
+   "amount": -1691.29,
+   "balance": 4113.15
+  },
+  {
+   "date": "2026-04-22",
+   "description": "Online Transfer to Savings",
+   "amount": -1589.45,
+   "balance": 2523.7
+  },
+  {
+   "date": "2026-04-24",
+   "description": "Insurance Premium",
+   "amount": -718.67,
+   "balance": 1805.03
+  }
+ ]
+}

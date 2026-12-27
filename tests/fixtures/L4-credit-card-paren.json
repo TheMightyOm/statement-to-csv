@@ -1,0 +1,119 @@
+{
+ "name": "L4-credit-card-paren",
+ "opening": null,
+ "closing": null,
+ "has_balance": false,
+ "notes": "credit card: charges positive, payments negative",
+ "rows": [
+  {
+   "date": "2026-11-04",
+   "description": "Insurance Premium",
+   "amount": 106.64
+  },
+  {
+   "date": "2026-11-04",
+   "description": "Online Transfer to Savings",
+   "amount": 307.26
+  },
+  {
+   "date": "2026-11-06",
+   "description": "Insurance Premium",
+   "amount": 252.19
+  },
+  {
+   "date": "2026-11-07",
+   "description": "Insurance Premium",
+   "amount": 34.68
+  },
+  {
+   "date": "2026-11-08",
+   "description": "Coffee Corner",
+   "amount": 111.6
+  },
+  {
+   "date": "2026-11-09",
+   "description": "Card Refund Book Shop",
+   "amount": 35.91
+  },
+  {
+   "date": "2026-11-09",
+   "description": "Coffee Corner",
+   "amount": 155.68
+  },
+  {
+   "date": "2026-11-09",
+   "description": "Coffee Corner",
+   "amount": 29.43
+  },
+  {
+   "date": "2026-11-10",
+   "description": "Fuel Stop 0042",
+   "amount": 218.87
+  },
+  {
+   "date": "2026-11-11",
+   "description": "Grocery Mart #112",
+   "amount": 85.91
+  },
+  {
+   "date": "2026-11-12",
+   "description": "Hardware Depot",
+   "amount": 362.32
+  },
+  {
+   "date": "2026-11-14",
+   "description": "Grocery Mart #112",
+   "amount": 343.27
+  },
+  {
+   "date": "2026-11-16",
+   "description": "Hardware Depot",
+   "amount": 192.88
+  },
+  {
+   "date": "2026-11-17",
+   "description": "Online Transfer to Savings",
+   "amount": 302.38
+  },
+  {
+   "date": "2026-11-18",
+   "description": "Card Refund Book Shop",
+   "amount": 300.02
+  },
+  {
+   "date": "2026-11-20",
+   "description": "PAYMENT - THANK YOU",
+   "amount": -541.76
+  },
+  {
+   "date": "2026-11-21",
+   "description": "Hardware Depot",
+   "amount": 196.31
+  },
+  {
+   "date": "2026-11-22",
+   "description": "Fuel Stop 0042",
+   "amount": 268.87
+  },
+  {
+   "date": "2026-11-23",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 336.84
+  },
+  {
+   "date": "2026-11-23",
+   "description": "PAYMENT - THANK YOU",
+   "amount": -834.85
+  },
+  {
+   "date": "2026-11-25",
+   "description": "PAYMENT - THANK YOU",
+   "amount": -258.76
+  },
+  {
+   "date": "2026-11-26",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 347.27
+  }
+ ]
+}

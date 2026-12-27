@@ -1,0 +1,54 @@
+{
+ "layout": "Amex-like card: payment date printed \"11/20/26*\" (posting-date marker), Payments / New Charges / Fees sections each with Date Description Amount header, foreign spend detail line, statement crosses Nov/Dec",
+ "opening": 820.0,
+ "closing": 470.89,
+ "has_balance": false,
+ "sign": "card",
+ "txns": [
+  {
+   "date": "2026-11-20",
+   "description": "AUTOPAY PAYMENT RECEIVED - THANK YOU",
+   "amount": -820.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-16",
+   "description": "EXAMPLE GROCERS 000000 ANYTOWN ST",
+   "amount": 112.4,
+   "balance": null
+  },
+  {
+   "date": "2026-11-19",
+   "description": "EXAMPLE RIDESHARE HELP.EXAMPLE.COM CA",
+   "amount": 23.75,
+   "balance": null
+  },
+  {
+   "date": "2026-11-24",
+   "description": "HOTEL EXEMPLE LYON FR",
+   "amount": 212.66,
+   "balance": null
+  },
+  {
+   "date": "2026-11-30",
+   "description": "EXAMPLE OFFICE SUPPLY 0042 ANYTOWN ST",
+   "amount": 58.09,
+   "balance": null
+  },
+  {
+   "date": "2026-12-05",
+   "description": "EXAMPLE ONLINE MARKETPLACE SEATTLE WA",
+   "amount": 34.99,
+   "balance": null
+  },
+  {
+   "date": "2026-12-12",
+   "description": "Late Payment Fee",
+   "amount": 29.0,
+   "balance": null
+  }
+ ],
+ "desc_note": "FX detail lines may be appended to the description",
+ "note": "Card sign convention: charges positive as printed (either global sign accepted).",
+ "name": "A06-card-posting-star-fees"
+}

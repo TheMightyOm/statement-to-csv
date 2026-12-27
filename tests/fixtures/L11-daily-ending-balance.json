@@ -1,0 +1,249 @@
+{
+ "name": "L11-daily-ending-balance",
+ "opening": 950.25,
+ "closing": -610.33,
+ "has_balance": true,
+ "partial_balance": true,
+ "rows": [
+  {
+   "date": "2026-08-01",
+   "description": "Hardware Depot",
+   "amount": -711.51,
+   "balance": 238.74
+  },
+  {
+   "date": "2026-08-04",
+   "description": "Office Supplies Plus",
+   "amount": -78.67,
+   "balance": 160.07
+  },
+  {
+   "date": "2026-08-05",
+   "description": "Hardware Depot",
+   "amount": 467.12,
+   "balance": 627.19
+  },
+  {
+   "date": "2026-08-08",
+   "description": "Monthly Service Fee",
+   "amount": -696.95,
+   "balance": null
+  },
+  {
+   "date": "2026-08-08",
+   "description": "1004 Check",
+   "amount": 1050.17,
+   "balance": 980.41
+  },
+  {
+   "date": "2026-08-09",
+   "description": "Grocery Mart #112",
+   "amount": -670.95,
+   "balance": 309.46
+  },
+  {
+   "date": "2026-08-11",
+   "description": "Online Transfer to Savings",
+   "amount": 1498.75,
+   "balance": 1808.21
+  },
+  {
+   "date": "2026-08-12",
+   "description": "Electric Company",
+   "amount": -1130.16,
+   "balance": 678.05
+  },
+  {
+   "date": "2026-08-13",
+   "description": "Insurance Premium",
+   "amount": -1306.53,
+   "balance": -628.48
+  },
+  {
+   "date": "2026-08-14",
+   "description": "Streaming Service",
+   "amount": -1237.49,
+   "balance": -1865.97
+  },
+  {
+   "date": "2026-08-16",
+   "description": "Transfer from Checking",
+   "amount": 760.36,
+   "balance": null
+  },
+  {
+   "date": "2026-08-16",
+   "description": "Coffee Corner",
+   "amount": -923.7,
+   "balance": -2029.31
+  },
+  {
+   "date": "2026-08-17",
+   "description": "Insurance Premium",
+   "amount": 464.8,
+   "balance": -1564.51
+  },
+  {
+   "date": "2026-08-20",
+   "description": "1013 Check",
+   "amount": 937.57,
+   "balance": null
+  },
+  {
+   "date": "2026-08-20",
+   "description": "Online Transfer to Savings",
+   "amount": -864.3,
+   "balance": -1491.24
+  },
+  {
+   "date": "2026-08-23",
+   "description": "Parking Garage",
+   "amount": -506.55,
+   "balance": -1997.79
+  },
+  {
+   "date": "2026-08-24",
+   "description": "Grocery Mart #112",
+   "amount": -486.74,
+   "balance": -2484.53
+  },
+  {
+   "date": "2026-08-26",
+   "description": "Insurance Premium",
+   "amount": -86.74,
+   "balance": -2571.27
+  },
+  {
+   "date": "2026-08-27",
+   "description": "Mobile Deposit",
+   "amount": 168.67,
+   "balance": -2402.6
+  },
+  {
+   "date": "2026-08-28",
+   "description": "Restaurant Supply Co",
+   "amount": -1183.51,
+   "balance": -3586.11
+  },
+  {
+   "date": "2026-09-03",
+   "description": "Office Supplies Plus",
+   "amount": -1063.01,
+   "balance": null
+  },
+  {
+   "date": "2026-09-03",
+   "description": "Transfer from Checking",
+   "amount": 1262.64,
+   "balance": null
+  },
+  {
+   "date": "2026-09-03",
+   "description": "1022 Check",
+   "amount": -869.58,
+   "balance": -4256.06
+  },
+  {
+   "date": "2026-09-04",
+   "description": "Monthly Service Fee",
+   "amount": -1798.85,
+   "balance": null
+  },
+  {
+   "date": "2026-09-04",
+   "description": "Restaurant Supply Co",
+   "amount": -1327.4,
+   "balance": -7382.31
+  },
+  {
+   "date": "2026-09-05",
+   "description": "Monthly Service Fee",
+   "amount": -155.61,
+   "balance": -7537.92
+  },
+  {
+   "date": "2026-09-07",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1699.8,
+   "balance": null
+  },
+  {
+   "date": "2026-09-07",
+   "description": "Transfer from Checking",
+   "amount": 1126.05,
+   "balance": -4712.07
+  },
+  {
+   "date": "2026-09-09",
+   "description": "Electric Company",
+   "amount": -1097.13,
+   "balance": null
+  },
+  {
+   "date": "2026-09-09",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1788.0,
+   "balance": -4021.2
+  },
+  {
+   "date": "2026-09-11",
+   "description": "Monthly Service Fee",
+   "amount": 1681.85,
+   "balance": -2339.35
+  },
+  {
+   "date": "2026-09-14",
+   "description": "1031 Check",
+   "amount": 834.33,
+   "balance": -1505.02
+  },
+  {
+   "date": "2026-09-17",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 560.49,
+   "balance": null
+  },
+  {
+   "date": "2026-09-17",
+   "description": "Transfer from Checking",
+   "amount": 416.71,
+   "balance": null
+  },
+  {
+   "date": "2026-09-17",
+   "description": "Transfer from Checking",
+   "amount": 462.73,
+   "balance": null
+  },
+  {
+   "date": "2026-09-17",
+   "description": "Mobile Deposit",
+   "amount": 260.37,
+   "balance": 195.28
+  },
+  {
+   "date": "2026-09-20",
+   "description": "Hardware Depot",
+   "amount": -1357.53,
+   "balance": -1162.25
+  },
+  {
+   "date": "2026-09-21",
+   "description": "Restaurant Supply Co",
+   "amount": 1605.43,
+   "balance": 443.18
+  },
+  {
+   "date": "2026-09-22",
+   "description": "Electric Company",
+   "amount": -359.71,
+   "balance": 83.47
+  },
+  {
+   "date": "2026-09-24",
+   "description": "Hardware Depot",
+   "amount": -693.8,
+   "balance": -610.33
+  }
+ ]
+}

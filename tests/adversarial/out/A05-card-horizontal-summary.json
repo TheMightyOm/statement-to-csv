@@ -1,0 +1,54 @@
+{
+ "layout": "Capital-One-like card: horizontal summary strip (labels on one line, values below), Trans Date/Post Date, \"- $500.00\" payment, FX detail lines under a purchase, undated Interest Charged lines, cycle crosses New Year, \"Mon D\" dates",
+ "opening": 1045.18,
+ "closing": 1171.73,
+ "has_balance": false,
+ "sign": "card",
+ "txns": [
+  {
+   "date": "2026-12-18",
+   "description": "EXAMPLE BANK ONLINE PYMT - THANK YOU",
+   "amount": -500.0,
+   "balance": null
+  },
+  {
+   "date": "2026-12-06",
+   "description": "CORNER MARKET ANYTOWN ST",
+   "amount": 72.14,
+   "balance": null
+  },
+  {
+   "date": "2026-12-11",
+   "description": "EXAMPLE AIRLINES 0000000000000 ANYTOWN ST",
+   "amount": 289.6,
+   "balance": null
+  },
+  {
+   "date": "2026-12-20",
+   "description": "EXAMPLE STREAMING SVC 800-555-0101 ST",
+   "amount": 15.49,
+   "balance": null
+  },
+  {
+   "date": "2026-12-29",
+   "description": "CAFE EXEMPLE PARIS FR",
+   "amount": 45.0,
+   "balance": null
+  },
+  {
+   "date": "2027-01-02",
+   "description": "EXAMPLE PHARMACY #0042 ANYTOWN ST",
+   "amount": 190.11,
+   "balance": null
+  },
+  {
+   "date": "2027-01-04",
+   "description": "Interest Charge on Purchases",
+   "amount": 14.21,
+   "balance": null
+  }
+ ],
+ "desc_note": "FX detail lines may be appended to the description",
+ "note": "Interest charge has no date on the statement; expected dated at cycle close (2027-01-04). Card sign convention: charges positive as printed (either global sign accepted).",
+ "name": "A05-card-horizontal-summary"
+}

@@ -1,0 +1,177 @@
+{
+ "name": "L7-newest-first",
+ "opening": 3200.0,
+ "closing": 3675.91,
+ "has_balance": true,
+ "notes": "",
+ "rows": [
+  {
+   "date": "2026-07-12",
+   "description": "Electric Company",
+   "amount": -1590.44,
+   "balance": 3675.91
+  },
+  {
+   "date": "2026-07-10",
+   "description": "Electric Company",
+   "amount": 147.8,
+   "balance": 5266.35
+  },
+  {
+   "date": "2026-07-08",
+   "description": "ATM Withdrawal Main St",
+   "amount": -1329.84,
+   "balance": 5118.55
+  },
+  {
+   "date": "2026-07-07",
+   "description": "Fuel Stop 0042",
+   "amount": -890.17,
+   "balance": 6448.39
+  },
+  {
+   "date": "2026-07-06",
+   "description": "Mobile Deposit",
+   "amount": 1693.35,
+   "balance": 7338.56
+  },
+  {
+   "date": "2026-07-04",
+   "description": "Office Supplies Plus",
+   "amount": 514.42,
+   "balance": 5645.21
+  },
+  {
+   "date": "2026-07-03",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1316.89,
+   "balance": 5130.79
+  },
+  {
+   "date": "2026-07-01",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1700.59,
+   "balance": 3813.9
+  },
+  {
+   "date": "2026-06-27",
+   "description": "Parking Garage",
+   "amount": 1045.07,
+   "balance": 2113.31
+  },
+  {
+   "date": "2026-06-26",
+   "description": "Streaming Service",
+   "amount": -614.2,
+   "balance": 1068.24
+  },
+  {
+   "date": "2026-06-26",
+   "description": "Pharmacy 22",
+   "amount": -1731.75,
+   "balance": 1682.44
+  },
+  {
+   "date": "2026-06-24",
+   "description": "Fuel Stop 0042",
+   "amount": -276.12,
+   "balance": 3414.19
+  },
+  {
+   "date": "2026-06-22",
+   "description": "ATM Withdrawal Main St",
+   "amount": -215.16,
+   "balance": 3690.31
+  },
+  {
+   "date": "2026-06-20",
+   "description": "Interest Paid",
+   "amount": 1575.62,
+   "balance": 3905.47
+  },
+  {
+   "date": "2026-06-19",
+   "description": "Fuel Stop 0042",
+   "amount": -150.09,
+   "balance": 2329.85
+  },
+  {
+   "date": "2026-06-18",
+   "description": "Office Supplies Plus",
+   "amount": 652.76,
+   "balance": 2479.94
+  },
+  {
+   "date": "2026-06-16",
+   "description": "Streaming Service",
+   "amount": 1399.68,
+   "balance": 1827.18
+  },
+  {
+   "date": "2026-06-14",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1115.36,
+   "balance": 427.5
+  },
+  {
+   "date": "2026-06-11",
+   "description": "Coffee Corner",
+   "amount": -672.2,
+   "balance": -687.86
+  },
+  {
+   "date": "2026-06-10",
+   "description": "Office Supplies Plus",
+   "amount": -1009.78,
+   "balance": -15.66
+  },
+  {
+   "date": "2026-06-10",
+   "description": "ATM Withdrawal Main St",
+   "amount": 262.23,
+   "balance": 994.12
+  },
+  {
+   "date": "2026-06-09",
+   "description": "City Water Utility",
+   "amount": -86.71,
+   "balance": 731.89
+  },
+  {
+   "date": "2026-06-07",
+   "description": "Insurance Premium",
+   "amount": -1040.05,
+   "balance": 818.6
+  },
+  {
+   "date": "2026-06-07",
+   "description": "Pharmacy 22",
+   "amount": -1488.85,
+   "balance": 1858.65
+  },
+  {
+   "date": "2026-06-04",
+   "description": "Pharmacy 22",
+   "amount": -435.47,
+   "balance": 3347.5
+  },
+  {
+   "date": "2026-06-02",
+   "description": "Interest Paid",
+   "amount": 70.38,
+   "balance": 3782.97
+  },
+  {
+   "date": "2026-06-02",
+   "description": "Streaming Service",
+   "amount": -660.14,
+   "balance": 3712.59
+  },
+  {
+   "date": "2026-06-02",
+   "description": "Online Transfer to Savings",
+   "amount": 1172.73,
+   "balance": 4372.73
+  }
+ ]
+}

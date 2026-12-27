@@ -1,0 +1,77 @@
+{
+ "layout": "UK HSBC-like: Date / Payment type and details / Paid out / Paid in / Balance; type codes (VIS, ))), DD, SO, CR, ATM, BP) in own column; BALANCE BROUGHT/CARRIED FORWARD rows; date only on first row of day; balance at end of day only; overdrawn balance printed \"123.45 D\"",
+ "opening": 312.4,
+ "closing": 1591.64,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "description": "EXAMPLE COFFEE LONDON",
+   "amount": -3.2,
+   "balance": null
+  },
+  {
+   "date": "2026-11-02",
+   "description": "EXAMPLE SUPERMARKET",
+   "amount": -24.67,
+   "balance": 284.53
+  },
+  {
+   "date": "2026-11-03",
+   "description": "EXAMPLE ENERGY LTD",
+   "amount": -96.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-03",
+   "description": "EXAMPLE COUNCIL TAX",
+   "amount": -142.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-03",
+   "description": "SAMPLE A RENT SHARE",
+   "amount": -150.0,
+   "balance": -103.47
+  },
+  {
+   "date": "2026-11-05",
+   "description": "EXAMPLE RAIL TICKETS",
+   "amount": -38.9,
+   "balance": -142.37
+  },
+  {
+   "date": "2026-11-14",
+   "description": "EXAMPLE EMPLOYER LTD SALARY",
+   "amount": 1850.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-14",
+   "description": "CASH EXAMPLE BANK NOV14",
+   "amount": -60.0,
+   "balance": 1647.63
+  },
+  {
+   "date": "2026-11-21",
+   "description": "SAMPLE B GIFT",
+   "amount": -25.0,
+   "balance": 1622.63
+  },
+  {
+   "date": "2026-11-28",
+   "description": "EXAMPLE MOBILE LTD",
+   "amount": -18.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-28",
+   "description": "EXAMPLE BOOKSHOP",
+   "amount": -12.99,
+   "balance": 1591.64
+  }
+ ],
+ "desc_note": "Description may include the payment type code (e.g. \"VIS EXAMPLE COFFEE LONDON\"); accepted either way.",
+ "name": "A07-uk-paidout-overdrawn-D"
+}

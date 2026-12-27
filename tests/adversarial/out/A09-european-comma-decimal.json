@@ -1,0 +1,58 @@
+{
+ "layout": "European English-language statement: amounts 1.234,56 (minus sign), dates DD.MM.YYYY, Booking date + Value date columns",
+ "opening": 2345.67,
+ "closing": 3863.28,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "description": "SEPA Direct Debit Example Insurance N.V. Ref. 000001",
+   "amount": -48.2,
+   "balance": 2297.47
+  },
+  {
+   "date": "2026-11-03",
+   "description": "Card payment Example Supermarkt Amsterdam",
+   "amount": -63.45,
+   "balance": 2234.02
+  },
+  {
+   "date": "2026-11-05",
+   "description": "Salary Example B.V. November",
+   "amount": 3120.0,
+   "balance": 5354.02
+  },
+  {
+   "date": "2026-11-06",
+   "description": "SEPA Transfer to A. Sample Rent",
+   "amount": -1250.0,
+   "balance": 4104.02
+  },
+  {
+   "date": "2026-11-13",
+   "description": "Card payment Example Bakery Utrecht",
+   "amount": -7.8,
+   "balance": 4096.22
+  },
+  {
+   "date": "2026-11-18",
+   "description": "ATM withdrawal Example Bank Rotterdam",
+   "amount": -100.0,
+   "balance": 3996.22
+  },
+  {
+   "date": "2026-11-22",
+   "description": "iDEAL payment Example Webshop",
+   "amount": -129.99,
+   "balance": 3866.23
+  },
+  {
+   "date": "2026-11-28",
+   "description": "Interest and charges Q4",
+   "amount": -2.95,
+   "balance": 3863.28
+  }
+ ],
+ "name": "A09-european-comma-decimal"
+}

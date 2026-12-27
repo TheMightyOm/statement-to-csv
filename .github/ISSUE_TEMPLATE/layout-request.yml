@@ -1,0 +1,44 @@
+name: A statement doesn't convert
+description: Tell us about a statement layout that doesn't convert correctly. Please don't attach a real statement.
+title: "Layout: "
+labels: ["layout"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Issues are public, so never paste account numbers, names, addresses or real transactions. A description of the layout is enough.
+  - type: input
+    id: bank
+    attributes:
+      label: Bank or card issuer
+      description: For example "a US credit union" or the bank's name.
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong?
+      options:
+        - No transactions were found
+        - Some transactions are missing
+        - Amounts or signs are wrong
+        - Dates are wrong
+        - Descriptions are split or merged
+        - The balance check shows mismatches
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: Describe the layout
+      description: The column headings, how dates look (for example 12/03 or 03 Dec 2026), how money out is shown (-12.00, (12.00), 12.00 DR, a separate column), and anything unusual.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I have not included account numbers, names, addresses or real transaction details.
+          required: true

@@ -1,0 +1,153 @@
+{
+ "name": "L3-wrapped-desc-crdr",
+ "opening": 15000.0,
+ "closing": 2568.39,
+ "has_balance": true,
+ "notes": "",
+ "rows": [
+  {
+   "date": "2026-03-02",
+   "description": "Pharmacy 22",
+   "amount": -695.2,
+   "balance": 14304.8
+  },
+  {
+   "date": "2026-03-05",
+   "description": "Hardware Depot REF 107919 Card ending 0000 Purchase authorised on previous day",
+   "amount": -82.76,
+   "balance": 14222.04
+  },
+  {
+   "date": "2026-03-07",
+   "description": "Grocery Mart #112",
+   "amount": -657.51,
+   "balance": 13564.53
+  },
+  {
+   "date": "2026-03-07",
+   "description": "Monthly Service Fee",
+   "amount": -1195.11,
+   "balance": 12369.42
+  },
+  {
+   "date": "2026-03-07",
+   "description": "ATM Withdrawal Main St",
+   "amount": -1201.41,
+   "balance": 11168.01
+  },
+  {
+   "date": "2026-03-08",
+   "description": "Electric Company REF 139595 Card ending 0000 Purchase authorised on previous day",
+   "amount": -999.28,
+   "balance": 10168.73
+  },
+  {
+   "date": "2026-03-09",
+   "description": "Pharmacy 22",
+   "amount": 1220.14,
+   "balance": 11388.87
+  },
+  {
+   "date": "2026-03-10",
+   "description": "Parking Garage",
+   "amount": -732.72,
+   "balance": 10656.15
+  },
+  {
+   "date": "2026-03-10",
+   "description": "ATM Withdrawal Main St",
+   "amount": -380.7,
+   "balance": 10275.45
+  },
+  {
+   "date": "2026-03-13",
+   "description": "Parking Garage REF 171271 Card ending 0000 Purchase authorised on previous day",
+   "amount": -838.58,
+   "balance": 9436.87
+  },
+  {
+   "date": "2026-03-15",
+   "description": "Hardware Depot",
+   "amount": 1429.34,
+   "balance": 10866.21
+  },
+  {
+   "date": "2026-03-16",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 929.27,
+   "balance": 11795.48
+  },
+  {
+   "date": "2026-03-19",
+   "description": "Monthly Service Fee",
+   "amount": -1473.71,
+   "balance": 10321.77
+  },
+  {
+   "date": "2026-03-20",
+   "description": "ATM Withdrawal Main St REF 202947 Card ending 0000 Purchase authorised on previous day",
+   "amount": -1452.39,
+   "balance": 8869.38
+  },
+  {
+   "date": "2026-03-21",
+   "description": "Grocery Mart #112",
+   "amount": -442.98,
+   "balance": 8426.4
+  },
+  {
+   "date": "2026-03-23",
+   "description": "Parking Garage",
+   "amount": -821.38,
+   "balance": 7605.02
+  },
+  {
+   "date": "2026-03-26",
+   "description": "Hardware Depot",
+   "amount": 891.4,
+   "balance": 8496.42
+  },
+  {
+   "date": "2026-03-27",
+   "description": "Online Transfer to Savings REF 234623 Card ending 0000 Purchase authorised on previous day",
+   "amount": -1607.11,
+   "balance": 6889.31
+  },
+  {
+   "date": "2026-03-27",
+   "description": "Pharmacy 22",
+   "amount": -319.07,
+   "balance": 6570.24
+  },
+  {
+   "date": "2026-04-02",
+   "description": "Restaurant Supply Co",
+   "amount": -1004.66,
+   "balance": 5565.58
+  },
+  {
+   "date": "2026-04-02",
+   "description": "Restaurant Supply Co",
+   "amount": -1443.15,
+   "balance": 4122.43
+  },
+  {
+   "date": "2026-04-05",
+   "description": "Streaming Service REF 266299 Card ending 0000 Purchase authorised on previous day",
+   "amount": -1710.22,
+   "balance": 2412.21
+  },
+  {
+   "date": "2026-04-07",
+   "description": "Parking Garage",
+   "amount": 1495.53,
+   "balance": 3907.74
+  },
+  {
+   "date": "2026-04-10",
+   "description": "Restaurant Supply Co",
+   "amount": -1339.35,
+   "balance": 2568.39
+  }
+ ]
+}

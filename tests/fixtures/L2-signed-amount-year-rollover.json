@@ -1,0 +1,189 @@
+{
+ "name": "L2-signed-amount-year-rollover",
+ "opening": 812.4,
+ "closing": -7884.49,
+ "has_balance": true,
+ "notes": "",
+ "rows": [
+  {
+   "date": "2026-12-02",
+   "description": "Grocery Mart #112",
+   "amount": 1119.22,
+   "balance": 1931.62
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Coffee Corner",
+   "amount": -969.13,
+   "balance": 962.49
+  },
+  {
+   "date": "2026-12-08",
+   "description": "Card Refund Book Shop",
+   "amount": 1680.07,
+   "balance": 2642.56
+  },
+  {
+   "date": "2026-12-08",
+   "description": "Insurance Premium",
+   "amount": -515.12,
+   "balance": 2127.44
+  },
+  {
+   "date": "2026-12-10",
+   "description": "Streaming Service",
+   "amount": -1102.18,
+   "balance": 1025.26
+  },
+  {
+   "date": "2026-12-13",
+   "description": "Grocery Mart #112",
+   "amount": -1677.37,
+   "balance": -652.11
+  },
+  {
+   "date": "2026-12-13",
+   "description": "Online Transfer to Savings",
+   "amount": -210.43,
+   "balance": -862.54
+  },
+  {
+   "date": "2026-12-13",
+   "description": "Streaming Service",
+   "amount": -492.41,
+   "balance": -1354.95
+  },
+  {
+   "date": "2026-12-16",
+   "description": "Hardware Depot",
+   "amount": -368.86,
+   "balance": -1723.81
+  },
+  {
+   "date": "2026-12-17",
+   "description": "Interest Paid",
+   "amount": 454.26,
+   "balance": -1269.55
+  },
+  {
+   "date": "2026-12-17",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1493.34,
+   "balance": 223.79
+  },
+  {
+   "date": "2026-12-17",
+   "description": "Grocery Mart #112",
+   "amount": -1388.7,
+   "balance": -1164.91
+  },
+  {
+   "date": "2026-12-18",
+   "description": "Fuel Stop 0042",
+   "amount": 994.37,
+   "balance": -170.54
+  },
+  {
+   "date": "2026-12-20",
+   "description": "Streaming Service",
+   "amount": -204.04,
+   "balance": -374.58
+  },
+  {
+   "date": "2026-12-21",
+   "description": "Streaming Service",
+   "amount": -1502.77,
+   "balance": -1877.35
+  },
+  {
+   "date": "2026-12-24",
+   "description": "Streaming Service",
+   "amount": -775.33,
+   "balance": -2652.68
+  },
+  {
+   "date": "2026-12-24",
+   "description": "ATM Withdrawal Main St",
+   "amount": -1618.47,
+   "balance": -4271.15
+  },
+  {
+   "date": "2026-12-24",
+   "description": "Mobile Deposit",
+   "amount": 1228.67,
+   "balance": -3042.48
+  },
+  {
+   "date": "2026-12-24",
+   "description": "Mobile Deposit",
+   "amount": 1752.99,
+   "balance": -1289.49
+  },
+  {
+   "date": "2026-12-25",
+   "description": "Insurance Premium",
+   "amount": -1757.24,
+   "balance": -3046.73
+  },
+  {
+   "date": "2026-12-26",
+   "description": "Pharmacy 22",
+   "amount": -325.31,
+   "balance": -3372.04
+  },
+  {
+   "date": "2026-12-27",
+   "description": "Pharmacy 22",
+   "amount": -482.45,
+   "balance": -3854.49
+  },
+  {
+   "date": "2026-12-27",
+   "description": "Electric Company",
+   "amount": -1545.89,
+   "balance": -5400.38
+  },
+  {
+   "date": "2026-12-28",
+   "description": "Hardware Depot",
+   "amount": 631.34,
+   "balance": -4769.04
+  },
+  {
+   "date": "2027-01-01",
+   "description": "Insurance Premium",
+   "amount": -1189.08,
+   "balance": -5958.12
+  },
+  {
+   "date": "2027-01-03",
+   "description": "Monthly Service Fee",
+   "amount": -1556.24,
+   "balance": -7514.36
+  },
+  {
+   "date": "2027-01-04",
+   "description": "Mobile Deposit",
+   "amount": 1224.09,
+   "balance": -6290.27
+  },
+  {
+   "date": "2027-01-07",
+   "description": "Monthly Service Fee",
+   "amount": -210.27,
+   "balance": -6500.54
+  },
+  {
+   "date": "2027-01-08",
+   "description": "Fuel Stop 0042",
+   "amount": -71.75,
+   "balance": -6572.29
+  },
+  {
+   "date": "2027-01-11",
+   "description": "Pharmacy 22",
+   "amount": -1312.2,
+   "balance": -7884.49
+  }
+ ]
+}

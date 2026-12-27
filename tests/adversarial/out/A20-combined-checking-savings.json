@@ -1,0 +1,53 @@
+{
+ "layout": "Consolidated statement: checking and savings accounts in one PDF, each with Beginning/Ending Balance rows and running balance; consolidated summary table at top",
+ "opening": 1500.0,
+ "closing": 2966.7,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-03",
+   "description": "PAYROLL EXAMPLE CORP",
+   "amount": 2100.0,
+   "balance": 3600.0,
+   "account": "checking"
+  },
+  {
+   "date": "2026-11-05",
+   "description": "CARD PURCHASE EXAMPLE GROCER",
+   "amount": -88.2,
+   "balance": 3511.8,
+   "account": "checking"
+  },
+  {
+   "date": "2026-11-15",
+   "description": "TRANSFER TO SAVINGS 0002",
+   "amount": -500.0,
+   "balance": 3011.8,
+   "account": "checking"
+  },
+  {
+   "date": "2026-11-22",
+   "description": "CARD PURCHASE EXAMPLE FUEL",
+   "amount": -45.1,
+   "balance": 2966.7,
+   "account": "checking"
+  },
+  {
+   "date": "2026-11-15",
+   "description": "TRANSFER FROM CHECKING 0001",
+   "amount": 500.0,
+   "balance": 8500.0,
+   "account": "savings"
+  },
+  {
+   "date": "2026-11-30",
+   "description": "INTEREST PAYMENT",
+   "amount": 3.34,
+   "balance": 8503.34,
+   "account": "savings"
+  }
+ ],
+ "note": "Correct output keeps the two accounts apart (or at least says the PDF holds two accounts). Row-level expected values are listed in printed order.",
+ "name": "A20-combined-checking-savings"
+}

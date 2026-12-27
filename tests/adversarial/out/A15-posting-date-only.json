@@ -1,0 +1,52 @@
+{
+ "layout": "TD-like DAILY ACCOUNT ACTIVITY: sections Deposits / Electronic Payments / Other Withdrawals / Service Charges, each with POSTING DATE | DESCRIPTION | AMOUNT header and unsigned amounts, Subtotal rows",
+ "opening": 2210.0,
+ "closing": 4808.53,
+ "has_balance": false,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-03",
+   "description": "ACH DEPOSIT, EXAMPLE CORP PAYROLL 0000000001",
+   "amount": 1600.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-17",
+   "description": "ACH DEPOSIT, EXAMPLE CORP PAYROLL 0000000001",
+   "amount": 1600.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-05",
+   "description": "ELECTRONIC PMT-WEB, EXAMPLE CABLE CO 000000",
+   "amount": -89.99,
+   "balance": null
+  },
+  {
+   "date": "2026-11-12",
+   "description": "ELECTRONIC PMT-WEB, EXAMPLE CARD SVCS PAYMENT",
+   "amount": -400.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-09",
+   "description": "DBCRD PUR AP, EXAMPLE GROCERY ANYTOWN * ST",
+   "amount": -61.48,
+   "balance": null
+  },
+  {
+   "date": "2026-11-20",
+   "description": "DBCRD PUR AP, EXAMPLE FUEL ANYTOWN * ST",
+   "amount": -35.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-30",
+   "description": "MAINTENANCE FEE",
+   "amount": -15.0,
+   "balance": null
+  }
+ ],
+ "name": "A15-posting-date-only"
+}

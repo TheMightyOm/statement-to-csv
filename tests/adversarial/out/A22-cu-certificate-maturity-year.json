@@ -1,0 +1,46 @@
+{
+ "layout": "Credit union: account summary lists a share certificate with \"Maturity Date 05/15/2028\"; statement period 11/01/2026 thru 11/30/2026; MM/DD transaction dates; Previous/New Balance rows",
+ "opening": 1310.0,
+ "closing": 2553.74,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-03",
+   "description": "ACH DEPOSIT EXAMPLE CORP PAYROLL",
+   "amount": 1488.2,
+   "balance": 2798.2
+  },
+  {
+   "date": "2026-11-06",
+   "description": "POS EXAMPLE GROCERY ANYTOWN",
+   "amount": -93.18,
+   "balance": 2705.02
+  },
+  {
+   "date": "2026-11-12",
+   "description": "SHARE DRAFT 000522",
+   "amount": -640.0,
+   "balance": 2065.02
+  },
+  {
+   "date": "2026-11-19",
+   "description": "ACH DEPOSIT EXAMPLE CORP PAYROLL",
+   "amount": 1488.2,
+   "balance": 3553.22
+  },
+  {
+   "date": "2026-11-24",
+   "description": "TRANSFER TO CERTIFICATE 0050",
+   "amount": -1000.0,
+   "balance": 2553.22
+  },
+  {
+   "date": "2026-11-30",
+   "description": "DIVIDEND",
+   "amount": 0.52,
+   "balance": 2553.74
+  }
+ ],
+ "name": "A22-cu-certificate-maturity-year"
+}

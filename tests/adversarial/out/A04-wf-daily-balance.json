@@ -1,0 +1,77 @@
+{
+ "layout": "Wells-Fargo-like: two-line bottom-aligned header (\"Deposits/ Credits\", \"Ending daily balance\"), Check Number column, balance only on last row of each day, wrapped descriptions, Totals row, M/D dates",
+ "opening": 3000.0,
+ "closing": 5504.25,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "description": "Purchase authorized on 10/31 Corner Cafe Anytown ST S000000000000001 Card 0000",
+   "amount": -8.45,
+   "balance": null
+  },
+  {
+   "date": "2026-11-02",
+   "description": "Purchase authorized on 11/01 Example Gas 0042 Anytown ST S000000000000002 Card 0000",
+   "amount": -44.1,
+   "balance": 2947.45
+  },
+  {
+   "date": "2026-11-03",
+   "description": "Example Corp Payroll 111326 0000000001 Sample, Alex",
+   "amount": 2250.0,
+   "balance": 5197.45
+  },
+  {
+   "date": "2026-11-06",
+   "description": "1201 Check",
+   "amount": -175.0,
+   "balance": 5022.45
+  },
+  {
+   "date": "2026-11-10",
+   "description": "Recurring Payment authorized on 11/09 Example Gym 800-555-0100 ST S000000000000003 Card 0000",
+   "amount": -39.99,
+   "balance": null
+  },
+  {
+   "date": "2026-11-10",
+   "description": "Online Transfer From Sample A Ref #Ib0000001 Savings xxxxxx0000",
+   "amount": 250.0,
+   "balance": 5232.46
+  },
+  {
+   "date": "2026-11-17",
+   "description": "Example Corp Payroll 111326 0000000001 Sample, Alex",
+   "amount": 2250.0,
+   "balance": 7482.46
+  },
+  {
+   "date": "2026-11-18",
+   "description": "1202 Check",
+   "amount": -1650.0,
+   "balance": 5832.46
+  },
+  {
+   "date": "2026-11-24",
+   "description": "ATM Withdrawal authorized on 11/24 100 Main St Anytown ST 0000000 ATM ID 0000 Card 0000",
+   "amount": -200.0,
+   "balance": null
+  },
+  {
+   "date": "2026-11-24",
+   "description": "Example Electric Co Online Pmt 000000001 Alex Sample",
+   "amount": -118.21,
+   "balance": 5514.25
+  },
+  {
+   "date": "2026-11-30",
+   "description": "Monthly Service Fee",
+   "amount": -10.0,
+   "balance": 5504.25
+  }
+ ],
+ "desc_note": "Check rows: description may be \"1201 Check\" or \"Check 1201\"",
+ "name": "A04-wf-daily-balance"
+}

@@ -1,0 +1,124 @@
+{
+ "layout": "US checking transaction detail (Chase-like): Beginning/Ending Balance rows, signed amounts, running balance, descriptions containing dates/amounts, zero-amount row, 2 pages; return address ZIP+4 \"00000-2041\"; dates MM/DD without year",
+ "opening": 1820.4,
+ "closing": 2694.74,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-02",
+   "description": "Card Purchase 11/01 Coffee Example Anytown ST Card 0000",
+   "amount": -4.75,
+   "balance": 1815.65
+  },
+  {
+   "date": "2026-11-03",
+   "description": "Online Transfer To Sav ...0000 Transaction#: 12345678 11/03 50.00 Ref",
+   "amount": -50.0,
+   "balance": 1765.65
+  },
+  {
+   "date": "2026-11-03",
+   "description": "Zelle Payment From Sample Friend 0000000005",
+   "amount": 45.0,
+   "balance": 1810.65
+  },
+  {
+   "date": "2026-11-05",
+   "description": "Recurring Card Purchase 11/05 Example Streaming Card 0000",
+   "amount": -15.49,
+   "balance": 1795.16
+  },
+  {
+   "date": "2026-11-06",
+   "description": "ATM Fee Rebate",
+   "amount": 0.0,
+   "balance": 1795.16
+  },
+  {
+   "date": "2026-11-07",
+   "description": "Payroll Deposit Example Corp PPD ID: 0000000001",
+   "amount": 2150.0,
+   "balance": 3945.16
+  },
+  {
+   "date": "2026-11-09",
+   "description": "Check # 1043",
+   "amount": -250.0,
+   "balance": 3695.16
+  },
+  {
+   "date": "2026-11-12",
+   "description": "Card Purchase With Pin 11/12 Hardware Example Anytown ST Card 0000",
+   "amount": -1204.33,
+   "balance": 2490.83
+  },
+  {
+   "date": "2026-11-14",
+   "description": "Example Insurance Co Ins Prem PPD ID: 0000000006",
+   "amount": -98.1,
+   "balance": 2392.73
+  },
+  {
+   "date": "2026-11-16",
+   "description": "Card Purchase 11/14 Pizza Example 2 For 1 Anytown ST Card 0000",
+   "amount": -21.5,
+   "balance": 2371.23
+  },
+  {
+   "date": "2026-11-18",
+   "description": "Online Payment 9988776655 To Example Card Services 11/18",
+   "amount": -300.0,
+   "balance": 2071.23
+  },
+  {
+   "date": "2026-11-20",
+   "description": "Remote Online Deposit 1",
+   "amount": 125.0,
+   "balance": 2196.23
+  },
+  {
+   "date": "2026-11-21",
+   "description": "Payroll Deposit Example Corp PPD ID: 0000000001",
+   "amount": 2150.0,
+   "balance": 4346.23
+  },
+  {
+   "date": "2026-11-23",
+   "description": "Card Purchase 11/22 Grocery Example #0042 Anytown ST Card 0000",
+   "amount": -87.62,
+   "balance": 4258.61
+  },
+  {
+   "date": "2026-11-24",
+   "description": "Card Purchase 11/23 Fuel Example 17 Anytown ST Card 0000",
+   "amount": -41.0,
+   "balance": 4217.61
+  },
+  {
+   "date": "2026-11-25",
+   "description": "Venmo Payment 1000000001 Web ID: 0000000007",
+   "amount": -60.0,
+   "balance": 4157.61
+  },
+  {
+   "date": "2026-11-27",
+   "description": "Card Purchase 11/26 Pharmacy Example Anytown ST Card 0000",
+   "amount": -12.99,
+   "balance": 4144.62
+  },
+  {
+   "date": "2026-11-28",
+   "description": "Example Mortgage Co Mtg Pmt PPD ID: 0000000004",
+   "amount": -1450.0,
+   "balance": 2694.62
+  },
+  {
+   "date": "2026-11-30",
+   "description": "Interest Payment",
+   "amount": 0.12,
+   "balance": 2694.74
+  }
+ ],
+ "name": "A02-detail-zip-year"
+}

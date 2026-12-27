@@ -1,0 +1,58 @@
+{
+ "layout": "No borders, 7pt font, columns shrink-wrapped with 2px cell padding (about 3pt between neighbouring columns); the longest description sits on the row with the widest debit",
+ "opening": 640.0,
+ "closing": 1256.07,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-01",
+   "description": "POS DEBIT EXAMPLE HARDWARE STORE #0042 ANYTOWN ST 000000",
+   "amount": -124.56,
+   "balance": 515.44
+  },
+  {
+   "date": "2026-11-02",
+   "description": "DEPOSIT",
+   "amount": 900.0,
+   "balance": 1415.44
+  },
+  {
+   "date": "2026-11-04",
+   "description": "ACH DEBIT EXAMPLE CREDIT CARD SVCS AUTOPAY PAYMENT 000000000",
+   "amount": -250.0,
+   "balance": 1165.44
+  },
+  {
+   "date": "2026-11-08",
+   "description": "POS DEBIT EXAMPLE COFFEE",
+   "amount": -4.5,
+   "balance": 1160.94
+  },
+  {
+   "date": "2026-11-12",
+   "description": "ACH CREDIT EXAMPLE TAX REFUND SERVICE TREAS 310 XXTAX REF",
+   "amount": 1214.0,
+   "balance": 2374.94
+  },
+  {
+   "date": "2026-11-15",
+   "description": "CHECK 2210",
+   "amount": -80.0,
+   "balance": 2294.94
+  },
+  {
+   "date": "2026-11-19",
+   "description": "POS DEBIT EXAMPLE ONLINE MARKETPLACE AMZN.EXAMPLE/BILL WA SEATTLE",
+   "amount": -1032.87,
+   "balance": 1262.07
+  },
+  {
+   "date": "2026-11-27",
+   "description": "SERVICE CHARGE",
+   "amount": -6.0,
+   "balance": 1256.07
+  }
+ ],
+ "name": "A10-tight-no-borders"
+}

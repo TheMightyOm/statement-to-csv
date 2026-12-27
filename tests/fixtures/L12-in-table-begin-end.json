@@ -1,0 +1,213 @@
+{
+ "name": "L12-in-table-begin-end",
+ "opening": 2210.0,
+ "closing": 12594.61,
+ "has_balance": true,
+ "notes": "",
+ "rows": [
+  {
+   "date": "2026-11-05",
+   "description": "Monthly Service Fee",
+   "amount": -247.71,
+   "balance": 1962.29
+  },
+  {
+   "date": "2026-11-07",
+   "description": "Mobile Deposit",
+   "amount": 1281.06,
+   "balance": 3243.35
+  },
+  {
+   "date": "2026-11-08",
+   "description": "Fuel Stop 0042",
+   "amount": -812.82,
+   "balance": 2430.53
+  },
+  {
+   "date": "2026-11-09",
+   "description": "Hardware Depot",
+   "amount": 690.44,
+   "balance": 3120.97
+  },
+  {
+   "date": "2026-11-12",
+   "description": "Transfer from Checking",
+   "amount": 1290.15,
+   "balance": 4411.12
+  },
+  {
+   "date": "2026-11-15",
+   "description": "Restaurant Supply Co",
+   "amount": -137.2,
+   "balance": 4273.92
+  },
+  {
+   "date": "2026-11-15",
+   "description": "Card Refund Book Shop",
+   "amount": 1221.82,
+   "balance": 5495.74
+  },
+  {
+   "date": "2026-11-16",
+   "description": "Office Supplies Plus",
+   "amount": -558.33,
+   "balance": 4937.41
+  },
+  {
+   "date": "2026-11-19",
+   "description": "Grocery Mart #112",
+   "amount": -731.12,
+   "balance": 4206.29
+  },
+  {
+   "date": "2026-11-20",
+   "description": "Grocery Mart #112",
+   "amount": -429.62,
+   "balance": 3776.67
+  },
+  {
+   "date": "2026-11-21",
+   "description": "City Water Utility",
+   "amount": -805.33,
+   "balance": 2971.34
+  },
+  {
+   "date": "2026-11-24",
+   "description": "Mobile Deposit",
+   "amount": 1233.03,
+   "balance": 4204.37
+  },
+  {
+   "date": "2026-11-25",
+   "description": "Transfer from Checking",
+   "amount": 324.1,
+   "balance": 4528.47
+  },
+  {
+   "date": "2026-11-25",
+   "description": "Transfer from Checking",
+   "amount": 324.84,
+   "balance": 4853.31
+  },
+  {
+   "date": "2026-11-26",
+   "description": "Mobile Deposit",
+   "amount": 710.15,
+   "balance": 5563.46
+  },
+  {
+   "date": "2026-11-27",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1678.89,
+   "balance": 7242.35
+  },
+  {
+   "date": "2026-12-01",
+   "description": "Online Transfer to Savings",
+   "amount": 818.0,
+   "balance": 8060.35
+  },
+  {
+   "date": "2026-12-01",
+   "description": "Electric Company",
+   "amount": -836.28,
+   "balance": 7224.07
+  },
+  {
+   "date": "2026-12-02",
+   "description": "Coffee Corner",
+   "amount": -386.29,
+   "balance": 6837.78
+  },
+  {
+   "date": "2026-12-04",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 967.91,
+   "balance": 7805.69
+  },
+  {
+   "date": "2026-12-05",
+   "description": "Card Refund Book Shop",
+   "amount": 629.27,
+   "balance": 8434.96
+  },
+  {
+   "date": "2026-12-05",
+   "description": "City Water Utility",
+   "amount": 617.67,
+   "balance": 9052.63
+  },
+  {
+   "date": "2026-12-07",
+   "description": "Card Refund Book Shop",
+   "amount": 1655.81,
+   "balance": 10708.44
+  },
+  {
+   "date": "2026-12-08",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1440.35,
+   "balance": 12148.79
+  },
+  {
+   "date": "2026-12-09",
+   "description": "Streaming Service",
+   "amount": -1236.79,
+   "balance": 10912.0
+  },
+  {
+   "date": "2026-12-10",
+   "description": "Transfer from Checking",
+   "amount": 1799.68,
+   "balance": 12711.68
+  },
+  {
+   "date": "2026-12-13",
+   "description": "Restaurant Supply Co",
+   "amount": 1043.38,
+   "balance": 13755.06
+  },
+  {
+   "date": "2026-12-13",
+   "description": "Insurance Premium",
+   "amount": 949.41,
+   "balance": 14704.47
+  },
+  {
+   "date": "2026-12-14",
+   "description": "Streaming Service",
+   "amount": -942.44,
+   "balance": 13762.03
+  },
+  {
+   "date": "2026-12-17",
+   "description": "Card Refund Book Shop",
+   "amount": 1209.32,
+   "balance": 14971.35
+  },
+  {
+   "date": "2026-12-20",
+   "description": "Hardware Depot",
+   "amount": -1531.84,
+   "balance": 13439.51
+  },
+  {
+   "date": "2026-12-23",
+   "description": "Interest Paid",
+   "amount": 1032.66,
+   "balance": 14472.17
+  },
+  {
+   "date": "2026-12-24",
+   "description": "Pharmacy 22",
+   "amount": -907.2,
+   "balance": 13564.97
+  },
+  {
+   "date": "2026-12-27",
+   "description": "Electric Company",
+   "amount": -970.36,
+   "balance": 12594.61
+  }
+ ]
+}

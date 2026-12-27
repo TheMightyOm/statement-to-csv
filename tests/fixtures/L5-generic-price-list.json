@@ -1,0 +1,47 @@
+{
+ "name": "L5-generic-price-list",
+ "table": [
+  [
+   "Item",
+   "SKU",
+   "Qty",
+   "Unit price"
+  ],
+  [
+   "Hex bolt M8",
+   "HB-08",
+   "120",
+   "0.35"
+  ],
+  [
+   "Washer 8mm",
+   "WS-08",
+   "500",
+   "0.04"
+  ],
+  [
+   "Bracket steel",
+   "BR-22",
+   "40",
+   "3.90"
+  ],
+  [
+   "Hinge brass 2in",
+   "HG-02",
+   "60",
+   "2.15"
+  ],
+  [
+   "Wood screw 1.5in",
+   "WS-15",
+   "900",
+   "0.06"
+  ],
+  [
+   "Anchor plug",
+   "AP-06",
+   "300",
+   "0.09"
+  ]
+ ]
+}

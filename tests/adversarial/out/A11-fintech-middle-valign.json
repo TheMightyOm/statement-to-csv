@@ -1,0 +1,52 @@
+{
+ "layout": "UK fintech-style: Money out / Money in / Balance, cells vertically centred (HTML default), long descriptions wrapping to 2-3 lines, FX detail in description",
+ "opening": 1204.33,
+ "closing": 2959.51,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2026-11-03",
+   "description": "Card payment to EXAMPLE SUPERMARKET LIMITED, 12 SAMPLE ROAD, EXAMPLETON, GB",
+   "amount": -42.18,
+   "balance": 1162.15
+  },
+  {
+   "date": "2026-11-04",
+   "description": "Card payment to CAFE EXEMPLE, PARIS, FR. Amount: EUR 18.50. Conversion rate: 1.1388. Fee: 0.00",
+   "amount": -16.25,
+   "balance": 1145.9
+  },
+  {
+   "date": "2026-11-07",
+   "description": "Transfer from SAMPLE EMPLOYER LTD, reference: NOVEMBER SALARY PAYROLL 000123",
+   "amount": 2310.0,
+   "balance": 3455.9
+  },
+  {
+   "date": "2026-11-09",
+   "description": "Direct Debit to EXAMPLE MOBILE NETWORK LTD, reference: 0000000000",
+   "amount": -21.0,
+   "balance": 3434.9
+  },
+  {
+   "date": "2026-11-15",
+   "description": "Card payment to EXAMPLE STREAMING SERVICE, LONDON, GB",
+   "amount": -10.99,
+   "balance": 3423.91
+  },
+  {
+   "date": "2026-11-20",
+   "description": "Transfer to Alex Sample savings pot, reference: Rainy day fund for the boiler",
+   "amount": -400.0,
+   "balance": 3023.91
+  },
+  {
+   "date": "2026-11-26",
+   "description": "Card payment to EXAMPLE TRAINS ONLINE, EXAMPLETON, GB. Amount: GBP 64.40",
+   "amount": -64.4,
+   "balance": 2959.51
+  }
+ ],
+ "name": "A11-fintech-middle-valign"
+}

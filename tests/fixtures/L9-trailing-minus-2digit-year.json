@@ -1,0 +1,117 @@
+{
+ "name": "L9-trailing-minus-2digit-year",
+ "opening": 640.0,
+ "closing": -441.08,
+ "has_balance": true,
+ "notes": "",
+ "rows": [
+  {
+   "date": "2026-09-04",
+   "description": "Fuel Stop 0042",
+   "amount": -293.15,
+   "balance": 346.85
+  },
+  {
+   "date": "2026-09-06",
+   "description": "Interest Paid",
+   "amount": 612.39,
+   "balance": 959.24
+  },
+  {
+   "date": "2026-09-07",
+   "description": "Mobile Deposit",
+   "amount": 168.67,
+   "balance": 1127.91
+  },
+  {
+   "date": "2026-09-08",
+   "description": "Grocery Mart #112",
+   "amount": -998.63,
+   "balance": 129.28
+  },
+  {
+   "date": "2026-09-10",
+   "description": "Grocery Mart #112",
+   "amount": 598.7,
+   "balance": 727.98
+  },
+  {
+   "date": "2026-09-13",
+   "description": "ATM Withdrawal Main St",
+   "amount": -205.79,
+   "balance": 522.19
+  },
+  {
+   "date": "2026-09-14",
+   "description": "Coffee Corner",
+   "amount": -480.22,
+   "balance": 41.97
+  },
+  {
+   "date": "2026-09-14",
+   "description": "Fuel Stop 0042",
+   "amount": -1361.13,
+   "balance": -1319.16
+  },
+  {
+   "date": "2026-09-16",
+   "description": "Card Refund Book Shop",
+   "amount": 271.41,
+   "balance": -1047.75
+  },
+  {
+   "date": "2026-09-19",
+   "description": "Office Supplies Plus",
+   "amount": 1261.65,
+   "balance": 213.9
+  },
+  {
+   "date": "2026-09-19",
+   "description": "Card Refund Book Shop",
+   "amount": 1439.86,
+   "balance": 1653.76
+  },
+  {
+   "date": "2026-09-20",
+   "description": "Pharmacy 22",
+   "amount": -486.26,
+   "balance": 1167.5
+  },
+  {
+   "date": "2026-09-20",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 153.49,
+   "balance": 1320.99
+  },
+  {
+   "date": "2026-09-21",
+   "description": "Payroll Deposit ACME Co",
+   "amount": 1553.41,
+   "balance": 2874.4
+  },
+  {
+   "date": "2026-09-23",
+   "description": "Grocery Mart #112",
+   "amount": -1789.77,
+   "balance": 1084.63
+  },
+  {
+   "date": "2026-09-25",
+   "description": "Card Refund Book Shop",
+   "amount": 80.64,
+   "balance": 1165.27
+  },
+  {
+   "date": "2026-09-26",
+   "description": "Coffee Corner",
+   "amount": -473.63,
+   "balance": 691.64
+  },
+  {
+   "date": "2026-09-27",
+   "description": "Hardware Depot",
+   "amount": -1132.72,
+   "balance": -441.08
+  }
+ ]
+}

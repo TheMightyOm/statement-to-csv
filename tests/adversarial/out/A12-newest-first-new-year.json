@@ -1,0 +1,53 @@
+{
+ "layout": "Newest-first checking, statement period 12/15/2026 - 01/14/2027, MM/DD dates without year, signed amount + balance",
+ "opening": 1500.0,
+ "closing": 2878.06,
+ "has_balance": true,
+ "sign": "bank",
+ "txns": [
+  {
+   "date": "2027-01-11",
+   "description": "DEBIT CARD EXAMPLE GROCER",
+   "amount": -133.19,
+   "balance": 2878.06
+  },
+  {
+   "date": "2027-01-05",
+   "description": "ACH EXAMPLE RENT LLC",
+   "amount": -1650.0,
+   "balance": 3011.25
+  },
+  {
+   "date": "2027-01-02",
+   "description": "PAYROLL EXAMPLE CORP",
+   "amount": 1980.0,
+   "balance": 4661.25
+  },
+  {
+   "date": "2026-12-28",
+   "description": "ONLINE TRANSFER TO SAVINGS",
+   "amount": -500.0,
+   "balance": 2681.25
+  },
+  {
+   "date": "2026-12-23",
+   "description": "DEBIT CARD EXAMPLE DEPARTMENT STORE",
+   "amount": -212.35,
+   "balance": 3181.25
+  },
+  {
+   "date": "2026-12-19",
+   "description": "PAYROLL EXAMPLE CORP",
+   "amount": 1980.0,
+   "balance": 3393.6
+  },
+  {
+   "date": "2026-12-16",
+   "description": "DEBIT CARD EXAMPLE TOY STORE",
+   "amount": -86.4,
+   "balance": 1413.6
+  }
+ ],
+ "note": "Rows listed in printed order (newest first).",
+ "name": "A12-newest-first-new-year"
+}
