@@ -124,7 +124,7 @@ function detectDateOrder(lines, amt) {
     for (const m of l.text.matchAll(/(?<![\d.,])(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})(?![\d.,])/g)) vote(+m[1], +m[2]);
   }
   if (dmy === 0 && mdy === 0) {
-    const ukish = lines.some(l => /£|₹|sort code|building society|\bplc\b|\bbsb\b|\baud\b|pty\.? ltd|\babn\b|\bifsc\b|\binr\b|\bgst\b/i.test(l.text));
+    const ukish = lines.some(l => /£|₹|\bgbp\b|sort code|building society|\bplc\b|\bbsb\b|\baud\b|pty\.? ltd|\babn\b|\bifsc\b|\binr\b|\bgst\b/i.test(l.text));
     return { order: ukish ? 'DMY' : 'MDY', guessed: true };
   }
   return { order: dmy > mdy ? 'DMY' : 'MDY', guessed: dmy + mdy < 2 };
@@ -136,8 +136,8 @@ const ROLE_WORDS = [
   ['date', /^(trans(action)?\.?\s*|sale\s*|purchase\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
   ['balance', /^(running\s*|closing\s*|available\s*)?bal(ance)?\.?$|^(ending\s*)?daily\s*balance$|^balance\s*(after|remaining)?$/i],
   ['num', /^s\.?\s*no\.?$|^sr\.?\s*no\.?$|^card\s*(used|no\.?|number)$|^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
-  ['debit', /^(debits?|withdrawals?|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|withdrawn|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*(\/|&|and)\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
-  ['credit', /^(credits?|deposits?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
+  ['debit', /^(debits?|withdrawals?|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|withdrawals?\s*\/\s*debits?|debits?\s*\/\s*withdrawals?|(checks|cheques)\s*\/\s*debits?|withdrawn|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*(\/|&|and)\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
+  ['credit', /^(credits?|deposits?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|credits?\s*\/\s*deposits?|payments?\s*\/\s*credits?|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
   ['amount', /^(amount|transaction\s*amount|amt)$/i],
   ['drcr', /^(dr\s*\/\s*cr|cr\s*\/\s*dr|type|d\/c|debit\s*\/\s*credit)$/i],
   ['description', /^(description|details?|transaction(s)?|transaction\s*(details|description)|particulars|payee|memo|narrative|narration|remarks|merchant|reference|description\s*of\s*transaction|merchant\s*name(\s*or\s*transaction\s*description)?|(?!.*\b(date|amount|balance|debit|credit)\b)[a-z ]{0,30}\b(details|description))$/i],
@@ -491,7 +491,8 @@ export function parseStatement(pages, opts = {}) {
     const tries = [[1, false], [-1, false], [1, true], [-1, true]].map(([sg, desc]) => ({ sg, desc, m: scoreBalance(txns, opening, sg, desc).matched }));
     const best = tries.reduce((a, b) => (b.m > a.m ? b : a));
     newestFirst = best.desc;
-    if (best.sg === -1 && txns.some(t => t.debit || t.credit)) balanceSign = -1; // money owed: the printed columns already give the direction
+    const liabilityWords = allLines.some(l => /line of credit|\bloan\b|credit card|credit limit|minimum (re)?payment|amount owed|balance owed/i.test(l.text));
+    if (best.sg === -1 && liabilityWords && txns.some(t => t.debit) && txns.some(t => t.credit)) balanceSign = -1; // money owed: the printed columns already give the direction
     else if (best.sg === -1) { flipped = true; for (const t of txns) t.amount = -t.amount; }
   } else {
     newestFirst = isDescending(txns);
@@ -765,7 +766,7 @@ function findPeriod(lines, order) {
   const EXCL = { test: x => /(maturity|matures|due|expir|since|birth|opened|renew|next statement|minimum payment|year-to-date|ytd|promo|intro|offer|\brate\b)/i.test(x) || /\bAPR\b/.test(x) };
   const RANGE = /(period|cycle|from|through|thru|\bto\b|–|—|-|statement)/i;
   const SINGLE = /(statement|closing|ending|as of|period|date|cycle)/i;
-  let cand = lines.slice(0, 80).map(l => ({ text: l.cells.filter(c => !EXCL.test(c.text)).map(c => c.text).join('  ').replace(/(\d)-(?=\d{1,2}\/\d{1,2}\/\d{2,4})/g, '$1 - ') })).filter(l => l.text && !EXCL.test(l.text));
+  let cand = lines.slice(0, 80).map(l => ({ text: l.cells.filter(c => !EXCL.test(c.text)).map(c => c.text).join('  ').replace(new RegExp('\\b' + MON_RE + '\\s+(\\d{1,2})(\\s*[-\u2013]\\s*|\\s+(to|through|thru)\\s+)' + MON_RE + '\\s+(\\d{1,2}),?\\s+(\\d{4})', 'gi'), (m, m1, d1, sep, w, m2, d2, y) => `${m1} ${d1}, ${y}${sep}${m2} ${d2}, ${y}`).replace(/(\d)-(?=\d{1,2}\/\d{1,2}\/\d{2,4})/g, '$1 - ') })).filter(l => l.text && !EXCL.test(l.text));
   const PRIME = /(statement|period|billing|cycle|closing)/i;
   cand = [...cand.filter(l => PRIME.test(l.text)), ...cand.filter(l => !PRIME.test(l.text))];
   for (const l of cand) {

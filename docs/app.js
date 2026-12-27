@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=f0d1983b';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=f0d1983b';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=f0d1983b';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=e509833d';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=e509833d';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=e509833d';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=f0d1983b';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=e509833d';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -175,7 +175,7 @@ function renderSummary() {
   const term = (k, v) => { const s = el('span', 'term'); s.append(el('span', 'k', k), el('span', 'v', v)); return s; };
   const n = state.txns.length;
   if (state.opening != null) {
-    eq.append(term('Opening', fmt(state.opening)), el('span', 'op', '+'), term(`${n} transaction${n === 1 ? '' : 's'}`, fmt(c.sum)), el('span', 'op', '='), term(c.totalCheck === true ? 'Closing' : 'Closing (calculated)', fmt(state.opening + (state.res.balanceSign || 1) * c.sum)));
+    eq.append(term('Opening', fmt(state.opening)), el('span', 'op', (state.res.balanceSign || 1) === -1 ? '\u2212' : '+'), term(`${n} transaction${n === 1 ? '' : 's'}`, fmt(c.sum)), el('span', 'op', '='), term(c.totalCheck === true ? 'Closing' : 'Closing (calculated)', fmt(state.opening + (state.res.balanceSign || 1) * c.sum)));
     if (c.totalCheck === true) eq.append(el('span', 'ok', 'Total matches'));
     else if (c.totalCheck === false) eq.append(el('span', 'bad', `${state.userClosing !== undefined ? 'You entered' : 'Statement says'} ${fmt(state.closing)}`));
   } else {

@@ -1,0 +1,54 @@
+OK      P01-us-chase-sections [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=4210.33 c=6556.81
+OK      P02-us-wells-daily [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=1830.12 c=3742.73
+OK      P03-us-boa-card [bad] Amounts verified, but check the dates card=strong o=1245.1 c=509.21
+FLAGGED P04-us-capone-allpositive-refund [none] Not verified: this statement doesn't print balances or totals that could be found, so the  card=strong o=null c=null
+    missing 2026-11-18|129.99
+    extra 2026-11-18|-129.99
+OK      P05-uk-barclays [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=1523.1 c=3805.03
+OK      P06-uk-hsbc-2page [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=2104.55 c=2827.74
+OK      P07-ca-rbc [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=3320.78 c=4175.98
+OK      P08-au-cba-crdr [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=412.5 c=2481.05
+OK      P09-in-hdfc [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=184520.35 c=272300.75
+OK      P10-in-sbi [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=23410 c=75699.5
+OK      P11-us-cu-newest-first [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=905.66 c=2125.74
+OK      P12-us-heloc-debit-credit [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=18250 c=22956.27
+CONVENTION P13-us-loc-single-amount [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=2400 c=3688.21
+    row 1: got 2026-11-02|1500.00 exp 2026-11-02|-1500.00
+    row 2: got 2026-11-16|-250.00 exp 2026-11-16|250.00
+    row 3: got 2026-11-30|38.21 exp 2026-11-30|-38.21
+OK      P14-us-chase-card [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript card=strong o=2210.05 c=521.41
+OK      P15-uk-barclaycard-credit-balance [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript card=strong o=320 c=-73.21
+OK      P16-us-cross-new-year [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=1288.9 c=2488.22
+OK      P17-us-2page-no-closing [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=640.12 c=null
+OK      P18-uk-nationwide [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=1234.56 c=2176.25
+OK      P19-au-anz [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=5120.4 c=7662.1
+OK      P20-us-amex-foreign [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript card=strong o=1530 c=495.14
+OK      P21-us-leftheaders-paren-overdraft [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=85.2 c=-55.28
+FLAGGED P22-us-slash-headers [bad] Check needed: 1 row doesn't match the running balance; the rows don't add up to the closin o=2000 c=2785.88
+    row 1: got 2026-11-03|54.12 exp 2026-11-03|-54.12
+    row 3: got 2026-11-11|600.00 exp 2026-11-11|-600.00
+    row 4: got 2026-11-19|60.00 exp 2026-11-19|-60.00
+FLAGGED P23-us-card-charges-payments-cols [bad] Check needed: the rows don't add up to the closing balance. card=strong o=640 c=179.65
+    row 2: got 2026-11-06|45.10 exp 2026-11-06|-45.10
+    row 3: got 2026-11-13|88.20 exp 2026-11-13|-88.20
+    row 5: got 2026-11-25|66.35 exp 2026-11-25|-66.35
+OK      P24-in-hdfc-card [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript card=strong o=18450 c=18395.5
+OK      P25-us-card-cross-year [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript card=strong o=410 c=328.88
+FLAGGED P26-uk-monzo-ambiguous-dates [bad] Partly verified: 1 row can't be checked because the opening and closing balances weren't f o=null c=null
+    row 1: got 2026-01-11|-4.25 exp 2026-11-01|-4.25
+    row 2: got 2026-03-11|50.00 exp 2026-11-03|50.00
+    row 3: got 2026-05-11|-23.18 exp 2026-11-05|-23.18
+    row 4: got 2026-08-11|1840.00 exp 2026-11-08|1840.00
+    row 5: got 2026-10-11|-900.00 exp 2026-11-10|-900.00
+    row 6: got 2026-12-11|-11.60 exp 2026-11-12|-11.60
+OK      P27-us-card-pending [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript card=strong warn=1 pending o=300 c=119.95
+OK      P28-ca-td-date-after [bad] Amounts verified, but check the dates o=1500 c=null
+OK      P29-us-savings-last-row-no-balance [bad] Partly verified: 1 row can't be checked because the closing balance wasn't found. Enter it o=10250 c=null
+OK      P30-uk-lloyds-type-col [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=742.18 c=2156.77
+SILENT  P31-us-slash-headers-no-deposits [good] Verified: the amounts agree with the balances printed on the statement. Dates and descript o=3150 c=1296.17
+    row 1: got 2026-11-01|142.18 exp 2026-11-01|-142.18
+    row 2: got 2026-11-05|96.40 exp 2026-11-05|-96.40
+    row 3: got 2026-11-15|1610.25 exp 2026-11-15|-1610.25
+    row 4: got 2026-11-28|5.00 exp 2026-11-28|-5.00
+FLAGGED P32-us-slash-headers-deposits-only: kind no-rows
+cert13: 25 correct, 5 flagged, 1 silent, 1 sign-convention
