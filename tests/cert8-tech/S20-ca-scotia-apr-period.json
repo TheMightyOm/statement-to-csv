@@ -1,0 +1,66 @@
+{
+ "rows": [
+  {
+   "date": "2026-04-05",
+   "desc": "MB-Transfer to 12345 00412",
+   "amt": -60.93
+  },
+  {
+   "date": "2026-04-06",
+   "desc": "POS Purchase SOBEYS #412",
+   "amt": -171.61
+  },
+  {
+   "date": "2026-04-08",
+   "desc": "MB-Transfer to 12345 00412",
+   "amt": -55.14
+  },
+  {
+   "date": "2026-04-09",
+   "desc": "Deposit PAYROLL ACME",
+   "amt": 1548.82
+  },
+  {
+   "date": "2026-04-10",
+   "desc": "POS Purchase SOBEYS #412",
+   "amt": -44
+  },
+  {
+   "date": "2026-04-11",
+   "desc": "Insurance MANULIFE",
+   "amt": -79.84
+  },
+  {
+   "date": "2026-04-13",
+   "desc": "Bill payment BELL CANADA",
+   "amt": -49.24
+  },
+  {
+   "date": "2026-04-20",
+   "desc": "MB-Transfer to 12345 00412",
+   "amt": -119.98
+  },
+  {
+   "date": "2026-04-20",
+   "desc": "MB-Transfer to 12345 00412",
+   "amt": -160.48
+  },
+  {
+   "date": "2026-04-20",
+   "desc": "Deposit PAYROLL ACME",
+   "amt": 1079.21
+  },
+  {
+   "date": "2026-04-21",
+   "desc": "MB-Transfer to 12345 00412",
+   "amt": -10.44
+  },
+  {
+   "date": "2026-04-25",
+   "desc": "Bill payment BELL CANADA",
+   "amt": -78.39
+  }
+ ],
+ "opening": 1503.2,
+ "closing": 3301.18
+}

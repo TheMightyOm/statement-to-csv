@@ -1,0 +1,66 @@
+{
+ "rows": [
+  {
+   "date": "2026-07-22",
+   "desc": "ACH DEBIT VERIZON WIRELESS",
+   "amt": -129.79
+  },
+  {
+   "date": "2026-07-20",
+   "desc": "ACH DEBIT GEICO AUTO",
+   "amt": -68.86
+  },
+  {
+   "date": "2026-07-18",
+   "desc": "ACH CREDIT EMPLOYER PAYROLL",
+   "amt": 1944.28
+  },
+  {
+   "date": "2026-07-15",
+   "desc": "ACH DEBIT VERIZON WIRELESS",
+   "amt": -151.52
+  },
+  {
+   "date": "2026-07-15",
+   "desc": "ACH DEBIT VERIZON WIRELESS",
+   "amt": -78.34
+  },
+  {
+   "date": "2026-07-15",
+   "desc": "POS PURCHASE KROGER #412",
+   "amt": -150.5
+  },
+  {
+   "date": "2026-07-10",
+   "desc": "ACH DEBIT GEICO AUTO",
+   "amt": -91.45
+  },
+  {
+   "date": "2026-07-07",
+   "desc": "ACH DEBIT GEICO AUTO",
+   "amt": -31.62
+  },
+  {
+   "date": "2026-07-07",
+   "desc": "DIVIDEND",
+   "amt": 312.82
+  },
+  {
+   "date": "2026-07-05",
+   "desc": "ACH DEBIT VERIZON WIRELESS",
+   "amt": -110.36
+  },
+  {
+   "date": "2026-07-05",
+   "desc": "ACH DEBIT GEICO AUTO",
+   "amt": -98.92
+  },
+  {
+   "date": "2026-07-05",
+   "desc": "POS PURCHASE KROGER #412",
+   "amt": -46.63
+  }
+ ],
+ "opening": 905,
+ "closing": 2204.11
+}

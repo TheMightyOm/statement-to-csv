@@ -1,0 +1,77 @@
+{
+ "card": true,
+ "rows": [
+  {
+   "date": "2026-03-28",
+   "desc": "CAPITAL ONE ONLINE PYMT AUTHDATE 03-28",
+   "amt": 1200
+  },
+  {
+   "date": "2026-04-02",
+   "desc": "AMAZON.COM REFUND",
+   "amt": 45.99
+  },
+  {
+   "date": "2026-03-16",
+   "desc": "STARBUCKS STORE 10234 SEATTLEWA",
+   "amt": -81.72
+  },
+  {
+   "date": "2026-03-17",
+   "desc": "STARBUCKS STORE 10234 SEATTLEWA",
+   "amt": -179.76
+  },
+  {
+   "date": "2026-03-18",
+   "desc": "NETFLIX.COM LOS GATOSCA",
+   "amt": -132.78
+  },
+  {
+   "date": "2026-03-18",
+   "desc": "WHOLEFDS RDM 10234 REDMONDWA",
+   "amt": -220.3
+  },
+  {
+   "date": "2026-03-19",
+   "desc": "AMAZON.COM*2K4LM1 AMZN.COM/BILLWA",
+   "amt": -140.39
+  },
+  {
+   "date": "2026-03-22",
+   "desc": "CHEVRON 0091234 BELLEVUEWA",
+   "amt": -90.02
+  },
+  {
+   "date": "2026-03-26",
+   "desc": "CHEVRON 0091234 BELLEVUEWA",
+   "amt": -44.23
+  },
+  {
+   "date": "2026-03-27",
+   "desc": "CHEVRON 0091234 BELLEVUEWA",
+   "amt": -256.89
+  },
+  {
+   "date": "2026-04-02",
+   "desc": "WHOLEFDS RDM 10234 REDMONDWA",
+   "amt": -168.22
+  },
+  {
+   "date": "2026-04-03",
+   "desc": "NETFLIX.COM LOS GATOSCA",
+   "amt": -231.88
+  },
+  {
+   "date": "2026-04-04",
+   "desc": "WHOLEFDS RDM 10234 REDMONDWA",
+   "amt": -58.31
+  },
+  {
+   "date": "2026-04-05",
+   "desc": "WHOLEFDS RDM 10234 REDMONDWA",
+   "amt": -119.6
+  }
+ ],
+ "opening": 1845.2,
+ "closing": 2323.31
+}

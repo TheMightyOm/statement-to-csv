@@ -1,0 +1,32 @@
+{
+ "card": true,
+ "rows": [
+  {
+   "date": "2026-04-03",
+   "desc": "ONLINE PAYMENT, THANK YOU",
+   "amt": 350
+  },
+  {
+   "date": "2026-03-12",
+   "desc": "COSTCO WHSE #0101 NEW YORK NY",
+   "amt": -142.8
+  },
+  {
+   "date": "2026-03-20",
+   "desc": "MTA*NYCT PAYGO NEW YORK NY",
+   "amt": -2.9
+  },
+  {
+   "date": "2026-03-28",
+   "desc": "DUANE READE #14102 NEW YORK NY",
+   "amt": -18.65
+  },
+  {
+   "date": "2026-04-05",
+   "desc": "SEAMLESS*JOES PIZZA 800-987-9530 NY",
+   "amt": -31.4
+  }
+ ],
+ "opening": 612.5,
+ "closing": 458.25
+}

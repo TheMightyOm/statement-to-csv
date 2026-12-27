@@ -1,0 +1,76 @@
+{
+ "rows": [
+  {
+   "date": "2026-04-02",
+   "desc": "TIM HORTONS #2341",
+   "amt": -9.49
+  },
+  {
+   "date": "2026-04-02",
+   "desc": "PRE-AUTH PMT ROGERS",
+   "amt": -178.88
+  },
+  {
+   "date": "2026-04-06",
+   "desc": "INTERAC E-TRF SENT",
+   "amt": -182.63
+  },
+  {
+   "date": "2026-04-07",
+   "desc": "PAYROLL DEP ACME INC",
+   "amt": 776.97
+  },
+  {
+   "date": "2026-04-08",
+   "desc": "TFR-TO 5123456",
+   "amt": -85.15
+  },
+  {
+   "date": "2026-04-11",
+   "desc": "INTERAC E-TRF SENT",
+   "amt": -169.94
+  },
+  {
+   "date": "2026-04-12",
+   "desc": "MONTHLY ACCOUNT FEE",
+   "amt": -160.79
+  },
+  {
+   "date": "2026-04-13",
+   "desc": "LOBLAWS 1023",
+   "amt": -108.01
+  },
+  {
+   "date": "2026-04-15",
+   "desc": "TIM HORTONS #2341",
+   "amt": -7.44
+  },
+  {
+   "date": "2026-04-16",
+   "desc": "E-TRANSFER RECEIVED",
+   "amt": 2425.87
+  },
+  {
+   "date": "2026-04-21",
+   "desc": "TIM HORTONS #2341",
+   "amt": -190.78
+  },
+  {
+   "date": "2026-04-23",
+   "desc": "LOBLAWS 1023",
+   "amt": -130.56
+  },
+  {
+   "date": "2026-04-26",
+   "desc": "INTERAC E-TRF SENT",
+   "amt": -31.99
+  },
+  {
+   "date": "2026-04-26",
+   "desc": "LOBLAWS 1023",
+   "amt": -131.89
+  }
+ ],
+ "opening": 2210,
+ "closing": 4025.29
+}

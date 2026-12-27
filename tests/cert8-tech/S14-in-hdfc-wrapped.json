@@ -1,0 +1,46 @@
+{
+ "rows": [
+  {
+   "date": "2026-04-01",
+   "desc": "UPI-SWIGGY-SWIGGY@ICICI-ICIC0DC0099- 609112345678-PAYMENT FROM PHONE",
+   "amt": -412
+  },
+  {
+   "date": "2026-04-02",
+   "desc": "NEFT CR-HDFC0000001-ACME TECHNOLOGIES PVT LTD-SALARY APR",
+   "amt": 125000
+  },
+  {
+   "date": "2026-04-03",
+   "desc": "ACH D- TP ACH BAJAJFINANCE-12345678",
+   "amt": -8250
+  },
+  {
+   "date": "2026-04-05",
+   "desc": "POS 416021XXXXXX1234 BIG BAZAAR POS DEBIT",
+   "amt": -3120.45
+  },
+  {
+   "date": "2026-04-09",
+   "desc": "UPI-RAHUL SHARMA-RAHUL@OKAXIS-UTIB0001234- 609912345678-RENT",
+   "amt": -22000
+  },
+  {
+   "date": "2026-04-15",
+   "desc": "ATW-416021XXXXXX1234-S1ANMU12-MUMBAI",
+   "amt": -5000
+  },
+  {
+   "date": "2026-04-21",
+   "desc": "IMPS-610112345678-PRIYA-SBIN-XXXXXXX1234- GIFT",
+   "amt": 1500
+  },
+  {
+   "date": "2026-04-28",
+   "desc": "CREDIT INTEREST CAPITALISED",
+   "amt": 312
+  }
+ ],
+ "opening": 48210.55,
+ "closing": 136240.1
+}

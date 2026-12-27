@@ -1,0 +1,46 @@
+{
+ "rows": [
+  {
+   "date": "2026-03-02",
+   "desc": "EFTPOS Coles 0456 Melbourne",
+   "amt": -84.15
+  },
+  {
+   "date": "2026-03-03",
+   "desc": "Direct Debit AGL Energy",
+   "amt": -212.6
+  },
+  {
+   "date": "2026-03-05",
+   "desc": "Internet Transfer Rent",
+   "amt": -650
+  },
+  {
+   "date": "2026-03-09",
+   "desc": "EFTPOS Bunnings 6612",
+   "amt": -45.9
+  },
+  {
+   "date": "2026-03-12",
+   "desc": "Salary ACME PTY LTD",
+   "amt": 2350
+  },
+  {
+   "date": "2026-03-16",
+   "desc": "BPAY Optus Mobile",
+   "amt": -65
+  },
+  {
+   "date": "2026-03-20",
+   "desc": "Overdrawn Fee",
+   "amt": -10
+  },
+  {
+   "date": "2026-03-27",
+   "desc": "EFTPOS Chemist Warehouse",
+   "amt": -27.35
+  }
+ ],
+ "opening": 512.2,
+ "closing": 1767.2
+}

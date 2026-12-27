@@ -137,13 +137,13 @@
  },
  {
   "name": "P09-au-cr-dr-balances-overdrawn",
-  "cls": "PASS",
-  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "cls": "PASS (verdict bad)",
+  "verdict": "Partly verified: 1 row can't be checked because the opening and closing balances weren't found. Enter them below to check every row.",
   "warnings": [],
   "card": null,
   "sign": 1,
-  "opening": 420,
-  "closing": 2145.29,
+  "opening": null,
+  "closing": null,
   "errs": [],
   "rows": 7,
   "csvHead": [
@@ -226,9 +226,7 @@
   "name": "P14-us-card-fx-detail-lines",
   "cls": "PASS",
   "verdict": "Verified: the amounts agree with the balances printed on the statement.",
-  "warnings": [
-   "dateOrderAmbiguous"
-  ],
+  "warnings": [],
   "card": "strong",
   "sign": -1,
   "opening": 0,

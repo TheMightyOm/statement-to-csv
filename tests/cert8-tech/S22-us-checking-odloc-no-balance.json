@@ -1,0 +1,56 @@
+{
+ "rows": [
+  {
+   "date": "2026-06-02",
+   "desc": "Card Purchase With Pin Safeway #1488 Bellevue WA",
+   "amt": -135.48
+  },
+  {
+   "date": "2026-06-05",
+   "desc": "Amazon.com*2K4LM1 Amzn.com/bill WA",
+   "amt": -161.22
+  },
+  {
+   "date": "2026-06-13",
+   "desc": "Online Payment 1180234 To Puget Sound Energy",
+   "amt": -134.26
+  },
+  {
+   "date": "2026-06-20",
+   "desc": "IRS Treas 310 Tax Ref",
+   "amt": 1375.66
+  },
+  {
+   "date": "2026-06-24",
+   "desc": "Target T-1342 Kirkland WA",
+   "amt": -37.36
+  },
+  {
+   "date": "2026-06-24",
+   "desc": "Card Purchase With Pin Safeway #1488 Bellevue WA",
+   "amt": -283.98
+  },
+  {
+   "date": "2026-06-25",
+   "desc": "Card Purchase 04/01 Starbucks Store 10234 Seattle WA Card 4417",
+   "amt": -187.5
+  },
+  {
+   "date": "2026-06-27",
+   "desc": "Comcast Cable Recurring",
+   "amt": -290.08
+  },
+  {
+   "date": "2026-06-30",
+   "desc": "ATM Withdrawal 04/09 1200 4th Ave Seattle WA",
+   "amt": -38.65
+  },
+  {
+   "date": "2026-06-30",
+   "desc": "Payroll Acme Corp PPD ID: 9111111101",
+   "amt": 1594.71
+  }
+ ],
+ "opening": 845,
+ "closing": 2546.84
+}

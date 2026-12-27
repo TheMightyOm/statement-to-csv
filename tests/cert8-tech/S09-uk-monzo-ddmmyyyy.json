@@ -1,0 +1,81 @@
+{
+ "rows": [
+  {
+   "date": "2026-06-03",
+   "desc": "Pot transfer: Holiday",
+   "amt": -32.91
+  },
+  {
+   "date": "2026-06-03",
+   "desc": "Deliveroo",
+   "amt": -18.74
+  },
+  {
+   "date": "2026-06-08",
+   "desc": "Deliveroo",
+   "amt": -3.89
+  },
+  {
+   "date": "2026-06-09",
+   "desc": "Faster payment from ACME LTD",
+   "amt": 1399.78
+  },
+  {
+   "date": "2026-06-13",
+   "desc": "Tfl Travel Charge",
+   "amt": -39.77
+  },
+  {
+   "date": "2026-06-14",
+   "desc": "Netflix",
+   "amt": -79.56
+  },
+  {
+   "date": "2026-06-17",
+   "desc": "Netflix",
+   "amt": -76.48
+  },
+  {
+   "date": "2026-06-19",
+   "desc": "Pot transfer: Holiday",
+   "amt": -7.93
+  },
+  {
+   "date": "2026-06-20",
+   "desc": "Gym Group",
+   "amt": -38.83
+  },
+  {
+   "date": "2026-06-21",
+   "desc": "Faster payment from ACME LTD",
+   "amt": 293.22
+  },
+  {
+   "date": "2026-06-21",
+   "desc": "Netflix",
+   "amt": -82.04
+  },
+  {
+   "date": "2026-06-23",
+   "desc": "Lidl GB London",
+   "amt": -87.44
+  },
+  {
+   "date": "2026-06-25",
+   "desc": "Netflix",
+   "amt": -63.92
+  },
+  {
+   "date": "2026-06-26",
+   "desc": "Deliveroo",
+   "amt": -56.37
+  },
+  {
+   "date": "2026-06-29",
+   "desc": "Deliveroo",
+   "amt": -28.43
+  }
+ ],
+ "opening": 245.1,
+ "closing": 1321.79
+}

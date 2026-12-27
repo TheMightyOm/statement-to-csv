@@ -1,0 +1,10 @@
+import fs from 'fs';
+import { extractPages } from '../../src/extract-node.mjs';
+import { parseStatement, buildLines } from '../../src/parse.js';
+const f = process.argv[2]; const n = +(process.argv[3] || 14);
+const pages = await extractPages(new Uint8Array(fs.readFileSync(f)));
+const lines = buildLines(pages[0].items);
+for (const l of lines.slice(0, n)) console.log(l.y.toFixed(1), l.cells.map(c => `[${c.x0.toFixed(0)}-${c.x1.toFixed(0)} ${c.text}]`).join(' '));
+const r = parseStatement(pages);
+console.log(JSON.stringify({ period: r.period, year: r.year, unread: r.unread, opening: r.opening, closing: r.closing }));
+for (const t of r.txns.slice(0, +(process.argv[4] || 6))) console.log(JSON.stringify(t));

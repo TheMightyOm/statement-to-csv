@@ -1,0 +1,66 @@
+{
+ "rows": [
+  {
+   "date": "2026-08-03",
+   "desc": "ACH Debit Geico Auto Pay",
+   "amt": -45.38
+  },
+  {
+   "date": "2026-08-07",
+   "desc": "POS Debit- Debit Card 1234 08-02-26 Publix #1123",
+   "amt": -74.75
+  },
+  {
+   "date": "2026-08-09",
+   "desc": "ACH Debit Geico Auto Pay",
+   "amt": -84.04
+  },
+  {
+   "date": "2026-08-09",
+   "desc": "Dividend",
+   "amt": 2184.92
+  },
+  {
+   "date": "2026-08-09",
+   "desc": "Transfer To Shares",
+   "amt": -78.05
+  },
+  {
+   "date": "2026-08-10",
+   "desc": "Transfer To Shares",
+   "amt": -161.8
+  },
+  {
+   "date": "2026-08-11",
+   "desc": "ACH Debit Geico Auto Pay",
+   "amt": -131.58
+  },
+  {
+   "date": "2026-08-12",
+   "desc": "Transfer To Shares",
+   "amt": -149.82
+  },
+  {
+   "date": "2026-08-13",
+   "desc": "Transfer To Shares",
+   "amt": -139.38
+  },
+  {
+   "date": "2026-08-18",
+   "desc": "Dividend",
+   "amt": 2242.33
+  },
+  {
+   "date": "2026-08-22",
+   "desc": "POS Debit- Debit Card 1234 08-02-26 Publix #1123",
+   "amt": -98.1
+  },
+  {
+   "date": "2026-08-28",
+   "desc": "Transfer To Shares",
+   "amt": -100.18
+  }
+ ],
+ "opening": 1208.11,
+ "closing": 4572.28
+}

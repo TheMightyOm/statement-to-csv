@@ -1,0 +1,47 @@
+{
+ "card": true,
+ "rows": [
+  {
+   "date": "2026-04-05",
+   "desc": "Payment Thank You-Mobile",
+   "amt": 500
+  },
+  {
+   "date": "2026-04-09",
+   "desc": "TARGET.COM RETURN",
+   "amt": 20
+  },
+  {
+   "date": "2026-03-16",
+   "desc": "TST* PIZZERIA BIANCO PHOENIX AZ",
+   "amt": -48.2
+  },
+  {
+   "date": "2026-03-19",
+   "desc": "APPLE.COM/BILL 866-712-7753 CA",
+   "amt": -2.99
+  },
+  {
+   "date": "2026-03-24",
+   "desc": "TRADER JOE S #123 SCOTTSDALE AZ",
+   "amt": -96.41
+  },
+  {
+   "date": "2026-04-01",
+   "desc": "SOUTHWES 5262412345678 800-435-9792 TX",
+   "amt": -389.6
+  },
+  {
+   "date": "2026-04-10",
+   "desc": "HOME DEPOT #0466 TEMPE AZ",
+   "amt": -102.98
+  },
+  {
+   "date": "2026-04-14",
+   "desc": "PURCHASE INTEREST CHARGE",
+   "amt": -12.34
+  }
+ ],
+ "opening": 1000,
+ "closing": 1132.52
+}

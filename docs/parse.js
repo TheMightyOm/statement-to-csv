@@ -121,7 +121,7 @@ function detectDateOrder(lines, amt) {
       const m = first.match(/^(\d{1,2})[/-](\d{1,2})(?:[/-](\d{2}|\d{4}))?$/) || first.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/);
       if (m) vote(+m[1], +m[2]);
     }
-    for (const m of l.text.matchAll(/(?<![\d.,])(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})(?![\d])/g)) vote(+m[1], +m[2]);
+    for (const m of l.text.matchAll(/(?<![\d.,])(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})(?![\d.,])/g)) vote(+m[1], +m[2]);
   }
   if (dmy === 0 && mdy === 0) {
     const ukish = lines.some(l => /£|sort code|building society|\bplc\b/i.test(l.text));
@@ -133,9 +133,9 @@ function detectDateOrder(lines, amt) {
 // ---------------------------------------------------------------- header detection
 const ROLE_WORDS = [
   ['date2', /^(post(ing|ed)?|value|effective|settlement|process(ed)?)\s*(date|dt\.?)$|^posted$|^date\s+(processed|posted|cleared)$/i],
-  ['date', /^(trans(action)?\.?\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
+  ['date', /^(trans(action)?\.?\s*|sale\s*|purchase\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
   ['balance', /^(running\s*|closing\s*|available\s*)?bal(ance)?\.?$|^(ending\s*)?daily\s*balance$|^balance\s*(after|remaining)?$/i],
-  ['num', /^card\s*(used|no\.?|number)$|^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
+  ['num', /^s\.?\s*no\.?$|^sr\.?\s*no\.?$|^card\s*(used|no\.?|number)$|^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
   ['debit', /^(debits?|withdrawals?|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|withdrawn|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*\/\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
   ['credit', /^(credits?|deposits?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
   ['amount', /^(amount|transaction\s*amount|amt)$/i],
@@ -143,7 +143,7 @@ const ROLE_WORDS = [
   ['description', /^(description|details?|transaction(s)?|transaction\s*(details|description)|particulars|payee|memo|narrative|narration|remarks|merchant|reference|description\s*of\s*transaction|merchant\s*name(\s*or\s*transaction\s*description)?|(?!.*\b(date|amount|balance|debit|credit)\b)[a-z ]{0,30}\b(details|description))$/i],
 ];
 function normHeader(text) {
-  return text.replace(/\((?:£|\$|€|gbp|usd|eur|cad|aud)\)/gi, ' ').replace(/[£$€]/g, ' ').replace(/[:*]/g, ' ').replace(/\s+/g, ' ').trim();
+  return text.replace(/\((?:£|\$|€|₹|gbp|usd|eur|cad|aud|inr|rs\.?)\)/gi, ' ').replace(/[£$€]/g, ' ').replace(/[:*]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 function roleOf(text) {
   const t = normHeader(text);
@@ -273,7 +273,7 @@ function findBalances(lines, amt, decimalComma) {
     }
   }
   const asOn = [];
-  for (const l of lines) { const v = amountAfter(l.text, /balance\s+as\s+(on|at|of)\b/i, amt, decimalComma); if (v != null) asOn.push(v); }
+  for (const l of lines) { const v = amountAfter(l.text, /balance\s+(as\s+)?(on|at|of)\b/i, amt, decimalComma); if (v != null) asOn.push(v); }
   if (asOn.length >= 2) { if (opening == null) opening = asOn[0]; if (closing == null) closing = asOn[asOn.length - 1]; openC.push(asOn[0]); closeC.push(asOn[asOn.length - 1]); }
   return { opening, closing, openC, closeC };
 }
@@ -320,6 +320,8 @@ const CLOSE_RE = /(closing|ending|new|end)\s+(statement\s+)?bal(ance)?\b|total\s
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|continued|www\.|\.com\b|customer service|call us|statement continues|important information)/i;
+export const PAY_RE = /payment\s*[-\u2013]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b/i;
+export const NOT_PAY_RE = /\bfee\b|charge|interest|protection|insurance|paymentus/i;
 const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received|interest (earned|paid)|dividends?)/i;
 const WD_WORDS = /(withdrawals|subtractions|debits|checks paid|\bchecks\b|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
 
@@ -348,10 +350,10 @@ export function parseStatement(pages, opts = {}) {
     // Headers that wrap onto two or three lines ("Transaction / Date", "Withdrawal / Amt."): keep the
     // version that finds the most columns.
     const plain = g => g.every(x => !x.cells.some(c => amt(c.text) || parseDate(c.text, order)));
-    if (plain([l]) && (l.cells.length >= 2 || /^(date|transaction|trans\.?|posting|value)\b/i.test(l.cells[0].text)) && l.cells.some(c => roleOf(c.text) || /^(transaction|trans\.?|txn|posting|value|withdrawals?|deposits?|money|paid|debit|credit|closing|running|ending|available|date of|date|merchant name)$/i.test(c.text))) {
-      for (const k of [1, 2]) {
+    if (plain([l]) && (l.cells.length >= 2 || /^(date|transaction|trans\.?|posting|value)\b/i.test(l.cells[0].text)) && l.cells.some(c => roleOf(c.text) || /^(transaction|trans\.?|txn|posting|value|withdrawals?|withdrawn|deposits?|deposited|amounts?|money|paid|debit|credit|closing|running|ending|available|date of|date|merchant name|sale)$/i.test(c.text))) {
+      for (const k of [1, 2, 3]) {
         const group = allLines.slice(li, li + k + 1);
-        if (group.length !== k + 1 || !group.every(g => g.page === l.page) || l.y - group[k].y > l.h * 2.6 || !plain(group)) continue;
+        if (group.length !== k + 1 || !group.every(g => g.page === l.page) || l.y - group[k].y > l.h * (k + 1.6) || !plain(group)) continue;
         const merged = mergeLines(group);
         const m = findHeader(merged);
         // a merged cell built from a one-cell first line must read as one column name ("Date of Transaction")
@@ -401,7 +403,7 @@ export function parseStatement(pages, opts = {}) {
     if (!row.date && /interest\s+(paid|earned)\s+(this\s+(period|statement)|year\s+to\s+date)|year[- ]to[- ]date/i.test(lead)) continue;
     // A wrapped "Opening / balance" label: one word plus a balance figure.
     if (row.kind !== 'txn' && /^(opening|closing|previous|new)$/i.test(lead) && row.anyNum) { const amts = l.cells.map(c => amt(c.text)).filter(Boolean); if (amts.length) { const v = signedBal(amts[amts.length - 1]); if (/^(opening|previous)$/i.test(lead)) { openC.push(v); if (opening == null && !txns.length) opening = v; } else closeC.push(v); } skipNextBalanceWord = true; continue; }
-    if (row.date && !row.anyNum && /page \d|statement (date|period)|account (number|no)/i.test(l.text)) continue;
+    if (row.kind !== 'txn' && row.date && !row.anyNum && (/page \d|statement (date|period)|account (number|no)|primary account|through|thru/i.test(l.text) || fullDatesIn(l.text, order).length >= 2)) continue;
     if (row.kind === 'skip') { if (row.balance != null) { openC.push(row.balance); if (opening == null && txns.length === 0) opening = row.balance; } if (row.date) lastDate = row.date; continue; }
     if (row.kind === 'txn') {
       if (!row.date && pendingDate && pendingDate.page === l.page && pendingDate.y - l.y <= l.h * 2.6) {
@@ -440,6 +442,10 @@ export function parseStatement(pages, opts = {}) {
   // years
   const yearInfo = assignYears(txns, period, allLines, opts.year);
 
+  // A card statement that prints every amount positive: payment rows are the opposite of charges.
+  if (!txns.some(t => (t.amountRaw && (t.amountRaw.value < 0 || t.amountRaw.mark)) || t.debit || t.credit) && allLines.some(l => /minimum (re)?payment|credit limit|payment due|available credit/i.test(l.text))) {
+    for (const t of txns) if (t.amountRaw && PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description)) { t.amountRaw = { ...t.amountRaw, value: -Math.abs(t.amountRaw.value) }; t.payNegated = true; }
+  }
   // Section signs apply only when the statement never shows a sign itself and the section has a
   // single amount column, no balance column, and only positive unmarked amounts.
   const explicitSigns = txns.some(t => t.amountRaw && (t.amountRaw.value < 0 || t.amountRaw.mark));
@@ -496,12 +502,14 @@ export function parseStatement(pages, opts = {}) {
   }
   // Card statements: strong card-account terms, or weaker clues (card network, "interest charged", "purchases")
   // in summary lines. Merchant names in transaction rows never count. Weak clues only make the page ask.
-  const CARD_TERMS = /minimum (re)?payment|credit limit|payment due date|available credit|credit card statement|card services|cash advance limit|cardmember agreement|statement balance.*due/i;
+  const CARD_TERMS = /minimum (re)?payment|credit limit|payment due date|available credit|credit card statement|cash advance limit|cardmember agreement|statement balance.*due/i;
   const CARD_HINTS = /\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?/i;
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)); });
-  const bankLike = txns.some(t => t.balance != null) && allLines.some(l => /overdraft|line of credit|checking|current account|savings/i.test(l.text));
+  const bankWords = allLines.some(l => /overdraft|line of credit|checking|chequing|current account|savings|deposit account/i.test(l.text));
+  const splitCols = txns.some(t => t.debit || t.credit);
+  const bankLike = bankWords || (splitCols && !allLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
   const cardStrong = !bankLike && summaryLines.some(l => CARD_TERMS.test(l.text));
-  const cardWeak = !cardStrong && summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1;
+  const cardWeak = !cardStrong && !bankLike && summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1;
   const looksLikeCard = cardStrong || cardWeak;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
@@ -735,7 +743,7 @@ function fullDatesIn(text, order) {
 const dnum = d => Date.UTC(d.y, d.m - 1, d.d) / 864e5;
 
 function findPeriod(lines, order) {
-  const EXCL = /(maturity|matures|due|expir|since|birth|opened|renew|next statement|minimum payment|year-to-date|ytd|\bapr\b|promo|intro|offer|\brate\b)/i;
+  const EXCL = { test: x => /(maturity|matures|due|expir|since|birth|opened|renew|next statement|minimum payment|year-to-date|ytd|promo|intro|offer|\brate\b)/i.test(x) || /\bAPR\b/.test(x) };
   const RANGE = /(period|cycle|from|through|thru|\bto\b|–|—|-|statement)/i;
   const SINGLE = /(statement|closing|ending|as of|period|date|cycle)/i;
   let cand = lines.slice(0, 80).map(l => ({ text: l.cells.filter(c => !EXCL.test(c.text)).map(c => c.text).join('  ').replace(/(\d)-(?=\d{1,2}\/\d{1,2}\/\d{2,4})/g, '$1 - ') })).filter(l => l.text && !EXCL.test(l.text));

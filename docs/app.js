@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js';
-import { verdict, chargesArePositive as chargesPositive, isCardPayment } from './verdict.js';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=32a7931e';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=32a7931e';
+import { verdict, chargesArePositive as chargesPositive, isCardPayment } from './verdict.js?v=32a7931e';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=32a7931e';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -181,6 +181,10 @@ function renderSummary() {
   const v = verdict({ txns: state.txns, opening: state.opening, closing: state.closing, newestFirst: state.newestFirst, res: r, typed: state.userOpening !== undefined || state.userClosing !== undefined });
   const blank = state.txns.filter(x => x.added && (x.description === 'New row' || !x.description || x.amount === 0)).length;
   if (blank && v.kind !== 'bad') { v.kind = 'bad'; v.text = `Check needed: ${blank === 1 ? 'the row you added is' : blank + ' rows you added are'} still blank.`; }
+  // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
+  const today0 = new Date().toISOString().slice(0, 10);
+  const dateDoubt = r.badDates || r.outOfPeriod || r.dateOrderGuessed || state.txns.some(x => x.date > today0) || (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today'));
+  if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
 
   const note = $('check-note');

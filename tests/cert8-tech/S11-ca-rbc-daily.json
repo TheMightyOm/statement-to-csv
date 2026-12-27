@@ -1,0 +1,96 @@
+{
+ "rows": [
+  {
+   "date": "2026-04-01",
+   "desc": "Interac purchase - 9981 SHOPPERS",
+   "amt": -131.74
+  },
+  {
+   "date": "2026-04-02",
+   "desc": "Interac purchase - 9981 SHOPPERS",
+   "amt": -29.02
+  },
+  {
+   "date": "2026-04-03",
+   "desc": "e-Transfer sent J LEE",
+   "amt": -138.8
+  },
+  {
+   "date": "2026-04-03",
+   "desc": "Payroll Deposit ACME INC",
+   "amt": 1887
+  },
+  {
+   "date": "2026-04-06",
+   "desc": "e-Transfer sent J LEE",
+   "amt": -10.65
+  },
+  {
+   "date": "2026-04-09",
+   "desc": "e-Transfer sent J LEE",
+   "amt": -14.51
+  },
+  {
+   "date": "2026-04-11",
+   "desc": "Contactless Interac purchase - 1234 METRO 512",
+   "amt": -109.52
+  },
+  {
+   "date": "2026-04-13",
+   "desc": "e-Transfer sent J LEE",
+   "amt": -80.55
+  },
+  {
+   "date": "2026-04-14",
+   "desc": "Interac purchase - 9981 SHOPPERS",
+   "amt": -57.04
+  },
+  {
+   "date": "2026-04-18",
+   "desc": "Payroll Deposit ACME INC",
+   "amt": 2361.29
+  },
+  {
+   "date": "2026-04-19",
+   "desc": "Monthly fee",
+   "amt": -100.55
+  },
+  {
+   "date": "2026-04-21",
+   "desc": "Interac purchase - 9981 SHOPPERS",
+   "amt": -3.49
+  },
+  {
+   "date": "2026-04-25",
+   "desc": "Online Banking payment - 4321 HYDRO ONE",
+   "amt": -61.32
+  },
+  {
+   "date": "2026-04-25",
+   "desc": "e-Transfer sent J LEE",
+   "amt": -84.38
+  },
+  {
+   "date": "2026-04-25",
+   "desc": "Interac purchase - 9981 SHOPPERS",
+   "amt": -112.82
+  },
+  {
+   "date": "2026-04-27",
+   "desc": "Payroll Deposit ACME INC",
+   "amt": 1869.18
+  },
+  {
+   "date": "2026-04-28",
+   "desc": "e-Transfer sent J LEE",
+   "amt": -130.55
+  },
+  {
+   "date": "2026-04-29",
+   "desc": "Online Banking payment - 4321 HYDRO ONE",
+   "amt": -41.23
+  }
+ ],
+ "opening": 4120.75,
+ "closing": 9132.05
+}

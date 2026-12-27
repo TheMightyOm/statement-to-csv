@@ -1,0 +1,36 @@
+{
+ "rows": [
+  {
+   "date": "2026-04-01",
+   "desc": "BY TRANSFER-NEFT*HDFC0000123*N091261234*ACME",
+   "amt": 54000
+  },
+  {
+   "date": "2026-04-04",
+   "desc": "TO TRANSFER-UPI/DR/609412345678/BigBasket",
+   "amt": -1840.25
+  },
+  {
+   "date": "2026-04-07",
+   "desc": "ATM WDL-ATM CASH 1234 SBI CONNAUGHT PLACE",
+   "amt": -6000
+  },
+  {
+   "date": "2026-04-12",
+   "desc": "DEBIT-ACHDr NACH00000012345 LIC OF INDIA",
+   "amt": -3245
+  },
+  {
+   "date": "2026-04-19",
+   "desc": "TO TRANSFER-INB IMPS612012345678/Neha",
+   "amt": -2500
+  },
+  {
+   "date": "2026-04-30",
+   "desc": "CREDIT INTEREST",
+   "amt": 210
+  }
+ ],
+ "opening": 12000,
+ "closing": 52624.75
+}

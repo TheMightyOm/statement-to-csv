@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances } from './parse.js';
+import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -18,8 +18,7 @@ export function uncoveredRows(txns, opening, closing, newestFirst, c) {
 
 // Which rows of a card statement are charges? Evidence first, row counts last.
 // Payment rows on a card statement: strict phrases only ("PAYMENTUS" is a merchant; a late payment fee is a charge).
-const PAY = /payment\s*[-–]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b/i;
-const NOT_PAY = /\bfee\b|charge|interest|protection|insurance|paymentus/i;
+const PAY = PAY_RE, NOT_PAY = NOT_PAY_RE;
 const REFUND = /\brefund\b|\breturn(ed)?\b|credit\s+adjustment|\breversal\b/i;
 export const isCardPayment = d => PAY.test(d) && !NOT_PAY.test(d);
 

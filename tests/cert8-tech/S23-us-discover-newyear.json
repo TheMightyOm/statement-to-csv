@@ -1,0 +1,37 @@
+{
+ "card": true,
+ "rows": [
+  {
+   "date": "2026-12-16",
+   "desc": "INTERNET PAYMENT - THANK YOU",
+   "amt": 800
+  },
+  {
+   "date": "2026-12-18",
+   "desc": "KROGER #423 DALLAS TX",
+   "amt": -88.12
+  },
+  {
+   "date": "2026-12-22",
+   "desc": "BEST BUY 00012345 PLANO TX",
+   "amt": -649.99
+  },
+  {
+   "date": "2026-12-29",
+   "desc": "AMAZON MKTPL*ZX12 AMZN.COM/BILLWA",
+   "amt": -42.18
+  },
+  {
+   "date": "2027-01-03",
+   "desc": "CASHBACK BONUS REDEMPTION PYMT/STMT CRDT",
+   "amt": 25
+  },
+  {
+   "date": "2027-01-08",
+   "desc": "H-E-B #589 AUSTIN TX",
+   "amt": -133.47
+  }
+ ],
+ "opening": 1210,
+ "closing": 1298.76
+}

@@ -1,0 +1,146 @@
+{
+ "rows": [
+  {
+   "date": "2026-04-02",
+   "desc": "Shell Oil 57442 Redmond WA",
+   "amt": -78.06
+  },
+  {
+   "date": "2026-04-02",
+   "desc": "Amazon.com*2K4LM1 Amzn.com/bill WA",
+   "amt": -167.19
+  },
+  {
+   "date": "2026-04-02",
+   "desc": "ATM Withdrawal 04/09 1200 4th Ave Seattle WA",
+   "amt": -275.85
+  },
+  {
+   "date": "2026-04-02",
+   "desc": "IRS Treas 310 Tax Ref",
+   "amt": 2083.73
+  },
+  {
+   "date": "2026-04-04",
+   "desc": "Zelle Payment To Jordan Lee Jpm99a1b2c",
+   "amt": -29.46
+  },
+  {
+   "date": "2026-04-04",
+   "desc": "Amazon.com*2K4LM1 Amzn.com/bill WA",
+   "amt": -193.58
+  },
+  {
+   "date": "2026-04-06",
+   "desc": "Online Payment 1180234 To Puget Sound Energy",
+   "amt": -142.78
+  },
+  {
+   "date": "2026-04-06",
+   "desc": "Comcast Cable Recurring",
+   "amt": -196.2
+  },
+  {
+   "date": "2026-04-07",
+   "desc": "ATM Withdrawal 04/09 1200 4th Ave Seattle WA",
+   "amt": -154.29
+  },
+  {
+   "date": "2026-04-08",
+   "desc": "IRS Treas 310 Tax Ref",
+   "amt": 809.49
+  },
+  {
+   "date": "2026-04-08",
+   "desc": "ATM Withdrawal 04/09 1200 4th Ave Seattle WA",
+   "amt": -139.97
+  },
+  {
+   "date": "2026-04-09",
+   "desc": "Target T-1342 Kirkland WA",
+   "amt": -183.74
+  },
+  {
+   "date": "2026-04-10",
+   "desc": "Venmo Payment 1023948123 Web ID: 3264681992",
+   "amt": -300.49
+  },
+  {
+   "date": "2026-04-11",
+   "desc": "ATM Withdrawal 04/09 1200 4th Ave Seattle WA",
+   "amt": -131.66
+  },
+  {
+   "date": "2026-04-12",
+   "desc": "Online Payment 1180234 To Puget Sound Energy",
+   "amt": -72.49
+  },
+  {
+   "date": "2026-04-13",
+   "desc": "Remote Online Deposit 1",
+   "amt": 2450.66
+  },
+  {
+   "date": "2026-04-13",
+   "desc": "Online Payment 1180234 To Puget Sound Energy",
+   "amt": -281.91
+  },
+  {
+   "date": "2026-04-13",
+   "desc": "Amazon.com*2K4LM1 Amzn.com/bill WA",
+   "amt": -127.53
+  },
+  {
+   "date": "2026-04-14",
+   "desc": "Monthly Service Fee",
+   "amt": -229.19
+  },
+  {
+   "date": "2026-04-17",
+   "desc": "Target T-1342 Kirkland WA",
+   "amt": -121.37
+  },
+  {
+   "date": "2026-04-17",
+   "desc": "Monthly Service Fee",
+   "amt": -16.39
+  },
+  {
+   "date": "2026-04-20",
+   "desc": "Payroll Acme Corp PPD ID: 9111111101",
+   "amt": 697.5
+  },
+  {
+   "date": "2026-04-24",
+   "desc": "Amazon.com*2K4LM1 Amzn.com/bill WA",
+   "amt": -270.78
+  },
+  {
+   "date": "2026-04-25",
+   "desc": "Venmo Payment 1023948123 Web ID: 3264681992",
+   "amt": -81.6
+  },
+  {
+   "date": "2026-04-26",
+   "desc": "Target T-1342 Kirkland WA",
+   "amt": -19.2
+  },
+  {
+   "date": "2026-04-27",
+   "desc": "Shell Oil 57442 Redmond WA",
+   "amt": -8.15
+  },
+  {
+   "date": "2026-04-28",
+   "desc": "Venmo Payment 1023948123 Web ID: 3264681992",
+   "amt": -25.37
+  },
+  {
+   "date": "2026-04-28",
+   "desc": "Remote Online Deposit 1",
+   "amt": 2012.63
+  }
+ ],
+ "opening": 3512.4,
+ "closing": 8319.16
+}

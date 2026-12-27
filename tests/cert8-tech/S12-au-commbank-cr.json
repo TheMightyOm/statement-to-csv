@@ -1,0 +1,76 @@
+{
+ "rows": [
+  {
+   "date": "2026-03-02",
+   "desc": "Transfer to xx1234 CommBank app",
+   "amt": -16.5
+  },
+  {
+   "date": "2026-03-03",
+   "desc": "Opal Card Sydney",
+   "amt": -154.16
+  },
+  {
+   "date": "2026-03-04",
+   "desc": "Transfer to xx1234 CommBank app",
+   "amt": -37.37
+  },
+  {
+   "date": "2026-03-06",
+   "desc": "Salary ACME PTY LTD",
+   "amt": 1446.97
+  },
+  {
+   "date": "2026-03-07",
+   "desc": "Direct Debit 123456 Telstra",
+   "amt": -54.61
+  },
+  {
+   "date": "2026-03-07",
+   "desc": "Transfer to xx1234 CommBank app",
+   "amt": -205.97
+  },
+  {
+   "date": "2026-03-09",
+   "desc": "Direct Debit 123456 Telstra",
+   "amt": -95.23
+  },
+  {
+   "date": "2026-03-09",
+   "desc": "Account Fee",
+   "amt": -174.28
+  },
+  {
+   "date": "2026-03-10",
+   "desc": "Direct Debit 123456 Telstra",
+   "amt": -101.89
+  },
+  {
+   "date": "2026-03-15",
+   "desc": "Salary ACME PTY LTD",
+   "amt": 2478.45
+  },
+  {
+   "date": "2026-03-15",
+   "desc": "Woolworths 1234 Sydney",
+   "amt": -217.11
+  },
+  {
+   "date": "2026-03-16",
+   "desc": "Transfer to xx1234 CommBank app",
+   "amt": -191.73
+  },
+  {
+   "date": "2026-03-20",
+   "desc": "Transfer to xx1234 CommBank app",
+   "amt": -162.05
+  },
+  {
+   "date": "2026-03-24",
+   "desc": "Transfer to xx1234 CommBank app",
+   "amt": -41.58
+  }
+ ],
+ "opening": 980.4,
+ "closing": 3453.34
+}

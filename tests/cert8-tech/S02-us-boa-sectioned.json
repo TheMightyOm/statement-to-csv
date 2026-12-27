@@ -1,0 +1,91 @@
+{
+ "rows": [
+  {
+   "date": "2026-04-19",
+   "desc": "IRS Treas 310 Tax Ref",
+   "amt": 104.31
+  },
+  {
+   "date": "2026-04-19",
+   "desc": "Payroll Acme Corp PPD ID: 9111111101",
+   "amt": 288.65
+  },
+  {
+   "date": "2026-04-20",
+   "desc": "Payroll Acme Corp PPD ID: 9111111101",
+   "amt": 86.54
+  },
+  {
+   "date": "2026-04-24",
+   "desc": "Payroll Acme Corp PPD ID: 9111111101",
+   "amt": 45.45
+  },
+  {
+   "date": "2026-04-04",
+   "desc": "Comcast Cable Recurring",
+   "amt": -227.5
+  },
+  {
+   "date": "2026-04-15",
+   "desc": "ATM Withdrawal 04/09 1200 4th Ave Seattle WA",
+   "amt": -194.34
+  },
+  {
+   "date": "2026-04-19",
+   "desc": "Comcast Cable Recurring",
+   "amt": -96.87
+  },
+  {
+   "date": "2026-04-19",
+   "desc": "ATM Withdrawal 04/09 1200 4th Ave Seattle WA",
+   "amt": -222.21
+  },
+  {
+   "date": "2026-04-20",
+   "desc": "Zelle Payment To Jordan Lee Jpm99a1b2c",
+   "amt": -116.83
+  },
+  {
+   "date": "2026-04-23",
+   "desc": "Online Payment 1180234 To Puget Sound Energy",
+   "amt": -161.6
+  },
+  {
+   "date": "2026-04-25",
+   "desc": "Comcast Cable Recurring",
+   "amt": -146.75
+  },
+  {
+   "date": "2026-04-26",
+   "desc": "Online Payment 1180234 To Puget Sound Energy",
+   "amt": -246.89
+  },
+  {
+   "date": "2026-04-27",
+   "desc": "Target T-1342 Kirkland WA",
+   "amt": -196.01
+  },
+  {
+   "date": "2026-04-28",
+   "desc": "Target T-1342 Kirkland WA",
+   "amt": -262.45
+  },
+  {
+   "date": "2026-04-08",
+   "desc": "Check 1043",
+   "amt": -250
+  },
+  {
+   "date": "2026-04-21",
+   "desc": "Check 1044",
+   "amt": -132.17
+  },
+  {
+   "date": "2026-04-30",
+   "desc": "Monthly Maintenance Fee",
+   "amt": -12
+  }
+ ],
+ "opening": 2000,
+ "closing": 259.33
+}

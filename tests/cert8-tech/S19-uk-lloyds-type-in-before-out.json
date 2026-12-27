@@ -1,0 +1,76 @@
+{
+ "rows": [
+  {
+   "date": "2026-05-01",
+   "desc": "A PATEL",
+   "amt": -6.02
+  },
+  {
+   "date": "2026-05-01",
+   "desc": "A PATEL",
+   "amt": -93.05
+  },
+  {
+   "date": "2026-05-03",
+   "desc": "J SMITH RENT",
+   "amt": -120.69
+  },
+  {
+   "date": "2026-05-04",
+   "desc": "ACME LTD PAYROLL",
+   "amt": 375.83
+  },
+  {
+   "date": "2026-05-06",
+   "desc": "J SMITH RENT",
+   "amt": -142.4
+  },
+  {
+   "date": "2026-05-10",
+   "desc": "A PATEL",
+   "amt": -40.37
+  },
+  {
+   "date": "2026-05-11",
+   "desc": "EE LIMITED",
+   "amt": -22.82
+  },
+  {
+   "date": "2026-05-11",
+   "desc": "LNK HIGH ST ATM",
+   "amt": -91.8
+  },
+  {
+   "date": "2026-05-12",
+   "desc": "EE LIMITED",
+   "amt": -91.23
+  },
+  {
+   "date": "2026-05-13",
+   "desc": "HMRC CHILD BENEFIT",
+   "amt": 2166.44
+  },
+  {
+   "date": "2026-05-17",
+   "desc": "EE LIMITED",
+   "amt": -57.7
+  },
+  {
+   "date": "2026-05-23",
+   "desc": "TESCO STORES 2041",
+   "amt": -76.2
+  },
+  {
+   "date": "2026-05-24",
+   "desc": "J SMITH RENT",
+   "amt": -12.49
+  },
+  {
+   "date": "2026-05-26",
+   "desc": "TESCO STORES 2041",
+   "amt": -70.11
+  }
+ ],
+ "opening": 640,
+ "closing": 2357.39
+}

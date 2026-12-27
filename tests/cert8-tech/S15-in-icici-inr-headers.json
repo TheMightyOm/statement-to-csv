@@ -1,0 +1,36 @@
+{
+ "rows": [
+  {
+   "date": "2026-05-02",
+   "desc": "UPI/612212345678/Zomato Ltd/zomato@hdfc",
+   "amt": -654
+  },
+  {
+   "date": "2026-05-03",
+   "desc": "NEFT-ACME SOLUTIONS PVT LTD-SALARY",
+   "amt": 98000
+  },
+  {
+   "date": "2026-05-06",
+   "desc": "BIL/ONL/000123456/TATA POWER/MUM",
+   "amt": -2310
+  },
+  {
+   "date": "2026-05-10",
+   "desc": "ATM/CASH WDL/MUMBAI ANDHERI",
+   "amt": -10000
+  },
+  {
+   "date": "2026-05-18",
+   "desc": "UPI/613812345678/Amit Verma/amit@ybl",
+   "amt": 750
+  },
+  {
+   "date": "2026-05-25",
+   "desc": "ACH/HDFC LIFE INSURANCE/987654",
+   "amt": -4500
+  }
+ ],
+ "opening": 21500,
+ "closing": 102786
+}

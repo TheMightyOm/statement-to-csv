@@ -1,0 +1,32 @@
+{
+ "card": true,
+ "rows": [
+  {
+   "date": "2026-03-20",
+   "desc": "PAYMENT, THANK YOU",
+   "amt": 400
+  },
+  {
+   "date": "2026-03-22",
+   "desc": "SAINSBURYS SACAT 0123 LONDON",
+   "amt": -54.3
+  },
+  {
+   "date": "2026-03-30",
+   "desc": "TRAINLINE.COM LONDON",
+   "amt": -86.4
+  },
+  {
+   "date": "2026-04-03",
+   "desc": "ASOS.COM REFUND",
+   "amt": 22
+  },
+  {
+   "date": "2026-04-09",
+   "desc": "JOHN LEWIS 0441 OXFORD ST",
+   "amt": -129
+  }
+ ],
+ "opening": 512.75,
+ "closing": 360.45
+}

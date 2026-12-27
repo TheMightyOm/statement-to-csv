@@ -1,0 +1,47 @@
+{
+ "card": true,
+ "rows": [
+  {
+   "date": "2026-03-17",
+   "desc": "AUTOPAY PAYMENT RECEIVED - THANK YOU",
+   "amt": 1500
+  },
+  {
+   "date": "2026-03-18",
+   "desc": "DELTA AIR LINES ATLANTA GA Passenger Ticket",
+   "amt": -684.2
+  },
+  {
+   "date": "2026-03-21",
+   "desc": "HOTEL LE PETIT PARIS FR 412.50 Euro Includes conversion fee",
+   "amt": -458.61
+  },
+  {
+   "date": "2026-03-25",
+   "desc": "UBER EATS SAN FRANCISCO CA",
+   "amt": -38.44
+  },
+  {
+   "date": "2026-03-29",
+   "desc": "BLUE BOTTLE COFFEE OAKLAND CA",
+   "amt": -12.75
+  },
+  {
+   "date": "2026-04-02",
+   "desc": "AMAZON MARKETPLACE AMZN.COM/BILL WA Credit",
+   "amt": 60
+  },
+  {
+   "date": "2026-04-06",
+   "desc": "COSTCO WHSE #0012 SEATTLE WA",
+   "amt": -226.1
+  },
+  {
+   "date": "2026-04-11",
+   "desc": "SPOTIFY USA NEW YORK NY",
+   "amt": -11.99
+  }
+ ],
+ "opening": 2100,
+ "closing": 1972.09
+}
