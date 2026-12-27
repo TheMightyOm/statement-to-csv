@@ -1,0 +1,20 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-10-05",
+   "desc": "TRANSFER FROM CHECKING ...4410",
+   "amount": 500
+  },
+  {
+   "date": "2026-10-19",
+   "desc": "WITHDRAWAL TRANSFER TO CHECKING",
+   "amount": -1200
+  },
+  {
+   "date": "2026-10-31",
+   "desc": "INTEREST PAYMENT",
+   "amount": 3.21
+  }
+ ]
+}

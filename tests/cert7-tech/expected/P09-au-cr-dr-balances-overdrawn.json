@@ -1,0 +1,40 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-10-02",
+   "desc": "Direct Credit 301500 ACME PTY SALARY",
+   "amount": 2380.15
+  },
+  {
+   "date": "2026-10-03",
+   "desc": "Transfer To J Citizen NetBank Rent",
+   "amount": -2600
+  },
+  {
+   "date": "2026-10-06",
+   "desc": "Wdl ATM CBA ATM SYDNEY",
+   "amount": -100
+  },
+  {
+   "date": "2026-10-08",
+   "desc": "Card xx4412 WOOLWORTHS 1123 SYDNEY AU",
+   "amount": -142.61
+  },
+  {
+   "date": "2026-10-16",
+   "desc": "Direct Credit 301500 ACME PTY SALARY",
+   "amount": 2380.15
+  },
+  {
+   "date": "2026-10-20",
+   "desc": "Direct Debit 112233 AGL SALES",
+   "amount": -188.4
+  },
+  {
+   "date": "2026-10-28",
+   "desc": "Account Fee",
+   "amount": -4
+  }
+ ]
+}

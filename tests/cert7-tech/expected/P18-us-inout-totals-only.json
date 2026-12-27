@@ -1,0 +1,25 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-11-03",
+   "desc": "DEPOSIT REF 88123",
+   "amount": 1200
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "POS PURCHASE BEST BUY 00112",
+   "amount": -349.99
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "ACH PMT VERIZON WIRELESS",
+   "amount": -88
+  },
+  {
+   "date": "2026-11-17",
+   "desc": "POS PURCHASE ALDI 4471",
+   "amount": -52.33
+  }
+ ]
+}

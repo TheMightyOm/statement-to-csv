@@ -1,0 +1,45 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2025-12-16",
+   "desc": "Payroll Deposit MAPLE CO",
+   "amount": 1875.4
+  },
+  {
+   "date": "2025-12-19",
+   "desc": "Interac e-Transfer Sent",
+   "amount": -200
+  },
+  {
+   "date": "2025-12-23",
+   "desc": "Online Banking payment - HYDRO ONE",
+   "amount": -112.34
+  },
+  {
+   "date": "2025-12-29",
+   "desc": "Contactless Interac purchase - LOBLAWS 1123",
+   "amount": -76.1
+  },
+  {
+   "date": "2026-01-02",
+   "desc": "Online transfer to deposit account-4471",
+   "amount": -500
+  },
+  {
+   "date": "2026-01-05",
+   "desc": "Monthly fee",
+   "amount": -4
+  },
+  {
+   "date": "2026-01-09",
+   "desc": "Payroll Deposit MAPLE CO",
+   "amount": 1875.4
+  },
+  {
+   "date": "2026-01-12",
+   "desc": "Visa Debit purchase - TIM HORTONS #2231",
+   "amount": -3.85
+  }
+ ]
+}

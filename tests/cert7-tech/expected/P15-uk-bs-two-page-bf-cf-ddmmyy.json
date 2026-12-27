@@ -1,0 +1,85 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-09-02",
+   "desc": "CARD PAYMENT ASDA SUPERSTORE",
+   "amount": -62.18
+  },
+  {
+   "date": "2026-09-03",
+   "desc": "DD THAMES WATER",
+   "amount": -38.5
+  },
+  {
+   "date": "2026-09-04",
+   "desc": "FPI ACME LTD WAGES",
+   "amount": 1650
+  },
+  {
+   "date": "2026-09-05",
+   "desc": "CARD PAYMENT COSTA COFFEE",
+   "amount": -4.35
+  },
+  {
+   "date": "2026-09-06",
+   "desc": "SO MR K PATEL",
+   "amount": -250
+  },
+  {
+   "date": "2026-09-07",
+   "desc": "DD VODAFONE LTD",
+   "amount": -27
+  },
+  {
+   "date": "2026-09-08",
+   "desc": "CASH MACHINE HIGH ST",
+   "amount": -80
+  },
+  {
+   "date": "2026-09-09",
+   "desc": "CARD PAYMENT DELIVEROO",
+   "amount": -21.48
+  },
+  {
+   "date": "2026-09-10",
+   "desc": "CARD PAYMENT ASDA SUPERSTORE 2",
+   "amount": -62.18
+  },
+  {
+   "date": "2026-09-11",
+   "desc": "DD THAMES WATER 2",
+   "amount": -38.5
+  },
+  {
+   "date": "2026-09-12",
+   "desc": "FPI ACME LTD WAGES 2",
+   "amount": 1650
+  },
+  {
+   "date": "2026-09-13",
+   "desc": "CARD PAYMENT COSTA COFFEE 2",
+   "amount": -4.35
+  },
+  {
+   "date": "2026-09-14",
+   "desc": "SO MR K PATEL 2",
+   "amount": -250
+  },
+  {
+   "date": "2026-09-15",
+   "desc": "DD VODAFONE LTD 2",
+   "amount": -27
+  },
+  {
+   "date": "2026-09-16",
+   "desc": "CASH MACHINE HIGH ST 2",
+   "amount": -80
+  },
+  {
+   "date": "2026-09-17",
+   "desc": "CARD PAYMENT DELIVEROO 2",
+   "amount": -21.48
+  }
+ ]
+}

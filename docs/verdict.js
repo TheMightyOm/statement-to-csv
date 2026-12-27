@@ -17,17 +17,23 @@ export function uncoveredRows(txns, opening, closing, newestFirst, c) {
 }
 
 // Which rows of a card statement are charges? Evidence first, row counts last.
+// Payment rows on a card statement: strict phrases only ("PAYMENTUS" is a merchant; a late payment fee is a charge).
+const PAY = /payment\s*[-–]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b/i;
+const NOT_PAY = /\bfee\b|charge|interest|protection|insurance|paymentus/i;
+const REFUND = /\brefund\b|\breturn(ed)?\b|credit\s+adjustment|\breversal\b/i;
+export const isCardPayment = d => PAY.test(d) && !NOT_PAY.test(d);
+
+// Which rows of a card statement are charges? Strongest evidence first.
 export function chargesArePositive(txns, opening, closing, newestFirst) {
-  // 1. Payments and refunds have the opposite sign to charges: the best evidence.
-  const pays = txns.filter(x => /payment|thank you|autopay|credit|refund|return/i.test(x.description));
+  const pays = txns.filter(x => isCardPayment(x.description));
   if (pays.length) return pays.filter(x => x.amount < 0).length >= pays.length / 2;
-  // 2. The rows reconcile with the card's balances: charges move the balance in the direction it is printed.
   const c = checkBalances(txns, opening, closing, newestFirst);
   if (c.totalCheck === true) {
     const ref = opening != null && closing != null && Math.sign(opening) !== Math.sign(closing) && opening !== 0 ? opening : (closing ?? opening ?? 0);
     return ref >= 0;
   }
-  // 3. Last resort: charges are the most common kind of row.
+  const refunds = txns.filter(x => REFUND.test(x.description) && !NOT_PAY.test(x.description));
+  if (refunds.length) return refunds.filter(x => x.amount < 0).length >= refunds.length / 2;
   return txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length;
 }
 

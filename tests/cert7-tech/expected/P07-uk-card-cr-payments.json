@@ -1,0 +1,35 @@
+{
+ "kind": "card",
+ "rows": [
+  {
+   "date": "2026-10-03",
+   "desc": "AMAZON.CO.UK*HJ21K",
+   "amount": -23.99
+  },
+  {
+   "date": "2026-10-06",
+   "desc": "WAITROSE 812 KINGSTON",
+   "amount": -58.4
+  },
+  {
+   "date": "2026-10-14",
+   "desc": "PAYMENT RECEIVED - THANK YOU",
+   "amount": 200
+  },
+  {
+   "date": "2026-10-17",
+   "desc": "TRAINLINE.COM",
+   "amount": -84.6
+  },
+  {
+   "date": "2026-10-21",
+   "desc": "NETFLIX.COM",
+   "amount": -10.99
+  },
+  {
+   "date": "2026-10-24",
+   "desc": "BOOTS 1123 KINGSTON",
+   "amount": -12.75
+  }
+ ]
+}

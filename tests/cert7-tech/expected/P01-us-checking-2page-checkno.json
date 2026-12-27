@@ -1,0 +1,125 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-10-01",
+   "desc": "PAYROLL ACME CORP PPD ID 9912",
+   "amount": 2150
+  },
+  {
+   "date": "2026-10-02",
+   "desc": "CHECK",
+   "amount": -425
+  },
+  {
+   "date": "2026-10-02",
+   "desc": "SHELL OIL 57442 HOUSTON TX",
+   "amount": -48.12
+  },
+  {
+   "date": "2026-10-05",
+   "desc": "ZELLE PAYMENT TO J SMITH CONF# 8812",
+   "amount": -120
+  },
+  {
+   "date": "2026-10-06",
+   "desc": "HEB #431 HOUSTON TX",
+   "amount": -132.55
+  },
+  {
+   "date": "2026-10-07",
+   "desc": "ATM WITHDRAWAL 5512 MAIN ST",
+   "amount": -200
+  },
+  {
+   "date": "2026-10-09",
+   "desc": "CHECK",
+   "amount": -1250
+  },
+  {
+   "date": "2026-10-12",
+   "desc": "VENMO CASHOUT",
+   "amount": 85
+  },
+  {
+   "date": "2026-10-13",
+   "desc": "NETFLIX.COM 866-579-7172 CA",
+   "amount": -15.49
+  },
+  {
+   "date": "2026-10-14",
+   "desc": "COMCAST CABLE 800-266-2278",
+   "amount": -89.99
+  },
+  {
+   "date": "2026-10-15",
+   "desc": "PAYROLL ACME CORP PPD ID 9912",
+   "amount": 2150
+  },
+  {
+   "date": "2026-10-16",
+   "desc": "7-ELEVEN 34211 HOUSTON TX",
+   "amount": -6.42
+  },
+  {
+   "date": "2026-10-19",
+   "desc": "TARGET T-1123 HOUSTON TX",
+   "amount": -64.18
+  },
+  {
+   "date": "2026-10-20",
+   "desc": "STATE FARM INS 8004407233",
+   "amount": -142.77
+  },
+  {
+   "date": "2026-10-21",
+   "desc": "ONLINE TRANSFER TO SAV ...4471",
+   "amount": -500
+  },
+  {
+   "date": "2026-10-22",
+   "desc": "AMAZON MKTPL*2K4QZ1 AMZN.COM/BILL",
+   "amount": -37.21
+  },
+  {
+   "date": "2026-10-23",
+   "desc": "CHECK",
+   "amount": -60
+  },
+  {
+   "date": "2026-10-26",
+   "desc": "DEPOSIT",
+   "amount": 300
+  },
+  {
+   "date": "2026-10-27",
+   "desc": "CENTERPOINT ENERGY 7137",
+   "amount": -118.4
+  },
+  {
+   "date": "2026-10-28",
+   "desc": "SPOTIFY USA",
+   "amount": -11.99
+  },
+  {
+   "date": "2026-10-29",
+   "desc": "KROGER #322 HOUSTON TX",
+   "amount": -88.03
+  },
+  {
+   "date": "2026-10-30",
+   "desc": "MONTHLY SERVICE FEE",
+   "amount": -12
+  },
+  {
+   "date": "2026-10-30",
+   "desc": "SERVICE FEE REVERSAL",
+   "amount": 12
+  },
+  {
+   "date": "2026-10-30",
+   "desc": "INTEREST PAYMENT",
+   "amount": 0.42
+  }
+ ]
+}

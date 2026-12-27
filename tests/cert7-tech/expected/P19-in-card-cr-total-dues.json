@@ -1,0 +1,30 @@
+{
+ "kind": "card",
+ "rows": [
+  {
+   "date": "2026-10-03",
+   "desc": "AMAZON PAY INDIA PRIVATE BANGALORE",
+   "amount": -2499
+  },
+  {
+   "date": "2026-10-05",
+   "desc": "PAYMENT RECEIVED - NETBANKING (Ref# 88123)",
+   "amount": 18450
+  },
+  {
+   "date": "2026-10-09",
+   "desc": "SWIGGY BANGALORE",
+   "amount": -612.5
+  },
+  {
+   "date": "2026-10-14",
+   "desc": "INDIAN OIL PETROL PUMP PUNE",
+   "amount": -3150
+  },
+  {
+   "date": "2026-10-22",
+   "desc": "IGST-VPS2611233-RATE 18.0 -27",
+   "amount": -54
+  }
+ ]
+}

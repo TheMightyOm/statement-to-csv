@@ -1,0 +1,30 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-10-02",
+   "desc": "UPI/627512/ZOMATO/ZOMATO@HDFC",
+   "amount": -389
+  },
+  {
+   "date": "2026-10-04",
+   "desc": "NEFT-ACME SOFTWARE-SALARY",
+   "amount": 95000
+  },
+  {
+   "date": "2026-10-07",
+   "desc": "ATM/CASH WDL/PUNE",
+   "amount": -5000
+  },
+  {
+   "date": "2026-10-15",
+   "desc": "BIL/ONL/TATA POWER",
+   "amount": -2311.4
+  },
+  {
+   "date": "2026-10-28",
+   "desc": "INT.PD:01-07-2026 TO 30-09-2026",
+   "amount": 431
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-11-02",
+   "desc": "CARD PAYMENT TO TESCO STORES 2231",
+   "amount": -64.3
+  },
+  {
+   "date": "2026-11-02",
+   "desc": "CARD PAYMENT TO TFL TRAVEL CH",
+   "amount": -8.1
+  },
+  {
+   "date": "2026-11-03",
+   "desc": "DIRECT DEBIT COUNCIL TAX",
+   "amount": -152
+  },
+  {
+   "date": "2026-11-05",
+   "desc": "FASTER PAYMENT FROM J BROWN RENT SHARE",
+   "amount": 450
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "STANDING ORDER TO SAVINGS",
+   "amount": -300
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "CARD PAYMENT TO PRET A MANGER",
+   "amount": -6.85
+  },
+  {
+   "date": "2026-11-13",
+   "desc": "DIRECT DEBIT OCTOPUS ENERGY",
+   "amount": -96
+  },
+  {
+   "date": "2026-11-25",
+   "desc": "BANK GIRO CREDIT ACME LTD SALARY",
+   "amount": 2140
+  },
+  {
+   "date": "2026-11-27",
+   "desc": "CARD PAYMENT TO SAINSBURYS S/MKT",
+   "amount": -41.27
+  }
+ ]
+}

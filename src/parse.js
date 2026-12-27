@@ -83,7 +83,7 @@ export function splitLeadingDate(text, order) {
 // Accepts: 1,234.56  -1,234.56  (1,234.56)  1,234.56-  +500.00  -.50  $12.30  -$12.30  $-12.30  12.00 CR  10.00 USD
 const AMT_RE = /^([-+(])?\s*([-+])?\s*([$£€₹]|rs\.?|inr)?\s*([-+])?\s*(\d{1,3}(?:[,.]\d{3})*|\d{1,2}(?:,\d{2})+,\d{3}|\d+)?([.,])(\d{2})\s*(\))?\s*(-)?\s*(cr|dr|db|od|d)?\.?\s*(usd|gbp|eur|cad|aud|inr)?$/i;
 export function parseAmount(s, decimalComma = false) {
-  const m = s.trim().replace(/\u2212/g, '-').replace(/^(.*\d)\s*\+$/, '+$1').match(AMT_RE);
+  const m = s.trim().replace(/[\u2212\u2013](?=\s*[$£€₹]?\s*\d|\.)/g, '-').replace(/^(.*\d)\s*\+$/, '+$1').match(AMT_RE);
   if (!m) return null;
   const [, lead, lead2, , lead3, intRaw = '', sep, dec, close, trail, markRaw] = m;
   if (decimalComma ? sep !== ',' : sep !== '.') return null;
@@ -315,7 +315,7 @@ function attachContinuations(txns, conts) {
 }
 
 // ---------------------------------------------------------------- main
-const OPEN_RE = /(opening|beginning|previous|starting|start)\s+(statement\s+)?bal(ance)?\b|last\s+statement\s+balance|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
+const OPEN_RE = /(opening|beginning|previous|starting|start)\s+(statement\s+)?(bal(ance)?|dues)\b|last\s+statement\s+balance|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
 const CLOSE_RE = /(closing|ending|new|end)\s+(statement\s+)?bal(ance)?\b|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
@@ -341,7 +341,7 @@ export function parseStatement(pages, opts = {}) {
 
   let header = null, prevHeader = null, recent = [], ignoring = false;
   const txns = [], unread = [], conts = [];
-  let lastDate = null, section = 0, titleSince = false, pendingDate = null, groupSum = 0, badDates = 0, pendingSkipped = 0, summarySkipped = 0;
+  let lastDate = null, section = 0, titleSince = false, pendingDate = null, groupSum = 0, badDates = 0, pendingSkipped = 0, summarySkipped = 0, skipNextBalanceWord = false;
   for (let li = 0; li < allLines.length; li++) {
     const l = allLines[li];
     let h = findHeader(l), used = 0;
@@ -390,9 +390,19 @@ export function parseStatement(pages, opts = {}) {
     const lead = row.text || '';
     if (row.badDate) { badDates++; unread.push({ page: l.page, text: l.text }); continue; }
     if (isTotal(lead, row.date, row.kind === 'txn' ? Math.abs(rawSigned(row, 0)) : null, groupSum)) { titleSince = true; groupSum = 0; continue; }
-    if ((CLOSE_RE.test(lead) || CLOSE_RE.test(l.text) || /balance\s+carried|carried\s+forward/i.test(lead)) && !row.move && !OPEN_RE.test(lead)) continue;
+    if ((CLOSE_RE.test(lead) || CLOSE_RE.test(l.text) || /balance\s+carried|carried\s+forward/i.test(lead)) && !row.move && !OPEN_RE.test(lead)) {
+      const amts = l.cells.map(c => amt(c.text)).filter(Boolean); if (amts.length) closeC.push(signedBal(amts[amts.length - 1]));
+      continue;
+    }
+    // A closing / new balance printed as a row with the figure in the amount column ("NEW BALANCE 213.10").
+    if (row.kind === 'txn' && !row.date && /^(new|closing|ending|end)\s+(statement\s+)?bal(ance)?$/i.test(lead)) { closeC.push(rawSigned(row, 0)); if (closing == null) closing = rawSigned(row, 0); continue; }
+    if (row.kind === 'txn' && row.date && /^(new|closing|ending)\s+(statement\s+)?bal(ance)?$/i.test(lead) && !row.balance) { closeC.push(rawSigned(row, 0)); if (closing == null) closing = rawSigned(row, 0); continue; }
+    // Interest summaries inside a savings table are not transactions.
+    if (!row.date && /interest\s+(paid|earned)\s+(this\s+(period|statement)|year\s+to\s+date)|year[- ]to[- ]date/i.test(lead)) continue;
+    // A wrapped "Opening / balance" label: one word plus a balance figure.
+    if (row.kind !== 'txn' && /^(opening|closing|previous|new)$/i.test(lead) && row.anyNum) { const amts = l.cells.map(c => amt(c.text)).filter(Boolean); if (amts.length) { const v = signedBal(amts[amts.length - 1]); if (/^(opening|previous)$/i.test(lead)) { openC.push(v); if (opening == null && !txns.length) opening = v; } else closeC.push(v); } skipNextBalanceWord = true; continue; }
     if (row.date && !row.anyNum && /page \d|statement (date|period)|account (number|no)/i.test(l.text)) continue;
-    if (row.kind === 'skip') { if (row.balance != null && opening == null && txns.length === 0) opening = row.balance; if (row.date) lastDate = row.date; continue; }
+    if (row.kind === 'skip') { if (row.balance != null) { openC.push(row.balance); if (opening == null && txns.length === 0) opening = row.balance; } if (row.date) lastDate = row.date; continue; }
     if (row.kind === 'txn') {
       if (!row.date && pendingDate && pendingDate.page === l.page && pendingDate.y - l.y <= l.h * 2.6) {
         // Date and description on one line, amount on the next (vertically centred cells).
@@ -409,6 +419,8 @@ export function parseStatement(pages, opts = {}) {
       txns.push(row); lastDate = row.date; titleSince = false; pendingDate = null; groupSum += Math.abs(rawSigned(row, 0));
       continue;
     }
+    if (row.kind === 'cont' && skipNextBalanceWord && /^bal(ance)?$/i.test(row.text)) { skipNextBalanceWord = false; continue; }
+    skipNextBalanceWord = false;
     if (row.kind === 'cont') { if (!FOOTER_RE.test(row.text)) conts.push({ page: l.page, y: l.y, h: l.h, text: row.text, section: header.section }); continue; }
     if (row.date && !row.anyNum) {
       const ref = { page: l.page, text: l.text };
@@ -491,6 +503,12 @@ export function parseStatement(pages, opts = {}) {
   const cardStrong = !bankLike && summaryLines.some(l => CARD_TERMS.test(l.text));
   const cardWeak = !cardStrong && summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1;
   const looksLikeCard = cardStrong || cardWeak;
+  // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
+  if (looksLikeCard) {
+    const txt = allLines.map(l => l.text).join('\n');
+    if (closing > 0 && /(new|closing|statement)\s+bal(ance)?[^\n]*?\d\s*CR\b/i.test(txt)) closing = -closing;
+    if (opening > 0 && /(previous|opening)\s+(statement\s+)?bal(ance)?[^\n]*?\d\s*CR\b/i.test(txt)) opening = -opening;
+  }
   // a16: a later table without balances whose every row repeats an earlier row is a summary, not new transactions
   {
     const norm = d => (d || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 12);

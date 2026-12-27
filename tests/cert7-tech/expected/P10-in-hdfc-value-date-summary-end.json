@@ -1,0 +1,40 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-10-01",
+   "desc": "UPI-SWIGGY-SWIGGY@ICICI-ICIC0000103-627512",
+   "amount": -456
+  },
+  {
+   "date": "2026-10-03",
+   "desc": "NEFT CR-HDFC0000001-ACME TECHNOLOGIES PVT LTD-SALARY OCT",
+   "amount": 182500
+  },
+  {
+   "date": "2026-10-05",
+   "desc": "ACH D- TP ACH ICICI PRU-LIC 9912",
+   "amount": -12500
+  },
+  {
+   "date": "2026-10-09",
+   "desc": "POS 416021XXXXXX4412 BIG BAZAAR",
+   "amount": -3215.75
+  },
+  {
+   "date": "2026-10-14",
+   "desc": "ATW-416021XXXXXX4412-S1AW0123-MUMBAI",
+   "amount": -10000
+  },
+  {
+   "date": "2026-10-21",
+   "desc": "IMPS-628811-R SHARMA-RENT",
+   "amount": -35000
+  },
+  {
+   "date": "2026-10-30",
+   "desc": "CREDIT INTEREST CAPITALISED",
+   "amount": 812
+  }
+ ]
+}

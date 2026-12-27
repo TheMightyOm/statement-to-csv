@@ -1,0 +1,50 @@
+{
+ "kind": "card",
+ "rows": [
+  {
+   "date": "2026-10-04",
+   "desc": "Payment Thank You-Mobile",
+   "amount": 500
+  },
+  {
+   "date": "2026-10-15",
+   "desc": "AMAZON.COM*RT4Y21 AMZN.COM/BILL WA",
+   "amount": 29.99
+  },
+  {
+   "date": "2026-09-29",
+   "desc": "STARBUCKS STORE 08812 SEATTLE WA",
+   "amount": -6.45
+  },
+  {
+   "date": "2026-10-01",
+   "desc": "UBER   *TRIP HELP.UBER.COM CA",
+   "amount": -23.18
+  },
+  {
+   "date": "2026-10-03",
+   "desc": "PAYMENTUS*AUSTIN ENERGY 877-3107",
+   "amount": -84.2
+  },
+  {
+   "date": "2026-10-07",
+   "desc": "AMAZON.COM*RT4Y21 AMZN.COM/BILL WA",
+   "amount": -129.99
+  },
+  {
+   "date": "2026-10-11",
+   "desc": "PAYMENTUS*CITY OF AUSTIN UTIL",
+   "amount": -52.1
+  },
+  {
+   "date": "2026-10-18",
+   "desc": "COSTCO WHSE #0001 SEATTLE WA",
+   "amount": -211.47
+  },
+  {
+   "date": "2026-10-22",
+   "desc": "SPOTIFY USA 877-778-1161 NY",
+   "amount": -11.99
+  }
+ ]
+}

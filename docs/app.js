@@ -1,6 +1,6 @@
 import * as pdfjsLib from './vendor/pdf.min.mjs';
 import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js';
-import { verdict, chargesArePositive as chargesPositive } from './verdict.js';
+import { verdict, chargesArePositive as chargesPositive, isCardPayment } from './verdict.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
@@ -27,9 +27,12 @@ drop.addEventListener('drop', e => {
 $('pw').addEventListener('submit', e => { e.preventDefault(); open(state.loadId, $('pw-input').value); });
 
 function status(msg, err = false, action) {
-  for (const s of [$('status'), $('toast')]) {
-    s.textContent = msg; s.classList.toggle('err', err);
-    if (action) { const b = el('button', 'link', action.label); b.type = 'button'; b.addEventListener('click', () => { action.run(); }); s.append(' ', b); }
+  const s = $('status'); s.textContent = msg; s.classList.toggle('err', err);
+  $('toast').textContent = msg; $('toast').classList.toggle('err', err);
+  if (action) {
+    const b = el('button', 'link', action.label); b.type = 'button'; b.addEventListener('click', () => { action.run(); }); s.append(' ', b);
+    s.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    setTimeout(() => b.focus(), 50);
   }
   // If the status line above is out of view, show the same message at the bottom of the screen for a few seconds.
   const r = $('status').getBoundingClientRect(), t = $('toast');
@@ -171,7 +174,7 @@ function renderSummary() {
   if (state.opening != null) {
     eq.append(term('Opening', fmt(state.opening)), el('span', 'op', '+'), term(`${n} transaction${n === 1 ? '' : 's'}`, fmt(c.sum)), el('span', 'op', '='), term('Closing', fmt(state.opening + c.sum)));
     if (c.totalCheck === true) eq.append(el('span', 'ok', 'Total matches'));
-    else if (c.totalCheck === false) eq.append(el('span', 'bad', `Statement says ${fmt(state.closing)}`));
+    else if (c.totalCheck === false) eq.append(el('span', 'bad', `${state.userClosing !== undefined ? 'You entered' : 'Statement says'} ${fmt(state.closing)}`));
   } else {
     eq.append(term(`${n} transaction${n === 1 ? '' : 's'} total`, fmt(c.sum)));
   }
@@ -189,7 +192,12 @@ function renderSummary() {
     else note.textContent = "Mismatched rows are marked below: check the amount and its sign, or a row above may be missing.";
   } else if (c.totalCheck === false) {
     const flippedOk = Math.abs(state.opening - c.sum - state.closing) < 0.005;
-    note.textContent = flippedOk && !r.looksLikeCard ? 'The total matches the closing balance only with every sign reversed: use Flip signs.' : 'A row may be missing or have the wrong sign. Compare with your statement before importing.';
+    const diff = Math.round((state.closing - state.opening - c.sum) * 100) / 100;
+    const suspect = state.txns.findIndex(x => Math.abs(Math.abs(x.amount) * 2 - Math.abs(diff)) < 0.005);
+    const missing = state.txns.findIndex(x => Math.abs(Math.abs(x.amount) - Math.abs(diff)) < 0.005);
+    if (!flippedOk && suspect >= 0) { note.textContent = `The difference (${fmt(diff)}) is twice row ${suspect + 1}'s amount: that row's sign is probably wrong.`; }
+    else if (!flippedOk && missing >= 0) { note.textContent = `The difference (${fmt(diff)}) equals row ${missing + 1}'s amount: check whether that row is doubled or has the wrong sign, or a row of that size is missing.`; }
+    else note.textContent = flippedOk && !r.looksLikeCard ? 'The total matches the closing balance only with every sign reversed: use Flip signs.' : 'A row may be missing or have the wrong sign. Compare with your statement before importing.';
   }
 
   // Date and coverage warnings: things the balance check cannot see.
@@ -203,7 +211,7 @@ function renderSummary() {
   if (r.summarySkipped) w.push(`${r.summarySkipped} row${r.summarySkipped === 1 ? ' was' : 's were'} left out because they repeat rows already listed (a fee or summary table).`);
   if (r.looksLikeCard && state.cardChoice && state.cardSign === -1) w.push('The summary above uses the statement\'s own signs; the table and the file use your choice for card charges.');
   if (r.dateOrderGuessed) w.push("These dates could be month/day or day/month. Check a few against your statement.");
-  if (r.pendingSkipped) w.push(`${r.pendingSkipped} pending transaction${r.pendingSkipped === 1 ? ' was' : 's were'} left out, because they haven't posted yet.`);
+  if (r.pendingSkipped) w.push(r.pendingSkipped === 1 ? '1 pending transaction was left out, because it hasn\'t posted yet.' : `${r.pendingSkipped} pending transactions were left out, because they haven't posted yet.`);
   const ul = $('warnings'); ul.replaceChildren(...w.map(t => el('li', '', t))); ul.hidden = !w.length;
   state.mismatch = new Set(c.mismatches);
 }
@@ -247,7 +255,7 @@ function edit(field, text, i, cls) {
   box.setAttribute('role', 'textbox');
   box.setAttribute('aria-label', `${field} of row ${i + 1}`);
   box.dataset.key = `${i}:${field}`;
-  box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); box.blur(); } if (e.key === 'Escape') { box.textContent = text; box.blur(); } });
+  box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); state.refocus = box.dataset.key; box.blur(); } if (e.key === 'Escape') { box.textContent = text; box.blur(); } });
   box.addEventListener('blur', e => {
     const v = box.textContent.trim();
     if (v === text) return;
@@ -262,7 +270,8 @@ function edit(field, text, i, cls) {
       x.date = `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
     } else x.description = v;
     status('Saved your change.');
-    let focusKey = e.relatedTarget && e.relatedTarget.dataset ? e.relatedTarget.dataset.key : null;
+    let focusKey = (e.relatedTarget && e.relatedTarget.dataset ? e.relatedTarget.dataset.key : null) || state.refocus || null;
+    state.refocus = null;
     if (field === 'date' && x.added) { // put an added row where its date belongs
       state.txns.splice(i, 1);
       let at = state.txns.findIndex(y => (state.newestFirst ? y.date < x.date : y.date > x.date));
@@ -306,7 +315,8 @@ function cardSignFor() {
 for (const r of document.querySelectorAll('input[name="charges"]')) r.addEventListener('change', () => {
   state.cardChoice = r.value; state.cardSign = cardSignFor(); renderAll();
   if (r.value === 'bank') { status('Every amount will be exported as shown.'); return; }
-  const charge = state.txns.find(x => !/payment|thank you|autopay|credit|refund|return/i.test(x.description));
+  const pos = chargesPositive(state.txns, state.opening, state.closing, state.newestFirst);
+  const charge = state.txns.find(x => !isCardPayment(x.description) && (pos ? x.amount > 0 : x.amount < 0));
   const shown = charge ? charge.amount * state.cardSign : null;
   status(charge ? `In the file, a charge such as "${charge.description.slice(0, 40)}" will be ${fmt(shown)}.` : 'Your choice is applied to the table and the file.');
 });

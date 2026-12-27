@@ -1,0 +1,20 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-10-03",
+   "desc": "DD BRITISH GAS",
+   "amount": -72
+  },
+  {
+   "date": "2026-10-10",
+   "desc": "FPI ACME LTD",
+   "amount": 1400
+  },
+  {
+   "date": "2026-10-17",
+   "desc": "CARD TESCO",
+   "amount": -55.25
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-11-01",
+   "desc": "EFTPOS COLES 0771 MELBOURNE",
+   "amount": -88.12
+  },
+  {
+   "date": "2026-11-03",
+   "desc": "SALARY ACME PTY LTD",
+   "amount": 3100
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "BPAY TELSTRA",
+   "amount": -79
+  },
+  {
+   "date": "2026-11-06",
+   "desc": "TRANSFER TO 063-111 SAVINGS",
+   "amount": -1000
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "EFTPOS BUNNINGS 3321",
+   "amount": -152.9
+  },
+  {
+   "date": "2026-11-10",
+   "desc": "DIRECT DEBIT ORIGIN ENERGY",
+   "amount": -201.45
+  },
+  {
+   "date": "2026-11-12",
+   "desc": "VISA PURCHASE UBER EATS",
+   "amount": -38.6
+  }
+ ]
+}

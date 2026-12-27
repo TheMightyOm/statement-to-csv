@@ -1,0 +1,40 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-11-28",
+   "desc": "Debit card purchase APPLE.COM/BILL",
+   "amount": -2.99
+  },
+  {
+   "date": "2026-11-21",
+   "desc": "ATM withdrawal",
+   "amount": -60
+  },
+  {
+   "date": "2026-11-15",
+   "desc": "Direct deposit ACME INC",
+   "amount": 1450
+  },
+  {
+   "date": "2026-11-12",
+   "desc": "Debit card purchase LYFT *RIDE",
+   "amount": -22.4
+  },
+  {
+   "date": "2026-11-07",
+   "desc": "Transfer to Savings",
+   "amount": -200
+  },
+  {
+   "date": "2026-11-03",
+   "desc": "Debit card purchase CHIPOTLE 2231",
+   "amount": -14.85
+  },
+  {
+   "date": "2026-11-01",
+   "desc": "Direct deposit ACME INC",
+   "amount": 1450
+  }
+ ]
+}

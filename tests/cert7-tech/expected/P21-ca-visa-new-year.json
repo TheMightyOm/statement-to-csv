@@ -1,0 +1,30 @@
+{
+ "kind": "card",
+ "rows": [
+  {
+   "date": "2025-12-15",
+   "desc": "COSTCO WHOLESALE W1234 OTTAWA ON",
+   "amount": -245.1
+  },
+  {
+   "date": "2025-12-20",
+   "desc": "PAYMENT - THANK YOU / PAIEMENT - MERCI",
+   "amount": 1320.55
+  },
+  {
+   "date": "2025-12-28",
+   "desc": "SHOPPERS DRUG MART #1123",
+   "amount": -33.47
+  },
+  {
+   "date": "2026-01-04",
+   "desc": "NETFLIX.COM",
+   "amount": -18.07
+  },
+  {
+   "date": "2026-01-09",
+   "desc": "PETRO-CANADA 22314",
+   "amount": -61.12
+  }
+ ]
+}

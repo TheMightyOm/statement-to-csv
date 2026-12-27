@@ -1,0 +1,40 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-10-01",
+   "desc": "MOBILE DEPOSIT",
+   "amount": 500
+  },
+  {
+   "date": "2026-10-01",
+   "desc": "POS DEBIT WALGREENS #1121",
+   "amount": -23.45
+  },
+  {
+   "date": "2026-10-04",
+   "desc": "ACH DEBIT GEICO AUTO",
+   "amount": -131.2
+  },
+  {
+   "date": "2026-10-08",
+   "desc": "POS DEBIT 24 HOUR FITNESS",
+   "amount": -39.99
+  },
+  {
+   "date": "2026-10-12",
+   "desc": "ACH CREDIT IRS TREAS 310 TAX REF",
+   "amount": 812
+  },
+  {
+   "date": "2026-10-19",
+   "desc": "POS DEBIT 99 CENTS ONLY #12",
+   "amount": -7.61
+  },
+  {
+   "date": "2026-10-26",
+   "desc": "CHECK 0311",
+   "amount": -95
+  }
+ ]
+}

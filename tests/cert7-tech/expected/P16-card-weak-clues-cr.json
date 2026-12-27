@@ -1,0 +1,30 @@
+{
+ "kind": "card",
+ "rows": [
+  {
+   "date": "2026-10-02",
+   "desc": "DELL MARKETING LP",
+   "amount": -1299
+  },
+  {
+   "date": "2026-10-06",
+   "desc": "PAYMENT RECEIVED",
+   "amount": 2045
+  },
+  {
+   "date": "2026-10-09",
+   "desc": "OFFICE DEPOT #221",
+   "amount": -84.17
+  },
+  {
+   "date": "2026-10-15",
+   "desc": "GOOGLE *GSUITE",
+   "amount": -72
+  },
+  {
+   "date": "2026-10-20",
+   "desc": "ADOBE *CREATIVE CLD",
+   "amount": -59.99
+  }
+ ]
+}

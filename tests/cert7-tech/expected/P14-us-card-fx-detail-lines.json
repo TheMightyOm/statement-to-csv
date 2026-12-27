@@ -1,0 +1,25 @@
+{
+ "kind": "card",
+ "rows": [
+  {
+   "date": "2026-10-02",
+   "desc": "HOTEL LUTETIA PARIS FR",
+   "amount": -287.45
+  },
+  {
+   "date": "2026-10-03",
+   "desc": "RATP PARIS FR",
+   "amount": -12.87
+  },
+  {
+   "date": "2026-10-05",
+   "desc": "FOREIGN TRANSACTION FEE",
+   "amount": -9.01
+  },
+  {
+   "date": "2026-10-10",
+   "desc": "WHOLE FOODS #10 BOSTON MA",
+   "amount": -66.2
+  }
+ ]
+}

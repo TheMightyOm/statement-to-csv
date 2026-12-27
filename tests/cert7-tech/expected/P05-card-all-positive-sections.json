@@ -1,0 +1,30 @@
+{
+ "kind": "card",
+ "rows": [
+  {
+   "date": "2026-10-09",
+   "desc": "INTERNET PAYMENT - THANK YOU",
+   "amount": 640.1
+  },
+  {
+   "date": "2026-09-28",
+   "desc": "TRADER JOE S #145 PORTLAND OR",
+   "amount": -45.67
+  },
+  {
+   "date": "2026-10-02",
+   "desc": "CHEVRON 0091 PORTLAND OR",
+   "amount": -41.2
+  },
+  {
+   "date": "2026-10-12",
+   "desc": "PORTLAND GENERAL ELECTRIC",
+   "amount": -98.33
+  },
+  {
+   "date": "2026-10-19",
+   "desc": "DELTA AIR LINES ATLANTA",
+   "amount": -412.8
+  }
+ ]
+}

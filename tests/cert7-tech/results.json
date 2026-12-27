@@ -1,0 +1,431 @@
+[
+ {
+  "name": "P01-us-checking-2page-checkno",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 2412.18,
+  "closing": 3787.45,
+  "errs": [],
+  "rows": 24,
+  "csvHead": [
+   "Date,Description,Amount",
+   "10/01/2026,PAYROLL ACME CORP PPD ID 9912,2150.00",
+   "10/02/2026,Check 1043,-425.00"
+  ]
+ },
+ {
+  "name": "P02-us-sections-signed-no-balance",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 3804.66,
+  "closing": 4935.68,
+  "errs": [],
+  "rows": 13,
+  "csvHead": [
+   "Date,Description,Amount",
+   "09/02/2026,ACME PAYROLL DES:DIR DEP ID:00921,1980.55",
+   "09/16/2026,ACME PAYROLL DES:DIR DEP ID:00921,1980.55"
+  ]
+ },
+ {
+  "name": "P03-us-card-chase-interest-table",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": "strong",
+  "sign": -1,
+  "opening": 1234.56,
+  "closing": 1223.95,
+  "errs": [],
+  "rows": 9,
+  "csvHead": [
+   "Date,Description,Amount",
+   "10/04/2026,Payment Thank You-Mobile,500.00",
+   "10/15/2026,AMAZON.COM*RT4Y21 AMZN.COM/BILL WA,29.99"
+  ]
+ },
+ {
+  "name": "P04-us-card-new-balance-merchant",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": "strong",
+  "sign": -1,
+  "opening": 1234.56,
+  "closing": 1223.95,
+  "errs": [],
+  "rows": 9,
+  "csvHead": [
+   "Date,Description,Amount",
+   "10/04/2026,Payment Thank You-Mobile,500.00",
+   "10/15/2026,AMAZON.COM*RT4Y21 AMZN.COM/BILL WA,29.99"
+  ]
+ },
+ {
+  "name": "P05-card-all-positive-sections",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": "strong",
+  "sign": -1,
+  "opening": 640.1,
+  "closing": 598,
+  "errs": [],
+  "rows": 5,
+  "csvHead": [
+   "Date,Description,Amount",
+   "10/09/2026,INTERNET PAYMENT - THANK YOU,640.10",
+   "09/28/2026,TRADER JOE S #145 PORTLAND OR,-45.67"
+  ]
+ },
+ {
+  "name": "P06-uk-current-od-once-per-day",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 182.4,
+  "closing": 2103.88,
+  "errs": [],
+  "rows": 9,
+  "csvHead": [
+   "Date,Description,Amount",
+   "02/11/2026,CARD PAYMENT TO TESCO STORES 2231,-64.30",
+   "02/11/2026,CARD PAYMENT TO TFL TRAVEL CH,-8.10"
+  ]
+ },
+ {
+  "name": "P07-uk-card-cr-payments",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": "strong",
+  "sign": -1,
+  "opening": 512.3,
+  "closing": 503.03,
+  "errs": [],
+  "rows": 6,
+  "csvHead": [
+   "Date,Description,Amount",
+   "03/10/2026,AMAZON.CO.UK*HJ21K,-23.99",
+   "06/10/2026,WAITROSE 812 KINGSTON,-58.40"
+  ]
+ },
+ {
+  "name": "P08-ca-chequing-new-year",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 1530,
+  "closing": 4384.51,
+  "errs": [],
+  "rows": 8,
+  "csvHead": [
+   "Date,Description,Amount",
+   "12/16/2025,Payroll Deposit MAPLE CO,1875.40",
+   "12/19/2025,Interac e-Transfer Sent,-200.00"
+  ]
+ },
+ {
+  "name": "P09-au-cr-dr-balances-overdrawn",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 420,
+  "closing": 2145.29,
+  "errs": [],
+  "rows": 7,
+  "csvHead": [
+   "Date,Description,Amount",
+   "10/02/2026,Direct Credit 301500 ACME PTY SALARY,2380.15",
+   "10/03/2026,Transfer To J Citizen NetBank Rent,-2600.00"
+  ]
+ },
+ {
+  "name": "P10-in-hdfc-value-date-summary-end",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 145230.5,
+  "closing": 267370.75,
+  "errs": [],
+  "rows": 7,
+  "csvHead": [
+   "Date,Description,Amount",
+   "01/10/2026,UPI-SWIGGY-SWIGGY@ICICI- ICIC0000103-627512,-456.00",
+   "03/10/2026,NEFT CR-HDFC0000001-ACME TECHNOLOGIES PVT LTD- SALARY OCT,182500.00"
+  ]
+ },
+ {
+  "name": "P11-us-fintech-newest-first-signed",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 310.25,
+  "closing": 2910.01,
+  "errs": [],
+  "rows": 7,
+  "csvHead": [
+   "Date,Description,Amount",
+   "11/28/2026,Debit card purchase APPLE.COM/BILL,-2.99",
+   "11/21/2026,ATM withdrawal,-60.00"
+  ]
+ },
+ {
+  "name": "P12-au-numeric-dmy-days-le-12",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [
+   "dateOrderAmbiguous"
+  ],
+  "card": null,
+  "sign": 1,
+  "opening": 5000,
+  "closing": 6539.93,
+  "errs": [],
+  "rows": 7,
+  "csvHead": [
+   "Date,Description,Amount",
+   "01/11/2026,EFTPOS COLES 0771 MELBOURNE,-88.12",
+   "03/11/2026,SALARY ACME PTY LTD,3100.00"
+  ]
+ },
+ {
+  "name": "P13-us-card-new-year-closing-date-only",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": "strong",
+  "sign": -1,
+  "opening": 880,
+  "closing": 381.76,
+  "errs": [],
+  "rows": 5,
+  "csvHead": [
+   "Date,Description,Amount",
+   "12/09/2025,HOME DEPOT #6612 DENVER CO,-143.22",
+   "12/14/2025,PAYMENT - THANK YOU,880.00"
+  ]
+ },
+ {
+  "name": "P14-us-card-fx-detail-lines",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [
+   "dateOrderAmbiguous"
+  ],
+  "card": "strong",
+  "sign": -1,
+  "opening": 0,
+  "closing": 375.53,
+  "errs": [],
+  "rows": 4,
+  "csvHead": [
+   "Date,Description,Amount",
+   "10/02/2026,HOTEL LUTETIA PARIS FR,-287.45",
+   "10/03/2026,RATP PARIS FR,-12.87"
+  ]
+ },
+ {
+  "name": "P15-uk-bs-two-page-bf-cf-ddmmyy",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 1210,
+  "closing": 3542.98,
+  "errs": [],
+  "rows": 16,
+  "csvHead": [
+   "Date,Description,Amount",
+   "02/09/2026,CARD PAYMENT ASDA SUPERSTORE,-62.18",
+   "03/09/2026,DD THAMES WATER,-38.50"
+  ]
+ },
+ {
+  "name": "P16-card-weak-clues-cr",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": "weak",
+  "sign": -1,
+  "opening": 2045,
+  "closing": 1515.16,
+  "errs": [],
+  "rows": 5,
+  "csvHead": [
+   "Date,Description,Amount",
+   "10/02/2026,DELL MARKETING LP,-1299.00",
+   "10/06/2026,PAYMENT RECEIVED,2045.00"
+  ]
+ },
+ {
+  "name": "P17-us-daily-balance-summary-numeric-desc",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 1000,
+  "closing": 2014.75,
+  "errs": [],
+  "rows": 7,
+  "csvHead": [
+   "Date,Description,Amount",
+   "10/01/2026,MOBILE DEPOSIT,500.00",
+   "10/01/2026,POS DEBIT WALGREENS #1121,-23.45"
+  ]
+ },
+ {
+  "name": "P18-us-inout-totals-only",
+  "cls": "PASS",
+  "verdict": "Verified: money in and money out match the totals printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": null,
+  "closing": null,
+  "errs": [],
+  "rows": 4,
+  "csvHead": [
+   "Date,Description,Amount",
+   "11/03/2026,DEPOSIT REF 88123,1200.00",
+   "11/05/2026,POS PURCHASE BEST BUY 00112,-349.99"
+  ]
+ },
+ {
+  "name": "P19-in-card-cr-total-dues",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": "strong",
+  "sign": -1,
+  "opening": 18450,
+  "closing": 6315.5,
+  "errs": [],
+  "rows": 5,
+  "csvHead": [
+   "Date,Description,Amount",
+   "03/10/2026,AMAZON PAY INDIA PRIVATE BANGALORE,-2499.00",
+   "05/10/2026,PAYMENT RECEIVED - NETBANKING (Ref# 88123),18450.00"
+  ]
+ },
+ {
+  "name": "P20-in-type-column-drcr",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 52000,
+  "closing": null,
+  "errs": [],
+  "rows": 5,
+  "csvHead": [
+   "Date,Description,Amount",
+   "02/10/2026,UPI/627512/ZOMATO/ZOMATO@HDFC,-389.00",
+   "04/10/2026,NEFT-ACME SOFTWARE-SALARY,95000.00"
+  ]
+ },
+ {
+  "name": "P21-ca-visa-new-year",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": "strong",
+  "sign": -1,
+  "opening": 1320.55,
+  "closing": 357.76,
+  "errs": [],
+  "rows": 5,
+  "csvHead": [
+   "Date,Description,Amount",
+   "12/15/2025,COSTCO WHOLESALE W1234 OTTAWA ON,-245.10",
+   "12/20/2025,PAYMENT - THANK YOU / PAIEMENT - MERCI,1320.55"
+  ]
+ },
+ {
+  "name": "P22-us-dollar-sign-own-item",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 900,
+  "closing": 1913.61,
+  "errs": [],
+  "rows": 4,
+  "csvHead": [
+   "Date,Description,Amount",
+   "11/02/2026,ACH DEPOSIT GUSTO PAYROLL $ $,1612.20",
+   "11/04/2026,DEBIT CARD SAFEWAY 1123 $ $,-77.31"
+  ]
+ },
+ {
+  "name": "P23-us-savings-interest-summary-in-table",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 10250,
+  "closing": 9553.21,
+  "errs": [],
+  "rows": 3,
+  "csvHead": [
+   "Date,Description,Amount",
+   "10/05/2026,TRANSFER FROM CHECKING ...4410,500.00",
+   "10/19/2026,WITHDRAWAL TRANSFER TO CHECKING,-1200.00"
+  ]
+ },
+ {
+  "name": "P24-uk-dated-bf-cf-one-page",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": null,
+  "sign": 1,
+  "opening": 640,
+  "closing": 1912.75,
+  "errs": [],
+  "rows": 3,
+  "csvHead": [
+   "Date,Description,Amount",
+   "03/10/2026,DD BRITISH GAS,-72.00",
+   "10/10/2026,FPI ACME LTD,1400.00"
+  ]
+ },
+ {
+  "name": "P25-us-card-paymentus-utility-charges",
+  "cls": "PASS",
+  "verdict": "Verified: the amounts agree with the balances printed on the statement.",
+  "warnings": [],
+  "card": "strong",
+  "sign": -1,
+  "opening": 1234.56,
+  "closing": 1223.95,
+  "errs": [],
+  "rows": 9,
+  "csvHead": [
+   "Date,Description,Amount",
+   "10/04/2026,Payment Thank You-Mobile,500.00",
+   "10/15/2026,AMAZON.COM*RT4Y21 AMZN.COM/BILL WA,29.99"
+  ]
+ }
+]

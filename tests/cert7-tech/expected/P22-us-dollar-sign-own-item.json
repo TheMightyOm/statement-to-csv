@@ -1,0 +1,25 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-11-02",
+   "desc": "ACH DEPOSIT GUSTO PAYROLL",
+   "amount": 1612.2
+  },
+  {
+   "date": "2026-11-04",
+   "desc": "DEBIT CARD SAFEWAY 1123",
+   "amount": -77.31
+  },
+  {
+   "date": "2026-11-09",
+   "desc": "BILL PAY PG&E",
+   "amount": -131.88
+  },
+  {
+   "date": "2026-11-18",
+   "desc": "DEBIT CARD UNITED 0162",
+   "amount": -389.4
+  }
+ ]
+}
