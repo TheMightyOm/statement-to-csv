@@ -50,8 +50,10 @@ let correct = 0, flagged = 0, silent = 0, conv = 0;
 for (const p of probes) {
   if (only && !p.name.includes(only)) continue;
   const htmlPath = path.join(dir, p.name + '.html'), pdfPath = path.join(dir, p.name + '.pdf');
-  fs.writeFileSync(htmlPath, p.html);
-  if (!fs.existsSync(pdfPath) || fs.statSync(pdfPath).mtimeMs < fs.statSync(htmlPath).mtimeMs - 1000 || process.env.REBUILD) {
+  // Write and print only when something changed, so test runs never rewrite committed files.
+  const htmlChanged = !fs.existsSync(htmlPath) || fs.readFileSync(htmlPath, 'utf8') !== p.html;
+  if (htmlChanged) fs.writeFileSync(htmlPath, p.html);
+  if (!fs.existsSync(pdfPath) || htmlChanged || process.env.REBUILD) {
     execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${pdfPath}`, 'file://' + htmlPath], { stdio: 'ignore' });
   }
   const pages = await extractPages(new Uint8Array(fs.readFileSync(pdfPath)));
