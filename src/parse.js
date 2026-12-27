@@ -224,6 +224,7 @@ function findInOutTotals(lines, amt, decimalComma) {
 function isTotal(text, date, amount, groupSum) {
   if (!text) return false;
   if (TOTAL_RE.test(text) && !date) return true;
+  if (!date && /^\s*total\s+(overdraft|returned\s+item|nsf|paid\s+item|insufficient)/i.test(text)) return true; // Reg DD fee summary box
   if (/\b(sub)?total:?$/i.test(text.trim()) && !date) return true;
   if (/totals?\s+(at|to)\s+end\s+of\s+(page|period|statement)|page\s+totals?/i.test(text)) return true;
   // "TOTAL SERVICE STN" is a merchant; a total line's amount equals the sum of the rows above it.
@@ -274,6 +275,29 @@ function findBalances(lines, amt, decimalComma) {
         if (isOpen && opening == null) opening = v;
         if (isClose && closing == null) closing = v;
       }
+    }
+  }
+  // Horizontal summaries whose labels wrap onto two lines ("Previous / Balance", "Total Amount / due")
+  // above a line of three or more amounts.
+  const H_OPEN = /^(previous|opening|last|prior)\s+(statement\s+|month'?s?\s+)?balance$/i;
+  const H_CLOSE = /^(new|closing|ending|current|statement)\s+balance$|^total\s+(amount\s+)?(due|dues|outstanding)$|^balance\s+due$/i;
+  for (let i = 0; i + 2 < lines.length && (opening == null || closing == null); i++) {
+    const a1 = lines[i], a2 = lines[i + 1], v = lines[i + 2];
+    if (a1.page !== v.page || a2.page !== v.page || a1.y - v.y > a1.h * 4.5) continue;
+    const vals = v.cells.filter(k => amt(k.text.replace(/^[=+\-]\s*/, '')));
+    if (vals.length < 3 || vals.length !== v.cells.length || a1.cells.some(c => amt(c.text)) || a2.cells.some(c => amt(c.text))) continue;
+    for (const c of a1.cells) {
+      const cx = (c.x0 + c.x1) / 2;
+      const under = a2.cells.filter(k => Math.abs((k.x0 + k.x1) / 2 - cx) < 40);
+      const label = [c.text, ...under.map(k => k.text)].join(' ').replace(/\s+/g, ' ').trim();
+      const isOpen = H_OPEN.test(label), isClose = H_CLOSE.test(label);
+      if (!isOpen && !isClose) continue;
+      let best = null, bd = Infinity;
+      for (const k of vals) { const d = Math.abs((k.x0 + k.x1) / 2 - cx); if (d < bd) { bd = d; best = amt(k.text.replace(/^[=+\-]\s*/, '')); } }
+      if (!best || bd >= 80) continue;
+      const val = best.mark === 'DR' ? -Math.abs(best.value) : best.value;
+      if (isOpen && opening == null) { opening = val; openC.push(val); }
+      if (isClose && closing == null) { closing = val; closeC.push(val); }
     }
   }
   const asOn = [];
@@ -339,8 +363,8 @@ const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|state
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
 export const PAY_RE = /payment\s*[-\u2013]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b/i;
 export const NOT_PAY_RE = /\bfee\b|charge|interest|protection|insurance|paymentus/i;
-const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received|interest (earned|paid)|dividends?)/i;
-const WD_WORDS = /(withdrawals|subtractions|deductions|debits|checks paid|\bchecks\b|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
+const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received|incoming|payments? in\b|interest (earned|paid)|dividends?)/i;
+const WD_WORDS = /(outgoing|payments? out\b|withdrawals|subtractions|deductions|debits|checks paid|\bchecks\b|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
 
 export function parseStatement(pages, opts = {}) {
   const allLines = [];
@@ -393,7 +417,7 @@ export function parseStatement(pages, opts = {}) {
       header.pending = /\bpending\b|not yet posted|authori[sz]ations?\s+(pending|on hold)/i.test(headingCtx);
       header.ignore = header.pending || /\bAPR\b|annual percentage rate/i.test(l.text) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
       ignoring = header.ignore;
-      const dep = DEP_WORDS.test(titleText), wd = WD_WORDS.test(titleText) && !/received|thank you|^\s*payments\s*$/i.test(titleText);
+      const dep = DEP_WORDS.test(titleText), wd = WD_WORDS.test(titleText) && !/received|thank you|incoming|payments? in\b|^\s*payments\s*$/i.test(titleText);
       const same = prevHeader && sameLayout(prevHeader, header);
       if (dep !== wd) header.sectionSign = wd ? -1 : 1;
       else header.sectionSign = same && !aboveText.trim() ? prevHeader.sectionSign : 0; // inherit only across a page break with no heading
@@ -406,6 +430,16 @@ export function parseStatement(pages, opts = {}) {
     if (ignoring) { if (header.pending && l.cells.some(c => amt(c.text))) pendingSkipped++; continue; }
     if (NOISE_RE.test(l.text)) continue;
 
+    // SBI-style rows print the year of each date on the next line, beside the wrapped description:
+    // a line whose only date-column cells are bare years and that has no money amount is a continuation.
+    if (header.desc) {
+      const years = l.cells.filter(c => /^(19|20)\d{2}$/.test(c.text) && c.x1 <= header.desc.x0 + 2);
+      const rest = l.cells.filter(c => !years.includes(c));
+      if (years.length && rest.length && rest.every(c => c.x0 >= header.desc.x0 - 2) && !rest.some(c => /\d[.,]\d{2}\)?(\s*(cr|dr))?$/i.test(c.text))) {
+        conts.push({ page: l.page, y: l.y, h: l.h, text: rest.map(c => c.text).join(' '), section: header.section });
+        continue;
+      }
+    }
     const row = readRow(l, header, order, amt);
     const lead = row.text || '';
     if (row.badDate) { badDates++; unread.push({ page: l.page, text: l.text }); continue; }
@@ -491,16 +525,17 @@ export function parseStatement(pages, opts = {}) {
   const hasBalance = txns.some(t => t.balance != null);
   let flipped = false, newestFirst = false, balanceSign = 1, liabilityHint = false;
   // A deposit account named in a summary line (not an ad, not a payment instruction): loan words there are overdraft boxes or ads.
-  const depositAccount = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !/\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch|about)|pre-?approved|switch to|borrow/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited|linked)\b/i.test(l.text) && /checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|\bbsb\b|\bifsc\b/i.test(l.text); });
+  const depositAccount = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !/\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch|about)|pre-?approved|switch to|borrow|talk to us|need a|rates?\b/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited|linked|to|from|earned|dividends?)\b/i.test(l.text) && /checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|regular share|share savings|money market|certificate|\bbsb\b|\bifsc\b/i.test(l.text); });
   if (hasBalance) {
     const tries = [[1, false], [-1, false], [1, true], [-1, true]].map(([sg, desc]) => ({ sg, desc, m: scoreBalance(txns, opening, sg, desc).matched }));
     const best = tries.reduce((a, b) => (b.m > a.m ? b : a));
     newestFirst = best.desc;
-    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !l.cells.some(c => amt(c.text) && c.x0 > 300 && /\d{2}$/.test(c.text) && false) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed/i.test(l.text) && !/\b(pmt|payment)\b/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help/i.test(l.text); });
+    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !l.cells.some(c => amt(c.text) && c.x0 > 300 && /\d{2}$/.test(c.text) && false) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed/i.test(l.text) && !/\b(pmt|payment)\b/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|rates?\b|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)/i.test(l.text); });
     if (best.sg === -1 && txns.some(t => t.debit || t.credit)) { balanceSign = -1; liabilityHint = true; } // money owed: keep the printed column signs and say so // money owed: the printed columns already give the direction
-    else if (best.sg === -1 && liabilityWords && !depositAccount) { balanceSign = -1; liabilityHint = true; } // a loan printed the other way: keep the signs and say so
+    else if (best.sg === -1 && liabilityWords && depositAccount) { flipped = true; liabilityHint = true; for (const t of txns) t.amount = -t.amount; } // loan and deposit words both: flip to match the balances, but never go green
+    else if (best.sg === -1 && liabilityWords) { balanceSign = -1; liabilityHint = true; } // a loan printed the other way: keep the signs and say so
     else if (best.sg === -1) { flipped = true; for (const t of txns) t.amount = -t.amount; }
-    else if (liabilityWords && !depositAccount && !txns.some(t => t.debit || t.credit) && txns.filter(t => t.balance != null).every(t => t.balance >= 0)) {
+    else if (liabilityWords && !txns.some(t => t.debit || t.credit) && txns.filter(t => t.balance != null).every(t => t.balance >= 0)) {
       liabilityHint = true; // never flip on words alone: keep the printed signs and let the page ask
     }
   } else {

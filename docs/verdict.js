@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=7d049a9d';
+import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=be488553';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -59,7 +59,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
     return { kind: 'bad', text: `Partly verified: ${unc} row${unc === 1 ? " can't" : "s can't"} be checked because the ${missing} ${opening == null && closing == null ? "weren't" : "wasn't"} found. Enter ${opening == null && closing == null ? 'them' : 'it'} below to check every row.`, check: c };
   }
   const ok = (c.hasBalance && c.checked) || c.totalCheck === true;
-  if (ok && res.liabilityHint && !res.userFlipped) return { kind: 'bad', text: 'Amounts verified as printed. This looks like a loan, line of credit or card account: check the signs suit your software, or press Flip signs.', check: c };
+  if (ok && res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Check one payment and one advance or charge in the table before importing; Flip signs swaps them.', check: c };
   if (ok && res.userFlipped && !res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but you flipped the signs: money in is now negative and money out positive. Press Flip signs again to undo.', check: c };
   if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}. Dates and descriptions aren't checked.`, check: c };
   if (inOut === true) return { kind: 'good', text: 'Verified: money in and money out match the totals printed on the statement.', check: c };

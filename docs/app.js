@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=7d049a9d';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=7d049a9d';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=7d049a9d';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=be488553';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=be488553';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=be488553';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=7d049a9d';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=be488553';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -212,7 +212,14 @@ function renderSummary() {
     const diff = Math.round((state.closing - state.opening - c.sum) * 100) / 100;
     const suspect = state.txns.findIndex(x => Math.abs(Math.abs(x.amount) * 2 - Math.abs(diff)) < 0.005);
     const missing = state.txns.findIndex(x => Math.abs(Math.abs(x.amount) - Math.abs(diff)) < 0.005);
-    if (!flippedOk && suspect >= 0) { note.textContent = `The difference (${fmt(diff)}) is twice row ${suspect + 1}'s amount: that row's sign is probably wrong.`; }
+    const twins = state.txns.map((x, i) => i).filter(i => Math.abs(Math.abs(state.txns[i].amount) * 2 - Math.abs(diff)) < 0.005);
+    if (!flippedOk && twins.length > 1) {
+      const RF = /\b(refund|return(ed)?|reversal|credit|payment)\b/i;
+      const pick = twins.filter(i => RF.test(state.txns[i].description || ''));
+      const list = twins.map(i => i + 1).join(', ');
+      note.textContent = `The difference (${fmt(diff)}) is twice the amount of rows ${list}: one of them probably has the wrong sign${pick.length === 1 ? ` (row ${pick[0] + 1} reads like a refund or payment)` : ''}. Compare each with your statement.`;
+    }
+    else if (!flippedOk && suspect >= 0) { note.textContent = `The difference (${fmt(diff)}) is twice row ${suspect + 1}'s amount: that row's sign is probably wrong.`; }
     else if (!flippedOk && missing >= 0) { note.textContent = `The difference (${fmt(diff)}) equals row ${missing + 1}'s amount: check whether that row is doubled or has the wrong sign, or a row of that size is missing.`; }
     else note.textContent = flippedOk && !r.looksLikeCard ? 'The total matches the closing balance only with every sign reversed. Check the opening and closing balances (one may have the wrong sign), then compare a few rows with your statement.' : 'A row may be missing or have the wrong sign. Compare with your statement before importing.';
   }
