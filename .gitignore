@@ -4,3 +4,4 @@ node_modules/
 tests/.out/
 tests/adversarial2/results.json
 tests/cert34-tech/out/
+tests/cert36-tech/pdf/

@@ -611,18 +611,21 @@ export function parseStatement(pages, opts = {}) {
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !AD.test(l.text); });
   const bankWords = summaryLines.some(l => l.text.length < 70 && !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|personal account|spending account|sort code|\bbsb\b|\bifsc\b|\b(beginning|ending)\s+balance\b/i.test(l.text)); // card statements say previous/new balance
   const splitCols = txns.some(t => t.debit || t.credit);
-  const bankLike = bankWords || (splitCols && txns.some(t => t.balance != null)) || (splitCols && !summaryLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
+  // Card terms never come from a bank's linked-card box ("Your linked card ****1234", "Credit builder card").
+  const cardLines = summaryLines.filter(l => !/\blinked\b|credit[- ]builder|your\s+\w*\s*card\s*(ending|\*{2,}|x{2,})/i.test(l.text));
+  const paysACard = txns.some(t => t.amount < 0 && /payment\s+to\s+(credit\s+)?card|card\s+payment\s+to|transfer\s+to\s+card|to\s+(visa|mastercard|card)\s+(ending|\*{2,}|x{2,})/i.test(t.description || '')); // a bank account paying its card
+  const bankLike = paysACard || bankWords || (splitCols && txns.some(t => t.balance != null)) || (splitCols && !summaryLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
   const cardShaped = !txns.some(t => t.balance != null) && !splitCols;
   // On a bank-looking statement, one card phrase (an ad, an overdraft box) is not enough: need two different card terms on short labelled lines.
-  const labelledTerms = new Set(summaryLines.filter(l => l.text.length < 90 && l.cells.some(c => amt(c.text) != null || parseDate(c.text, order))).map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()));
+  const labelledTerms = new Set(cardLines.filter(l => l.text.length < 90 && l.cells.some(c => amt(c.text) != null || parseDate(c.text, order))).map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()));
   // Bank-style section headings ("Deposits", "Withdrawals", "Checks Paid") mean the table is a deposit account,
   // even when the statement also prints a card's summary box.
   const bankSections = summaryLines.some(l => l.text.length < 40 && /^(deposits?|withdrawals?|checks?|cheques?|share drafts?)(\s+(and|&)\s+(other\s+)?(credits|additions|debits|subtractions|withdrawals|deposits))?(\s+(paid|cleared))?$/i.test(l.text.trim()));
   // Card terms anywhere in the summary (horizontal payment boxes put labels and amounts on different lines).
-  const anyTerms = new Set(summaryLines.map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()).filter(t => !/credit limit|available credit/.test(t)));
-  const cardStrong = !bankSections && ((!bankLike && summaryLines.some(l => CARD_TERMS.test(l.text))) || (bankLike && cardShaped && anyTerms.size >= 2) || (bankLike && cardShaped && labelledTerms.size >= 2 && [...labelledTerms].some(t => !/credit limit|available credit/.test(t)))); // overdraft lines also print a limit and available credit; only bills print a minimum payment or due date
+  const anyTerms = new Set(cardLines.map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()).filter(t => !/credit limit|available credit/.test(t)));
+  const cardStrong = !bankSections && ((!bankLike && cardLines.some(l => CARD_TERMS.test(l.text))) || (bankLike && cardShaped && anyTerms.size >= 2) || (bankLike && cardShaped && labelledTerms.size >= 2 && [...labelledTerms].some(t => !/credit limit|available credit/.test(t)))); // overdraft lines also print a limit and available credit; only bills print a minimum payment or due date
   const payRows = !txns.some(t => t.balance != null) && txns.some(t => PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description) && /thank\s*you|autopay|payment\s+received/i.test(t.description));
-  const cardWeak = !cardStrong && !bankLike && !bankSections && (summaryLines.filter(l => CARD_HINTS.test(l.text) && !/debit\s+card/i.test(l.text)).length >= 1 || payRows); // a bank's Visa debit card is not a credit card
+  const cardWeak = !cardStrong && !bankLike && !bankSections && (cardLines.filter(l => CARD_HINTS.test(l.text) && !/debit\s+card/i.test(l.text)).length >= 1 || payRows); // a bank's Visa debit card is not a credit card
   // Loans and lines of credit print "payment due date" and "minimum payment" too: their own words win over the card guess.
   // Only labelled lines with an amount count ("Principal balance $8,200"), never ads ("Visit chase.com/mortgage").
   const loanWords = summaryLines.some(l => l.text.length < 90 && l.cells.some(c => amt(c.text) != null) && /\bloan\b|principal|heloc|home equity|mortgage/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|\.com|visit|introductory|rates?\b|pre-?approved|flex\s*loan|plan\s+principal/i.test(l.text));
@@ -648,9 +651,10 @@ export function parseStatement(pages, opts = {}) {
   }
   // Two or more different labelled opening AND closing balances (not page brought/carried-forward figures): several accounts.
   // Several accounts on one statement: two or more account headings (an account type plus a masked number) with different numbers.
-  const acctNums = new Set(allLines.filter(l => !(parseDate(l.cells[0]?.text || '', order)) && /checking|chequing|savings|money market|share|current account|everyday|deposit account|\bspend\b|\breserve\b|\bgrowth\b/i.test(l.text))
+  const acctNums = new Set(allLines.filter(l => !(parseDate(l.cells[0]?.text || '', order)) && !/transfer|\bto\b|\bfrom\b|payment|pmt|xfer/i.test(l.text) && l.text.length < 70 && /checking|chequing|savings|money market|share|current account|everyday|deposit account|\bspend\b|\breserve\b|\bgrowth\b/i.test(l.text))
     .map(l => (l.text.match(/(?:\*{2,}|x{2,}|#|ending(?:\s+in)?|account\s+(?:no\.?|number|#)\s*:?\s*[x\-*\d ]*?)\s*(\d{3,})\b/i) || [])[1]).filter(Boolean));
-  const multiAccount = acctNums.size >= 2;
+  // Also needs two different labelled opening balances: a transfer row naming another account is not a second account.
+  const multiAccount = acctNums.size >= 2 && new Set(openC.filter(v => v != null && !mid.includes(v)).map(v => Math.abs(round2(v)))).size >= 2;
   let balancesSubstituted = false;
   {
     const sum = round2(txns.reduce((a, t) => a + t.amount, 0));

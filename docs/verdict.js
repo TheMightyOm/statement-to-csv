@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=7d8e5f6c';
+import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=6df0d052';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -86,7 +86,7 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   // running balance already checks out with the signs as printed (card statements rarely print a running balance).
   // An uncertain card match: the answer is the user's, but say plainly that it reversed every sign.
   const changesSigns = cardChoice && cardChoice !== 'bank' && ((cardSign || 1) === -1 || (cardChoice === 'positive' && chargesArePositive(txns, opening, closing, newestFirst)));
-  if (v.kind === 'good' && r.looksLikeCard && r.cardConfidence !== 'strong' && !r.bankLike && !txns.some(x => x.balance != null) && changesSigns) { v.kind = 'bad'; v.text = "Amounts verified. Your card answer gives every row the opposite sign from the statement: check one charge and one payment in the table. If this is a bank account, choose \"It's not a card statement\"."; }
+  if (v.kind === 'good' && r.looksLikeCard && r.cardConfidence !== 'strong' && !r.bankLike && !txns.some(x => x.balance != null) && changesSigns) { v.kind = 'bad'; v.text = (cardSign || 1) === -1 ? "Amounts verified. Your card answer gives every row the opposite sign from the statement: check one charge and one payment in the table. If this is a bank account, choose \"It's not a card statement\"." : "Amounts verified. Your card answer keeps the rows as printed but puts charges in the Debit column of the split export: check that matches your software. If this is a bank account, choose \"It's not a card statement\"."; }
   // Either card answer changes signs somewhere (single-column when reversed, split columns when charges print positive).
   const answerChangesSigns = cardChoice && cardChoice !== 'bank' && ((cardSign || 1) === -1 || (cardChoice === 'positive' && chargesArePositive(txns, opening, closing, newestFirst)));
   if (v.kind === 'good' && r.looksLikeCard && (r.bankLike || txns.some(x => x.balance != null)) && answerChangesSigns && (cardSign || 1) !== -1) { v.kind = 'bad'; v.text = "Amounts verified, but this statement may not be a card: your card answer changes the signs in the split Debit/Credit export. If it's a bank account, choose \"It's not a card statement\"."; }
@@ -94,13 +94,13 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   if (v.kind === 'good' && r.looksLikeCard && cardChoice === 'bank' && r.cardConfidence === 'strong' && !r.bankLike) { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank') {
     // Safety net: a row that reads like a deposit should never carry the charge sign.
-    const DEP = /\b(deposit|payroll|salary|direct dep|dir dep|interest (paid|earned)|dividend|transfer from|mobile deposit|zelle from|cash app|ach credit|credit from|received from|transfer in|treas 310|tax ref|cash ?out)\b/i;
+    const DEP = /\b(deposit|payroll|salary|direct dep|dir dep|interest (paid|earned)|dividend|transfer from|mobile deposit|zelle from|cash app|ach credit|credit from|received from|transfer in|treas 310|tax ref|cash ?out|ppd)\b/i;
     const chargeSign = chargesArePositive(txns, opening, closing, newestFirst) ? 1 : -1; // in the table's own signs
     const bad = txns.findIndex(x => DEP.test(x.description || '') && !isCardPayment(x.description || '') && Math.sign(x.amount) === chargeSign);
     if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's not a card statement".`; }
   }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank' && chargeEvidence(txns, opening, closing, newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(txns, opening, closing, newestFirst).reason === 'credit' ? 'Check the card charges: this card was in credit at both ends, so the balances can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
-  if (flipped && v.kind !== 'good' && !/flipped/i.test(v.text)) v.text += ' Signs are flipped: press Flip signs again to undo.';
+  if (flipped && v.kind !== 'good' && !/flipped/i.test(v.text)) v.text += r.liabilityHint ? ' Signs are flipped from the statement.' : ' Signs are flipped: press Flip signs again to undo.';
   return v;
 }
