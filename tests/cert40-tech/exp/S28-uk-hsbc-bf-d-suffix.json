@@ -1,0 +1,52 @@
+{
+ "name": "S28-uk-hsbc-bf-d-suffix",
+ "kind": "bank",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-10-02",
+   "amt": -88,
+   "desc": "DD BRITISH GAS"
+  },
+  {
+   "date": "2026-10-02",
+   "amt": -41.2,
+   "desc": "VIS TESCO STORES 6122"
+  },
+  {
+   "date": "2026-10-06",
+   "amt": 1850,
+   "desc": "CR ACME UK LTD"
+  },
+  {
+   "date": "2026-10-07",
+   "amt": -1400,
+   "desc": "SO LANDLORD RENT"
+  },
+  {
+   "date": "2026-10-09",
+   "amt": -7.45,
+   "desc": ")))) PRET A MANGER"
+  },
+  {
+   "date": "2026-10-15",
+   "amt": -100,
+   "desc": "ATM CASH HSBC OCT15"
+  },
+  {
+   "date": "2026-10-21",
+   "amt": 60,
+   "desc": "BP J SMITH"
+  },
+  {
+   "date": "2026-10-28",
+   "amt": -32.5,
+   "desc": "DD VODAFONE LTD"
+  },
+  {
+   "date": "2026-10-30",
+   "amt": -1.18,
+   "desc": "OD INTEREST"
+  }
+ ]
+}

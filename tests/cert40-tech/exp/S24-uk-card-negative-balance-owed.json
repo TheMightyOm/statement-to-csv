@@ -1,0 +1,32 @@
+{
+ "name": "S24-uk-card-negative-balance-owed",
+ "kind": "card",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-03",
+   "amt": -54.3,
+   "desc": "Waitrose"
+  },
+  {
+   "date": "2026-11-07",
+   "amt": 200,
+   "desc": "Repayment from current account"
+  },
+  {
+   "date": "2026-11-10",
+   "amt": -2.99,
+   "desc": "Apple.com/bill"
+  },
+  {
+   "date": "2026-11-18",
+   "amt": -318.4,
+   "desc": "Booking.com"
+  },
+  {
+   "date": "2026-11-22",
+   "amt": 45,
+   "desc": "Booking.com refund"
+  }
+ ]
+}

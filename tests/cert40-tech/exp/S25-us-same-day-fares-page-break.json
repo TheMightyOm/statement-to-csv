@@ -1,0 +1,57 @@
+{
+ "name": "S25-us-same-day-fares-page-break",
+ "kind": "bank",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-02",
+   "amt": 1850,
+   "desc": "ACH CREDIT EMPLOYER PAYROLL"
+  },
+  {
+   "date": "2026-11-03",
+   "amt": -2.9,
+   "desc": "POS DEBIT MTA*NYCT PAYGO NEW YORK NY"
+  },
+  {
+   "date": "2026-11-05",
+   "amt": -12.49,
+   "desc": "POS DEBIT DUANE READE #14301"
+  },
+  {
+   "date": "2026-11-09",
+   "amt": -300,
+   "desc": "CHECK 0412"
+  },
+  {
+   "date": "2026-11-12",
+   "amt": -94.6,
+   "desc": "ACH DEBIT CON ED OF NY"
+  },
+  {
+   "date": "2026-11-14",
+   "amt": -2.9,
+   "desc": "POS DEBIT MTA*NYCT PAYGO NEW YORK NY"
+  },
+  {
+   "date": "2026-11-14",
+   "amt": -2.9,
+   "desc": "POS DEBIT MTA*NYCT PAYGO NEW YORK NY"
+  },
+  {
+   "date": "2026-11-16",
+   "amt": 1850,
+   "desc": "ACH CREDIT EMPLOYER PAYROLL"
+  },
+  {
+   "date": "2026-11-20",
+   "amt": -60,
+   "desc": "ATM WITHDRAWAL 0442 BROADWAY"
+  },
+  {
+   "date": "2026-11-25",
+   "amt": -2.9,
+   "desc": "POS DEBIT MTA*NYCT PAYGO NEW YORK NY"
+  }
+ ]
+}

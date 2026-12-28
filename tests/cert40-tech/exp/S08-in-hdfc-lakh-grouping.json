@@ -1,0 +1,52 @@
+{
+ "name": "S08-in-hdfc-lakh-grouping",
+ "kind": "bank",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-10-01",
+   "amt": -486,
+   "desc": "UPI-SWIGGY-SWIGGY@ICICI-ICIC0000103-627401234567-PAYMENT"
+  },
+  {
+   "date": "2026-10-03",
+   "amt": 125000,
+   "desc": "NEFT CR-HDFC0000001-ACME SOFTWARE PVT LTD-SALARY OCT"
+  },
+  {
+   "date": "2026-10-04",
+   "amt": -5000,
+   "desc": "ACH D- TP ACH ICICIPRU-1234567"
+  },
+  {
+   "date": "2026-10-07",
+   "amt": -3245.5,
+   "desc": "POS 416021XXXXXX1234 RELIANCE SMART"
+  },
+  {
+   "date": "2026-10-10",
+   "amt": -22000,
+   "desc": "IMPS-628312345678-RAHUL SHARMA-SBIN-XXXXXXX1234-RENT"
+  },
+  {
+   "date": "2026-10-15",
+   "amt": -10000,
+   "desc": "ATW-416021XXXXXX1234-S1ACMU12-MUMBAI"
+  },
+  {
+   "date": "2026-10-18",
+   "amt": 1299,
+   "desc": "UPI-AMAZON PAY-AMAZONUPI@APL-UTIB0000100-628712345678-REFUND"
+  },
+  {
+   "date": "2026-10-22",
+   "amt": -18432.75,
+   "desc": "EMI 41234567 CHQ S412345670001 1026412345"
+  },
+  {
+   "date": "2026-10-28",
+   "amt": 412.33,
+   "desc": "CREDIT INTEREST CAPITALISED"
+  }
+ ]
+}

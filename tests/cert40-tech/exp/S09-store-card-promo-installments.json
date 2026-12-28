@@ -1,0 +1,37 @@
+{
+ "name": "S09-store-card-promo-installments",
+ "kind": "card",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-10-22",
+   "amt": 150,
+   "desc": "PAYMENT - THANK YOU"
+  },
+  {
+   "date": "2026-10-25",
+   "amt": -499,
+   "desc": "BEST BUY 00012 AUSTIN TX"
+  },
+  {
+   "date": "2026-10-25",
+   "amt": -64.98,
+   "desc": "BEST BUY 00012 AUSTIN TX"
+  },
+  {
+   "date": "2026-11-03",
+   "amt": -129.99,
+   "desc": "BESTBUY.COM 800-369-7564"
+  },
+  {
+   "date": "2026-11-08",
+   "amt": 129.99,
+   "desc": "RETURN BESTBUY.COM 800-369-7564"
+  },
+  {
+   "date": "2026-11-17",
+   "amt": -9.12,
+   "desc": "INTEREST CHARGE ON PURCHASES"
+  }
+ ]
+}

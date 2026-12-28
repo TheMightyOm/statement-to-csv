@@ -1,0 +1,52 @@
+{
+ "name": "S10-corp-card-cardmembers",
+ "kind": "card",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-03",
+   "amt": 5230.1,
+   "desc": "PAYMENT RECEIVED - THANK YOU"
+  },
+  {
+   "date": "2026-10-30",
+   "amt": -612.4,
+   "desc": "DELTA AIR LINES ATLANTA GA"
+  },
+  {
+   "date": "2026-11-04",
+   "amt": -845.22,
+   "desc": "MARRIOTT BOSTON COPLEY BOSTON MA"
+  },
+  {
+   "date": "2026-11-05",
+   "amt": -38.7,
+   "desc": "UBER TRIP HELP.UBER.COM CA"
+  },
+  {
+   "date": "2026-11-11",
+   "amt": 612.4,
+   "desc": "DELTA AIR LINES ATLANTA GA CREDIT"
+  },
+  {
+   "date": "2026-11-02",
+   "amt": -1288.41,
+   "desc": "AMAZON WEB SERVICES AWS.AMAZON.CO WA"
+  },
+  {
+   "date": "2026-11-09",
+   "amt": -149.9,
+   "desc": "ZOOM.US 888-799-9666 CA"
+  },
+  {
+   "date": "2026-11-15",
+   "amt": -212.68,
+   "desc": "STAPLES 00123 CHICAGO IL"
+  },
+  {
+   "date": "2026-11-21",
+   "amt": -377.86,
+   "desc": "OPENTABLE*CHICAGO STEAK CHICAGO IL"
+  }
+ ]
+}

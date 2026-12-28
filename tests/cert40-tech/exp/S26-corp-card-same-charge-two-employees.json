@@ -1,0 +1,32 @@
+{
+ "name": "S26-corp-card-same-charge-two-employees",
+ "kind": "card",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-05",
+   "amt": 2015.4,
+   "desc": "PAYMENT RECEIVED THANK YOU"
+  },
+  {
+   "date": "2026-11-09",
+   "amt": -149.9,
+   "desc": "ZOOM.US 888-799-9666 CA"
+  },
+  {
+   "date": "2026-11-12",
+   "amt": -388.2,
+   "desc": "UNITED AIRLINES HOUSTON TX"
+  },
+  {
+   "date": "2026-11-09",
+   "amt": -149.9,
+   "desc": "ZOOM.US 888-799-9666 CA"
+  },
+  {
+   "date": "2026-11-17",
+   "amt": -214.36,
+   "desc": "HILTON GARDEN INN DENVER CO"
+  }
+ ]
+}

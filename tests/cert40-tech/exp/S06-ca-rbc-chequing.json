@@ -1,0 +1,57 @@
+{
+ "name": "S06-ca-rbc-chequing",
+ "kind": "bank",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-10-02",
+   "amt": -120,
+   "desc": "e-Transfer sent Mike T 8XKQ2P"
+  },
+  {
+   "date": "2026-10-02",
+   "amt": -95.4,
+   "desc": "Online Banking payment - 5521 BELL CANADA"
+  },
+  {
+   "date": "2026-10-06",
+   "amt": 1840.22,
+   "desc": "Payroll Deposit ACME LTD"
+  },
+  {
+   "date": "2026-10-09",
+   "amt": -84.31,
+   "desc": "Interac purchase - 3341 METRO 712 TORONTO"
+  },
+  {
+   "date": "2026-10-14",
+   "amt": -600,
+   "desc": "Misc Payment RBC CREDIT CARD"
+  },
+  {
+   "date": "2026-10-16",
+   "amt": 45,
+   "desc": "e-Transfer received Sarah K"
+  },
+  {
+   "date": "2026-10-20",
+   "amt": -4.89,
+   "desc": "Contactless Interac purchase - 1129 TIM HORTONS #2"
+  },
+  {
+   "date": "2026-10-20",
+   "amt": -4,
+   "desc": "Monthly fee"
+  },
+  {
+   "date": "2026-10-23",
+   "amt": -250,
+   "desc": "Online transfer to deposit account-4412"
+  },
+  {
+   "date": "2026-10-27",
+   "amt": -142.65,
+   "desc": "Insurance TD INS AUTO"
+  }
+ ]
+}

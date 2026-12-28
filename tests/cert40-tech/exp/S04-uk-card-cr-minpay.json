@@ -1,0 +1,57 @@
+{
+ "name": "S04-uk-card-cr-minpay",
+ "kind": "card",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-10-16",
+   "amt": -45.62,
+   "desc": "TESCO STORES 2231 LONDON"
+  },
+  {
+   "date": "2026-10-18",
+   "amt": -10.99,
+   "desc": "NETFLIX.COM 866-579-7172"
+  },
+  {
+   "date": "2026-10-21",
+   "amt": 500,
+   "desc": "DIRECT DEBIT PAYMENT - THANK YOU"
+  },
+  {
+   "date": "2026-10-22",
+   "amt": -189,
+   "desc": "JOHN LEWIS 0412 OXFORD ST"
+  },
+  {
+   "date": "2026-10-25",
+   "amt": -62.18,
+   "desc": "SHELL KINGS CROSS"
+  },
+  {
+   "date": "2026-10-29",
+   "amt": 45,
+   "desc": "JOHN LEWIS 0412 OXFORD ST REFUND"
+  },
+  {
+   "date": "2026-11-02",
+   "amt": -23.4,
+   "desc": "DELIVEROO LONDON"
+  },
+  {
+   "date": "2026-11-05",
+   "amt": -38.6,
+   "desc": "TFL TRAVEL CH TFL.GOV.UK/CP"
+  },
+  {
+   "date": "2026-11-09",
+   "amt": -64.3,
+   "desc": "AMAZON MARKETPLACE AMAZON.CO.UK"
+  },
+  {
+   "date": "2026-11-13",
+   "amt": -14.87,
+   "desc": "INTEREST ON PURCHASES"
+  }
+ ]
+}

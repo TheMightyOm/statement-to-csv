@@ -1,0 +1,57 @@
+{
+ "name": "S14-us-bofa-cardbox-transfers",
+ "kind": "bank",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-02",
+   "amt": 2410.66,
+   "desc": "ACME CORP DES:PAYROLL ID:XXXXX12345 INDN:DOE,JANE CO ID:XXXXX12345 PPD"
+  },
+  {
+   "date": "2026-11-13",
+   "amt": 300,
+   "desc": "Online Banking transfer from SAV 4567 Confirmation# 2299114455"
+  },
+  {
+   "date": "2026-11-16",
+   "amt": 2410.66,
+   "desc": "ACME CORP DES:PAYROLL ID:XXXXX12345 INDN:DOE,JANE CO ID:XXXXX12345 PPD"
+  },
+  {
+   "date": "2026-11-03",
+   "amt": -500,
+   "desc": "Online Banking transfer to SAV 4567 Confirmation# 2210443322"
+  },
+  {
+   "date": "2026-11-05",
+   "amt": -850,
+   "desc": "BANK OF AMERICA CREDIT CARD Bill Payment"
+  },
+  {
+   "date": "2026-11-07",
+   "amt": -212.47,
+   "desc": "CHECKCARD 1106 COSTCO WHSE #0123 SAN JOSE CA 24431056310"
+  },
+  {
+   "date": "2026-11-10",
+   "amt": -143.2,
+   "desc": "PGANDE DES:WEB ONLINE ID:XXXXX44 INDN:JANE DOE CO ID:XXXXX WEB"
+  },
+  {
+   "date": "2026-11-18",
+   "amt": -975,
+   "desc": "Zelle payment to ROOMMATE ALEX Conf# T0ABCD123"
+  },
+  {
+   "date": "2026-11-21",
+   "amt": -1200,
+   "desc": "CHASE CREDIT CRD DES:EPAY ID:XXXXX55 INDN:JANE DOE CO ID:XXXXX WEB"
+  },
+  {
+   "date": "2026-11-26",
+   "amt": -98.13,
+   "desc": "CHECKCARD 1125 SAFEWAY #1205 SAN JOSE CA 24692166"
+  }
+ ]
+}

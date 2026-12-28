@@ -1,0 +1,37 @@
+{
+ "name": "S23-fintech-card-charges-negative",
+ "kind": "card",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-02",
+   "amt": -11.99,
+   "desc": "Spotify"
+  },
+  {
+   "date": "2026-11-04",
+   "amt": 300,
+   "desc": "Payment from Checking"
+  },
+  {
+   "date": "2026-11-06",
+   "amt": -64.12,
+   "desc": "Trader Joes"
+  },
+  {
+   "date": "2026-11-11",
+   "amt": -18.4,
+   "desc": "Lyft"
+  },
+  {
+   "date": "2026-11-19",
+   "amt": 6.2,
+   "desc": "Refund - Lyft"
+  },
+  {
+   "date": "2026-11-24",
+   "amt": -41.07,
+   "desc": "Chevron"
+  }
+ ]
+}

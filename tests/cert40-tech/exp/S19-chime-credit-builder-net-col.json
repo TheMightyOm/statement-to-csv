@@ -1,0 +1,47 @@
+{
+ "name": "S19-chime-credit-builder-net-col",
+ "kind": "bank",
+ "note": "Amount and Net Amount columns duplicate each other",
+ "expected": [
+  {
+   "date": "2026-11-01",
+   "amt": 1210.55,
+   "desc": "Direct Deposit from ACME PAYROLL"
+  },
+  {
+   "date": "2026-11-02",
+   "amt": -200,
+   "desc": "Transfer to Credit Builder"
+  },
+  {
+   "date": "2026-11-05",
+   "amt": -84.23,
+   "desc": "Walmart Supercenter"
+  },
+  {
+   "date": "2026-11-09",
+   "amt": -3.77,
+   "desc": "Round Up Transfer to Savings"
+  },
+  {
+   "date": "2026-11-15",
+   "amt": 1210.55,
+   "desc": "Direct Deposit from ACME PAYROLL"
+  },
+  {
+   "date": "2026-11-18",
+   "amt": -40,
+   "desc": "Cash App*Mike"
+  },
+  {
+   "date": "2026-11-21",
+   "amt": 25,
+   "desc": "Transfer from Savings"
+  },
+  {
+   "date": "2026-11-28",
+   "amt": -27.18,
+   "desc": "Uber Eats"
+  }
+ ]
+}

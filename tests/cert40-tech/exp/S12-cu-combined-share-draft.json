@@ -1,0 +1,42 @@
+{
+ "name": "S12-cu-combined-share-draft",
+ "kind": "multi",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-01",
+   "amt": 100,
+   "desc": "Deposit Transfer From Share Draft 0009"
+  },
+  {
+   "date": "2026-11-30",
+   "amt": 0.84,
+   "desc": "Dividend Earned"
+  },
+  {
+   "date": "2026-11-01",
+   "amt": -100,
+   "desc": "Withdrawal Transfer To Share 0001"
+  },
+  {
+   "date": "2026-11-03",
+   "amt": -320.5,
+   "desc": "Withdrawal ACH AMEX EPAYMENT"
+  },
+  {
+   "date": "2026-11-05",
+   "amt": 1984.12,
+   "desc": "Deposit ACH STATE OF OHIO PAYROLL"
+  },
+  {
+   "date": "2026-11-12",
+   "amt": -76.4,
+   "desc": "Withdrawal Debit Card KROGER #412"
+  },
+  {
+   "date": "2026-11-20",
+   "amt": -125,
+   "desc": "Check 2041"
+  }
+ ]
+}

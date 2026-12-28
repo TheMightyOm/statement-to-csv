@@ -1,0 +1,27 @@
+{
+ "name": "S11-secured-card-capone",
+ "kind": "card",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-07",
+   "amt": -10.99,
+   "desc": "SPOTIFY USA 877-7781161NY"
+  },
+  {
+   "date": "2026-11-10",
+   "amt": -48.22,
+   "desc": "KROGER #412 COLUMBUS OH"
+  },
+  {
+   "date": "2026-11-14",
+   "amt": 182.4,
+   "desc": "CAPITAL ONE MOBILE PYMT AuthDate 14-Nov"
+  },
+  {
+   "date": "2026-11-19",
+   "amt": -36.92,
+   "desc": "SPEEDWAY 0441 COLUMBUS OH"
+  }
+ ]
+}

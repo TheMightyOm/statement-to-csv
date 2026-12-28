@@ -1,0 +1,52 @@
+{
+ "name": "S17-us-ally-newest-first-signed",
+ "kind": "bank",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-02",
+   "amt": 1000,
+   "desc": "Direct Deposit - ACME INC"
+  },
+  {
+   "date": "2026-11-04",
+   "amt": -45.12,
+   "desc": "Debit Card Purchase - KROGER"
+  },
+  {
+   "date": "2026-11-08",
+   "amt": -132.07,
+   "desc": "ACH Debit - DUKE ENERGY"
+  },
+  {
+   "date": "2026-11-12",
+   "amt": 75,
+   "desc": "Zelle Transfer from SAM JONES"
+  },
+  {
+   "date": "2026-11-16",
+   "amt": 1000,
+   "desc": "Direct Deposit - ACME INC"
+  },
+  {
+   "date": "2026-11-19",
+   "amt": -63.5,
+   "desc": "Debit Card Purchase - TARGET"
+  },
+  {
+   "date": "2026-11-23",
+   "amt": -100,
+   "desc": "ATM Withdrawal"
+  },
+  {
+   "date": "2026-11-25",
+   "amt": 12.99,
+   "desc": "Debit Card Refund - TARGET"
+  },
+  {
+   "date": "2026-11-30",
+   "amt": 0.42,
+   "desc": "Interest Paid"
+  }
+ ]
+}

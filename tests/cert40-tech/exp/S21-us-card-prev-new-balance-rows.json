@@ -1,0 +1,37 @@
+{
+ "name": "S21-us-card-prev-new-balance-rows",
+ "kind": "card",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-10-14",
+   "amt": -23.18,
+   "desc": "WALGREENS #1234 MINNEAPOLIS MN"
+  },
+  {
+   "date": "2026-10-19",
+   "amt": 480,
+   "desc": "PAYMENT THANK YOU"
+  },
+  {
+   "date": "2026-10-21",
+   "amt": -76.4,
+   "desc": "TARGET 00012345 ROSEVILLE MN"
+  },
+  {
+   "date": "2026-10-30",
+   "amt": -112.07,
+   "desc": "XCEL ENERGY 800-895-4999 MN"
+  },
+  {
+   "date": "2026-11-04",
+   "amt": -201.55,
+   "desc": "COSTCO WHSE #0378 EDEN PRAIRIE MN"
+  },
+  {
+   "date": "2026-11-10",
+   "amt": -4.11,
+   "desc": "INTEREST CHARGE ON PURCHASES"
+  }
+ ]
+}

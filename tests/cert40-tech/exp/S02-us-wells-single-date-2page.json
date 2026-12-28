@@ -1,0 +1,107 @@
+{
+ "name": "S02-us-wells-single-date-2page",
+ "kind": "bank",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-17",
+   "amt": -6.45,
+   "desc": "Purchase authorized on 11/15 Starbucks Store 0412 Seattle WA S386320000 Card 1122"
+  },
+  {
+   "date": "2026-11-17",
+   "amt": -100,
+   "desc": "ATM Withdrawal authorized on 11/16 1500 4th Ave Seattle WA 0003961 ATM ID 0089N Card 1122"
+  },
+  {
+   "date": "2026-11-18",
+   "amt": 1625,
+   "desc": "Gusto Payroll 112026 Xxxxx4831 Jane Doe"
+  },
+  {
+   "date": "2026-11-19",
+   "amt": -450,
+   "desc": "Check"
+  },
+  {
+   "date": "2026-11-20",
+   "amt": -134.22,
+   "desc": "Puget Sound Ener Bill Pay 112026 Xxxxx0921"
+  },
+  {
+   "date": "2026-11-21",
+   "amt": -15.49,
+   "desc": "Recurring Payment authorized on 11/20 Netflix.Com Netflix.Com CA S586325000 Card 1122"
+  },
+  {
+   "date": "2026-11-24",
+   "amt": -300,
+   "desc": "Online Transfer to Way2Save Savings Xxxxxx4455 Ref #Ib0Lmt3Cxz"
+  },
+  {
+   "date": "2026-11-24",
+   "amt": 42.5,
+   "desc": "Zelle From Robert Lee on 11/24 Ref # Wfct0Xmnq2Pr Dinner"
+  },
+  {
+   "date": "2026-11-26",
+   "amt": -187.31,
+   "desc": "Purchase authorized on 11/25 Safeway #1551 Seattle WA P00000000123456 Card 1122"
+  },
+  {
+   "date": "2026-11-28",
+   "amt": -63.18,
+   "desc": "Amazon.com*Rt4Pq Amzn.com/Bill WA"
+  },
+  {
+   "date": "2026-12-01",
+   "amt": -1650,
+   "desc": "Rent Pay 120126 Xxxxx Avalon Bay"
+  },
+  {
+   "date": "2026-12-02",
+   "amt": 1625,
+   "desc": "Gusto Payroll 120226 Xxxxx4831 Jane Doe"
+  },
+  {
+   "date": "2026-12-03",
+   "amt": -75,
+   "desc": "Check"
+  },
+  {
+   "date": "2026-12-05",
+   "amt": -89.12,
+   "desc": "Verizon Wireless Payments 120526 Xxxxxxxx3301"
+  },
+  {
+   "date": "2026-12-08",
+   "amt": -52.4,
+   "desc": "Purchase authorized on 12/06 Shell Service Station Seattle WA S306340001 Card 1122"
+  },
+  {
+   "date": "2026-12-09",
+   "amt": 210,
+   "desc": "Venmo Cashout 120926 Xxxxx Jane Doe"
+  },
+  {
+   "date": "2026-12-10",
+   "amt": 24.99,
+   "desc": "Purchase Return authorized on 12/09 Target T-0581 Seattle WA S626344000 Card 1122"
+  },
+  {
+   "date": "2026-12-12",
+   "amt": -400,
+   "desc": "Chase Credit Crd Epay 121226 Xxxxxx8810"
+  },
+  {
+   "date": "2026-12-12",
+   "amt": -10,
+   "desc": "Monthly Service Fee"
+  },
+  {
+   "date": "2026-12-15",
+   "amt": 0.08,
+   "desc": "Interest Payment"
+  }
+ ]
+}

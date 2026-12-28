@@ -1,0 +1,27 @@
+{
+ "name": "S16-us-savings-interest-table",
+ "kind": "bank",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-03",
+   "amt": 500,
+   "desc": "Transfer from Checking ...4412"
+  },
+  {
+   "date": "2026-11-10",
+   "amt": -250,
+   "desc": "Withdrawal to Checking ...4412"
+  },
+  {
+   "date": "2026-11-19",
+   "amt": 500,
+   "desc": "Transfer from Checking ...4412"
+  },
+  {
+   "date": "2026-11-30",
+   "amt": 12.34,
+   "desc": "Interest Paid"
+  }
+ ]
+}

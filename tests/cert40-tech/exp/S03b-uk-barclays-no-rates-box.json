@@ -1,0 +1,92 @@
+{
+ "name": "S03b-uk-barclays-no-rates-box",
+ "kind": "bank",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-10-01",
+   "amt": -34.12,
+   "desc": "Card Payment to Tesco Stores 3412 On 29 Sep"
+  },
+  {
+   "date": "2026-10-01",
+   "amt": -42.5,
+   "desc": "Direct Debit to Thames Water Ref 99887766"
+  },
+  {
+   "date": "2026-10-02",
+   "amt": 450,
+   "desc": "Bill Payment from J Smith Ref Rent Share"
+  },
+  {
+   "date": "2026-10-03",
+   "amt": -6.85,
+   "desc": "Card Payment to Pret A Manger On 02 Oct"
+  },
+  {
+   "date": "2026-10-05",
+   "amt": -28,
+   "desc": "Direct Debit to EE Limited Ref Q1234567"
+  },
+  {
+   "date": "2026-10-07",
+   "amt": -19.99,
+   "desc": "Card Payment to Amazon.co.uk On 06 Oct"
+  },
+  {
+   "date": "2026-10-09",
+   "amt": -60,
+   "desc": "Cash Machine Withdrawal Barclays Bank 09 Oct"
+  },
+  {
+   "date": "2026-10-12",
+   "amt": -20,
+   "desc": "Standing Order to Mrs A Smith Ref Pocket Money"
+  },
+  {
+   "date": "2026-10-14",
+   "amt": -71.33,
+   "desc": "Card Payment to Sainsburys S/Mkts On 13 Oct"
+  },
+  {
+   "date": "2026-10-15",
+   "amt": 19.99,
+   "desc": "Refund from Amazon.co.uk"
+  },
+  {
+   "date": "2026-10-19",
+   "amt": -65,
+   "desc": "Direct Debit to British Gas Ref 8500112233"
+  },
+  {
+   "date": "2026-10-23",
+   "amt": -54.2,
+   "desc": "Card Payment to Trainline.com On 22 Oct"
+  },
+  {
+   "date": "2026-10-26",
+   "amt": -200,
+   "desc": "Transfer to Barclays Savings 20-11-33 41526374"
+  },
+  {
+   "date": "2026-10-28",
+   "amt": 2315.4,
+   "desc": "Direct Credit from ACME UK LTD Salary"
+  },
+  {
+   "date": "2026-10-29",
+   "amt": -156,
+   "desc": "Direct Debit to Council Tax Ref 77001122"
+  },
+  {
+   "date": "2026-10-30",
+   "amt": -12.4,
+   "desc": "Card Payment to Uber Trip On 29 Oct"
+  },
+  {
+   "date": "2026-10-30",
+   "amt": 0.41,
+   "desc": "Interest Paid"
+  }
+ ]
+}

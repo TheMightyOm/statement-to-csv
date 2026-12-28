@@ -1,0 +1,37 @@
+{
+ "name": "S22-amex-foreign-currency-lines",
+ "kind": "card",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-01",
+   "amt": 1820.45,
+   "desc": "AUTOPAY PAYMENT RECEIVED - THANK YOU"
+  },
+  {
+   "date": "2026-11-03",
+   "amt": -548.92,
+   "desc": "HOTEL LUTETIA PARIS"
+  },
+  {
+   "date": "2026-11-04",
+   "amt": -21.74,
+   "desc": "RATP PARIS"
+  },
+  {
+   "date": "2026-11-09",
+   "amt": -96.33,
+   "desc": "WHOLE FOODS MARKET NEW YORK NY"
+  },
+  {
+   "date": "2026-11-12",
+   "amt": -38.99,
+   "desc": "AMAZON MARKETPLACE NA PA SEATTLE WA"
+  },
+  {
+   "date": "2026-11-15",
+   "amt": 38.99,
+   "desc": "AMAZON MARKETPLACE NA PA SEATTLE WA CREDIT"
+  }
+ ]
+}

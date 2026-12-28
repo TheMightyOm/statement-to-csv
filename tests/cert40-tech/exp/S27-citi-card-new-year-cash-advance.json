@@ -1,0 +1,47 @@
+{
+ "name": "S27-citi-card-new-year-cash-advance",
+ "kind": "card",
+ "note": "",
+ "expected": [
+  {
+   "date": "2025-12-12",
+   "amt": -212.4,
+   "desc": "NORDSTROM #0412 SEATTLE WA"
+  },
+  {
+   "date": "2025-12-18",
+   "amt": 600,
+   "desc": "PAYMENT - THANK YOU"
+  },
+  {
+   "date": "2025-12-23",
+   "amt": -200,
+   "desc": "CASH ADVANCE ATM 0921 SEATTLE WA"
+  },
+  {
+   "date": "2025-12-23",
+   "amt": -10,
+   "desc": "CASH ADVANCE FEE"
+  },
+  {
+   "date": "2025-12-30",
+   "amt": -318.6,
+   "desc": "ALASKA AIR 0272345 SEATTLE WA"
+  },
+  {
+   "date": "2026-01-03",
+   "amt": -54.19,
+   "desc": "QFC #5832 SEATTLE WA"
+  },
+  {
+   "date": "2026-01-08",
+   "amt": -3.42,
+   "desc": "INTEREST CHARGE ON CASH ADVANCES"
+  },
+  {
+   "date": "2026-01-09",
+   "amt": -9.87,
+   "desc": "INTEREST CHARGE ON PURCHASES"
+  }
+ ]
+}

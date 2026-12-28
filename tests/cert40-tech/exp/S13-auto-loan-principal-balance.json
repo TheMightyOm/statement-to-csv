@@ -1,0 +1,22 @@
+{
+ "name": "S13-auto-loan-principal-balance",
+ "kind": "loan",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-10-25",
+   "amt": -412.55,
+   "desc": "Payment - Thank You"
+  },
+  {
+   "date": "2026-11-01",
+   "amt": -15,
+   "desc": "Late Charge Reversal"
+  },
+  {
+   "date": "2026-11-20",
+   "amt": 61.38,
+   "desc": "Interest Accrued"
+  }
+ ]
+}

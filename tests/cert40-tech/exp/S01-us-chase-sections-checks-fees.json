@@ -1,0 +1,72 @@
+{
+ "name": "S01-us-chase-sections-checks-fees",
+ "kind": "bank",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-01",
+   "amt": 2100,
+   "desc": "Payroll Direct Dep ACME CORP PPD ID: 9111111101"
+  },
+  {
+   "date": "2026-11-15",
+   "amt": 2100,
+   "desc": "Payroll Direct Dep ACME CORP PPD ID: 9111111101"
+  },
+  {
+   "date": "2026-11-20",
+   "amt": 50,
+   "desc": "Remote Online Deposit 1"
+  },
+  {
+   "date": "2026-11-05",
+   "amt": -400,
+   "desc": "Check 1021"
+  },
+  {
+   "date": "2026-11-12",
+   "amt": -250,
+   "desc": "Check 1022"
+  },
+  {
+   "date": "2026-11-09",
+   "amt": -134.57,
+   "desc": "Card Purchase 11/08 Whole Foods #10234 Austin TX Card 4321"
+  },
+  {
+   "date": "2026-11-25",
+   "amt": -200,
+   "desc": "ATM Withdrawal 11/25 123 Main St Austin TX Card 4321"
+  },
+  {
+   "date": "2026-11-28",
+   "amt": -47.6,
+   "desc": "Card Purchase 11/27 Shell Oil 57432 Austin TX Card 4321"
+  },
+  {
+   "date": "2026-11-02",
+   "amt": -89.99,
+   "desc": "Orig CO Name:Comcast Orig ID:0000123 Desc Date: CO Entry Descr:Cable Pmt"
+  },
+  {
+   "date": "2026-11-03",
+   "amt": -150,
+   "desc": "Zelle Payment To Mike Smith Jpm99a1b2c3"
+  },
+  {
+   "date": "2026-11-16",
+   "amt": -500,
+   "desc": "Payment To Chase Card Ending IN 9876 11/16"
+  },
+  {
+   "date": "2026-11-22",
+   "amt": -112.4,
+   "desc": "Orig CO Name:Geico Orig ID:9876543 CO Entry Descr:Prem Coll"
+  },
+  {
+   "date": "2026-11-30",
+   "amt": -12,
+   "desc": "Monthly Service Fee"
+  }
+ ]
+}

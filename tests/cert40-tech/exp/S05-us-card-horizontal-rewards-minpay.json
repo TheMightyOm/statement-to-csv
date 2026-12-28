@@ -1,0 +1,57 @@
+{
+ "name": "S05-us-card-horizontal-rewards-minpay",
+ "kind": "card",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-05",
+   "amt": 1250,
+   "desc": "Payment Thank You-Mobile"
+  },
+  {
+   "date": "2026-11-10",
+   "amt": 23.45,
+   "desc": "AMAZON MKTPL RETURN AMZN.COM/BILL WA"
+  },
+  {
+   "date": "2026-10-23",
+   "amt": -31.27,
+   "desc": "UBER *EATS HELP.UBER.COM CA"
+  },
+  {
+   "date": "2026-10-26",
+   "amt": -88.14,
+   "desc": "TRADER JOE S #552 AUSTIN TX"
+  },
+  {
+   "date": "2026-10-30",
+   "amt": -11.99,
+   "desc": "SPOTIFY USA 877-7781161 NY"
+  },
+  {
+   "date": "2026-11-02",
+   "amt": -412.6,
+   "desc": "DELTA AIR 0062345678901 DELTA.COM GA"
+  },
+  {
+   "date": "2026-11-07",
+   "amt": -126.48,
+   "desc": "HEB #022 AUSTIN TX"
+  },
+  {
+   "date": "2026-11-12",
+   "amt": -46.88,
+   "desc": "AMAZON MKTPL*ZX12AB34 AMZN.COM/BILL WA"
+  },
+  {
+   "date": "2026-11-18",
+   "amt": -52.1,
+   "desc": "SHELL OIL 57444221 AUSTIN TX"
+  },
+  {
+   "date": "2026-11-20",
+   "amt": -7.45,
+   "desc": "STARBUCKS STORE 05532 AUSTIN TX"
+  }
+ ]
+}

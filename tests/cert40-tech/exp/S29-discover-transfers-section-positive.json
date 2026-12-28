@@ -1,0 +1,37 @@
+{
+ "name": "S29-discover-transfers-section-positive",
+ "kind": "bank",
+ "note": "",
+ "expected": [
+  {
+   "date": "2026-11-01",
+   "amt": 2200,
+   "desc": "Direct Deposit ACME CORP"
+  },
+  {
+   "date": "2026-11-04",
+   "amt": -77.31,
+   "desc": "Debit Card Purchase KROGER #522"
+  },
+  {
+   "date": "2026-11-18",
+   "amt": -85,
+   "desc": "Bill Pay AT&T"
+  },
+  {
+   "date": "2026-11-06",
+   "amt": -500,
+   "desc": "Transfer to Savings ...0917"
+  },
+  {
+   "date": "2026-11-21",
+   "amt": 150,
+   "desc": "Transfer from Savings ...0917"
+  },
+  {
+   "date": "2026-11-26",
+   "amt": -1000,
+   "desc": "Transfer to Brokerage ...3321"
+  }
+ ]
+}
