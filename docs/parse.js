@@ -83,7 +83,7 @@ export function splitLeadingDate(text, order) {
 // Accepts: 1,234.56  -1,234.56  (1,234.56)  1,234.56-  +500.00  -.50  $12.30  -$12.30  $-12.30  12.00 CR  10.00 USD
 const AMT_RE = /^([-+(])?\s*([-+])?\s*([$£€₹]|rs\.?|inr)?\s*([-+])?\s*(\d{1,3}(?:[,.]\d{3})*|\d{1,2}(?:,\d{2})+,\d{3}|\d+)?([.,])(\d{2})\s*(\))?\s*(-)?\s*(cr|dr|db|od|d)?\.?\s*(usd|gbp|eur|cad|aud|inr)?$/i;
 export function parseAmount(s, decimalComma = false) {
-  const m = s.trim().replace(/[\u2212\u2013](?=\s*[$£€₹]?\s*\d|\.)/g, '-').replace(/^(.*\d)\s*\+$/, '+$1').match(AMT_RE);
+  const m = s.trim().replace(/^([$£€₹])\s*\(/, '(').replace(/[\u2212\u2013](?=\s*[$£€₹]?\s*\d|\.)/g, '-').replace(/^(.*\d)\s*\+$/, '+$1').match(AMT_RE); // "£(10.47)" is (10.47)
   if (!m) return null;
   const [, lead, lead2, , lead3, intRaw = '', sep, dec, close, trail, markRaw] = m;
   if (decimalComma ? sep !== ',' : sep !== '.') return null;
@@ -137,7 +137,7 @@ const ROLE_WORDS = [
   ['balance', /^(running\s*|closing\s*|available\s*)?bal(ance)?\.?$|^(ending\s*)?daily\s*balance$|^balance\s*(after|remaining)?$/i],
   ['num', /^s\.?\s*no\.?$|^sr\.?\s*no\.?$|^card\s*(used|no\.?|number)$|^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
   ['debit', /^(debits?|withdrawals?|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|advances?|withdrawals?\s*\/\s*debits?|debits?\s*\/\s*withdrawals?|(checks|cheques)\s*\/\s*debits?|withdrawn|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*(\/|&|and)\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
-  ['credit', /^(credits?|deposits?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|credits?\s*\/\s*deposits?|payments?\s*\/\s*credits?|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
+  ['credit', /^(credits?|deposits?|receipts?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|credits?\s*\/\s*deposits?|payments?\s*\/\s*credits?|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
   ['amount', /^(amount|transaction\s*amount|amt)$/i],
   ['drcr', /^(dr\s*\/\s*cr|cr\s*\/\s*dr|type|d\/c|debit\s*\/\s*credit)$/i],
   ['description', /^(description|details?|transaction(s)?|transaction\s*(details|description)|particulars|payee|memo|narrative|narration|remarks|merchant|reference|description\s*of\s*transaction|merchant\s*name(\s*or\s*transaction\s*description)?|(?!.*\b(date|amount|balance|debit|credit)\b)[a-z ]{0,30}\b(details|description))$/i],
@@ -179,6 +179,9 @@ function splitHeaderCells(line) {
   // Beside a money-out column (Advances, Withdrawals, Purchases), a bare "Payments" column is money paid in.
   if (out.some(c => c.role === 'debit') && !out.some(c => c.role === 'credit'))
     for (const c of out) if (!c.role && /^payments?(\s*received)?$/i.test(normHeader(c.text))) c.role = 'credit';
+  // Beside a money-in column (Receipts), a bare "Payments" column is money paid out.
+  if (out.some(c => c.role === 'credit' && /receipt/i.test(c.text)) && !out.some(c => c.role === 'debit'))
+    for (const c of out) if (!c.role && /^payments?$/i.test(normHeader(c.text))) c.role = 'debit';
   return out;
 }
 
@@ -361,8 +364,8 @@ function attachContinuations(txns, conts) {
 }
 
 // ---------------------------------------------------------------- main
-const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
-const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+)?bal(ance)?\b|balance\s+this\s+statement|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
+const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
+const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?end(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
@@ -451,7 +454,7 @@ export function parseStatement(pages, opts = {}) {
         header = { ...base, cols, numeric: base.numeric.map(n => shifted.get(n)), page: base.page };
       } else header = base;
     }
-    if (ignoring) { if (header.pending && l.cells.some(c => amt(c.text))) pendingSkipped++; continue; }
+    if (ignoring) { if (header.pending && l.cells.some(c => amt(c.text)) && l.cells[0] && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order))) pendingSkipped++; continue; } // count pending rows, not their wrapped lines
     if (NOISE_RE.test(l.text)) continue;
     // Interest-rate tables ("Purchases 21.49%(v) $1,234.56 $12.34"): undated lines with a percentage are not transactions.
     if (/\d{1,2}\.\d{1,3}\s?%\s*\(|^(purchases|cash advances?|balance transfers?|standard purchases)\b.*\d%/i.test(l.text) && !(parseDate(l.cells[0]?.text || '', order) || splitLeadingDate(l.cells[0]?.text || '', order))) continue;
