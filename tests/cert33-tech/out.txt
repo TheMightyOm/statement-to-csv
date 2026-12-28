@@ -1,0 +1,148 @@
+CORRECT  C01-us-checking-debitcard-2pages-bf
+  rows 16/16 card=no bankLike=true open=1842.31 close=3437.04 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C02-us-card-signed-interest-table
+  rows 10/10 card=strong bankLike=false open=1245.67 close=714.16 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [negative] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: (card signs note) => correct
+    [positive] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C03-store-card-all-positive-horizontal-summary
+  rows 5/5 card=strong bankLike=false open=220 close=282.88 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [negative] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: (card signs note) => correct
+    [positive] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+FLAGGED  C04-store-card-all-positive-with-return
+  rows 4/4 card=strong bankLike=false open=150 close=148.19 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [negative] bad: Check needed: the rows don't add up to the closing balance. | warn: (card signs note) => flagged (single WRONG, split WRONG, qb WRONG, xero WRONG)
+    [positive] bad: Check needed: the rows don't add up to the closing balance. => flagged (single WRONG, split WRONG, qb WRONG, xero WRONG)
+CORRECT  C05-corporate-card-two-cardholders
+  rows 7/7 card=strong bankLike=false open=2410.77 close=1314.65 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [negative] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: (card signs note) => correct
+    [positive] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C06-secured-rewards-card-CR-payments
+  rows 5/5 card=strong bankLike=false open=196.4 close=188.83 liab=false flipped=true nf=false pending=0 summ=0 unread=0
+    [negative] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: (card signs note) => correct
+    [positive] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C07-uk-current-2pages-no-repeat-header
+  rows 12/12 card=no bankLike=true open=812.44 close=1633.81 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C08-ca-chequing-in-table-open-close
+  rows 8/8 card=no bankLike=true open=932.1 close=2088.75 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C09-au-cr-dr-balances-overdrawn
+  rows 8/8 card=no bankLike=true open=310.15 close=1353 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C10-in-hdfc-lakh-valuedate
+  rows 8/8 card=no bankLike=true open=123456.78 close=285692.18 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C11-combined-checking-savings-transfer
+  rows 6/6 card=no bankLike=true open=1250 close=2585.35 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] bad: Check needed: 1 row doesn't match the running balance; the rows don't add up to the closing balance. => correct
+CORRECT  C12-bank-overdraft-regdd-fee-box
+  rows 7/7 card=no bankLike=true open=215.3 close=861.9 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+FLAGGED  C13-cu-savings-dividend-summary
+  rows 5/4 card=no bankLike=true open=8220 close=null liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] bad: Partly verified: 1 row can't be checked because the closing balance wasn't found. Enter it below to check every row. => flagged (single WRONG, split WRONG, qb WRONG, xero WRONG)
+CORRECT  C14-bank-pending-section
+  rows 4/4 card=no bankLike=true open=640 close=976.07 liab=false flipped=false nf=false pending=2 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: pending 2 => correct
+CORRECT  C15-card-pending-latefee
+  rows 5/5 card=strong bankLike=false open=1204.66 close=1162.38 liab=false flipped=false nf=false pending=2 summ=0 unread=0
+    [negative] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: (card signs note); pending 2 => correct
+    [positive] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: pending 2 => correct
+CORRECT  C16-heloc-advances-payments
+  rows 3/3 card=no bankLike=true open=42000 close=null liab=true flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] bad: Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Check one payment and one advance or charge in the table before importing; Flip signs swaps them. => correct
+FLAGGED  C17-checking-with-linked-card-box
+  rows 5/5 card=strong bankLike=true open=1450 close=3585.6 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [negative] bad: Amounts verified, but your card answer reverses every sign, and this statement may not be a card. If it's a bank account, choose "It's not a card statement". | warn: (card signs note) => flagged (single WRONG, split WRONG, qb WRONG, xero WRONG)
+    [positive] bad: Row 1 reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's not a card statement". => flagged (single ok, split WRONG, qb ok, xero ok)
+    [bank] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C18-bofa-sections-positive-2pages
+  rows 14/14 card=no bankLike=false open=1530.62 close=3332.11 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C19-transfers-in-out-sections
+  rows 6/6 card=no bankLike=true open=980.4 close=785.4 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C20-newest-first-running-balance
+  rows 6/6 card=no bankLike=true open=null close=null liab=false flipped=false nf=true pending=0 summ=0 unread=0
+    [n/a] bad: Partly verified: 1 row can't be checked because the opening and closing balances weren't found. Enter them below to check every row. => correct
+FLAGGED  C21-amex-sections-all-positive
+  rows 6/6 card=strong bankLike=false open=2210.4 close=787.04 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [negative] bad: Check needed: the rows don't add up to the closing balance. | warn: (card signs note) => flagged (single WRONG, split WRONG, qb WRONG, xero WRONG)
+    [positive] bad: Check needed: the rows don't add up to the closing balance. => flagged (single WRONG, split WRONG, qb WRONG, xero WRONG)
+CORRECT  C22-uk-credit-card-CR
+  rows 5/5 card=strong bankLike=false open=512.3 close=397.74 liab=false flipped=true nf=false pending=0 summ=0 unread=0
+    [negative] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: (card signs note) => correct
+    [positive] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C23-auto-loan-balance-down
+  rows 2/2 card=no bankLike=false open=14820.55 close=null liab=true flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] bad: Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Check one payment and one advance or charge in the table before importing; Flip signs swaps them. | warn: date order guessed => correct
+FLAGGED  C24-neobank-visa-debit-inout-totals
+  rows 6/6 card=weak bankLike=false open=null close=null liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [negative] good: Verified: money in and money out match the totals printed on the statement. => correct
+    [positive] bad: Amounts verified. Your card answer gives every row the opposite sign from the statement: check one charge and one payment in the table. If this is a bank account, choose "It's not a card statement". | warn: (card signs note) => flagged (single WRONG, split ok, qb WRONG, xero WRONG)
+    [bank] good: Verified: money in and money out match the totals printed on the statement. => correct
+CORRECT  C25-hand-items-shifted-page2
+  rows 6/6 card=no bankLike=true open=300 close=643.9 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C26-no-balances
+  rows 3/3 card=no bankLike=true open=null close=null liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] none: Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand. => correct
+CORRECT  C26b-no-balances-typed
+  rows 3/3 card=no bankLike=true open=null close=null liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances you entered. Dates and descriptions aren't checked. => correct
+CORRECT  C26c-no-balances-typed-wrong
+  rows 3/3 card=no bankLike=true open=null close=null liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] bad: Check needed: the rows don't add up to the closing balance. => correct
+FLAGGED  C27-uk-missing-row-must-flag
+  rows 3/4 card=no bankLike=true open=220 close=1954.81 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] bad: Check needed: 1 row doesn't match the running balance; the rows don't add up to the closing balance. => flagged (single WRONG, split WRONG, qb WRONG, xero WRONG)
+CORRECT  C28-capone-card-sections-fx-line
+  rows 5/5 card=strong bankLike=false open=640 close=347.12 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [negative] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: (card signs note) => correct
+    [positive] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+SILENT   C29-combined-no-runbal-savings-net-zero
+  rows 5/3 card=no bankLike=true open=900 close=1917.9 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => silent (single WRONG, split WRONG, qb WRONG, xero WRONG)
+CORRECT  C30-type-column-debit-credit
+  rows 5/5 card=no bankLike=true open=510 close=877.45 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+SILENT   C31-bank-premier-with-card-box-answers
+  rows 6/6 card=strong bankLike=false open=735.25 close=1771.24 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [negative] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: (card signs note) => silent (single WRONG, split WRONG, qb WRONG, xero WRONG)
+    [positive] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => silent (single ok, split WRONG, qb ok, xero ok)
+    [bank] bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software. => correct
+CORRECT  C32-chase-sections-checks-daily-grid
+  rows 9/9 card=no bankLike=true open=2104.55 close=3387.95 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C33-wells-daily-balance-same-day-pairs
+  rows 7/7 card=no bankLike=true open=487.2 close=2061.71 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C34-parentheses-in-table-begin-end
+  rows 4/4 card=no bankLike=true open=1000 close=1424.46 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C35-card-previous-balance-CR
+  rows 3/3 card=strong bankLike=false open=-25 close=97.55 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [negative] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: (card signs note) => correct
+    [positive] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C36-store-card-split-columns
+  rows 4/4 card=strong bankLike=false open=120 close=899 liab=false flipped=true nf=false pending=0 summ=0 unread=0
+    [negative] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: (card signs note) => correct
+    [positive] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C37-in-credit-card-Cr
+  rows 5/5 card=strong bankLike=false open=15420 close=5855.5 liab=false flipped=true nf=false pending=0 summ=0 unread=0
+    [negative] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: (card signs note) => correct
+    [positive] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C38-hsbc-date-once-per-day
+  rows 7/7 card=no bankLike=true open=302.18 close=1535.12 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. => correct
+CORRECT  C01f-flip-signs
+  rows 16/16 card=no bankLike=true open=1842.31 close=3437.04 liab=false flipped=false nf=false pending=0 summ=0 unread=0
+    [n/a] bad: Amounts verified, but you flipped the signs: money in is now negative and money out positive. Press Flip signs again to undo. => correct
+csv injection check: ok (formula-leading text cells are prefixed with an apostrophe)
+*Date,*Amount,Payee,Description,Reference
+02/11/2026,-5.00,,"'=HYPERLINK(""http://x"",""y"")",'+1
+03/11/2026,5.00,,'@SUM(A1),
+04/11/2026,2.00,,"'-REFUND, ""PART""",
+05/11/2026,1.00,,'	TAB,
+cert33: 33 correct, 6 flagged, 2 silent

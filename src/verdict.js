@@ -62,6 +62,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
     return { kind: 'bad', text: `Partly verified: ${unc} row${unc === 1 ? " can't" : "s can't"} be checked because the ${missing} ${opening == null && closing == null ? "weren't" : "wasn't"} found. Enter ${opening == null && closing == null ? 'them' : 'it'} below to check every row.`, check: c };
   }
   const ok = (c.hasBalance && c.checked) || c.totalCheck === true;
+  if (ok && res.multiAccount && !typed) return { kind: 'bad', text: 'Amounts add up, but this statement lists more than one account. Their rows are merged into one file: check that is what you want, or convert each account separately.', check: c };
   if (ok && res.balancesSubstituted && !typed) return { kind: 'bad', text: "Amounts add up, but only with balances printed later in the statement (such as a page's brought-forward figure), so some rows may be missing. Compare the number of rows with your statement, or type the opening and closing balances below.", check: c };
   if (ok && res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Check one payment and one advance or charge in the table before importing; Flip signs swaps them.', check: c };
   if (ok && res.userFlipped && !res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but you flipped the signs: money in is now negative and money out positive. Press Flip signs again to undo.', check: c };
@@ -85,7 +86,9 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   // running balance already checks out with the signs as printed (card statements rarely print a running balance).
   // An uncertain card match: the answer is the user's, but say plainly that it reversed every sign.
   if (v.kind === 'good' && r.looksLikeCard && r.cardConfidence !== 'strong' && !r.bankLike && !txns.some(x => x.balance != null) && cardChoice && cardChoice !== 'bank' && (cardSign || 1) === -1) { v.kind = 'bad'; v.text = "Amounts verified. Your card answer gives every row the opposite sign from the statement: check one charge and one payment in the table. If this is a bank account, choose \"It's not a card statement\"."; }
-  if (v.kind === 'good' && r.looksLikeCard && (r.bankLike || txns.some(x => x.balance != null)) && cardChoice && cardChoice !== 'bank' && (cardSign || 1) === -1) { v.kind = 'bad'; v.text = "Amounts verified, but your card answer reverses every sign, and this statement may not be a card. If it's a bank account, choose \"It's not a card statement\"."; }
+  // Either card answer changes signs somewhere (single-column when reversed, split columns when charges print positive).
+  const answerChangesSigns = cardChoice && cardChoice !== 'bank' && ((cardSign || 1) === -1 || (cardChoice === 'positive' && chargesArePositive(txns, opening, closing, newestFirst)));
+  if (v.kind === 'good' && r.looksLikeCard && (r.bankLike || txns.some(x => x.balance != null)) && answerChangesSigns) { v.kind = 'bad'; v.text = "Amounts verified, but your card answer reverses every sign, and this statement may not be a card. If it's a bank account, choose \"It's not a card statement\"."; }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice === 'bank' && r.cardConfidence === 'strong' && !r.bankLike) { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank') {
     // Safety net: a row that reads like a deposit should never carry the charge sign.

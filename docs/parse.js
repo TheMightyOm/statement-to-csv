@@ -487,7 +487,7 @@ export function parseStatement(pages, opts = {}) {
     if (row.kind === 'txn' && !row.date && /^(new|closing|ending|end)\s+(statement\s+)?bal(ance)?$/i.test(lead)) { closeC.push(rawSigned(row, 0)); if (closing == null) closing = rawSigned(row, 0); continue; }
     if (row.kind === 'txn' && row.date && /^(new|closing|ending)\s+(statement\s+)?bal(ance)?$/i.test(lead) && !row.balance) { closeC.push(rawSigned(row, 0)); if (closing == null) closing = rawSigned(row, 0); continue; }
     // Interest summaries inside a savings table are not transactions.
-    if (!row.date && /interest\s+(paid|earned)\s+(this\s+(period|statement)|year\s+to\s+date)|year[- ]to[- ]date/i.test(lead)) continue;
+    if (!row.date && /(interest|dividends?)\s+(paid|earned)\s+(this\s+(period|statement)|year\s+to\s+date)|year[- ]to[- ]date/i.test(lead)) continue;
     // A wrapped "Opening / balance" label: one word plus a balance figure.
     if (row.kind !== 'txn' && /^(opening|closing|previous|new)$/i.test(lead) && row.anyNum) { const amts = l.cells.map(c => amt(c.text)).filter(Boolean); if (amts.length) { const v = signedBal(amts[amts.length - 1]); if (/^(opening|previous)$/i.test(lead)) { openC.push(v); if (opening == null && !txns.length) opening = v; } else closeC.push(v); } skipNextBalanceWord = true; continue; }
     if (row.kind !== 'txn' && row.date && !row.anyNum && (/page \d|statement (date|period)|account (number|no)|primary account|through|thru/i.test(l.text) || fullDatesIn(l.text, order).length >= 2)) continue;
@@ -607,7 +607,7 @@ export function parseStatement(pages, opts = {}) {
   const CARD_HINTS = /credit card|\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?|corporate card|business card|card program|card account|card statement/i;
   const AD = /\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch)|pre-?approved|switch to/i;
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !AD.test(l.text); });
-  const bankWords = summaryLines.some(l => !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|personal account|spending account|sort code|\bbsb\b|\bifsc\b/i.test(l.text));
+  const bankWords = summaryLines.some(l => !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|personal account|spending account|sort code|\bbsb\b|\bifsc\b|\b(beginning|ending)\s+balance\b/i.test(l.text)); // card statements say previous/new balance
   const splitCols = txns.some(t => t.debit || t.credit);
   const bankLike = bankWords || (splitCols && txns.some(t => t.balance != null)) || (splitCols && !summaryLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
   const cardShaped = !txns.some(t => t.balance != null) && !splitCols;
@@ -633,14 +633,19 @@ export function parseStatement(pages, opts = {}) {
   }
   // a16: a later table without balances whose every row repeats an earlier row is a summary, not new transactions
   {
-    // Whole description and the sign must match: a savings row mirroring a checking transfer (same date and amount,
-    // opposite direction) is a different transaction, not a repeat.
+    // The whole description must match (not just its start): a savings row mirroring a checking transfer has a
+    // different description and is a different transaction, not a repeat.
     const norm = d => (d || '').toLowerCase().replace(/[^a-z]/g, '');
-    const key = t => iso(t.date) + '|' + round2(t.amount) + '|' + norm(t.description);
+    const key = t => iso(t.date) + '|' + Math.abs(round2(t.amount)) + '|' + norm(t.description); // summary tables (checks paid) print amounts unsigned
     const seen = txns.filter(t => t.hasBalanceCol).map(key);
     const secs = new Map(); for (const t of txns) if (!t.hasBalanceCol) { if (!secs.has(t.section)) secs.set(t.section, []); secs.get(t.section).push(t); }
     for (const list of secs.values()) if (seen.length && list.length >= 2 && list.every(t => seen.includes(key(t)))) { summarySkipped += list.length; for (const t of list) txns.splice(txns.indexOf(t), 1); }
   }
+  // Two or more different labelled opening AND closing balances (not page brought/carried-forward figures): several accounts.
+  // Several accounts on one statement: two or more account headings (an account type plus a masked number) with different numbers.
+  const acctNums = new Set(allLines.filter(l => !(parseDate(l.cells[0]?.text || '', order)) && /checking|chequing|savings|money market|share|current account|everyday|deposit account/i.test(l.text))
+    .map(l => (l.text.match(/(?:\*{2,}|x{2,}|#|ending(?:\s+in)?|account\s+(?:no\.?|number))\s*(\d{3,})/i) || [])[1]).filter(Boolean));
+  const multiAccount = acctNums.size >= 2;
   let balancesSubstituted = false;
   {
     const sum = round2(txns.reduce((a, t) => a + t.amount, 0));
@@ -653,7 +658,7 @@ export function parseStatement(pages, opts = {}) {
   }
   const out = txns.map(t => ({ date: iso(t.date), description: t.description, ref: t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
   return { kind: 'statement', txns: out, opening, closing, flipped, decimalComma, dateOrder: order, dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
-    year: yearInfo, newestFirst, balanceSign, liabilityHint, balancesSubstituted, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
+    year: yearInfo, newestFirst, balanceSign, liabilityHint, balancesSubstituted, multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
 function sameLayout(a, b) {
