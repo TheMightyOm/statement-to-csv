@@ -425,7 +425,7 @@ export function parseStatement(pages, opts = {}) {
       const titleText = (h.extra + ' ' + aboveText).trim();
       const ctx3 = recent.slice(-3).map(x => x.text).join(' ') + ' ' + h.extra;
       const headingCtx = recent.slice(-3).filter(x => x.page === l.page && !x.cells.some(c => amt(c.text)) && x.text.split(/\s+/).length <= 6 && !/[.!?]$/.test(x.text.trim())).map(x => x.text).join(' ') + ' ' + h.extra;
-      header.pending = /\bpending\b|not yet posted|authori[sz]ations?\s+(pending|on hold)/i.test(headingCtx) && !/exclud|not\s+(yet\s+)?includ|does\s+not\s+(show|include)|are\s+not\s+shown/i.test(headingCtx);
+      header.pending = /^\s*pending\b/i.test(headingCtx.trim()) || (/\bpending\b|not yet posted|authori[sz]ations?\s+(pending|on hold)/i.test(headingCtx) && !/exclud|not\s+(yet\s+)?includ|does\s+not\s+(show|include)|are\s+not\s+shown/i.test(headingCtx)); // a heading that starts with Pending names a pending table
       header.ignore = header.pending || /\bAPR\b|annual percentage rate/i.test(l.text) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
       ignoring = header.ignore;
       const dep = DEP_WORDS.test(titleText), wd = WD_WORDS.test(titleText) && !/received|thank you|incoming|payments? in\b|transfers? in\b|^\s*payments\s*$/i.test(titleText);
@@ -633,10 +633,13 @@ export function parseStatement(pages, opts = {}) {
   }
   // a16: a later table without balances whose every row repeats an earlier row is a summary, not new transactions
   {
-    const norm = d => (d || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 12);
-    const seen = txns.filter(t => t.hasBalanceCol).map(t => iso(t.date) + '|' + Math.abs(round2(t.amount)) + '|' + norm(t.description));
+    // Whole description and the sign must match: a savings row mirroring a checking transfer (same date and amount,
+    // opposite direction) is a different transaction, not a repeat.
+    const norm = d => (d || '').toLowerCase().replace(/[^a-z]/g, '');
+    const key = t => iso(t.date) + '|' + round2(t.amount) + '|' + norm(t.description);
+    const seen = txns.filter(t => t.hasBalanceCol).map(key);
     const secs = new Map(); for (const t of txns) if (!t.hasBalanceCol) { if (!secs.has(t.section)) secs.set(t.section, []); secs.get(t.section).push(t); }
-    for (const list of secs.values()) if (seen.length && list.length >= 2 && list.every(t => seen.includes(iso(t.date) + '|' + Math.abs(round2(t.amount)) + '|' + norm(t.description)))) { summarySkipped += list.length; for (const t of list) txns.splice(txns.indexOf(t), 1); }
+    for (const list of secs.values()) if (seen.length && list.length >= 2 && list.every(t => seen.includes(key(t)))) { summarySkipped += list.length; for (const t of list) txns.splice(txns.indexOf(t), 1); }
   }
   let balancesSubstituted = false;
   {
