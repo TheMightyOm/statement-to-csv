@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=fa9e18cb';
+import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=21152674';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -105,7 +105,7 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
     const bad = txns.findIndex(x => DEP.test(x.description || '') && !isCardPayment(x.description || '') && Math.sign(x.amount) === chargeSign);
     if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's not a card statement".`; }
   }
-  if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank' && chargeEvidence(txns, opening, closing, newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(txns, opening, closing, newestFirst).reason === 'credit' ? 'Check the card charges: this card was in credit at both ends, so the balances can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
+  if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank' && chargeEvidence(txns, opening, closing, newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(txns, opening, closing, newestFirst).reason === 'credit' ? 'Check the card charges: both balances are printed as negative, which can mean in credit or money owed, so they can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
   if (flipped && v.kind !== 'good' && !/flipped/i.test(v.text)) v.text += r.liabilityHint ? ' Signs are flipped from the statement.' : ' Signs are flipped: press Flip signs again to undo.';
   return v;

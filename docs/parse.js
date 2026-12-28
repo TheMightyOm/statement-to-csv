@@ -234,7 +234,7 @@ function isTotal(text, date, amount, groupSum) {
   if (!date && amount != null && /\bcard\s+ending\b/i.test(text)) return true;
   if (!date && /only the minimum payment|you will pay off the balance|estimated total of|minimum payment warning|\(savings\s*=|if you (make|pay)\b.*\beach month/i.test(text)) return true; // the card's minimum-payment warning table
   if (!date && /^\s*(arranged\s+)?overdraft limit|^\s*credit limit|^\s*available credit|fee period|monthly service fee summary|\byou paid\b/i.test(text)) return true; // limits and fee summaries are not transactions
-  if (!date && /\d{1,2}\.\d{1,3}\s?%/.test(text) && /\b(rate|apr)\b/i.test(text) && !/^\s*interest\b|interest\s+(paid|credited|earned|charged)/i.test(text)) return true; // interest-rate table lines, not interest payments
+  if (!date && /\d{1,2}\.\d{1,3}\s?%/.test(text) && /\b(rates?|apr|ear)\b/i.test(text) && !/^\s*interest\b(?!\s+rates?\b)|interest\s+(paid|credited|earned|charged)/i.test(text)) return true; // interest-rate table lines, not interest payments
   if (!date && (amount == null || /^\s*(your\s+|total\s+|new\s+)?(cash\s*back|rewards?|points|daily\s+cash)\b/i.test(text)) && /cash\s*back|rewards?\s+(earned|balance|summary|available)|points\s+(earned|balance|available)/i.test(text)) return true; // a box label starts with the word; "TESCO STORES CASHBACK" on an undated row is a transaction // rewards boxes are not transactions // per-cardmember summary line (with its amount)
   if (/\b(sub)?total:?$/i.test(text.trim()) && !date) return true;
   if (/totals?\s+(at|to)\s+end\s+of\s+(page|period|statement)|page\s+totals?/i.test(text)) return true;
@@ -371,8 +371,8 @@ function attachContinuations(txns, conts) {
 }
 
 // ---------------------------------------------------------------- main
-const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+|account\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
-const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
+const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+|account\s+|principal\s+|loan\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
+const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+|principal\s+|loan\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
@@ -487,6 +487,7 @@ export function parseStatement(pages, opts = {}) {
     const lead = row.text || '';
     if (row.badDate) { badDates++; unread.push({ page: l.page, text: l.text }); continue; }
     if (isTotal(lead, row.date, row.kind === 'txn' ? Math.abs(rawSigned(row, 0)) : null, groupSum)) { titleSince = true; groupSum = 0; continue; }
+    if (!row.date && l.cells.some(c => /^\s*\d{1,2}(\.\d{1,3})?\s?%\s*$|^\s*(about\s+)?\d{1,2}\s+(years?|months?)\s*$/i.test(c.text))) { titleSince = true; groupSum = 0; continue; } // a rate table's row (a cell that is only a percentage) or a minimum-payment warning row ("3 years")
     if ((CLOSE_RE.test(lead) || CLOSE_RE.test(l.text) || /balance\s+carried|carried\s+forward/i.test(lead)) && !row.move && !OPEN_RE.test(lead)) {
       const amts = l.cells.map(c => amt(c.text)).filter(Boolean); if (amts.length) closeC.push(signedBal(amts[amts.length - 1]));
       continue;
@@ -552,7 +553,9 @@ export function parseStatement(pages, opts = {}) {
   });
   for (const list of bySection.values()) {
     const t0 = list[0];
-    if (explicitSigns || t0.sectionSign !== -1 || t0.hasBalanceCol) continue;
+    // An unnamed section ("Account Transfers") on a sections statement whose every row says "Transfer to" is money out.
+    const transfersOut = t0.sectionSign === 0 && [...bySection.values()].some(x => x[0].sectionSign) && list.every(t => /\btransfers?\s+(to|out)\b/i.test(t.description || ''));
+    if (explicitSigns || (t0.sectionSign !== -1 && !transfersOut) || t0.hasBalanceCol) continue;
     if (list.every(t => t.amountRaw && !t.amountRaw.mark && t.amountRaw.value > 0)) for (const t of list) t.amountRaw = { ...t.amountRaw, value: -t.amountRaw.value };
   }
 
