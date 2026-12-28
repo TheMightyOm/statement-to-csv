@@ -25,6 +25,7 @@ Doesn't work with (the same list as the page):
 - Layouts with the date column printed after the amounts (some Canadian banks) may lose rows; the check will flag it.
 - Long descriptions that wrap over several lines in some Indian bank layouts may be split between rows; amounts and balances are still checked, but read the descriptions before importing.
 - Some credit card layouts that print every amount as positive: refunds may get the charge sign, and the verdict will say Check needed or Not verified, so check refunds by hand.
+- Card statements with a rewards column beside the amount, such as Apple Card's Daily Cash: the check usually says Check needed.
 - Loan statements with separate principal and interest columns.
 - Online statements that group rows under day headings instead of printing a date on each row (the page says no table was found).
 - Card statements whose transaction list has no column heading row (the page says no table was found).

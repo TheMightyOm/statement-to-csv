@@ -192,7 +192,8 @@ function findHeader(line) {
   if (!cells.some(c => c.role === 'date') && cells.some(c => c.role === 'date2')) cells.find(c => c.role === 'date2').role = 'date';
   const roles = cells.map(c => c.role).filter(Boolean);
   const numeric = roles.filter(r => ['debit', 'credit', 'amount', 'balance'].includes(r)).length;
-  if (cells.length === 2 && roles.includes('date') && roles.includes('balance')) return { cells: cells.filter(c => c.role), extra: '' }; // daily balance table
+  if (cells.length === 2 && roles.includes('date') && roles.includes('amount')) cells.find(c => c.role === 'amount').role = 'balance'; // DATE | AMOUNT with no description: a daily balance table
+  if (cells.length === 2 && roles.includes('date') && (roles.includes('balance') || roles.includes('amount'))) return { cells: cells.filter(c => c.role), extra: '' }; // daily balance table
   if (!roles.includes('date') || numeric < 1 || cells.length < 3) return null;
   const other = cells.filter(c => !c.role);
   if (other.length > 2) return null;
@@ -234,7 +235,7 @@ function isTotal(text, date, amount, groupSum) {
   if (!date && /only the minimum payment|you will pay off the balance|estimated total of|minimum payment warning|\(savings\s*=|if you (make|pay)\b.*\beach month/i.test(text)) return true; // the card's minimum-payment warning table
   if (!date && /^\s*(arranged\s+)?overdraft limit|^\s*credit limit|^\s*available credit|fee period|monthly service fee summary|\byou paid\b/i.test(text)) return true; // limits and fee summaries are not transactions
   if (!date && /\d{1,2}\.\d{1,3}\s?%/.test(text) && /\b(rate|apr)\b/i.test(text) && !/^\s*interest\b|interest\s+(paid|credited|earned|charged)/i.test(text)) return true; // interest-rate table lines, not interest payments
-  if (!date && /cash\s*back|rewards?\s+(earned|balance|summary|available)|points\s+(earned|balance|available)/i.test(text)) return true; // rewards boxes are not transactions // per-cardmember summary line (with its amount)
+  if (!date && (amount == null || /^\s*(your\s+|total\s+|new\s+)?(cash\s*back|rewards?|points|daily\s+cash)\b/i.test(text)) && /cash\s*back|rewards?\s+(earned|balance|summary|available)|points\s+(earned|balance|available)/i.test(text)) return true; // a box label starts with the word; "TESCO STORES CASHBACK" on an undated row is a transaction // rewards boxes are not transactions // per-cardmember summary line (with its amount)
   if (/\b(sub)?total:?$/i.test(text.trim()) && !date) return true;
   if (/totals?\s+(at|to)\s+end\s+of\s+(page|period|statement)|page\s+totals?/i.test(text)) return true;
   // "TOTAL SERVICE STN" is a merchant; a total line's amount equals the sum of the rows above it.
@@ -375,7 +376,7 @@ const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+)?bal(ance)?\b|b
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
-export const PAY_RE = /payment\s*[-\u2013]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b/i;
+export const PAY_RE = /payment\s*[-\u2013]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b|internet\s+transfer\s+from\s+account|transfer\s+from\s+(checking|savings|account)\s+ending/i;
 export const NOT_PAY_RE = /\bfee\b|charge|interest|protection|insurance|paymentus/i;
 const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received|incoming|payments? in\b|transfers? in\b|interest (earned|paid)|dividends?)/i;
 const WD_WORDS = /(outgoing|payments? out\b|transfers? out\b|withdrawals|subtractions|deductions|debits|checks paid|\bchecks\b|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
@@ -430,9 +431,10 @@ export function parseStatement(pages, opts = {}) {
       const aboveText = above && !above.cells.some(c => amt(c.text)) && !TOTAL_RE.test(above.text) && !/page \d/i.test(above.text) && headingLike(above.text) ? above.text : '';
       const titleText = (h.extra + ' ' + aboveText).trim();
       const ctx3 = recent.slice(-3).map(x => x.text).join(' ') + ' ' + h.extra;
-      const headingCtx = recent.slice(-3).filter(x => x.page === l.page && !x.cells.some(c => amt(c.text)) && x.text.split(/\s+/).length <= 6 && !/[.!?]$/.test(x.text.trim())).map(x => x.text).join(' ') + ' ' + h.extra;
+      const headingLines = recent.slice(-3).filter(x => x.page === l.page && !x.cells.some(c => amt(c.text)) && x.text.split(/\s+/).length <= 6 && !/[.!?]$/.test(x.text.trim())).map(x => x.text);
+      const headingCtx = headingLines.join(' ') + ' ' + h.extra;
       header.pending = /^\s*pending\b/i.test(headingCtx.trim()) || (/\bpending\b|not yet posted|authori[sz]ations?\s+(pending|on hold)/i.test(headingCtx) && !/exclud|not\s+(yet\s+)?includ|does\s+not\s+(show|include)|are\s+not\s+shown/i.test(headingCtx)); // a heading that starts with Pending names a pending table
-      header.ignore = header.pending || /\bAPR\b|annual percentage rate/i.test(l.text) || /your plans|install?ment plans?|plan balance|minimum payment warning|if you make (only )?the minimum/i.test(headingCtx + ' ' + l.text) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
+      header.ignore = header.pending || /\bAPR\b|annual percentage rate/i.test(l.text) || (/your plans|install?ment plans?|plan balance|minimum payment warning|if you make (only )?the minimum/i.test(l.text + ' ' + h.extra) || /minimum payment warning|if you make (only )?the minimum/i.test(headingCtx) || headingLines.some(x => /^\s*(your\s+)?(plans?\b|install?ment\s+plans?|plan\s+balances?)/i.test(x))) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
       ignoring = header.ignore;
       const dep = DEP_WORDS.test(titleText), wd = WD_WORDS.test(titleText) && !/received|thank you|incoming|payments? in\b|transfers? in\b|^\s*payments\s*$/i.test(titleText);
       const same = prevHeader && sameLayout(prevHeader, header);
@@ -541,9 +543,13 @@ export function parseStatement(pages, opts = {}) {
   }
   // Section signs apply only when the statement never shows a sign itself and the section has a
   // single amount column, no balance column, and only positive unmarked amounts.
-  const explicitSigns = txns.some(t => t.amountRaw && (t.amountRaw.value < 0 || t.amountRaw.mark));
   const bySection = new Map();
   for (const t of txns) { if (!bySection.has(t.section)) bySection.set(t.section, []); bySection.get(t.section).push(t); }
+  // A lone negative in a deposits section (a correction) is not the statement printing its own signs.
+  const explicitSigns = txns.some(t => t.amountRaw && t.amountRaw.mark) || [...bySection.values()].some(list => {
+    const neg = list.filter(t => t.amountRaw && t.amountRaw.value < 0).length;
+    return neg && !(list[0].sectionSign === 1 && neg * 2 <= list.length);
+  });
   for (const list of bySection.values()) {
     const t0 = list[0];
     if (explicitSigns || t0.sectionSign !== -1 || t0.hasBalanceCol) continue;

@@ -10,7 +10,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E222A'/%3E%3Cpath d='M8 11h16M8 16h16M8 21h10' stroke='%234CC38A' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<script type="module" src="app.js?v=95162f77"></script>
+<script type="module" src="app.js?v=fa9e18cb"></script>
 </head>
 <body>
 <a class="skip" href="#tool">Skip to the converter</a>
@@ -136,6 +136,7 @@
           <li>Layouts with the date column printed after the amounts (some Canadian banks) may lose rows; the check will flag it</li>
           <li>Long descriptions that wrap over several lines in some Indian bank layouts may be split between rows; amounts and balances are still checked, but read the descriptions before importing</li>
           <li>Some credit card layouts that print every amount as positive: refunds may get the charge sign, and the verdict will say Check needed or Not verified, so check refunds by hand</li>
+          <li>Card statements with a rewards column beside the amount, such as Apple Card's Daily Cash: the check usually says Check needed</li>
           <li>Loan statements with separate principal and interest columns</li>
           <li>Online statements that group rows under day headings instead of printing a date on each row (the page says no table was found)</li>
           <li>Card statements whose transaction list has no column heading row (the page says no table was found)</li>
