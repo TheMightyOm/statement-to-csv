@@ -364,8 +364,8 @@ function attachContinuations(txns, conts) {
 }
 
 // ---------------------------------------------------------------- main
-const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
-const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?end(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
+const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
+const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
@@ -565,12 +565,12 @@ export function parseStatement(pages, opts = {}) {
     const tries = [[1, false], [-1, false], [1, true], [-1, true]].map(([sg, desc]) => ({ sg, desc, m: scoreBalance(txns, opening, sg, desc).matched }));
     const best = tries.reduce((a, b) => (b.m > a.m ? b : a));
     newestFirst = best.desc;
-    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed/i.test(l.text) && !/\b(pmt|payment)\b/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|rates?\b|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)/i.test(l.text); });
+    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed|principal balance|payoff|install?ment contract|amount financed|finance charge|reserve (line|account)|overdraft line|\blease\b|mortgage/i.test(l.text) && !(/\b(pmt|payment)\b/i.test(l.text) && !/minimum (re)?payment|payment due|amount financed|finance charge/i.test(l.text)) && !/\bapply\b|offer|learn more|www\.|introductory|rates?\b|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)/i.test(l.text); });
     if (best.sg === -1 && txns.some(t => t.debit || t.credit)) { balanceSign = -1; liabilityHint = true; } // money owed: keep the printed column signs and say so // money owed: the printed columns already give the direction
     else if (best.sg === -1 && liabilityWords && depositAccount) { flipped = true; liabilityHint = true; for (const t of txns) t.amount = -t.amount; } // loan and deposit words both: flip to match the balances, but never go green
     else if (best.sg === -1 && liabilityWords) { balanceSign = -1; liabilityHint = true; } // a loan printed the other way: keep the signs and say so
     else if (best.sg === -1) { flipped = true; for (const t of txns) t.amount = -t.amount; }
-    else if (liabilityWords && !txns.some(t => t.debit || t.credit) && txns.filter(t => t.balance != null).every(t => t.balance >= 0)) {
+    else if ((liabilityWords || (!depositAccount && txns.some(t => /thank\s*you|payment\s+received/i.test(t.description || '')))) && !txns.some(t => t.debit || t.credit) && txns.filter(t => t.balance != null).every(t => t.balance >= 0)) {
       liabilityHint = true; // never flip on words alone: keep the printed signs and let the page ask
     }
   } else {
@@ -607,7 +607,7 @@ export function parseStatement(pages, opts = {}) {
   const CARD_HINTS = /credit card|\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?|corporate card|business card|card program|card account|card statement/i;
   const AD = /\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch)|pre-?approved|switch to/i;
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !AD.test(l.text); });
-  const bankWords = summaryLines.some(l => !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|personal account|spending account|sort code|\bbsb\b|\bifsc\b|\b(beginning|ending)\s+balance\b/i.test(l.text)); // card statements say previous/new balance
+  const bankWords = summaryLines.some(l => l.text.length < 70 && !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|personal account|spending account|sort code|\bbsb\b|\bifsc\b|\b(beginning|ending)\s+balance\b/i.test(l.text)); // card statements say previous/new balance
   const splitCols = txns.some(t => t.debit || t.credit);
   const bankLike = bankWords || (splitCols && txns.some(t => t.balance != null)) || (splitCols && !summaryLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
   const cardShaped = !txns.some(t => t.balance != null) && !splitCols;
@@ -740,13 +740,14 @@ function readRow(l, header, order, amt) {
   const dateRight = header.date && header.desc && header.date.x0 > header.desc.x0; // e.g. CHECK NO. | DESCRIPTION | DATE PAID | AMOUNT
   const near = (c, col) => col && c.x0 < col.x1 + 30 && c.x1 > col.x0 - 20;
   const numCol = header.cols.find(c => c.role === 'num');
-  let date = null, dateNumeric = false, drcrMark = null, badDate = false; const desc = []; const numTokens = []; const refs = [];
+  let date = null, dateNumeric = false, drcrMark = null, badDate = false; const desc = []; const numTokens = []; const refs = []; const parts = [];
   const cells = splitTightCells(l.cells, numericLeft, amt);
   for (let i = 0; i < cells.length; i++) {
     const c = cells[i];
     const clean = c.text.replace(/[*#]+$/, '');
     const closerToDate2 = header.date2 && header.date && Math.abs((c.x0 + c.x1) / 2 - header.date2.cx) < Math.abs((c.x0 + c.x1) / 2 - header.date.cx);
-    if (!date && !closerToDate2 && (header.date ? near(c, header.date) && (dateRight || c.x0 < descLeft + 2) : i === 0)) {
+    const atDescCol = header.desc && header.date && header.date.x1 < header.desc.x0 && Math.abs(c.x0 - header.desc.x0) < 6; // a wrapped description line that is just a date
+    if (!date && !closerToDate2 && !atDescCol && (header.date ? near(c, header.date) && (dateRight || c.x0 < descLeft + 2) : i === 0)) {
       const whole = parseDate(clean, order);
       const d = whole ? { date: whole, rest: '' } : splitLeadingDate(c.text, order);
       if (d) { date = d.date; dateNumeric = /^\d{1,2}[/.-]\d{1,2}/.test(c.text); if (d.rest) desc.push(d.rest.replace(/^[*#]\s*/, '')); continue; }
@@ -757,15 +758,15 @@ function readRow(l, header, order, amt) {
     if (!date && header.date && near(c, header.date) && /^\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?$/.test(clean) && !parseDate(clean, order)) { badDate = true; continue; }
     const a = amt(c.text);
     if (a && c.x1 > numericLeft - 40 && (c.x0 > descLeft - 2 || dateRight)) { numTokens.push({ ...c, a }); continue; }
-    if (numCol && near(c, numCol) && !(header.desc && Math.min(c.x1, header.desc.x1 + 200) - Math.max(c.x0, header.desc.x0) > (c.x1 - c.x0) * 0.6 && Math.abs(c.x0 - header.desc.x0) < Math.abs(c.x0 - numCol.x0))) { refs.push(c.text); continue; }
-    desc.push(c.text);
+    if (numCol && near(c, numCol) && !(header.desc && Math.min(c.x1, header.desc.x1 + 200) - Math.max(c.x0, header.desc.x0) > (c.x1 - c.x0) * 0.6 && Math.abs(c.x0 - header.desc.x0) < Math.abs(c.x0 - numCol.x0))) { refs.push(c.text); parts.push({ x: c.x0, t: c.text }); continue; }
+    desc.push(c.text); parts.push({ x: c.x0, t: c.text });
   }
   let text = desc.join(' ').replace(/\s+/g, ' ').trim();
   const ref = refs.join(' ').trim();
   const words = text.replace(/\b(cr|dr)\b/gi, '');
   if (ref && (!/[a-z]/i.test(words) || /^(check|cheque|chq)$/i.test(words.trim())) && /^\d+$/.test(ref) && numCol) text = 'Check ' + ref;
   else if (!/[a-z0-9]/i.test(text) && ref) text = ref;
-  else if (ref && /[a-z]{2,}/i.test(ref) && numCol && /^(your\s+)?ref(erence)?$/i.test(normHeader(numCol.text || ''))) text = (text + ' ' + ref).trim(); // a plain "Reference" column holds words
+  else if (ref && /[a-z]{2,}/i.test(ref) && numCol && /^(your\s+)?ref(erence)?$/i.test(normHeader(numCol.text || ''))) text = parts.sort((p, q) => p.x - q.x).map(p => p.t).join(' ').replace(/\s+/g, ' ').trim(); // a plain "Reference" column holds words: keep column order
   const wordless = !/[a-z]/i.test(words);
   let nums = {}, anyNum = numTokens.length > 0;
   if (numTokens.length) {
