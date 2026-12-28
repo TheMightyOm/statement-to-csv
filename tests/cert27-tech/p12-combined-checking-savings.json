@@ -1,0 +1,31 @@
+{
+ "kind": "bank",
+ "rows": [
+  {
+   "date": "2026-06-02",
+   "amount": -38.2
+  },
+  {
+   "date": "2026-06-05",
+   "amount": 1912.33
+  },
+  {
+   "date": "2026-06-11",
+   "amount": -500
+  },
+  {
+   "date": "2026-06-19",
+   "amount": -145
+  },
+  {
+   "date": "2026-06-11",
+   "amount": 500
+  },
+  {
+   "date": "2026-06-30",
+   "amount": 22.81
+  }
+ ],
+ "expectFlag": true,
+ "expectPending": 0
+}

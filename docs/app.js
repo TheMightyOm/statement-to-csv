@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=12b10932';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=12b10932';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=12b10932';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=c29e8b7e';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=c29e8b7e';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=c29e8b7e';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=12b10932';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=c29e8b7e';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -196,6 +196,7 @@ function renderSummary() {
   // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
   const today0 = new Date().toISOString().slice(0, 10);
   const dateDoubt = r.badDates || r.outOfPeriod || r.dateOrderGuessed || state.txns.some(x => x.date > today0) || (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today'));
+  if (v.kind === 'good' && r.looksLikeCard && r.cardConfidence !== 'strong' && state.cardChoice && state.cardChoice !== 'bank' && (state.cardSign || 1) === -1) { v.kind = 'bad'; v.text = "Amounts verified, but your card answer reverses every sign, and this statement may not be a card. If it's a bank account, choose \"It's not a card statement\"."; }
   if (v.kind === 'good' && r.looksLikeCard && state.cardChoice === 'bank' && r.cardConfidence === 'strong') { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
   if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank') {
     // Safety net: a row that reads like a deposit should never carry the charge sign.

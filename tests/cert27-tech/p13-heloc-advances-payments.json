@@ -1,0 +1,19 @@
+{
+ "kind": "liab",
+ "rows": [
+  {
+   "date": "2026-07-03",
+   "amount": -3000
+  },
+  {
+   "date": "2026-07-15",
+   "amount": 1250
+  },
+  {
+   "date": "2026-07-31",
+   "amount": -118.4
+  }
+ ],
+ "expectFlag": false,
+ "expectPending": 0
+}

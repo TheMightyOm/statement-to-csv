@@ -1,0 +1,27 @@
+{
+ "kind": "card",
+ "rows": [
+  {
+   "date": "2026-06-03",
+   "amount": 520
+  },
+  {
+   "date": "2026-06-06",
+   "amount": -44.1
+  },
+  {
+   "date": "2026-06-12",
+   "amount": -133.27
+  },
+  {
+   "date": "2026-06-19",
+   "amount": 22
+  },
+  {
+   "date": "2026-06-25",
+   "amount": -91.45
+  }
+ ],
+ "expectFlag": false,
+ "expectPending": 0
+}

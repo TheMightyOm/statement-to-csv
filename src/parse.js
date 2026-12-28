@@ -361,7 +361,7 @@ function attachContinuations(txns, conts) {
 }
 
 // ---------------------------------------------------------------- main
-const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|starting|start)\s+(statement\s+|monthly\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
+const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
 const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+)?bal(ance)?\b|balance\s+this\s+statement|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
@@ -612,12 +612,12 @@ export function parseStatement(pages, opts = {}) {
   const labelledTerms = new Set(summaryLines.filter(l => l.text.length < 90 && l.cells.some(c => amt(c.text) != null || parseDate(c.text, order))).map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()));
   // Bank-style section headings ("Deposits", "Withdrawals", "Checks Paid") mean the table is a deposit account,
   // even when the statement also prints a card's summary box.
-  const bankSections = summaryLines.some(l => l.text.length < 40 && /^(deposits?|withdrawals?|checks?|cheques?|share drafts?|debits?|credits?)(\s+(and|&)\s+(other\s+)?(credits|additions|debits|subtractions|withdrawals|deposits))?(\s+(paid|cleared))?$/i.test(l.text.trim()));
+  const bankSections = summaryLines.some(l => l.text.length < 40 && /^(deposits?|withdrawals?|checks?|cheques?|share drafts?)(\s+(and|&)\s+(other\s+)?(credits|additions|debits|subtractions|withdrawals|deposits))?(\s+(paid|cleared))?$/i.test(l.text.trim()));
   // Card terms anywhere in the summary (horizontal payment boxes put labels and amounts on different lines).
   const anyTerms = new Set(summaryLines.map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()).filter(t => !/credit limit|available credit/.test(t)));
   const cardStrong = !bankSections && ((!bankLike && summaryLines.some(l => CARD_TERMS.test(l.text))) || (bankLike && cardShaped && anyTerms.size >= 2) || (bankLike && cardShaped && labelledTerms.size >= 2 && [...labelledTerms].some(t => !/credit limit|available credit/.test(t)))); // overdraft lines also print a limit and available credit; only bills print a minimum payment or due date
   const payRows = !txns.some(t => t.balance != null) && txns.some(t => PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description) && /thank\s*you|autopay|payment\s+received/i.test(t.description));
-  const cardWeak = !cardStrong && !bankLike && (summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1 || payRows);
+  const cardWeak = !cardStrong && !bankLike && !bankSections && (summaryLines.filter(l => CARD_HINTS.test(l.text)).length >= 1 || payRows);
   const looksLikeCard = (cardStrong || cardWeak) && balanceSign === 1;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
