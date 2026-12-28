@@ -26,6 +26,7 @@ Doesn't work with (the same list as the page):
 - Long descriptions that wrap over several lines in some Indian bank layouts may be split between rows; amounts and balances are still checked, but read the descriptions before importing.
 - Some credit card layouts that print every amount as positive: refunds may get the charge sign, and the verdict will say Check needed or Not verified, so check refunds by hand.
 - Loan statements with separate principal and interest columns.
+- Online statements that group rows under day headings instead of printing a date on each row (the page says no table was found).
 - Statements in languages other than English (not tested yet).
 
 - Every result carries a verdict: Verified (the amounts agree with the running balance, or with the opening and closing balances or money-in/out totals printed on the statement, or with opening and closing balances you type; descriptions aren't checked), Partly verified (some rows can't be checked because the opening or closing balance wasn't found), Check needed (something disagrees, or a table line with an amount couldn't be read), or Not verified (nothing printed to check against).

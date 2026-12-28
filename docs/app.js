@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=661c3fcd';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=661c3fcd';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=661c3fcd';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=c57c19f4';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=c57c19f4';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=c57c19f4';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=661c3fcd';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=c57c19f4';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -206,6 +206,7 @@ function renderSummary() {
   }
   if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank' && chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).reason === 'credit' ? 'Check the card charges: this card was in credit at both ends, so the balances can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
+  if (state.flipped && v.kind !== 'good' && !/flipped/i.test(v.text)) v.text += ' Signs are flipped: press Flip signs again to undo.';
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
   // The total chip is green only when the whole result is: otherwise it would contradict the verdict.
   const chip = eq.querySelector('.ok'); if (chip && v.kind !== 'good') chip.className = 'okplain';
