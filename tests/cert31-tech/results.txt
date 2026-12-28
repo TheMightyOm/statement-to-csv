@@ -1,0 +1,180 @@
+c01-us-checking-2page-thead: CORRECT (card=no liab=false open=4210.55 close=5652.12 n=39)
+  [-] correct rows 39/39 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c02-us-sections-unsigned: CORRECT (card=no liab=false open=1832.1 close=3312.02 n=12)
+  [-] correct rows 12/12 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c03-uk-current-bf-cf-noheader-p2: CORRECT (card=no liab=false open=1204.37 close=2579.96 n=18)
+  [-] correct rows 18/18 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c04-us-rewards-card-horizontal: CORRECT (card=strong liab=false open=1843.22 close=801.1 n=10)
+  [negative] correct rows 10/10 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: cardSignNote
+  [positive] correct rows 10/10 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+  [bank] correct-not-green rows 10/10 | bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software.
+c05-amex-sections-all-positive: FLAGGED (card=strong liab=false open=2210 close=976.31 n=7)
+  [negative] flagged rows 7/7 | bad: Check needed: the rows don't add up to the closing balance. | warn: cardSignNote
+  [positive] flagged rows 7/7 | bad: Check needed: the rows don't add up to the closing balance.
+  [bank] flagged rows 7/7 | bad: Check needed: the rows don't add up to the closing balance.
+c06-secured-card-cr-payments: CORRECT (card=strong liab=false open=312.45 close=172.92 n=6)
+  [negative] correct rows 6/6 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: cardSignNote
+  [positive] correct rows 6/6 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+  [bank] correct-not-green rows 6/6 | bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software.
+c07-store-card-all-unsigned: CORRECT (card=strong liab=false open=145.8 close=226.39 n=4)
+  [negative] correct rows 4/4 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: cardSignNote
+  [positive] correct rows 4/4 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+  [bank] correct-not-green rows 4/4 | bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software.
+c08-corporate-card-cardholders: CORRECT (card=strong liab=false open=5120.66 close=1440.55 n=7)
+  [negative] correct rows 7/7 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: cardSignNote
+  [positive] correct rows 7/7 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+  [bank] correct-not-green rows 7/7 | bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software.
+c09-ca-chequing: CORRECT (card=no liab=false open=3108.2 close=4128.73 n=9)
+  [-] correct rows 9/9 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c10-au-cba-cr-balances: CORRECT (card=no liab=false open=2501.13 close=3001.73 n=7)
+  [-] correct rows 7/7 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c11-in-hdfc: CORRECT (card=no liab=false open=184520.4 close=274716.65 n=7)
+  [-] correct rows 7/7 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c12-savings-interest-pending: CORRECT (card=no liab=false open=15204.88 close=14523.35 n=3)
+  [-] correct rows 3/3 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: pendingSkipped:3
+c13-heloc-advances-payments: CORRECT (card=no liab=true open=41250 close=45882.93 n=3)
+  [-] correct-not-green rows 3/3 | bad: Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Check one payment and one advance or charge in the table before importing; Flip signs swaps them.
+c14-cu-checking-with-card-box: CORRECT (card=no liab=false open=912.04 close=1730.67 n=5)
+  [-] correct rows 5/5 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c15-newest-first: CORRECT (card=no liab=false open=640.1 close=2545.25 n=7)
+  [-] correct rows 7/7 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c16-transfers-sections: CORRECT (card=no liab=false open=5000 close=4379.12 n=5)
+  [-] correct rows 5/5 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c17-uk-bf-only-daily-bal: CORRECT (card=no liab=false open=1957.81 close=2085.26 n=12)
+  [-] correct-not-green rows 12/12 | bad: Check needed: 1 row doesn't match the running balance; the rows don't add up to the closing balance.
+c18-combined-checking-savings: CORRECT (card=no liab=false open=1500 close=2079.5 n=5)
+  [-] correct-not-green rows 5/5 | bad: Check needed: 1 row doesn't match the running balance; the rows don't add up to the closing balance.
+c19-capone-sections-fees-interest: CORRECT (card=strong liab=false open=980.12 close=582.28 n=7)
+  [negative] correct rows 7/7 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: cardSignNote
+  [positive] correct rows 7/7 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+  [bank] correct-not-green rows 7/7 | bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software.
+c20-checks-paid-and-daily-summary: CORRECT (card=no liab=false open=2600 close=null n=5)
+  [-] correct rows 5/5 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: summarySkipped:3
+c21-inout-totals-only: CORRECT (card=no liab=false open=null close=null n=6)
+  [-] correct rows 6/6 | good: Verified: money in and money out match the totals printed on the statement.
+c22-uk-card-cr: CORRECT (card=strong liab=false open=640 close=263.96 n=6)
+  [negative] correct rows 6/6 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: cardSignNote
+  [positive] correct rows 6/6 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+  [bank] correct-not-green rows 6/6 | bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software.
+c23-personal-loan: CORRECT (card=no liab=true open=null close=null n=2)
+  [-] correct-not-green rows 2/2 | bad: Partly verified: 1 row can't be checked because the opening and closing balances weren't found. Enter them below to check every row.
+c24-in-sbi: CORRECT (card=no liab=false open=52310 close=91611 n=4)
+  [-] correct rows 4/4 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c25-hand-cr-runs-last-bal-missing: CORRECT (card=no liab=false open=300 close=645.9 n=5)
+  [-] correct rows 5/5 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c26-hand-card-charges-negative-zero-bal: CORRECT (card=strong liab=false open=0 close=0 n=3)
+  [negative] correct rows 3/3 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+  [positive] correct rows 3/3 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: cardSignNote
+  [bank] correct-not-green rows 3/3 | bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software.
+c27-wf-ending-daily-balance: CORRECT (card=no liab=false open=1288.4 close=4459.45 n=11)
+  [-] correct-not-green rows 11/11 | bad: Amounts verified, but check the dates: see the notes below. | warn: yearGuessed
+c28-chase-card-ytd-interest: CORRECT (card=strong liab=false open=2045.77 close=684.5 n=7)
+  [negative] correct rows 7/7 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: cardSignNote
+  [positive] correct rows 7/7 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+  [bank] correct-not-green rows 7/7 | bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software.
+c29-card-prev-credit-cr: CORRECT (card=strong liab=false open=-25 close=160.94 n=3)
+  [negative] correct rows 3/3 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: cardSignNote
+  [positive] correct rows 3/3 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+  [bank] correct-not-green rows 3/3 | bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software.
+c30-new-year-crossing: CORRECT (card=no liab=false open=932.15 close=3443.53 n=6)
+  [-] correct rows 6/6 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c31-cu-trailing-minus-overdrawn: CORRECT (card=no liab=false open=120.5 close=926.98 n=5)
+  [-] correct rows 5/5 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c32-overdrawn-parens: CORRECT (card=no liab=false open=45.1 close=845.59 n=4)
+  [-] correct rows 4/4 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c33-td-date-after-amounts: CORRECT (card=no liab=false open=1450 close=null n=4)
+  [-] correct-not-green rows 4/4 | bad: Amounts verified, but check the dates: see the notes below. | warn: yearGuessed
+c34-monzo-unicode-minus: CORRECT (card=no liab=false open=412.09 close=1624.12 n=5)
+  [-] correct rows 5/5 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c35-card-fx-detail-lines: CORRECT (card=strong liab=false open=0 close=234.68 n=4)
+  [negative] correct rows 4/4 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: cardSignNote
+  [positive] correct rows 4/4 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+  [bank] correct-not-green rows 4/4 | bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software.
+c36-card-legit-duplicates: CORRECT (card=strong liab=false open=60 close=19.97 n=5)
+  [negative] correct rows 5/5 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. | warn: cardSignNote
+  [positive] correct rows 5/5 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+  [bank] correct-not-green rows 5/5 | bad: Amounts verified as printed, but this looks like a credit card statement: with "It's not a card statement" chosen, charges keep the statement's sign. Check that suits your software.
+c37-ca-loc-running-owed: CORRECT (card=no liab=true open=8200 close=9411.44 n=3)
+  [-] correct-not-green rows 3/3 | bad: Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Check one payment and one advance or charge in the table before importing; Flip signs swaps them.
+c38-icici-inr-headers: CORRECT (card=no liab=false open=23410.55 close=103761.55 n=4)
+  [-] correct rows 4/4 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c39-multipage-no-header-shifted: CORRECT (card=no liab=false open=2000 close=2015.25 n=46)
+  [-] correct rows 46/46 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c40-hand-missing-row: FLAGGED (card=no liab=false open=1000 close=1440 n=3)
+  [-] flagged rows 3/4 | bad: Check needed: 1 row doesn't match the running balance; the rows don't add up to the closing balance.
+c41-uk-bf-first-undated: CORRECT (card=no liab=false open=802.66 close=2085.26 n=12)
+  [-] correct rows 12/12 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+c42-uk-payments-receipts-headers: kind=no-rows -> flagged (no table)
+f00-signed-nobal-MonDD-p: CORRECT (card=no liab=false open=919.91 close=null n=25)
+  [-] correct-not-green rows 25/25 | none: Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.
+f01-dc-nobal-MMDD-m: CORRECT (card=no liab=false open=3500.28 close=6102.06 n=21)
+  [-] correct rows 21/21 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f02-dc-bal-DDMon-m: CORRECT (card=no liab=false open=2943.27 close=null n=13)
+  [-] correct rows 13/13 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f03-dc-bal-DDMonYYYY-m: CORRECT (card=no liab=false open=null close=1394.24 n=9)
+  [-] correct-not-green rows 9/9 | bad: Partly verified: 1 row can't be checked because the opening balance wasn't found. Enter it below to check every row.
+f04-signed-bal-DDMonYYYY-p: FLAGGED (card=no liab=false open=2816.59 close=6997.64 n=8)
+  [-] flagged rows 8/27 | bad: Check needed: 6 rows don't match the running balance; the rows don't add up to the closing balance; 19 table lines with amounts were not read. | warn: unread:19
+f05-dc-nobal-MonDD-m: CORRECT (card=no liab=false open=2614.61 close=7280.35 n=28)
+  [-] correct rows 28/28 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f06-signed-bal-DDMon-trail: CORRECT (card=no liab=false open=null close=3869.05 n=10)
+  [-] correct-not-green rows 10/10 | bad: Partly verified: 1 row can't be checked because the opening balance wasn't found. Enter it below to check every row.
+f07-signed-bal-DDMMYYYY-trail: CORRECT (card=no liab=false open=2187.99 close=null n=8)
+  [-] correct rows 8/8 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f08-sections-DDMon-m: CORRECT (card=no liab=false open=null close=2169.05 n=26)
+  [-] correct-not-green rows 26/26 | none: Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.
+f09-dc-bal-MMDD-m: CORRECT (card=no liab=false open=1090.36 close=12221.11 n=14)
+  [-] correct rows 14/14 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f10-signed-bal-DDMon-trail: CORRECT (card=no liab=false open=null close=1074.18 n=14)
+  [-] correct-not-green rows 14/14 | bad: Partly verified: 1 row can't be checked because the opening balance wasn't found. Enter it below to check every row.
+f11-signed-nobal-MonDD-trail: CORRECT (card=no liab=false open=1807.69 close=6595.16 n=26)
+  [-] correct rows 26/26 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f12-signed-nobal-DDMonYYYY-trail: CORRECT (card=no liab=false open=null close=null n=17)
+  [-] correct-not-green rows 17/17 | none: Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.
+f13-dc-nobal-DDMonYYYY-m: CORRECT (card=no liab=false open=881.61 close=803.59 n=24)
+  [-] correct rows 24/24 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f14-sections-DDMonYY-m: CORRECT (card=no liab=false open=894.79 close=3482.18 n=19)
+  [-] correct rows 19/19 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f15-sections-MMDDYYYY-m: CORRECT (card=no liab=false open=2943.78 close=-3684.08 n=21)
+  [-] correct rows 21/21 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f16-signed-bal-DDMonYYYY-trail: CORRECT (card=no liab=false open=3472.13 close=6894.14 n=24)
+  [-] correct rows 24/24 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f17-signed-nobal-DDMonYY-m: CORRECT (card=no liab=false open=789.24 close=null n=12)
+  [-] correct-not-green rows 12/12 | none: Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.
+f18-dc-nobal-MMDD-m: CORRECT (card=no liab=false open=3879.75 close=4991.2 n=13)
+  [-] correct rows 13/13 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f19-dc-bal-MMDD-m: CORRECT (card=no liab=false open=625.35 close=6166.22 n=16)
+  [-] correct rows 16/16 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f20-dc-bal-DDMonYY-m: CORRECT (card=no liab=false open=783.65 close=1227.64 n=11)
+  [-] correct rows 11/11 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f21-signed-nobal-DDMonYY-trail: CORRECT (card=no liab=false open=null close=null n=10)
+  [-] correct-not-green rows 10/10 | none: Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.
+f22-signed-bal-DDMon-DR: CORRECT (card=no liab=false open=532.3 close=522.54 n=24)
+  [-] correct rows 24/24 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f23-dc-bal-DDMMYYYY-m: CORRECT (card=no liab=false open=885.52 close=7730.95 n=24)
+  [-] correct rows 24/24 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f24-signed-bal-DDMonYY-DR: CORRECT (card=no liab=false open=4.56 close=3322.7 n=22)
+  [-] correct rows 22/22 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f25-sections-MonDD-m: CORRECT (card=no liab=false open=474.33 close=1196.88 n=16)
+  [-] correct rows 16/16 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f26-signed-nobal-MMDD-trail: CORRECT (card=no liab=false open=987.87 close=1538.82 n=17)
+  [-] correct rows 17/17 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f27-sections-MonDD-m: CORRECT (card=no liab=false open=634.63 close=-3457.8 n=24)
+  [-] correct rows 24/24 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+f28-dc-nobal-DDMonYYYY-m: CORRECT (card=no liab=false open=2762.78 close=null n=20)
+  [-] correct-not-green rows 20/20 | none: Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.
+f29-dc-nobal-DDMMYYYY-m: CORRECT (card=no liab=false open=2594.23 close=null n=25)
+  [-] correct-not-green rows 25/25 | none: Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.
+f30-dc-nobal-DDMon-m: CORRECT (card=no liab=false open=1389.88 close=null n=23)
+  [-] correct-not-green rows 23/23 | none: Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.
+f31-dc-bal-MonDD-m: CORRECT (card=no liab=false open=null close=2808.09 n=17)
+  [-] correct-not-green rows 17/17 | bad: Partly verified: 1 row can't be checked because the opening balance wasn't found. Enter it below to check every row.
+f32-signed-bal-DDMon-DR: CORRECT (card=no liab=false open=null close=6860.6 n=12)
+  [-] correct-not-green rows 12/12 | bad: Partly verified: 1 row can't be checked because the opening balance wasn't found. Enter it below to check every row.
+f33-dc-nobal-DDMonYY-m: CORRECT (card=no liab=false open=null close=5358.78 n=9)
+  [-] correct-not-green rows 9/9 | none: Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.
+f34-signed-bal-DDMon-trail: CORRECT (card=no liab=false open=null close=8908.88 n=27)
+  [-] correct-not-green rows 27/27 | bad: Partly verified: 1 row can't be checked because the opening balance wasn't found. Enter it below to check every row.
+f35-signed-bal-DDMonYYYY-trail: CORRECT (card=no liab=false open=2150.83 close=6166.12 n=12)
+  [-] correct rows 12/12 | good: Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+cert31: 74 correct, 4 flagged, 0 silent
