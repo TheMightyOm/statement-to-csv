@@ -238,7 +238,7 @@ function isTotal(text, date, amount, groupSum) {
 // Opening and closing balances: "Opening balance 1,000.00", a horizontal summary with labels on one
 // line and amounts under them on the next, or "Balance as on <date>" lines (first = opening, last = closing).
 function findBalances(lines, amt, decimalComma) {
-  let opening = null, closing = null, cf = false; const openC = [], closeC = [];
+  let opening = null, closing = null, cf = false; const openC = [], closeC = [], mid = [];
   const EXCLB = /(rewards?|points|miles|cash ?back|credit limit|available credit|minimum payment|past due|year-to-date|ytd)/i;
   for (const l0 of lines) {
     // Drop "Minimum Payment Due $25.00"-style label/amount pairs, keep the rest of the line.
@@ -248,6 +248,8 @@ function findBalances(lines, amt, decimalComma) {
     const first = l.cells[0]?.text || '';
     if ((parseDate(first, 'MDY') || parseDate(first, 'DMY') || splitLeadingDate(first, 'MDY')) && l.cells.some(c => amt(c.text))) continue;
     const oc = amountAfter(l.text, OPEN_RE, amt, decimalComma); if (oc != null) openC.push(oc);
+    // Page-to-page carried/brought-forward figures: usable as a fallback, but never proof that every row was read.
+    if (/brought\s+forward|b\/f|carried\s+forward|c\/f/i.test(l.text)) { const mv = amountAfter(l.text, /brought\s+forward|b\/f|carried\s+forward|c\/f/i, amt, decimalComma, 'last'); if (mv != null) mid.push(mv); }
     const ccand = amountAfter(l.text, CLOSE_RE, amt, decimalComma, 'last'); if (ccand != null) closeC.push(ccand);
     if (opening == null) opening = amountAfter(l.text, OPEN_RE, amt, decimalComma);
     const c = amountAfter(l.text, CLOSE_RE, amt, decimalComma, 'last');
@@ -304,7 +306,7 @@ function findBalances(lines, amt, decimalComma) {
   const asOn = [];
   for (const l of lines) { const v = amountAfter(l.text, /balance\s+(as\s+)?(on|at|of)\b/i, amt, decimalComma); if (v != null) asOn.push(v); }
   if (asOn.length >= 2) { if (opening == null) opening = asOn[0]; if (closing == null) closing = asOn[asOn.length - 1]; openC.push(asOn[0]); closeC.push(asOn[asOn.length - 1]); }
-  return { opening, closing, openC, closeC };
+  return { opening, closing, openC, closeC, mid };
 }
 
 // Description-only lines belong to the nearest transaction row, if they are closer than a row pitch.
@@ -379,7 +381,7 @@ export function parseStatement(pages, opts = {}) {
   const order = opts.dateOrder ?? det.order;
   const dateOrderGuessed = opts.dateOrder ? false : det.guessed;
 
-  let { opening, closing, openC, closeC } = findBalances(allLines, amt, decimalComma);
+  let { opening, closing, openC, closeC, mid } = findBalances(allLines, amt, decimalComma);
   let period = findPeriod(allLines, order);
   if (period && period.order && period.order !== order && !opts.dateOrder && det.guessed) return parseStatement(pages, { ...opts, dateOrder: period.order });
 
@@ -390,6 +392,8 @@ export function parseStatement(pages, opts = {}) {
   for (let li = 0; li < allLines.length; li++) {
     let l = allLines[li];
     let h = findHeader(l), used = 0;
+    // A line that starts with a date is a transaction ("11/02/2026 POINT OF SALE WITHDRAWAL"), never a column heading.
+    if (h && l.cells[0] && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order))) h = null;
     // Headers that wrap onto two or three lines ("Transaction / Date", "Withdrawal / Amt."): keep the
     // version that finds the most columns.
     const plain = g => g.every(x => !x.cells.some(c => amt(c.text) || parseDate(c.text, order)));
@@ -625,18 +629,19 @@ export function parseStatement(pages, opts = {}) {
     const secs = new Map(); for (const t of txns) if (!t.hasBalanceCol) { if (!secs.has(t.section)) secs.set(t.section, []); secs.get(t.section).push(t); }
     for (const list of secs.values()) if (seen.length && list.length >= 2 && list.every(t => seen.includes(iso(t.date) + '|' + Math.abs(round2(t.amount)) + '|' + norm(t.description)))) { summarySkipped += list.length; for (const t of list) txns.splice(txns.indexOf(t), 1); }
   }
+  let balancesSubstituted = false;
   {
     const sum = round2(txns.reduce((a, t) => a + t.amount, 0));
     const ok = (o, c) => o != null && c != null && Math.abs(o + sum - c) < 0.005;
     if (!ok(opening, closing)) {
       let found = null;
       for (const o of new Set([opening, ...openC])) for (const c of new Set([closing, ...closeC])) if (!found && ok(o, c)) found = [o, c];
-      if (found) [opening, closing] = found;
+      if (found) { balancesSubstituted = (opening != null && found[0] !== opening && mid.includes(found[0])) || (closing != null && found[1] !== closing && mid.includes(found[1])); [opening, closing] = found; }
     }
   }
   const out = txns.map(t => ({ date: iso(t.date), description: t.description, ref: t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
   return { kind: 'statement', txns: out, opening, closing, flipped, decimalComma, dateOrder: order, dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
-    year: yearInfo, newestFirst, balanceSign, liabilityHint, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
+    year: yearInfo, newestFirst, balanceSign, liabilityHint, balancesSubstituted, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
 function sameLayout(a, b) {
