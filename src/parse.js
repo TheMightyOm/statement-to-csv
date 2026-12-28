@@ -231,7 +231,9 @@ function isTotal(text, date, amount, groupSum) {
   if (!date && /^\s*total\s+(overdraft|returned\s+item|nsf|paid\s+item|insufficient)/i.test(text)) return true; // Reg DD fee summary box
   if (!date && /^\s*transactions\s+this\s+cycle\b/i.test(text)) return true; // card subtotal per card number
   if (!date && amount != null && /\bcard\s+ending\b/i.test(text)) return true;
-  if (!date && /only the minimum payment|you will pay off the balance|estimated total of|minimum payment warning/i.test(text)) return true; // the card's minimum-payment warning table
+  if (!date && /only the minimum payment|you will pay off the balance|estimated total of|minimum payment warning|\(savings\s*=|if you (make|pay)\b.*\beach month/i.test(text)) return true; // the card's minimum-payment warning table
+  if (!date && /^\s*(arranged\s+)?overdraft limit|^\s*credit limit|^\s*available credit|fee period|monthly service fee summary|\byou paid\b/i.test(text)) return true; // limits and fee summaries are not transactions
+  if (!date && /\d{1,2}\.\d{1,3}\s?%/.test(text) && /\b(rate|apr)\b/i.test(text) && !/^\s*interest\b|interest\s+(paid|credited|earned|charged)/i.test(text)) return true; // interest-rate table lines, not interest payments
   if (!date && /cash\s*back|rewards?\s+(earned|balance|summary|available)|points\s+(earned|balance|available)/i.test(text)) return true; // rewards boxes are not transactions // per-cardmember summary line (with its amount)
   if (/\b(sub)?total:?$/i.test(text.trim()) && !date) return true;
   if (/totals?\s+(at|to)\s+end\s+of\s+(page|period|statement)|page\s+totals?/i.test(text)) return true;
@@ -611,7 +613,7 @@ export function parseStatement(pages, opts = {}) {
   const CARD_HINTS = /credit card|\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?|corporate card|business card|card program|card account|card statement/i;
   const AD = /\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch)|pre-?approved|switch to/i;
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !AD.test(l.text); });
-  const bankWords = summaryLines.some(l => l.text.length < 70 && !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|personal account|spending account|sort code|\bbsb\b|\bifsc\b|\b(beginning|ending)\s+balance\b/i.test(l.text)); // card statements say previous/new balance
+  const bankWords = summaryLines.some(l => l.text.length < 70 && !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s*=|\(savings|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|personal account|spending account|sort code|\bbsb\b|\bifsc\b|\b(beginning|ending)\s+balance\b/i.test(l.text)); // card statements say previous/new balance
   const splitCols = txns.some(t => t.debit || t.credit);
   // Card terms never come from a bank's linked-card box ("Your linked card ****1234", "Credit builder card").
   const cardLines = summaryLines.filter(l => !/\blinked\b|credit[- ]builder|your\s+\w*\s*card\s*(ending|\*{2,}|x{2,})/i.test(l.text));
@@ -772,7 +774,7 @@ function readRow(l, header, order, amt) {
   let text = desc.join(' ').replace(/\s+/g, ' ').trim();
   const ref = refs.join(' ').trim();
   const words = text.replace(/\b(cr|dr)\b/gi, '');
-  if (ref && (!/[a-z]/i.test(words) || /^(check|cheque|chq)$/i.test(words.trim())) && /^\d+[*#]?$/.test(ref) && numCol) text = 'Check ' + ref;
+  if (ref && (!/[a-z]/i.test(words) || /^(check|cheque|chq)$/i.test(words.trim())) && /^\d+\s*[*#^]?$/.test(ref) && numCol) text = 'Check ' + ref.replace(/[\s*#^]+$/, '');
   else if (!/[a-z0-9]/i.test(text) && ref) text = ref;
   else if (ref && /[a-z]{2,}/i.test(ref) && numCol && /^(your\s+)?ref(erence)?$/i.test(normHeader(numCol.text || ''))) text = parts.sort((p, q) => p.x - q.x).map(p => p.t).join(' ').replace(/\s+/g, ' ').trim(); // a plain "Reference" column holds words: keep column order
   const wordless = !/[a-z]/i.test(words);
