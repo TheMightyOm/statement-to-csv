@@ -53,7 +53,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   if (inOut === false) problems.push(`money in and out don't match the statement's totals (${[res.inOut.in != null ? `in ${fmt(res.inOut.in)}` : '', res.inOut.out != null ? `out ${fmt(res.inOut.out)}` : ''].filter(Boolean).join(', ')})`);
   // When the total reconciles, a stray amount (a footnote) is harmless, but an unread line that starts with a date is a missed row.
   const DATED = /^\s*(\d{1,2}[\/.\-]\d{1,2}|\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3}|[A-Za-z]{3}\.?\s+\d{1,2}\b)/;
-  const unreadDated = (res.unread || []).filter(u => /\d[.,]\d{2}\b/.test(u.text) && DATED.test(u.text)).length;
+  const unreadDated = (res.unread || []).filter(u => /\d[.,]\d{2}\b(?!\s*%)/.test(u.text) && DATED.test(u.text)).length;
   if (c.totalCheck === true ? unreadDated : unreadAmounts) problems.push(`${c.totalCheck === true ? unreadDated : unreadAmounts} table line${(c.totalCheck === true ? unreadDated : unreadAmounts) === 1 ? ' with an amount was' : 's with amounts were'} not read`);
   if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.', check: c };
   const unc = uncoveredRows(txns, opening, closing, newestFirst, c);
@@ -64,7 +64,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   const ok = (c.hasBalance && c.checked) || c.totalCheck === true;
   if (ok && res.multiAccount && !typed) return { kind: 'bad', text: 'Amounts add up, but this statement lists more than one account. Their rows are merged into one file: remove the other account\'s rows with the \u00d7 button before downloading if you want only one account.', check: c };
   if (ok && res.balancesSubstituted && !typed) return { kind: 'bad', text: "Amounts add up, but only with balances printed later in the statement (such as a page's brought-forward figure), so some rows may be missing. Compare the number of rows with your statement, or type the opening and closing balances below.", check: c };
-  if (ok && res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Check one payment and one advance or charge in the table before importing; ' + (res.looksLikeCard ? 'the card question above sets which way they go.' : 'Flip signs swaps them.'), check: c };
+  if (ok && res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Check one payment and one advance or charge in the table before importing; ' + (res.looksLikeCard ? 'the card question sets which way they go.' : 'Flip signs swaps them.'), check: c };
   if (ok && res.userFlipped && !res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but you flipped the signs: money in is now negative and money out positive. Press Flip signs again to undo.', check: c };
   if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}. Dates and descriptions aren't checked.`, check: c };
   if (inOut === true && res.inOut.in != null && res.inOut.out != null) return { kind: 'good', text: 'Verified: money in and money out match the totals printed on the statement.', check: c };
@@ -100,7 +100,7 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   if (v.kind === 'good' && r.looksLikeCard && cardChoice === 'bank' && r.cardConfidence === 'strong' && !r.bankLike) { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank') {
     // Safety net: a row that reads like a deposit should never carry the charge sign.
-    const DEP = /\b(deposit|payroll|salary|direct dep|dir dep|interest (paid|earned)|dividend|transfer from|mobile deposit|zelle from|cash app|ach credit|credit from|received from|transfer in|treas 310|tax ref|cash ?out|ppd|autodeposit|incoming wire|edi pymnts|bank credit|direct credit)\b/i;
+    const DEP = /\b(deposit|payroll|salary|direct dep|dir dep|interest (paid|earned)|dividend|(?<!balance\s)transfer from|mobile deposit|zelle from|cash app|ach credit|credit from|received from|transfer in|treas 310|tax ref|cash ?out|ppd|autodeposit|incoming wire|edi pymnts|bank credit|direct credit)\b/i;
     const chargeSign = chargesArePositive(txns, opening, closing, newestFirst) ? 1 : -1; // in the table's own signs
     const bad = txns.findIndex(x => DEP.test(x.description || '') && !isCardPayment(x.description || '') && Math.sign(x.amount) === chargeSign);
     if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's not a card statement".`; }

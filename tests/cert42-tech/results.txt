@@ -1,0 +1,34 @@
+correct us-chk-daily3-feebox rows=9/9 card=false liab=false [plain: ok GREEN] 
+correct uk-current-2page-aer rows=13/13 card=false liab=false [plain: ok GREEN] 
+flagged us-card-apr-minpay-points rows=10/10 card=true(strong) liab=false [negative: WRONG amber "Check needed: the rows don't add up to the closing balance." std [500,23.99,-15.2,-84.12,-46,-22.5,-15.49,-412.8,-412.8,-25.4]] [positive: WRONG amber "Check needed: the rows don't add up to the closing balance." std [-500,-23.99,15.2,84.12,46,22.5,15.49,412.8,412.8,25.4]] bank-answer: bad
+correct amex-planit-yourplans rows=7/7 card=true(strong) liab=false [negative: ok GREEN] [positive: ok GREEN] bank-answer: bad
+correct sections-deposit-correction rows=8/8 card=false liab=false [plain: ok GREEN] 
+flagged sections-withdrawal-reversal rows=7/7 card=false liab=false [plain: WRONG amber "Check needed: the rows don't add up to the closing balance." std [1800,90,60.1,35,-35,133.21,100]] 
+flagged sections-account-transfers-mixed rows=7/7 card=false liab=false [plain: WRONG amber "Check needed: the rows don't add up to the closing balance." std [2000,120,-88.4,-112,400,150,250]] 
+correct sections-other-activity-transfers-to rows=5/5 card=false liab=false [plain: ok GREEN] 
+correct heloc-advances-payments rows=3/3 card=false liab=true [plain: ok amber] 
+flagged loc-signed-balance-up rows=3/3 card=false liab=true [plain: convention amber "Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Che" std [1000,-500,9.12]] 
+flagged auto-loan-principal-balance rows=2/2 card=false liab=true [plain: convention amber "Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Che" std [62.4,-350]] 
+correct ca-chequing-rbc rows=6/6 card=false liab=false [plain: ok GREEN] 
+correct au-commbank-cr-balances rows=6/6 card=false liab=false [plain: ok GREEN] 
+correct in-hdfc-wrapped rows=5/5 card=false liab=false [plain: ok GREEN] 
+correct corp-card-two-members rows=6/6 card=true(strong) liab=false [negative: ok GREEN] [positive: ok GREEN] bank-answer: bad
+flagged store-card-promo-box rows=4/3 card=true(strong) liab=false [negative: WRONG amber "Check needed: the rows don't add up to the closing balance." std [120,-899,-45.97,-22.1]] [positive: WRONG amber "Check needed: the rows don't add up to the closing balance." std [-120,899,45.97,22.1]] bank-answer: bad
+correct secured-card-capone rows=4/4 card=true(strong) liab=false [negative: ok GREEN] [positive: ok GREEN] bank-answer: bad
+correct wells-lone-date-2page rows=8/8 card=false liab=false [plain: ok GREEN] 
+correct uk-card-cr-payments rows=5/5 card=true(strong) liab=false [negative: ok GREEN] [positive: ok GREEN] bank-answer: bad
+correct savings-rate-history-table rows=3/3 card=false liab=false [plain: ok amber] unread 2
+correct us-chk-regdd-between rows=5/5 card=false liab=false [plain: ok GREEN] 
+flagged card-cashback-box-between rows=6/5 card=true(strong) liab=false [negative: WRONG amber "Check needed: the rows don't add up to the closing balance." std [300,25,25,-145.67,-99,-6]] [positive: WRONG amber "Check needed: the rows don't add up to the closing balance." std [-300,-25,-25,145.67,99,6]] bank-answer: bad
+flagged mortgage-charges-payments rows=2/2 card=true(strong) liab=true [bank: ok amber] [negative: convention amber "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be che" std [-1850,92.5]] [positive: WRONG amber "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be che" std [1850,-92.5]] 
+flagged hsbc-uk-endofday-aer-cashback rows=4/6 card=false liab=false [plain: WRONG amber "Check needed: 1 row doesn't match the running balance; the rows don't add up to the closing balance." std [-23.4,1900,-61,-700]] 
+correct in-hdfc-credit-card-cr rows=6/6 card=true(strong) liab=false [negative: ok amber] [positive: ok amber] bank-answer: bad
+correct combined-checking-savings rows=5/5 card=false liab=false [plain: ok amber] 
+correct card-bt-cash-advance-apr-between rows=6/6 card=true(strong) liab=false [negative: ok amber] [positive: ok amber] bank-answer: bad
+correct wells-checks-summary-dup rows=4/4 card=false liab=false [plain: ok GREEN] summarySkipped 2
+SILENT barclays-no-closing-undated-cashback-last rows=3/4 card=false liab=false [plain: WRONG GREEN "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked." std [-31.2,1500,-12]] 
+correct cu-share-draft-dividend-box rows=3/3 card=false liab=false [plain: ok GREEN] 
+SILENT barclays-no-closing-undated-interest-aer-last rows=3/4 card=false liab=false [plain: WRONG GREEN "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked." std [-31.2,1500,-12]] 
+flagged barclays-endbal-undated-cashback-last rows=3/4 card=false liab=false [plain: WRONG amber "Check needed: the rows don't add up to the closing balance." std [-31.2,1500,-12]] 
+correct hand-hsbc-dated-endofday rows=3/3 card=false liab=false [plain: ok GREEN] 
+cert42: 21 correct, 10 flagged, 2 silent
