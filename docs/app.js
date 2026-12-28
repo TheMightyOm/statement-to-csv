@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=204829ac';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=204829ac';
-import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=204829ac';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=e843d05e';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=e843d05e';
+import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=e843d05e';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=204829ac';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=e843d05e';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -113,7 +113,7 @@ function show(res, fresh) {
   if (res.looksLikeCard) {
     for (const r of document.querySelectorAll('input[name="charges"]')) r.checked = r.value === state.cardChoice;
     const fs = $('card-choice'), bank = fs.querySelector('input[value="bank"]').closest('label');
-    if (res.cardConfidence === 'strong') fs.append(bank); else fs.querySelector('legend').after(bank);
+    fs.append(bank); // fixed order: the two card answers first, "not a card" last
     for (const lab of fs.querySelectorAll('label')) lab.childNodes[1].textContent = lab.childNodes[1].textContent.replace(' Usual for QuickBooks and Xero.', '') + (lab.querySelector('input').value === 'negative' ? ' Usual for QuickBooks and Xero.' : '');
     $('card-q').textContent = res.cardConfidence === 'strong' ? 'This looks like a credit card statement. In the file, card charges should be:' : 'Is this a credit card statement? Choose how amounts should appear in the file:';
   }
@@ -406,7 +406,7 @@ $('download').addEventListener('click', () => {
   }
   const f = $('format').value;
   const sign = state.cardSign || 1;
-  const splitSign = f === 'split' && state.res.looksLikeCard && state.cardChoice !== 'bank' ? (chargesPositive(state.txns, state.opening, state.closing, state.newestFirst) ? -1 : 1) : sign;
+  const splitSign = sign; // the split format follows the user's card answer like every other format
   const csv = toCSV(state.txns.map(x => ({ ...x, amount: x.amount * splitSign })), f, $('datefmt').value);
   save(csv, `${state.name}${f === 'standard' ? '' : '-' + f}.csv`, f === 'standard' || f === 'split');
 });

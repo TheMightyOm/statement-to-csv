@@ -81,11 +81,13 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
   const today0 = today || new Date().toISOString().slice(0, 10);
   const dateDoubt = r.badDates || r.outOfPeriod || r.dateOrderGuessed || txns.some(x => x.date > today0) || (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today'));
-  if (v.kind === 'good' && r.looksLikeCard && (r.cardConfidence !== 'strong' || r.bankLike) && cardChoice && cardChoice !== 'bank' && (cardSign || 1) === -1) { v.kind = 'bad'; v.text = "Amounts verified, but your card answer reverses every sign, and this statement may not be a card. If it's a bank account, choose \"It's not a card statement\"."; }
+  // A card answer that reverses every sign is suspicious when the statement looks like a bank account, or when its
+  // running balance already checks out with the signs as printed (card statements rarely print a running balance).
+  if (v.kind === 'good' && r.looksLikeCard && (r.bankLike || txns.some(x => x.balance != null)) && cardChoice && cardChoice !== 'bank' && (cardSign || 1) === -1) { v.kind = 'bad'; v.text = "Amounts verified, but your card answer reverses every sign, and this statement may not be a card. If it's a bank account, choose \"It's not a card statement\"."; }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice === 'bank' && r.cardConfidence === 'strong' && !r.bankLike) { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank') {
     // Safety net: a row that reads like a deposit should never carry the charge sign.
-    const DEP = /\b(deposit|payroll|salary|direct dep|interest (paid|earned)|dividend|transfer from|mobile deposit)\b/i;
+    const DEP = /\b(deposit|payroll|salary|direct dep|interest (paid|earned)|dividend|transfer from|mobile deposit|zelle from|cash app|ach credit|credit from|received from|transfer in)\b/i;
     const chargeSign = chargesArePositive(txns, opening, closing, newestFirst) ? 1 : -1; // in the table's own signs
     const bad = txns.findIndex(x => DEP.test(x.description || '') && !isCardPayment(x.description || '') && Math.sign(x.amount) === chargeSign);
     if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's not a card statement".`; }
