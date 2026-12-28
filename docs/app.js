@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=c29e8b7e';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=c29e8b7e';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=c29e8b7e';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=f07346fd';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=f07346fd';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=f07346fd';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=c29e8b7e';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=f07346fd';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -30,8 +30,8 @@ function status(msg, err = false, action) {
   const s = $('status'); s.textContent = msg; s.classList.toggle('err', err);
   $('toast').textContent = msg; $('toast').classList.toggle('err', err);
   // An action (Undo) appears beside the message and in the floating copy; the page doesn't scroll and focus stays put.
-  $('toast').setAttribute('aria-hidden', action ? 'false' : 'true');
-  if (action) for (const host of [s, $('toast')]) { const b = el('button', 'link', action.label); b.type = 'button'; b.addEventListener('click', () => { action.run(); }); host.append(' ', b); }
+  // The floating copy is for sighted users only; screen readers get the status line (and its Undo) once.
+  if (action) for (const host of [s, $('toast')]) { const b = el('button', 'link', action.label); b.type = 'button'; if (host !== s) b.tabIndex = -1; b.addEventListener('click', () => { action.run(); }); host.append(' ', b); }
   // If the status line above is out of view, show the same message at the bottom of the screen for a few seconds.
   const r = $('status').getBoundingClientRect(), t = $('toast');
   const off = r.bottom < 0 || r.top > innerHeight;
@@ -196,8 +196,8 @@ function renderSummary() {
   // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
   const today0 = new Date().toISOString().slice(0, 10);
   const dateDoubt = r.badDates || r.outOfPeriod || r.dateOrderGuessed || state.txns.some(x => x.date > today0) || (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today'));
-  if (v.kind === 'good' && r.looksLikeCard && r.cardConfidence !== 'strong' && state.cardChoice && state.cardChoice !== 'bank' && (state.cardSign || 1) === -1) { v.kind = 'bad'; v.text = "Amounts verified, but your card answer reverses every sign, and this statement may not be a card. If it's a bank account, choose \"It's not a card statement\"."; }
-  if (v.kind === 'good' && r.looksLikeCard && state.cardChoice === 'bank' && r.cardConfidence === 'strong') { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
+  if (v.kind === 'good' && r.looksLikeCard && (r.cardConfidence !== 'strong' || r.bankLike) && state.cardChoice && state.cardChoice !== 'bank' && (state.cardSign || 1) === -1) { v.kind = 'bad'; v.text = "Amounts verified, but your card answer reverses every sign, and this statement may not be a card. If it's a bank account, choose \"It's not a card statement\"."; }
+  if (v.kind === 'good' && r.looksLikeCard && state.cardChoice === 'bank' && r.cardConfidence === 'strong' && !r.bankLike) { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
   if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank') {
     // Safety net: a row that reads like a deposit should never carry the charge sign.
     const DEP = /\b(deposit|payroll|salary|direct dep|interest (paid|earned)|dividend|transfer from|mobile deposit)\b/i;
@@ -217,7 +217,7 @@ function renderSummary() {
   note.className = 'check-note';
   note.textContent = '';
   if (c.hasBalance && c.checked) {
-    if (!c.mismatches.length) note.textContent = (c.checked === 1 ? 'The printed balance matches the running total.' : c.checked === 2 ? 'Both printed balances match the running total.' : `All ${c.checked} printed balances match the running total.`);
+    if (!c.mismatches.length) note.textContent = (c.checked === 1 ? 'The printed balance matches the running total' : c.checked === 2 ? 'Both printed balances match the running total' : `All ${c.checked} printed balances match the running total`) + (c.totalCheck === false ? ", but the total doesn't reach the closing balance: check the closing figure and any rows after the last balance." : '.');
     else if (c.mismatches.length === c.checked && c.checked > 1) note.textContent = r.looksLikeCard ? 'None of the printed balances match. Compare a few rows with your statement.' : 'None of the printed balances match. Compare a few rows with your statement.';
     else note.textContent = "Mismatched rows are marked below: check the amount and its sign, or a row above may be missing.";
   } else if (c.totalCheck === false) {
