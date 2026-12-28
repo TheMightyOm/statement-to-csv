@@ -184,6 +184,7 @@ function splitHeaderCells(line) {
 
 function findHeader(line) {
   if (line.cells.length < 2) return null;
+  if (/minimum (re)?payment|credit limit|payment due|available credit/i.test(line.text)) return null; // a card's payment box, not a table
   const cells = splitHeaderCells(line);
   if (!cells.some(c => c.role === 'date') && cells.some(c => c.role === 'date2')) cells.find(c => c.role === 'date2').role = 'date';
   const roles = cells.map(c => c.role).filter(Boolean);
@@ -226,10 +227,11 @@ function isTotal(text, date, amount, groupSum) {
   if (TOTAL_RE.test(text) && !date) return true;
   if (!date && /^\s*total\s+(overdraft|returned\s+item|nsf|paid\s+item|insufficient)/i.test(text)) return true; // Reg DD fee summary box
   if (!date && /^\s*transactions\s+this\s+cycle\b/i.test(text)) return true; // card subtotal per card number
+  if (!date && amount != null && /\bcard\s+ending\b/i.test(text)) return true; // per-cardmember summary line (with its amount)
   if (/\b(sub)?total:?$/i.test(text.trim()) && !date) return true;
   if (/totals?\s+(at|to)\s+end\s+of\s+(page|period|statement)|page\s+totals?/i.test(text)) return true;
   // "TOTAL SERVICE STN" is a merchant; a total line's amount equals the sum of the rows above it.
-  if (/\btotals?\b/i.test(text) && !date && (amount == null || (groupSum === 0 && /(^|\s)(sub-?)?totals?(\s+(for|of|this|debits|credits|withdrawals|deposits|deductions|fees|interest|charges|payments|purchases|amount|period|transactions|new|balance|activity)\b|\s*[:$£€(\-]|\s+\d|\s*$)/i.test(text)) || Math.abs(amount - groupSum) < 0.005)) return true;
+  if (/\btotals?\b/i.test(text) && !date && (amount == null || (groupSum === 0 && /^(grand\s+|account\s+|statement\s+|period\s+)?(sub-?)?totals?(\s+(for|of|this|debits|credits|withdrawals|deposits|deductions|fees|interest|charges|payments|purchases|amount|period|transactions|new|balance|activity)\b|\s*[:$£€(\-]|\s+\d|\s*$)/i.test(text)) || Math.abs(amount - groupSum) < 0.005)) return true;
   if (!date && /\btotal\s+(transactions|fees|interest|purchases|payments|charges|deposits|withdrawals|credits|debits|for this period|this period|new charges)\b/i.test(text)) return true;
   if (!date && /^(deposits|withdrawals|checks|cheques|debits|credits|fees|dividends|other)\b[a-z &]*\(\d+\)$/i.test(text)) return true;
   return false;
@@ -304,7 +306,7 @@ function findBalances(lines, amt, decimalComma) {
     }
   }
   const asOn = [];
-  for (const l of lines) { const v = amountAfter(l.text, /balance\s+(as\s+)?(on|at|of)\b/i, amt, decimalComma); if (v != null) asOn.push(v); }
+  for (const l of lines) { const parts = l.text.split(/(?=balance\s+(?:as\s+)?(?:on|at|of)\b)/i); for (const part of parts) { const v = amountAfter(part, /balance\s+(as\s+)?(on|at|of)\b/i, amt, decimalComma); if (v != null) asOn.push(v); } }
   if (asOn.length >= 2) { if (opening == null) opening = asOn[0]; if (closing == null) closing = asOn[asOn.length - 1]; openC.push(asOn[0]); closeC.push(asOn[asOn.length - 1]); }
   return { opening, closing, openC, closeC, mid };
 }
@@ -452,7 +454,7 @@ export function parseStatement(pages, opts = {}) {
     if (ignoring) { if (header.pending && l.cells.some(c => amt(c.text))) pendingSkipped++; continue; }
     if (NOISE_RE.test(l.text)) continue;
     // Interest-rate tables ("Purchases 21.49%(v) $1,234.56 $12.34"): undated lines with a percentage are not transactions.
-    if (/\b\d{1,2}\.\d{1,3}\s?%/.test(l.text) && !(parseDate(l.cells[0]?.text || '', order) || splitLeadingDate(l.cells[0]?.text || '', order))) continue;
+    if (/\d{1,2}\.\d{1,3}\s?%\s*\(|^(purchases|cash advances?|balance transfers?|standard purchases)\b.*\d%/i.test(l.text) && !(parseDate(l.cells[0]?.text || '', order) || splitLeadingDate(l.cells[0]?.text || '', order))) continue;
     // A CR or DR printed as its own text run just right of an amount belongs to that amount.
     if (l.cells.some(c => /^(cr|dr)$/i.test(c.text))) {
       const merged = [];
@@ -599,7 +601,7 @@ export function parseStatement(pages, opts = {}) {
   // Card statements: strong card-account terms, or weaker clues (card network, "interest charged", "purchases")
   // in summary lines. Merchant names in transaction rows never count. Weak clues only make the page ask.
   const CARD_TERMS = /minimum (re)?payment|credit limit|payment due date|available credit|credit card statement|cash advance limit|cardmember agreement|statement balance.*due/i;
-  const CARD_HINTS = /credit card|\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?/i;
+  const CARD_HINTS = /credit card|\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?|corporate card|business card|card program|card account|card statement|card ending/i;
   const AD = /\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch)|pre-?approved|switch to/i;
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !AD.test(l.text); });
   const bankWords = summaryLines.some(l => !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|\bbsb\b|\bifsc\b/i.test(l.text));

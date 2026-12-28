@@ -1,0 +1,1664 @@
+{
+ "S01-us-chase-sections-transfers": {
+  "rows": [
+   {
+    "date": "2026-11-03",
+    "amount": 2150,
+    "desc": "Payroll Deposit ACME CORP PPD ID: 1234567890"
+   },
+   {
+    "date": "2026-11-04",
+    "amount": -86.43,
+    "desc": "Card Purchase 11/03 Whole Foods Mkt #10234 Austin TX Card 4471"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": -142.88,
+    "desc": "Austin Energy Utility Pymt PPD ID: 9000123"
+   },
+   {
+    "date": "2026-11-06",
+    "amount": -1450,
+    "desc": "Check 1041"
+   },
+   {
+    "date": "2026-11-08",
+    "amount": -129.99,
+    "desc": "Card Purchase 11/07 New Balance Athletics #212 Austin TX Card 4471"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -200,
+    "desc": "ATM Withdrawal 11/12 1200 S Congress Ave Austin TX Card 4471"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": -500,
+    "desc": "Online Transfer To Sav ...4471 Transaction#: 18001"
+   },
+   {
+    "date": "2026-11-17",
+    "amount": 2150,
+    "desc": "Payroll Deposit ACME CORP PPD ID: 1234567890"
+   },
+   {
+    "date": "2026-11-19",
+    "amount": -120,
+    "desc": "Check 1042"
+   },
+   {
+    "date": "2026-11-20",
+    "amount": 400,
+    "desc": "Online Transfer From Sav ...4471 Transaction#: 18833"
+   },
+   {
+    "date": "2026-11-21",
+    "amount": -64.17,
+    "desc": "Card Purchase 11/20 Total Wine & More 0423 Austin TX Card 4471"
+   },
+   {
+    "date": "2026-11-24",
+    "amount": 85,
+    "desc": "Zelle Payment From Maria Lopez Bacnh1a2b3"
+   },
+   {
+    "date": "2026-11-28",
+    "amount": -1310.42,
+    "desc": "Chase Credit Crd Autopay PPD ID: 4760039224"
+   },
+   {
+    "date": "2026-11-30",
+    "amount": -12,
+    "desc": "Monthly Service Fee"
+   }
+  ]
+ },
+ "S02-uk-hsbc-2page-cf-bf-overdrawn": {
+  "rows": [
+   {
+    "date": "2026-11-02",
+    "amount": -38.5,
+    "desc": "DD THAMES WATER"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -54.12,
+    "desc": "CARD PAYMENT TO TESCO STORES 2041"
+   },
+   {
+    "date": "2026-11-04",
+    "amount": 2410,
+    "desc": "BACS SALARY NORTHWIND LTD"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": -950,
+    "desc": "SO RENT MR J SMITH"
+   },
+   {
+    "date": "2026-11-07",
+    "amount": -89.99,
+    "desc": "CARD PAYMENT TO NEW BALANCE LONDON"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -60,
+    "desc": "CASH MACHINE HSBC HIGH ST"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": 25,
+    "desc": "FASTER PAYMENT RECEIVED FROM A JONES"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -142,
+    "desc": "DD COUNCIL TAX LEEDS CC"
+   },
+   {
+    "date": "2026-11-16",
+    "amount": -77.31,
+    "desc": "CARD PAYMENT TO SAINSBURYS"
+   },
+   {
+    "date": "2026-11-18",
+    "amount": -96,
+    "desc": "DD BRITISH GAS"
+   },
+   {
+    "date": "2026-11-20",
+    "amount": -1200,
+    "desc": "TRANSFER TO SAVINGS 40-11-22 31926819"
+   },
+   {
+    "date": "2026-11-23",
+    "amount": -34.99,
+    "desc": "CARD PAYMENT TO AMAZON.CO.UK"
+   },
+   {
+    "date": "2026-11-25",
+    "amount": -32,
+    "desc": "DD VODAFONE LTD"
+   },
+   {
+    "date": "2026-11-27",
+    "amount": -8.45,
+    "desc": "CARD PAYMENT TO PRET A MANGER"
+   },
+   {
+    "date": "2026-11-28",
+    "amount": -3.1,
+    "desc": "OVERDRAFT INTEREST"
+   }
+  ]
+ },
+ "S03-ca-rbc-3page-no-heading-p2": {
+  "rows": [
+   {
+    "date": "2026-10-02",
+    "amount": 1985.4,
+    "desc": "Payroll Deposit NORTHERN LIGHTS INC"
+   },
+   {
+    "date": "2026-10-03",
+    "amount": -250.37,
+    "desc": "Interac e-Transfer Sent J. TREMBLAY"
+   },
+   {
+    "date": "2026-10-04",
+    "amount": -113.41,
+    "desc": "Point of Sale - Interac RETAIL PURCHASE LOBLAWS 1094"
+   },
+   {
+    "date": "2026-10-05",
+    "amount": -165.31,
+    "desc": "Pre-Authorized Debit HYDRO ONE"
+   },
+   {
+    "date": "2026-10-06",
+    "amount": -601.48,
+    "desc": "Online Banking transfer - 3341"
+   },
+   {
+    "date": "2026-10-07",
+    "amount": 40,
+    "desc": "e-Transfer received MIKE CHEN"
+   },
+   {
+    "date": "2026-10-08",
+    "amount": -17.32,
+    "desc": "Monthly fee"
+   },
+   {
+    "date": "2026-10-09",
+    "amount": -8.59,
+    "desc": "Point of Sale - Visa Debit TIM HORTONS #4410"
+   },
+   {
+    "date": "2026-10-10",
+    "amount": -97.1,
+    "desc": "Pre-Authorized Debit ROGERS WIRELESS"
+   },
+   {
+    "date": "2026-10-11",
+    "amount": -101.48,
+    "desc": "ATM withdrawal - PR021355"
+   },
+   {
+    "date": "2026-10-12",
+    "amount": -88.1,
+    "desc": "Bill Payment TORONTO HYDRO"
+   },
+   {
+    "date": "2026-10-13",
+    "amount": -43.58,
+    "desc": "Point of Sale - Interac RETAIL PURCHASE SHOPPERS DRUG MART"
+   },
+   {
+    "date": "2026-10-14",
+    "amount": 1985.4,
+    "desc": "Payroll Deposit NORTHERN LIGHTS INC"
+   },
+   {
+    "date": "2026-10-15",
+    "amount": -251.11,
+    "desc": "Interac e-Transfer Sent J. TREMBLAY"
+   },
+   {
+    "date": "2026-10-16",
+    "amount": -114.15,
+    "desc": "Point of Sale - Interac RETAIL PURCHASE LOBLAWS 1094"
+   },
+   {
+    "date": "2026-10-17",
+    "amount": -164.2,
+    "desc": "Pre-Authorized Debit HYDRO ONE"
+   },
+   {
+    "date": "2026-10-18",
+    "amount": -600.37,
+    "desc": "Online Banking transfer - 3341"
+   },
+   {
+    "date": "2026-10-19",
+    "amount": 40,
+    "desc": "e-Transfer received MIKE CHEN"
+   },
+   {
+    "date": "2026-10-20",
+    "amount": -18.06,
+    "desc": "Monthly fee"
+   },
+   {
+    "date": "2026-10-21",
+    "amount": -9.33,
+    "desc": "Point of Sale - Visa Debit TIM HORTONS #4410"
+   },
+   {
+    "date": "2026-10-22",
+    "amount": -95.99,
+    "desc": "Pre-Authorized Debit ROGERS WIRELESS"
+   },
+   {
+    "date": "2026-10-23",
+    "amount": -100.37,
+    "desc": "ATM withdrawal - PR021355"
+   },
+   {
+    "date": "2026-10-24",
+    "amount": -88.84,
+    "desc": "Bill Payment TORONTO HYDRO"
+   },
+   {
+    "date": "2026-10-25",
+    "amount": -44.32,
+    "desc": "Point of Sale - Interac RETAIL PURCHASE SHOPPERS DRUG MART"
+   },
+   {
+    "date": "2026-10-26",
+    "amount": 1985.4,
+    "desc": "Payroll Deposit NORTHERN LIGHTS INC"
+   },
+   {
+    "date": "2026-10-27",
+    "amount": -250,
+    "desc": "Interac e-Transfer Sent J. TREMBLAY"
+   },
+   {
+    "date": "2026-10-28",
+    "amount": -113.04,
+    "desc": "Point of Sale - Interac RETAIL PURCHASE LOBLAWS 1094"
+   }
+  ]
+ },
+ "S04-au-commbank-cr-balances": {
+  "rows": [
+   {
+    "date": "2026-11-01",
+    "amount": 1688.2,
+    "desc": "Direct Credit 301500 WOOLWORTHS PAY"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -123.45,
+    "desc": "Card xx4410 COLES 0745 SYDNEY NS AUS"
+   },
+   {
+    "date": "2026-11-04",
+    "amount": -1350,
+    "desc": "Transfer to xx2211 NetBank Rent"
+   },
+   {
+    "date": "2026-11-06",
+    "amount": -211.9,
+    "desc": "Direct Debit 062934 ORIGIN ENERGY"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": 45,
+    "desc": "Fast Transfer From J NGUYEN dinner"
+   },
+   {
+    "date": "2026-11-13",
+    "amount": -50,
+    "desc": "Card xx4410 OPAL TRANSPORT SYDNEY"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": 1688.2,
+    "desc": "Direct Credit 301500 WOOLWORTHS PAY"
+   },
+   {
+    "date": "2026-11-21",
+    "amount": -399,
+    "desc": "Card xx4410 JB HI FI BROADWAY"
+   },
+   {
+    "date": "2026-11-28",
+    "amount": -4,
+    "desc": "Account Fee"
+   }
+  ]
+ },
+ "S05-au-westpac-card-horizontal-cr": {
+  "rows": [
+   {
+    "date": "2026-10-29",
+    "amount": 812.4,
+    "desc": "PAYMENT RECEIVED, THANK YOU"
+   },
+   {
+    "date": "2026-10-30",
+    "amount": -88.15,
+    "desc": "WOOLWORTHS 1234 BONDI JUNCTION"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -23.6,
+    "desc": "UBER *TRIP HELP.UBER.COM"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": -642,
+    "desc": "QANTAS AIRWAYS MASCOT"
+   },
+   {
+    "date": "2026-11-08",
+    "amount": 59.95,
+    "desc": "REFUND - MYER SYDNEY CITY"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -147.32,
+    "desc": "BUNNINGS 445000 ALEXANDRIA"
+   },
+   {
+    "date": "2026-11-19",
+    "amount": -18.99,
+    "desc": "NETFLIX.COM MELBOURNE"
+   },
+   {
+    "date": "2026-11-24",
+    "amount": -3.1,
+    "desc": "INTERNATIONAL TRANSACTION FEE"
+   }
+  ],
+  "card": true
+ },
+ "S06-us-store-card-rewards-box": {
+  "rows": [
+   {
+    "date": "2026-10-28",
+    "amount": 245.1,
+    "desc": "PAYMENT - THANK YOU"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -84.21,
+    "desc": "TARGET 00012345 AUSTIN TX"
+   },
+   {
+    "date": "2026-11-06",
+    "amount": -112.48,
+    "desc": "TARGET.COM * 800-591-3869 MN"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": 32.99,
+    "desc": "RETURN TARGET 00012345 AUSTIN TX"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": -56.77,
+    "desc": "TARGET 00045678 ROUND ROCK TX"
+   },
+   {
+    "date": "2026-11-21",
+    "amount": -64.96,
+    "desc": "TARGET 00012345 AUSTIN TX"
+   }
+  ],
+  "card": true
+ },
+ "S07-us-card-two-holders-interest-pending": {
+  "rows": [
+   {
+    "date": "2026-11-03",
+    "amount": 1200,
+    "desc": "PAYMENT THANK YOU-MOBILE"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -48.22,
+    "desc": "SHELL OIL 57444221 HOUSTON TX"
+   },
+   {
+    "date": "2026-11-07",
+    "amount": -156.3,
+    "desc": "HEB #412 HOUSTON TX"
+   },
+   {
+    "date": "2026-11-14",
+    "amount": -39.99,
+    "desc": "AMZN Mktp US*2K4L19 Amzn.com/bill WA"
+   },
+   {
+    "date": "2026-11-18",
+    "amount": 19.99,
+    "desc": "AMZN Mktp US Refund Amzn.com/bill WA"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": -6.45,
+    "desc": "STARBUCKS STORE 08812 HOUSTON TX"
+   },
+   {
+    "date": "2026-11-11",
+    "amount": -73.18,
+    "desc": "TARGET 00011232 HOUSTON TX"
+   },
+   {
+    "date": "2026-11-22",
+    "amount": -11.99,
+    "desc": "SPOTIFY USA 877-778-1161 NY"
+   },
+   {
+    "date": "2026-11-24",
+    "amount": -31.47,
+    "desc": "INTEREST CHARGE ON PURCHASES"
+   }
+  ],
+  "card": true
+ },
+ "S08-cu-share-savings-dividends": {
+  "rows": [
+   {
+    "date": "2026-11-01",
+    "amount": 250,
+    "desc": "Deposit Transfer From Share Draft 0010"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -400,
+    "desc": "Withdrawal Transfer To Share Draft 0010"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": 300,
+    "desc": "Deposit ACH NAVY FEDERAL PAYROLL"
+   },
+   {
+    "date": "2026-11-22",
+    "amount": -175.35,
+    "desc": "Withdrawal Home Banking Transfer To Loan 0040"
+   },
+   {
+    "date": "2026-11-30",
+    "amount": 2.14,
+    "desc": "Dividend Earned"
+   }
+  ]
+ },
+ "S09-in-hdfc-value-dates": {
+  "rows": [
+   {
+    "date": "2026-11-01",
+    "amount": -456,
+    "desc": "UPI-SWIGGY-SWIGGY@ICICI-ICIC0DC0099-430512345678-PAYMENT"
+   },
+   {
+    "date": "2026-11-03",
+    "amount": 85400,
+    "desc": "NEFT CR-HDFC0000001-INFOSYS LIMITED-SALARY NOV"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": -5000,
+    "desc": "ATW-512345XXXXXX1234-S1ANMU12-MUMBAI"
+   },
+   {
+    "date": "2026-11-08",
+    "amount": -12500,
+    "desc": "ACH D- TP ACH ICICI PRUDENTIAL-12345678"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -2318.4,
+    "desc": "POS 512345XXXXXX1234 RELIANCE SMART"
+   },
+   {
+    "date": "2026-11-19",
+    "amount": -22000,
+    "desc": "IMPS-432112345678-RAHUL SHARMA-SBIN-XXXX1122-RENT"
+   },
+   {
+    "date": "2026-11-25",
+    "amount": 211.3,
+    "desc": "CREDIT INTEREST CAPITALISED"
+   }
+  ]
+ },
+ "S10-us-heloc-advances-payments": {
+  "rows": [
+   {
+    "date": "2026-11-04",
+    "amount": -3000,
+    "desc": "ADVANCE - ONLINE TRANSFER TO CHECKING"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": 650,
+    "desc": "PAYMENT - THANK YOU"
+   },
+   {
+    "date": "2026-11-30",
+    "amount": -112.45,
+    "desc": "INTEREST CHARGE"
+   }
+  ],
+  "liability": true
+ },
+ "S11-cu-newest-first-signed-2page": {
+  "rows": [
+   {
+    "date": "2026-11-02",
+    "amount": -67.32,
+    "desc": "POS DEBIT KROGER #512 COLUMBUS OH"
+   },
+   {
+    "date": "2026-11-03",
+    "amount": 1412.88,
+    "desc": "ACH DEPOSIT OHIO STATE UNIV PAYROLL"
+   },
+   {
+    "date": "2026-11-04",
+    "amount": -125,
+    "desc": "SHARE DRAFT #2231"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": -88.04,
+    "desc": "ACH DEBIT AEP OHIO ELECTRIC"
+   },
+   {
+    "date": "2026-11-06",
+    "amount": -100,
+    "desc": "TRANSFER TO SHARE 01"
+   },
+   {
+    "date": "2026-11-07",
+    "amount": -60,
+    "desc": "ATM WITHDRAWAL 4410 N HIGH ST"
+   },
+   {
+    "date": "2026-11-08",
+    "amount": -94.99,
+    "desc": "POS DEBIT NEW BALANCE STORE 88"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -131.2,
+    "desc": "ACH DEBIT GEICO AUTO"
+   },
+   {
+    "date": "2026-11-10",
+    "amount": -67.32,
+    "desc": "POS DEBIT KROGER #512 COLUMBUS OH"
+   },
+   {
+    "date": "2026-11-11",
+    "amount": 1412.88,
+    "desc": "ACH DEPOSIT OHIO STATE UNIV PAYROLL"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -125,
+    "desc": "SHARE DRAFT #2231"
+   },
+   {
+    "date": "2026-11-13",
+    "amount": -88.04,
+    "desc": "ACH DEBIT AEP OHIO ELECTRIC"
+   },
+   {
+    "date": "2026-11-14",
+    "amount": -100,
+    "desc": "TRANSFER TO SHARE 01"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": -60,
+    "desc": "ATM WITHDRAWAL 4410 N HIGH ST"
+   },
+   {
+    "date": "2026-11-16",
+    "amount": -94.99,
+    "desc": "POS DEBIT NEW BALANCE STORE 88"
+   },
+   {
+    "date": "2026-11-17",
+    "amount": -131.2,
+    "desc": "ACH DEBIT GEICO AUTO"
+   },
+   {
+    "date": "2026-11-18",
+    "amount": -67.32,
+    "desc": "POS DEBIT KROGER #512 COLUMBUS OH"
+   },
+   {
+    "date": "2026-11-19",
+    "amount": 1412.88,
+    "desc": "ACH DEPOSIT OHIO STATE UNIV PAYROLL"
+   },
+   {
+    "date": "2026-11-20",
+    "amount": -125,
+    "desc": "SHARE DRAFT #2231"
+   },
+   {
+    "date": "2026-11-21",
+    "amount": -88.04,
+    "desc": "ACH DEBIT AEP OHIO ELECTRIC"
+   },
+   {
+    "date": "2026-11-22",
+    "amount": -100,
+    "desc": "TRANSFER TO SHARE 01"
+   },
+   {
+    "date": "2026-11-23",
+    "amount": -60,
+    "desc": "ATM WITHDRAWAL 4410 N HIGH ST"
+   },
+   {
+    "date": "2026-11-24",
+    "amount": -94.99,
+    "desc": "POS DEBIT NEW BALANCE STORE 88"
+   },
+   {
+    "date": "2026-11-25",
+    "amount": -131.2,
+    "desc": "ACH DEBIT GEICO AUTO"
+   },
+   {
+    "date": "2026-11-26",
+    "amount": -67.32,
+    "desc": "POS DEBIT KROGER #512 COLUMBUS OH"
+   },
+   {
+    "date": "2026-11-27",
+    "amount": 1412.88,
+    "desc": "ACH DEPOSIT OHIO STATE UNIV PAYROLL"
+   }
+  ]
+ },
+ "S12-us-combined-checking-savings": {
+  "rows": [
+   {
+    "date": "2026-11-02",
+    "amount": 1800,
+    "desc": "Direct Deposit EMPLOYER INC"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": -500,
+    "desc": "Transfer to Savings xx9912"
+   },
+   {
+    "date": "2026-11-11",
+    "amount": -92.33,
+    "desc": "Debit Card Purchase SAFEWAY 1123"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": 500,
+    "desc": "Transfer from Checking xx4410"
+   },
+   {
+    "date": "2026-11-30",
+    "amount": 3.12,
+    "desc": "Interest Paid"
+   }
+  ],
+  "combined": true
+ },
+ "S13-us-parens-no-balance-reversal-pair": {
+  "rows": [
+   {
+    "date": "2026-11-02",
+    "amount": -45,
+    "desc": "POS PURCHASE BEST BUY 00412"
+   },
+   {
+    "date": "2026-11-03",
+    "amount": 45,
+    "desc": "POS REVERSAL BEST BUY 00412"
+   },
+   {
+    "date": "2026-11-04",
+    "amount": -38.7,
+    "desc": "TOTAL WINE & MORE 0423"
+   },
+   {
+    "date": "2026-11-10",
+    "amount": 1622.1,
+    "desc": "DIRECT DEP CITY OF DENVER"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -300,
+    "desc": "ONLINE TRANSFER TO SAVINGS"
+   },
+   {
+    "date": "2026-11-18",
+    "amount": -75,
+    "desc": "CHECK 2210"
+   },
+   {
+    "date": "2026-11-25",
+    "amount": -96.4,
+    "desc": "XCEL ENERGY ONLINE PMT"
+   },
+   {
+    "date": "2026-11-26",
+    "amount": -79.99,
+    "desc": "NEW BALANCE DENVER 210"
+   }
+  ]
+ },
+ "S14-uk-barclaycard-new-year": {
+  "rows": [
+   {
+    "date": "2025-12-18",
+    "amount": 512.3,
+    "desc": "Payment, thank you"
+   },
+   {
+    "date": "2025-12-20",
+    "amount": -249,
+    "desc": "JOHN LEWIS OXFORD ST LONDON"
+   },
+   {
+    "date": "2025-12-23",
+    "amount": -14.4,
+    "desc": "TFL TRAVEL CH TFL.GOV.UK/CP"
+   },
+   {
+    "date": "2025-12-29",
+    "amount": -27.85,
+    "desc": "DELIVEROO LONDON"
+   },
+   {
+    "date": "2026-01-03",
+    "amount": 45,
+    "desc": "NEXT RETAIL LTD REFUND"
+   },
+   {
+    "date": "2026-01-08",
+    "amount": -12.6,
+    "desc": "BOOTS 1182 LEEDS"
+   },
+   {
+    "date": "2026-01-12",
+    "amount": -6.21,
+    "desc": "Interest"
+   }
+  ],
+  "card": true
+ },
+ "S15-us-capone360-plusminus-category": {
+  "rows": [
+   {
+    "date": "2026-11-01",
+    "amount": 1250,
+    "desc": "Deposit from ACME PAYROLL"
+   },
+   {
+    "date": "2026-11-03",
+    "amount": -410.22,
+    "desc": "Withdrawal to CHASE CARD PMT"
+   },
+   {
+    "date": "2026-11-08",
+    "amount": -61.38,
+    "desc": "Debit Card Purchase - TRADER JOES 552"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": 1250,
+    "desc": "Deposit from ACME PAYROLL"
+   },
+   {
+    "date": "2026-11-17",
+    "amount": -1000,
+    "desc": "Withdrawal to 360 Performance Savings"
+   },
+   {
+    "date": "2026-11-30",
+    "amount": 0.27,
+    "desc": "Monthly Interest Paid"
+   }
+  ]
+ },
+ "S16-us-discover-category-cashback": {
+  "rows": [
+   {
+    "date": "2026-11-01",
+    "amount": 1000,
+    "desc": "INTERNET PAYMENT - THANK YOU"
+   },
+   {
+    "date": "2026-11-03",
+    "amount": 25,
+    "desc": "CASHBACK BONUS REDEMPTION PYMT/STMT CRDT"
+   },
+   {
+    "date": "2026-11-04",
+    "amount": -132.18,
+    "desc": "KROGER #0512 COLUMBUS OH"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -41.02,
+    "desc": "SHELL OIL 1244 COLUMBUS OH"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -388.6,
+    "desc": "DELTA AIR 0062391827 ATLANTA GA"
+   },
+   {
+    "date": "2026-11-20",
+    "amount": -31.5,
+    "desc": "AMC THEATRES 0412 COLUMBUS OH"
+   }
+  ],
+  "card": true
+ },
+ "S17-uk-building-society-p2-no-heading": {
+  "rows": [
+   {
+    "date": "2026-10-01",
+    "amount": 200,
+    "desc": "Transfer in from current account"
+   },
+   {
+    "date": "2026-10-02",
+    "amount": -150,
+    "desc": "Withdrawal to current account"
+   },
+   {
+    "date": "2026-10-03",
+    "amount": 50,
+    "desc": "Standing order receipt M SMITH"
+   },
+   {
+    "date": "2026-10-04",
+    "amount": 200,
+    "desc": "Transfer in from current account"
+   },
+   {
+    "date": "2026-10-05",
+    "amount": -150,
+    "desc": "Withdrawal to current account"
+   },
+   {
+    "date": "2026-10-06",
+    "amount": 50,
+    "desc": "Standing order receipt M SMITH"
+   },
+   {
+    "date": "2026-10-07",
+    "amount": 200,
+    "desc": "Transfer in from current account"
+   },
+   {
+    "date": "2026-10-08",
+    "amount": -150,
+    "desc": "Withdrawal to current account"
+   },
+   {
+    "date": "2026-10-09",
+    "amount": 50,
+    "desc": "Standing order receipt M SMITH"
+   },
+   {
+    "date": "2026-10-10",
+    "amount": 200,
+    "desc": "Transfer in from current account"
+   },
+   {
+    "date": "2026-10-11",
+    "amount": -150,
+    "desc": "Withdrawal to current account"
+   },
+   {
+    "date": "2026-10-12",
+    "amount": 50,
+    "desc": "Standing order receipt M SMITH"
+   },
+   {
+    "date": "2026-10-13",
+    "amount": 200,
+    "desc": "Transfer in from current account"
+   },
+   {
+    "date": "2026-10-14",
+    "amount": -150,
+    "desc": "Withdrawal to current account"
+   },
+   {
+    "date": "2026-10-15",
+    "amount": 50,
+    "desc": "Standing order receipt M SMITH"
+   },
+   {
+    "date": "2026-10-16",
+    "amount": 200,
+    "desc": "Transfer in from current account"
+   },
+   {
+    "date": "2026-10-17",
+    "amount": -150,
+    "desc": "Withdrawal to current account"
+   },
+   {
+    "date": "2026-10-18",
+    "amount": 50,
+    "desc": "Standing order receipt M SMITH"
+   },
+   {
+    "date": "2026-10-19",
+    "amount": 200,
+    "desc": "Transfer in from current account"
+   },
+   {
+    "date": "2026-10-20",
+    "amount": -150,
+    "desc": "Withdrawal to current account"
+   },
+   {
+    "date": "2026-10-21",
+    "amount": 50,
+    "desc": "Standing order receipt M SMITH"
+   },
+   {
+    "date": "2026-10-22",
+    "amount": 200,
+    "desc": "Transfer in from current account"
+   },
+   {
+    "date": "2026-10-31",
+    "amount": 18.42,
+    "desc": "Interest"
+   }
+  ]
+ },
+ "S18-us-store-card-sectioned-positive": {
+  "rows": [
+   {
+    "date": "2026-11-06",
+    "amount": 640,
+    "desc": "ONLINE PAYMENT RECEIVED"
+   },
+   {
+    "date": "2026-11-14",
+    "amount": 54,
+    "desc": "CREDIT - RETURNED MERCHANDISE MACYS"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -210.4,
+    "desc": "MACYS 0412 KING OF PRUSSIA PA"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -88,
+    "desc": "MACYS.COM 800-289-6229 OH"
+   },
+   {
+    "date": "2026-11-21",
+    "amount": -45.25,
+    "desc": "MACYS 0412 KING OF PRUSSIA PA"
+   }
+  ],
+  "card": true
+ },
+ "S19-in-hdfc-card-reward-points": {
+  "rows": [
+   {
+    "date": "2026-10-20",
+    "amount": 18452,
+    "desc": "NETBANKING TRANSFER (Ref# 00000000123456)"
+   },
+   {
+    "date": "2026-10-22",
+    "amount": -2499,
+    "desc": "AMAZON PAY INDIA PRIVATE BANGALORE"
+   },
+   {
+    "date": "2026-10-28",
+    "amount": -612.5,
+    "desc": "SWIGGY BANGALORE"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -3410.65,
+    "desc": "IRCTC WEB BOOKING NEW DELHI"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": 35.4,
+    "desc": "REVERSAL OF FUEL SURCHARGE"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -3540,
+    "desc": "BPCL PETROL PUMP MUMBAI"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -63.72,
+    "desc": "IGST-VPS2611120012345-RATE 18.0 -27 (Ref# 00000000999111)"
+   }
+  ],
+  "card": true
+ },
+ "S20-us-amex-two-cardmembers-fees": {
+  "rows": [
+   {
+    "date": "2026-11-08",
+    "amount": 2318.44,
+    "desc": "ONLINE PAYMENT - THANK YOU"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": 42.18,
+    "desc": "AMAZON MARKETPLACE NA PA AMZN.COM/BILL WA CREDIT"
+   },
+   {
+    "date": "2026-11-01",
+    "amount": -612.4,
+    "desc": "DELTA AIR LINES ATLANTA GA"
+   },
+   {
+    "date": "2026-11-04",
+    "amount": -38.22,
+    "desc": "UBER TRIP HELP.UBER.COM CA"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": -9.75,
+    "desc": "BLUE BOTTLE COFFEE OAKLAND CA"
+   },
+   {
+    "date": "2026-11-06",
+    "amount": -143.61,
+    "desc": "WHOLEFDS OAK 10155 OAKLAND CA"
+   },
+   {
+    "date": "2026-11-21",
+    "amount": -2.99,
+    "desc": "APPLE.COM/BILL CUPERTINO CA"
+   },
+   {
+    "date": "2026-11-25",
+    "amount": -40,
+    "desc": "LATE PAYMENT FEE"
+   }
+  ],
+  "card": true
+ },
+ "S21-uk-lloyds-money-in-first-type-codes": {
+  "rows": [
+   {
+    "date": "2026-11-03",
+    "amount": -41.2,
+    "desc": "TESCO STORES 3297"
+   },
+   {
+    "date": "2026-11-04",
+    "amount": 2250,
+    "desc": "NORTHWIND LTD SALARY"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": -88,
+    "desc": "BRITISH GAS"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -900,
+    "desc": "S SMITH RENT"
+   },
+   {
+    "date": "2026-11-11",
+    "amount": 20,
+    "desc": "A JONES"
+   },
+   {
+    "date": "2026-11-16",
+    "amount": -50,
+    "desc": "LNK CASH 12 HIGH ST"
+   },
+   {
+    "date": "2026-11-23",
+    "amount": -74.99,
+    "desc": "NEW BALANCE MANCHESTER"
+   },
+   {
+    "date": "2026-11-28",
+    "amount": -3,
+    "desc": "CLUB LLOYDS FEE"
+   }
+  ]
+ },
+ "S22-uk-santander-ordinal-dates": {
+  "rows": [
+   {
+    "date": "2026-11-01",
+    "amount": -62.18,
+    "desc": "CARD PAYMENT TO ASDA STORES ON 30-10"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -36,
+    "desc": "DIRECT DEBIT PAYMENT TO EE LIMITED REF 1122"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": 1980.44,
+    "desc": "BANK GIRO CREDIT REF ACME PLC PAY"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -825,
+    "desc": "STANDING ORDER VIA FASTER PAYMENT TO LANDLORD"
+   },
+   {
+    "date": "2026-11-22",
+    "amount": -48.6,
+    "desc": "CARD PAYMENT TO TRAINLINE.COM ON 21-11"
+   }
+  ]
+ },
+ "S23-au-anz-totals-end-of-page": {
+  "rows": [
+   {
+    "date": "2026-11-01",
+    "amount": -84.3,
+    "desc": "EFTPOS WOOLWORTHS 3312 MELBOURNE"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": 2420,
+    "desc": "PAYMENT FROM ACME PTY LTD SALARY"
+   },
+   {
+    "date": "2026-11-03",
+    "amount": -89,
+    "desc": "ANZ INTERNET BANKING BPAY TELSTRA"
+   },
+   {
+    "date": "2026-11-04",
+    "amount": -40,
+    "desc": "VISA DEBIT PURCHASE CARD 4410 MYKI"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": -300,
+    "desc": "TRANSFER TO CBA PAYID J SMITH"
+   },
+   {
+    "date": "2026-11-06",
+    "amount": -84.3,
+    "desc": "EFTPOS WOOLWORTHS 3312 MELBOURNE"
+   },
+   {
+    "date": "2026-11-07",
+    "amount": 2420,
+    "desc": "PAYMENT FROM ACME PTY LTD SALARY"
+   },
+   {
+    "date": "2026-11-08",
+    "amount": -89,
+    "desc": "ANZ INTERNET BANKING BPAY TELSTRA"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -40,
+    "desc": "VISA DEBIT PURCHASE CARD 4410 MYKI"
+   },
+   {
+    "date": "2026-11-10",
+    "amount": -300,
+    "desc": "TRANSFER TO CBA PAYID J SMITH"
+   },
+   {
+    "date": "2026-11-13",
+    "amount": -84.3,
+    "desc": "EFTPOS WOOLWORTHS 3312 MELBOURNE"
+   },
+   {
+    "date": "2026-11-14",
+    "amount": 2420,
+    "desc": "PAYMENT FROM ACME PTY LTD SALARY"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": -89,
+    "desc": "ANZ INTERNET BANKING BPAY TELSTRA"
+   },
+   {
+    "date": "2026-11-16",
+    "amount": -40,
+    "desc": "VISA DEBIT PURCHASE CARD 4410 MYKI"
+   },
+   {
+    "date": "2026-11-17",
+    "amount": -300,
+    "desc": "TRANSFER TO CBA PAYID J SMITH"
+   },
+   {
+    "date": "2026-11-18",
+    "amount": -84.3,
+    "desc": "EFTPOS WOOLWORTHS 3312 MELBOURNE"
+   },
+   {
+    "date": "2026-11-19",
+    "amount": 2420,
+    "desc": "PAYMENT FROM ACME PTY LTD SALARY"
+   },
+   {
+    "date": "2026-11-20",
+    "amount": -89,
+    "desc": "ANZ INTERNET BANKING BPAY TELSTRA"
+   },
+   {
+    "date": "2026-11-21",
+    "amount": -40,
+    "desc": "VISA DEBIT PURCHASE CARD 4410 MYKI"
+   },
+   {
+    "date": "2026-11-22",
+    "amount": -300,
+    "desc": "TRANSFER TO CBA PAYID J SMITH"
+   }
+  ]
+ },
+ "S24-us-boa-sections-checks-ledger": {
+  "rows": [
+   {
+    "date": "2026-11-07",
+    "amount": 2604.11,
+    "desc": "ACME INC DES:PAYROLL ID:XXXXX1234 INDN:DOE,JANE CO ID:XXXXX5678 PPD"
+   },
+   {
+    "date": "2026-11-21",
+    "amount": 2604.11,
+    "desc": "ACME INC DES:PAYROLL ID:XXXXX1234 INDN:DOE,JANE CO ID:XXXXX5678 PPD"
+   },
+   {
+    "date": "2026-11-24",
+    "amount": 750,
+    "desc": "Online Banking transfer from SAV 4421 Confirmation# 1234567890"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -214.66,
+    "desc": "CHECKCARD 1101 COSTCO WHSE #0412 SEATTLE WA"
+   },
+   {
+    "date": "2026-11-03",
+    "amount": -58.19,
+    "desc": "CHECKCARD 1102 PCC NATURAL MARKETS SEATTLE WA"
+   },
+   {
+    "date": "2026-11-10",
+    "amount": -120,
+    "desc": "Zelle payment to JOHN SMITH Conf# a1b2c3"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": -133.7,
+    "desc": "PUGET SOUND ENER DES:BILLPAY ID:XXXXX4410"
+   },
+   {
+    "date": "2026-11-18",
+    "amount": -1000,
+    "desc": "Online Banking transfer to SAV 4421 Confirmation# 2234567890"
+   },
+   {
+    "date": "2026-11-28",
+    "amount": -200,
+    "desc": "BKOFAMERICA ATM 11/28 #000004410 WITHDRWL SEATTLE WA"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -1850,
+    "desc": "Check 512"
+   },
+   {
+    "date": "2026-11-30",
+    "amount": -12,
+    "desc": "Monthly Maintenance Fee"
+   }
+  ]
+ },
+ "S25-ca-td-date-after-amounts": {
+  "rows": [
+   {
+    "date": "2026-11-03",
+    "amount": -400,
+    "desc": "TFR-TO C/C"
+   },
+   {
+    "date": "2026-11-06",
+    "amount": 1650.42,
+    "desc": "PAYROLL DEP ACME"
+   },
+   {
+    "date": "2026-11-08",
+    "amount": -100,
+    "desc": "GC 1234-WITHDRAW"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": -84.75,
+    "desc": "BELL CANADA BPY"
+   },
+   {
+    "date": "2026-11-30",
+    "amount": -16.95,
+    "desc": "MONTHLY ACCOUNT FEE"
+   }
+  ]
+ },
+ "S26-us-card-opening-credit-no-payment": {
+  "rows": [
+   {
+    "date": "2026-11-04",
+    "amount": -52.18,
+    "desc": "COSTCO GAS #0412 SEATTLE WA"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -189.95,
+    "desc": "REI #12 SEATTLE WA"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": 64.95,
+    "desc": "REI #12 SEATTLE WA RETURN"
+   },
+   {
+    "date": "2026-11-20",
+    "amount": -96.3,
+    "desc": "SEATTLE CITY LIGHT"
+   }
+  ],
+  "card": true
+ },
+ "S27-uk-natwest-2page-bf-endofday": {
+  "rows": [
+   {
+    "date": "2026-11-02",
+    "amount": -12.45,
+    "desc": "Card Transaction 4410 15NOV26 TESCO EXPRESS"
+   },
+   {
+    "date": "2026-11-03",
+    "amount": 1890,
+    "desc": "Automated Credit NORTHWIND LTD SALARY"
+   },
+   {
+    "date": "2026-11-04",
+    "amount": -46,
+    "desc": "Direct Debit SKY DIGITAL"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": -700,
+    "desc": "OnLine Transaction J SMITH RENT VIA MOBILE - PYMT"
+   },
+   {
+    "date": "2026-11-06",
+    "amount": -3.85,
+    "desc": "Card Transaction 4410 COSTA COFFEE"
+   },
+   {
+    "date": "2026-11-07",
+    "amount": -40,
+    "desc": "Cash Withdrawal LNK HIGH ST"
+   },
+   {
+    "date": "2026-11-08",
+    "amount": -12.45,
+    "desc": "Card Transaction 4410 15NOV26 TESCO EXPRESS"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": 1890,
+    "desc": "Automated Credit NORTHWIND LTD SALARY"
+   },
+   {
+    "date": "2026-11-10",
+    "amount": -46,
+    "desc": "Direct Debit SKY DIGITAL"
+   },
+   {
+    "date": "2026-11-11",
+    "amount": -700,
+    "desc": "OnLine Transaction J SMITH RENT VIA MOBILE - PYMT"
+   },
+   {
+    "date": "2026-11-13",
+    "amount": -3.85,
+    "desc": "Card Transaction 4410 COSTA COFFEE"
+   },
+   {
+    "date": "2026-11-14",
+    "amount": -40,
+    "desc": "Cash Withdrawal LNK HIGH ST"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": -12.45,
+    "desc": "Card Transaction 4410 15NOV26 TESCO EXPRESS"
+   },
+   {
+    "date": "2026-11-16",
+    "amount": 1890,
+    "desc": "Automated Credit NORTHWIND LTD SALARY"
+   },
+   {
+    "date": "2026-11-17",
+    "amount": -46,
+    "desc": "Direct Debit SKY DIGITAL"
+   },
+   {
+    "date": "2026-11-18",
+    "amount": -700,
+    "desc": "OnLine Transaction J SMITH RENT VIA MOBILE - PYMT"
+   },
+   {
+    "date": "2026-11-19",
+    "amount": -3.85,
+    "desc": "Card Transaction 4410 COSTA COFFEE"
+   },
+   {
+    "date": "2026-11-20",
+    "amount": -40,
+    "desc": "Cash Withdrawal LNK HIGH ST"
+   },
+   {
+    "date": "2026-11-21",
+    "amount": -12.45,
+    "desc": "Card Transaction 4410 15NOV26 TESCO EXPRESS"
+   },
+   {
+    "date": "2026-11-22",
+    "amount": 1890,
+    "desc": "Automated Credit NORTHWIND LTD SALARY"
+   },
+   {
+    "date": "2026-11-24",
+    "amount": -46,
+    "desc": "Direct Debit SKY DIGITAL"
+   },
+   {
+    "date": "2026-11-25",
+    "amount": -700,
+    "desc": "OnLine Transaction J SMITH RENT VIA MOBILE - PYMT"
+   },
+   {
+    "date": "2026-11-26",
+    "amount": -3.85,
+    "desc": "Card Transaction 4410 COSTA COFFEE"
+   },
+   {
+    "date": "2026-11-27",
+    "amount": -40,
+    "desc": "Cash Withdrawal LNK HIGH ST"
+   }
+  ]
+ },
+ "S28-cu-line-of-credit-signed-owed": {
+  "rows": [
+   {
+    "date": "2026-11-03",
+    "amount": -500,
+    "desc": "Advance To Share Draft 0010"
+   },
+   {
+    "date": "2026-11-15",
+    "amount": 250,
+    "desc": "Payment From Share Draft 0010"
+   },
+   {
+    "date": "2026-11-30",
+    "amount": -38.12,
+    "desc": "Interest Charged"
+   }
+  ],
+  "liability": true
+ },
+ "S29-us-corporate-card-no-card-terms": {
+  "rows": [
+   {
+    "date": "2026-11-05",
+    "amount": 4120.55,
+    "desc": "ACH PAYMENT REF 88123"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -812.44,
+    "desc": "AWS EMEA aws.amazon.co WA"
+   },
+   {
+    "date": "2026-11-09",
+    "amount": -488.2,
+    "desc": "UNITED 0162334455 HOUSTON TX"
+   },
+   {
+    "date": "2026-11-14",
+    "amount": -611.73,
+    "desc": "MARRIOTT CHICAGO DOWNTOWN"
+   },
+   {
+    "date": "2026-11-20",
+    "amount": -144,
+    "desc": "GOOGLE *GSUITE cc@google.com"
+   }
+  ],
+  "card": true
+ },
+ "S30-uk-undated-rows-percent-total": {
+  "rows": [
+   {
+    "date": "2026-11-02",
+    "amount": -45.1,
+    "desc": "CARD PAYMENT TO TOTAL UK LTD 4410"
+   },
+   {
+    "date": "2026-11-02",
+    "amount": -12,
+    "desc": "CARD PAYMENT TO TOTAL"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": 1500,
+    "desc": "BGC NORTHWIND SALARY"
+   },
+   {
+    "date": "2026-11-05",
+    "amount": 1.84,
+    "desc": "INTEREST 2.75% AER GROSS"
+   },
+   {
+    "date": "2026-11-08",
+    "amount": -31.2,
+    "desc": "DD AVIVA INSURANCE"
+   },
+   {
+    "date": "2026-11-08",
+    "amount": -64.99,
+    "desc": "CARD PAYMENT TO NEW BALANCE"
+   }
+  ]
+ },
+ "S31-us-business-debit-credit-inout-only": {
+  "rows": [
+   {
+    "date": "2026-11-03",
+    "amount": 1240.18,
+    "desc": "ACH CREDIT STRIPE TRANSFER"
+   },
+   {
+    "date": "2026-11-04",
+    "amount": -980,
+    "desc": "ACH DEBIT GUSTO PAYROLL"
+   },
+   {
+    "date": "2026-11-10",
+    "amount": 5000,
+    "desc": "WIRE IN ACME HOLDINGS"
+   },
+   {
+    "date": "2026-11-12",
+    "amount": -350,
+    "desc": "CHECK 1201"
+   },
+   {
+    "date": "2026-11-19",
+    "amount": -59.99,
+    "desc": "DEBIT CARD ADOBE *CREATIVE"
+   }
+  ]
+ },
+ "S32-us-card-all-positive-payment-words": {
+  "rows": [
+   {
+    "date": "2026-11-04",
+    "amount": 300,
+    "desc": "PAYMENT - THANK YOU"
+   },
+   {
+    "date": "2026-11-06",
+    "amount": -55.41,
+    "desc": "SAFEWAY #1234 DENVER CO"
+   },
+   {
+    "date": "2026-11-13",
+    "amount": -14.85,
+    "desc": "CHIPOTLE 0991 DENVER CO"
+   },
+   {
+    "date": "2026-11-25",
+    "amount": -73.02,
+    "desc": "KING SOOPERS #22 DENVER CO"
+   }
+  ],
+  "card": true
+ }
+}
