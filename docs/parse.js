@@ -231,6 +231,7 @@ function isTotal(text, date, amount, groupSum) {
   if (!date && /^\s*total\s+(overdraft|returned\s+item|nsf|paid\s+item|insufficient)/i.test(text)) return true; // Reg DD fee summary box
   if (!date && /^\s*transactions\s+this\s+cycle\b/i.test(text)) return true; // card subtotal per card number
   if (!date && amount != null && /\bcard\s+ending\b/i.test(text)) return true;
+  if (!date && /only the minimum payment|you will pay off the balance|estimated total of|minimum payment warning/i.test(text)) return true; // the card's minimum-payment warning table
   if (!date && /cash\s*back|rewards?\s+(earned|balance|summary|available)|points\s+(earned|balance|available)/i.test(text)) return true; // rewards boxes are not transactions // per-cardmember summary line (with its amount)
   if (/\b(sub)?total:?$/i.test(text.trim()) && !date) return true;
   if (/totals?\s+(at|to)\s+end\s+of\s+(page|period|statement)|page\s+totals?/i.test(text)) return true;
@@ -429,7 +430,7 @@ export function parseStatement(pages, opts = {}) {
       const ctx3 = recent.slice(-3).map(x => x.text).join(' ') + ' ' + h.extra;
       const headingCtx = recent.slice(-3).filter(x => x.page === l.page && !x.cells.some(c => amt(c.text)) && x.text.split(/\s+/).length <= 6 && !/[.!?]$/.test(x.text.trim())).map(x => x.text).join(' ') + ' ' + h.extra;
       header.pending = /^\s*pending\b/i.test(headingCtx.trim()) || (/\bpending\b|not yet posted|authori[sz]ations?\s+(pending|on hold)/i.test(headingCtx) && !/exclud|not\s+(yet\s+)?includ|does\s+not\s+(show|include)|are\s+not\s+shown/i.test(headingCtx)); // a heading that starts with Pending names a pending table
-      header.ignore = header.pending || /\bAPR\b|annual percentage rate/i.test(l.text) || /your plans|install?ment plans?|plan balance/i.test(headingCtx) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
+      header.ignore = header.pending || /\bAPR\b|annual percentage rate/i.test(l.text) || /your plans|install?ment plans?|plan balance|minimum payment warning|if you make (only )?the minimum/i.test(headingCtx + ' ' + l.text) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
       ignoring = header.ignore;
       const dep = DEP_WORDS.test(titleText), wd = WD_WORDS.test(titleText) && !/received|thank you|incoming|payments? in\b|transfers? in\b|^\s*payments\s*$/i.test(titleText);
       const same = prevHeader && sameLayout(prevHeader, header);
@@ -568,7 +569,7 @@ export function parseStatement(pages, opts = {}) {
     const tries = [[1, false], [-1, false], [1, true], [-1, true]].map(([sg, desc]) => ({ sg, desc, m: scoreBalance(txns, opening, sg, desc).matched }));
     const best = tries.reduce((a, b) => (b.m > a.m ? b : a));
     newestFirst = best.desc;
-    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed|principal balance|payoff|install?ment contract|amount financed|finance charge|reserve (line|account)|overdraft line|\blease\b|mortgage/i.test(l.text) && !(/\b(pmt|payment)\b/i.test(l.text) && !/minimum (re)?payment|payment due|amount financed|finance charge/i.test(l.text)) && !/\bapply\b|offer|learn more|www\.|introductory|rates?\b|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)/i.test(l.text); });
+    const liabilityWords = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|credit card|credit limit|minimum (re)?payment|amount owed|balance owed|principal balance|payoff|install?ment contract|amount financed|finance charge|reserve (line|account)|overdraft line|\blease\b|mortgage/i.test(l.text) && !(/\b(pmt|payment)\b/i.test(l.text) && !/minimum (re)?payment|payment due|amount financed|finance charge/i.test(l.text)) && !/\bapply\b|offer|learn more|www\.|introductory|rates?\b|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)|credit[- ]builder/i.test(l.text); });
     if (best.sg === -1 && txns.some(t => t.debit || t.credit)) { balanceSign = -1; liabilityHint = true; } // money owed: keep the printed column signs and say so // money owed: the printed columns already give the direction
     else if (best.sg === -1 && liabilityWords && depositAccount) { flipped = true; liabilityHint = true; for (const t of txns) t.amount = -t.amount; } // loan and deposit words both: flip to match the balances, but never go green
     else if (best.sg === -1 && liabilityWords) { balanceSign = -1; liabilityHint = true; } // a loan printed the other way: keep the signs and say so
@@ -629,7 +630,7 @@ export function parseStatement(pages, opts = {}) {
   const cardWeak = !cardStrong && !bankLike && !bankSections && (cardLines.filter(l => CARD_HINTS.test(l.text) && !/debit\s+card/i.test(l.text)).length >= 1 || payRows); // a bank's Visa debit card is not a credit card
   // Loans and lines of credit print "payment due date" and "minimum payment" too: their own words win over the card guess.
   // Only labelled lines with an amount count ("Principal balance $8,200"), never ads ("Visit chase.com/mortgage").
-  const loanWords = summaryLines.some(l => l.text.length < 90 && l.cells.some(c => amt(c.text) != null) && /\bloan\b|principal|heloc|home equity|mortgage/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|\.com|visit|introductory|rates?\b|pre-?approved|flex\s*loan|plan\s+principal/i.test(l.text));
+  const loanWords = summaryLines.some(l => l.text.length < 90 && !/credit[- ]builder/i.test(l.text) && l.cells.some(c => amt(c.text) != null) && /\bloan\b|principal|heloc|home equity|mortgage/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|\.com|visit|introductory|rates?\b|pre-?approved|flex\s*loan|plan\s+principal/i.test(l.text));
   // A confident card match stays a card (with the loan note if loan words also appear); loan words only veto a weak guess.
   const looksLikeCard = (cardStrong || cardWeak) && balanceSign === 1 && !(loanWords && !cardStrong);
   if (looksLikeCard && loanWords) liabilityHint = true;
@@ -895,6 +896,13 @@ function findPeriod(lines, order) {
     const ds = fullDatesIn(l.text, order);
     if (ds.length) { const end = ds[ds.length - 1]; const st = new Date(Date.UTC(end.y, end.m - 1, end.d - 35)); return { start: { y: st.getUTCFullYear(), m: st.getUTCMonth() + 1, d: st.getUTCDate() }, end }; }
   }
+  // A lone written-out date near the top ("November 30, 2026", Wells Fargo style) is the statement end date.
+  const LONG = new RegExp('\\b' + MON_RE + '\\s+\\d{1,2},\\s+(19|20)\\d{2}\\b', 'i');
+  for (const l of cand.slice(0, 12)) {
+    if (!LONG.test(l.text)) continue;
+    const ds = fullDatesIn(l.text, order);
+    if (ds.length === 1) { const end = ds[0]; const st = new Date(Date.UTC(end.y, end.m - 1, end.d - 35)); return { start: { y: st.getUTCFullYear(), m: st.getUTCMonth() + 1, d: st.getUTCDate() }, end, order, lone: true }; }
+  }
   return null;
 }
 
@@ -973,7 +981,7 @@ export function genericTable(lines) {
 }
 
 // ---------------------------------------------------------------- CSV
-const FORMULA = /^[=+\-@\t\r]/;
+const FORMULA = /^\s*[=+\-@\t\r]/; // leading spaces don't stop a spreadsheet from reading a formula
 function cell(v, text) {
   let s = v == null ? '' : String(v);
   if (text && FORMULA.test(s)) s = "'" + s;

@@ -167,7 +167,8 @@ h3 { font-size: 17px; margin: 0 0 8px; }
   #table tr { display: grid; grid-template-columns: auto 1fr auto 40px; grid-template-areas: "idx date amt del" "desc desc desc del" "bal bal bal del"; padding: 8px 10px; border-bottom: 1px solid var(--line); gap: 2px 10px; }
   #table td { border: none; padding: 2px 0; }
   #table td.idx { grid-area: idx; font-size: 13.5px; } /* notes refer to rows by number */
-  #table tr.mismatch td.idx { display: block; grid-column: 1 / -1; padding: 0; }
+  #table tr.mismatch { grid-template-areas: "idx idx idx del" "date date amt del" "desc desc desc del" "bal bal bal del"; } /* the flag gets its own line above the date */
+  #table tr.mismatch td.idx { display: block; grid-area: idx; padding: 0; }
   #table td.date { grid-area: date; color: var(--muted); font-size: 13.5px; }
   #table td.amt { grid-area: amt; font-weight: 600; }
   #table td.desc { grid-area: desc; }
