@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=f07346fd';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=f07346fd';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=f07346fd';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=204829ac';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=204829ac';
+import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=204829ac';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=f07346fd';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=204829ac';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -190,24 +190,8 @@ function renderSummary() {
   } else {
     eq.append(term(`${n} transaction${n === 1 ? '' : 's'} total`, fmt(c.sum)));
   }
-  const v = verdict({ txns: state.txns, opening: state.opening, closing: state.closing, newestFirst: state.newestFirst, res: { ...r, balanceSign: state.checkSign || 1, userFlipped: !!state.flipped }, typed: state.userOpening !== undefined || state.userClosing !== undefined });
-  const blank = state.txns.filter(x => x.added && (x.description === 'New row' || !x.description || x.amount === 0)).length;
-  if (blank && v.kind !== 'bad') { v.kind = 'bad'; v.text = `Check needed: ${blank === 1 ? 'the row you added is' : blank + ' rows you added are'} still blank.`; }
-  // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
-  const today0 = new Date().toISOString().slice(0, 10);
-  const dateDoubt = r.badDates || r.outOfPeriod || r.dateOrderGuessed || state.txns.some(x => x.date > today0) || (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today'));
-  if (v.kind === 'good' && r.looksLikeCard && (r.cardConfidence !== 'strong' || r.bankLike) && state.cardChoice && state.cardChoice !== 'bank' && (state.cardSign || 1) === -1) { v.kind = 'bad'; v.text = "Amounts verified, but your card answer reverses every sign, and this statement may not be a card. If it's a bank account, choose \"It's not a card statement\"."; }
-  if (v.kind === 'good' && r.looksLikeCard && state.cardChoice === 'bank' && r.cardConfidence === 'strong' && !r.bankLike) { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
-  if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank') {
-    // Safety net: a row that reads like a deposit should never carry the charge sign.
-    const DEP = /\b(deposit|payroll|salary|direct dep|interest (paid|earned)|dividend|transfer from|mobile deposit)\b/i;
-    const chargeSign = chargesPositive(state.txns, state.opening, state.closing, state.newestFirst) ? 1 : -1; // in the table's own signs
-    const bad = state.txns.findIndex(x => DEP.test(x.description || '') && !isCardPayment(x.description || '') && Math.sign(x.amount) === chargeSign);
-    if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's not a card statement".`; }
-  }
-  if (v.kind === 'good' && r.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank' && chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(state.txns, state.opening, state.closing, state.newestFirst).reason === 'credit' ? 'Check the card charges: this card was in credit at both ends, so the balances can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
-  if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
-  if (state.flipped && v.kind !== 'good' && !/flipped/i.test(v.text)) v.text += ' Signs are flipped: press Flip signs again to undo.';
+  const v = finalVerdict({ txns: state.txns, opening: state.opening, closing: state.closing, newestFirst: state.newestFirst, res: r,
+    typed: state.userOpening !== undefined || state.userClosing !== undefined, checkSign: state.checkSign || 1, cardChoice: state.cardChoice, cardSign: state.cardSign || 1, flipped: !!state.flipped });
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
   // The total chip is green only when the whole result is: otherwise it would contradict the verdict.
   const chip = eq.querySelector('.ok'); if (chip && v.kind !== 'good') chip.className = 'okplain';

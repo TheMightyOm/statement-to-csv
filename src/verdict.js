@@ -70,3 +70,28 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   if (inOut === true) return { kind: 'bad', text: `Partly verified: money ${res.inOut.in != null ? 'in' : 'out'} matches the statement's total, but no money-${res.inOut.in != null ? 'out' : 'in'} total was found, so the other rows can't be checked. Enter the opening and closing balance below to check everything.`, check: c };
   return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.", check: c };
 }
+
+// The final verdict the page shows: the balance checks above plus the page-level safety rules
+// (blank added rows, card answers, date doubts, flipped signs). Test runners use this too, so they
+// always judge exactly what users see.
+export function finalVerdict({ txns, opening, closing, newestFirst, res: r, typed = false, checkSign = 1, cardChoice = null, cardSign = 1, flipped = false, today = null }) {
+  const v = verdict({ txns, opening, closing, newestFirst, res: { ...r, balanceSign: checkSign || 1, userFlipped: !!flipped }, typed });
+  const blank = txns.filter(x => x.added && (x.description === 'New row' || !x.description || x.amount === 0)).length;
+  if (blank && v.kind !== 'bad') { v.kind = 'bad'; v.text = `Check needed: ${blank === 1 ? 'the row you added is' : blank + ' rows you added are'} still blank.`; }
+  // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
+  const today0 = today || new Date().toISOString().slice(0, 10);
+  const dateDoubt = r.badDates || r.outOfPeriod || r.dateOrderGuessed || txns.some(x => x.date > today0) || (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today'));
+  if (v.kind === 'good' && r.looksLikeCard && (r.cardConfidence !== 'strong' || r.bankLike) && cardChoice && cardChoice !== 'bank' && (cardSign || 1) === -1) { v.kind = 'bad'; v.text = "Amounts verified, but your card answer reverses every sign, and this statement may not be a card. If it's a bank account, choose \"It's not a card statement\"."; }
+  if (v.kind === 'good' && r.looksLikeCard && cardChoice === 'bank' && r.cardConfidence === 'strong' && !r.bankLike) { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
+  if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank') {
+    // Safety net: a row that reads like a deposit should never carry the charge sign.
+    const DEP = /\b(deposit|payroll|salary|direct dep|interest (paid|earned)|dividend|transfer from|mobile deposit)\b/i;
+    const chargeSign = chargesArePositive(txns, opening, closing, newestFirst) ? 1 : -1; // in the table's own signs
+    const bad = txns.findIndex(x => DEP.test(x.description || '') && !isCardPayment(x.description || '') && Math.sign(x.amount) === chargeSign);
+    if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's not a card statement".`; }
+  }
+  if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank' && chargeEvidence(txns, opening, closing, newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(txns, opening, closing, newestFirst).reason === 'credit' ? 'Check the card charges: this card was in credit at both ends, so the balances can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
+  if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
+  if (flipped && v.kind !== 'good' && !/flipped/i.test(v.text)) v.text += ' Signs are flipped: press Flip signs again to undo.';
+  return v;
+}
