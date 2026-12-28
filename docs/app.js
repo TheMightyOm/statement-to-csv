@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=921d0628';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=921d0628';
-import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=921d0628';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=7d8e5f6c';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=7d8e5f6c';
+import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=7d8e5f6c';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=921d0628';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=7d8e5f6c';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -115,7 +115,7 @@ function show(res, fresh) {
     const fs = $('card-choice'), bank = fs.querySelector('input[value="bank"]').closest('label');
     fs.append(bank); // fixed order: the two card answers first, "not a card" last
     for (const lab of fs.querySelectorAll('label')) lab.childNodes[1].textContent = lab.childNodes[1].textContent.replace(' Usual for QuickBooks and Xero.', '') + (lab.querySelector('input').value === 'negative' ? ' Usual for QuickBooks and Xero.' : '');
-    $('card-q').textContent = res.cardConfidence === 'strong' ? 'This looks like a credit card statement. In the file, card charges should be:' : 'Is this a credit card statement? Choose how amounts should appear in the file:';
+    $('card-q').textContent = res.cardConfidence === 'strong' && !res.bankLike && !res.liabilityHint ? 'This looks like a credit card statement. In the file, card charges should be:' : 'Is this a credit card statement? Choose how amounts should appear in the file:';
   }
   state.cardSign = cardSignFor();
   if (fresh) { $('datefmt').value = $('format').value === 'xero' ? (res.dateOrder === 'DMY' ? 'DMY' : 'MDY') : 'ISO'; status(`Read ${state.txns.length} transaction${state.txns.length === 1 ? '' : 's'} from ${state.name}.pdf.`); }
@@ -353,7 +353,7 @@ for (const r of document.querySelectorAll('input[name="charges"]')) r.addEventLi
 function readBalanceInput(v) {
   v = v.trim().replace(/\u2212/g, '-');
   if (!v) return { value: null };
-  const a = parseAmount(v) || parseAmount(v.replace(/(\d)$/, '$1.00')) || (/^-?[\d,]+$/.test(v) ? { value: +v.replace(/,/g, '') } : null);
+  const a = parseAmount(v) || parseAmount(v.replace(/(\.\d)$/, '$10')) || parseAmount(v.replace(/(\d)$/, '$1.00')) || (/^-?[\d,]+$/.test(v) ? { value: +v.replace(/,/g, '') } : null);
   if (!a) return null;
   return { value: a.mark === 'DR' ? -Math.abs(a.value) : a.value };
 }

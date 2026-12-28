@@ -85,7 +85,8 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   // A card answer that reverses every sign is suspicious when the statement looks like a bank account, or when its
   // running balance already checks out with the signs as printed (card statements rarely print a running balance).
   // An uncertain card match: the answer is the user's, but say plainly that it reversed every sign.
-  if (v.kind === 'good' && r.looksLikeCard && r.cardConfidence !== 'strong' && !r.bankLike && !txns.some(x => x.balance != null) && cardChoice && cardChoice !== 'bank' && (cardSign || 1) === -1) { v.kind = 'bad'; v.text = "Amounts verified. Your card answer gives every row the opposite sign from the statement: check one charge and one payment in the table. If this is a bank account, choose \"It's not a card statement\"."; }
+  const changesSigns = cardChoice && cardChoice !== 'bank' && ((cardSign || 1) === -1 || (cardChoice === 'positive' && chargesArePositive(txns, opening, closing, newestFirst)));
+  if (v.kind === 'good' && r.looksLikeCard && r.cardConfidence !== 'strong' && !r.bankLike && !txns.some(x => x.balance != null) && changesSigns) { v.kind = 'bad'; v.text = "Amounts verified. Your card answer gives every row the opposite sign from the statement: check one charge and one payment in the table. If this is a bank account, choose \"It's not a card statement\"."; }
   // Either card answer changes signs somewhere (single-column when reversed, split columns when charges print positive).
   const answerChangesSigns = cardChoice && cardChoice !== 'bank' && ((cardSign || 1) === -1 || (cardChoice === 'positive' && chargesArePositive(txns, opening, closing, newestFirst)));
   if (v.kind === 'good' && r.looksLikeCard && (r.bankLike || txns.some(x => x.balance != null)) && answerChangesSigns && (cardSign || 1) !== -1) { v.kind = 'bad'; v.text = "Amounts verified, but this statement may not be a card: your card answer changes the signs in the split Debit/Credit export. If it's a bank account, choose \"It's not a card statement\"."; }
@@ -93,7 +94,7 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   if (v.kind === 'good' && r.looksLikeCard && cardChoice === 'bank' && r.cardConfidence === 'strong' && !r.bankLike) { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank') {
     // Safety net: a row that reads like a deposit should never carry the charge sign.
-    const DEP = /\b(deposit|payroll|salary|direct dep|interest (paid|earned)|dividend|transfer from|mobile deposit|zelle from|cash app|ach credit|credit from|received from|transfer in)\b/i;
+    const DEP = /\b(deposit|payroll|salary|direct dep|dir dep|interest (paid|earned)|dividend|transfer from|mobile deposit|zelle from|cash app|ach credit|credit from|received from|transfer in|treas 310|tax ref|cash ?out)\b/i;
     const chargeSign = chargesArePositive(txns, opening, closing, newestFirst) ? 1 : -1; // in the table's own signs
     const bad = txns.findIndex(x => DEP.test(x.description || '') && !isCardPayment(x.description || '') && Math.sign(x.amount) === chargeSign);
     if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's not a card statement".`; }

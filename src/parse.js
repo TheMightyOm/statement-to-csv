@@ -243,7 +243,7 @@ function isTotal(text, date, amount, groupSum) {
 // Opening and closing balances: "Opening balance 1,000.00", a horizontal summary with labels on one
 // line and amounts under them on the next, or "Balance as on <date>" lines (first = opening, last = closing).
 function findBalances(lines, amt, decimalComma) {
-  let opening = null, closing = null, cf = false; const openC = [], closeC = [], mid = [];
+  let opening = null, closing = null, cf = false; const openC = [], closeC = [], mid = [], totals = [];
   const EXCLB = /(rewards?|points|miles|cash ?back|credit limit|available credit|minimum payment|past due|year-to-date|ytd)/i;
   for (const l0 of lines) {
     // Drop "Minimum Payment Due $25.00"-style label/amount pairs, keep the rest of the line.
@@ -253,6 +253,8 @@ function findBalances(lines, amt, decimalComma) {
     const first = l.cells[0]?.text || '';
     if ((parseDate(first, 'MDY') || parseDate(first, 'DMY') || splitLeadingDate(first, 'MDY')) && l.cells.some(c => amt(c.text))) continue;
     const oc = amountAfter(l.text, OPEN_RE, amt, decimalComma); if (oc != null) openC.push(oc);
+    // 'Total beginning balance' / 'Total ending balance': all accounts added together, never one account's figure.
+    if (/\btotal\b/i.test(l.text)) { if (oc != null) totals.push(oc); const tc = amountAfter(l.text, CLOSE_RE, amt, decimalComma, 'last'); if (tc != null) totals.push(tc); }
     // Page-to-page carried/brought-forward figures: usable as a fallback, but never proof that every row was read.
     if (/brought\s+forward|b\/f|carried\s+forward|c\/f/i.test(l.text)) { const mv = amountAfter(l.text, /brought\s+forward|b\/f|carried\s+forward|c\/f/i, amt, decimalComma, 'last'); if (mv != null) mid.push(mv); }
     const ccand = amountAfter(l.text, CLOSE_RE, amt, decimalComma, 'last'); if (ccand != null) closeC.push(ccand);
@@ -311,7 +313,7 @@ function findBalances(lines, amt, decimalComma) {
   const asOn = [];
   for (const l of lines) { const parts = l.text.split(/(?=balance\s+(?:as\s+)?(?:on|at|of)\b)/i); for (const part of parts) { const v = amountAfter(part, /balance\s+(as\s+)?(on|at|of)\b/i, amt, decimalComma); if (v != null) asOn.push(v); } }
   if (asOn.length >= 2) { if (opening == null) opening = asOn[0]; if (closing == null) closing = asOn[asOn.length - 1]; openC.push(asOn[0]); closeC.push(asOn[asOn.length - 1]); }
-  return { opening, closing, openC, closeC, mid };
+  return { opening, closing, openC, closeC, mid, totals };
 }
 
 // Description-only lines belong to the nearest transaction row, if they are closer than a row pitch.
@@ -364,7 +366,7 @@ function attachContinuations(txns, conts) {
 }
 
 // ---------------------------------------------------------------- main
-const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
+const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+|account\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
 const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
@@ -386,7 +388,7 @@ export function parseStatement(pages, opts = {}) {
   const order = opts.dateOrder ?? det.order;
   const dateOrderGuessed = opts.dateOrder ? false : det.guessed;
 
-  let { opening, closing, openC, closeC, mid } = findBalances(allLines, amt, decimalComma);
+  let { opening, closing, openC, closeC, mid, totals } = findBalances(allLines, amt, decimalComma);
   let period = findPeriod(allLines, order);
   if (period && period.order && period.order !== order && !opts.dateOrder && det.guessed) return parseStatement(pages, { ...opts, dateOrder: period.order });
 
@@ -646,8 +648,8 @@ export function parseStatement(pages, opts = {}) {
   }
   // Two or more different labelled opening AND closing balances (not page brought/carried-forward figures): several accounts.
   // Several accounts on one statement: two or more account headings (an account type plus a masked number) with different numbers.
-  const acctNums = new Set(allLines.filter(l => !(parseDate(l.cells[0]?.text || '', order)) && /checking|chequing|savings|money market|share|current account|everyday|deposit account/i.test(l.text))
-    .map(l => (l.text.match(/(?:\*{2,}|x{2,}|#|ending(?:\s+in)?|account\s+(?:no\.?|number))\s*(\d{3,})/i) || [])[1]).filter(Boolean));
+  const acctNums = new Set(allLines.filter(l => !(parseDate(l.cells[0]?.text || '', order)) && /checking|chequing|savings|money market|share|current account|everyday|deposit account|\bspend\b|\breserve\b|\bgrowth\b/i.test(l.text))
+    .map(l => (l.text.match(/(?:\*{2,}|x{2,}|#|ending(?:\s+in)?|account\s+(?:no\.?|number|#)\s*:?\s*[x\-*\d ]*?)\s*(\d{3,})\b/i) || [])[1]).filter(Boolean));
   const multiAccount = acctNums.size >= 2;
   let balancesSubstituted = false;
   {
@@ -656,7 +658,7 @@ export function parseStatement(pages, opts = {}) {
     if (!ok(opening, closing)) {
       let found = null;
       for (const o of new Set([opening, ...openC])) for (const c of new Set([closing, ...closeC])) if (!found && ok(o, c)) found = [o, c];
-      if (found) { balancesSubstituted = (opening != null && found[0] !== opening && mid.includes(found[0])) || (closing != null && found[1] !== closing && mid.includes(found[1])); [opening, closing] = found; }
+      if (found) { balancesSubstituted = (opening != null && found[0] !== opening && mid.includes(found[0])) || (closing != null && found[1] !== closing && mid.includes(found[1])) || (found[0] !== opening && totals.includes(found[0])) || (found[1] !== closing && totals.includes(found[1])); [opening, closing] = found; } // swapping to an all-accounts total may hide another account's rows
     }
   }
   const out = txns.map(t => ({ date: iso(t.date), description: t.description, ref: t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
