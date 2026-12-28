@@ -132,8 +132,8 @@ function detectDateOrder(lines, amt) {
 
 // ---------------------------------------------------------------- header detection
 const ROLE_WORDS = [
-  ['date2', /^(post(ing|ed)?|value|effective|settlement|process(ed)?)\s*(date|dt\.?)$|^posted$|^date\s+(processed|posted|cleared)$/i],
-  ['date', /^(trans(action)?\.?\s*|sale\s*|purchase\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
+  ['date2', /^(post(ing|ed)?|value|effective|settlement|process(ed)?)\s*(date|dt\.?)$|^post(ed)?$|^date\s+(processed|posted|cleared)$/i],
+  ['date', /^sale$|^(trans(action)?\.?\s*|sale\s*|purchase\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
   ['balance', /^(running\s*|closing\s*|available\s*)?bal(ance)?\.?$|^(ending\s*)?daily\s*balance$|^balance\s*(after|remaining)?$/i],
   ['num', /^s\.?\s*no\.?$|^sr\.?\s*no\.?$|^card\s*(used|no\.?|number)$|^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
   ['debit', /^(debits?|withdrawals?|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|advances?|withdrawals?\s*\/\s*debits?|debits?\s*\/\s*withdrawals?|(checks|cheques)\s*\/\s*debits?|withdrawn|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*(\/|&|and)\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
@@ -415,7 +415,7 @@ export function parseStatement(pages, opts = {}) {
       const aboveText = above && !above.cells.some(c => amt(c.text)) && !TOTAL_RE.test(above.text) && !/page \d/i.test(above.text) && headingLike(above.text) ? above.text : '';
       const titleText = (h.extra + ' ' + aboveText).trim();
       const ctx3 = recent.slice(-3).map(x => x.text).join(' ') + ' ' + h.extra;
-      const headingCtx = recent.slice(-3).filter(x => !x.cells.some(c => amt(c.text)) && x.text.split(/\s+/).length <= 6 && !/[.!?]$/.test(x.text.trim())).map(x => x.text).join(' ') + ' ' + h.extra;
+      const headingCtx = recent.slice(-3).filter(x => x.page === l.page && !x.cells.some(c => amt(c.text)) && x.text.split(/\s+/).length <= 6 && !/[.!?]$/.test(x.text.trim())).map(x => x.text).join(' ') + ' ' + h.extra;
       header.pending = /\bpending\b|not yet posted|authori[sz]ations?\s+(pending|on hold)/i.test(headingCtx);
       header.ignore = header.pending || /\bAPR\b|annual percentage rate/i.test(l.text) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
       ignoring = header.ignore;

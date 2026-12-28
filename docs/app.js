@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=bfec0ac3';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=bfec0ac3';
-import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=bfec0ac3';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=645e69b5';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=645e69b5';
+import { verdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=645e69b5';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=bfec0ac3';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=645e69b5';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -114,7 +114,7 @@ function show(res, fresh) {
     for (const r of document.querySelectorAll('input[name="charges"]')) r.checked = r.value === state.cardChoice;
     const fs = $('card-choice'), bank = fs.querySelector('input[value="bank"]').closest('label');
     if (res.cardConfidence === 'strong') fs.append(bank); else fs.querySelector('legend').after(bank);
-    for (const lab of fs.querySelectorAll('label')) lab.childNodes[1].textContent = lab.childNodes[1].textContent.replace(' Usual for QuickBooks and Xero.', '') + (res.cardConfidence === 'strong' && lab.querySelector('input').value === 'negative' ? ' Usual for QuickBooks and Xero.' : '');
+    for (const lab of fs.querySelectorAll('label')) lab.childNodes[1].textContent = lab.childNodes[1].textContent.replace(' Usual for QuickBooks and Xero.', '') + (lab.querySelector('input').value === 'negative' ? ' Usual for QuickBooks and Xero.' : '');
     $('card-q').textContent = res.cardConfidence === 'strong' ? 'This looks like a credit card statement. In the file, card charges should be:' : 'Is this a credit card statement? Choose how amounts should appear in the file:';
   }
   state.cardSign = cardSignFor();
@@ -237,7 +237,7 @@ function renderSummary() {
 
   // Date and coverage warnings: things the balance check cannot see.
   const w = [];
-  if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}.${r.numericDates ? ' Switch the date order above.' : ' Check the unread lines in the box above the settings.'}`);
+  if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} ${r.numericDates ? `couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}. Switch the date order above.` : "couldn't be read. Compare those rows with your statement."}`);
   if (r.outOfPeriod) w.push(`${r.outOfPeriod} date${r.outOfPeriod === 1 ? ' falls' : 's fall'} outside the statement period. Check the year and the date order.`);
   const today = new Date().toISOString().slice(0, 10);
   const future = state.txns.filter(x => x.date > today).length;
@@ -402,7 +402,7 @@ $('add-row').addEventListener('click', () => {
   renderAll();
   const cells = document.querySelectorAll('#table tbody tr:last-child .ed');
   if (cells[0]) cells[0].focus();
-  status('Added a row at the end. Type its date (it moves into place), description and amount. If the statement prints no closing balance, type it below to verify the total.');
+  status('Added a row at the end. Type its date (it moves into place), description and amount. If the statement prints no closing balance, type it in the Closing balance box to verify the total.');
 });
 
 $('download').addEventListener('click', () => {
