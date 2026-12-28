@@ -13,7 +13,7 @@ for dir in $ROOT/tests/cert*-tech; do
   r=${dir:t}; [ -f $dir/run.mjs ] || continue
   (cd $D && node tests/$r/run.mjs 2>/dev/null | norm) > $D/main.txt
   (cd $ROOT && node tests/$r/run.mjs 2>/dev/null | norm) > $D/next.txt
-  reg=$(join -1 2 -2 2 $D/main.txt $D/next.txt | awk '$2=="correct" && $3!="correct" {print $1, $2"->"$3}')
+  reg=$(join -1 2 -2 2 $D/main.txt $D/next.txt | awk '($2=="correct" && $3!="correct") || ($3=="silent" && $2!="silent") {print $1, $2"->"$3}')
   if [ -n "$reg" ]; then echo "REGRESSION in $r:"; echo "$reg"; bad=1; fi
 done
 [ $bad = 0 ] && echo "compare-main: no probe got worse than main"

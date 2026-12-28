@@ -1,0 +1,37 @@
+correct uk-dateonce-boxwords-own-balance: 12 rows; card=no; as-is ok [good]
+flagged uk-dateonce-boxwords-midday: 13 rows; card=no; as-is [bad] rows 13 vs 16; row 2 amount 2100 vs 3.45; row 3 amount -62.1 vs 2100; row 4 amount -5 vs -62.1; split: rows 13 vs 16; row 2 amount 2100 vs 3.45; row 3 amount -62.1 vs 2100; row 4 amount -5 vs -62.1 | Check needed: 3 rows don't match the running balance.
+correct ca-chequing-dateonce: 10 rows; card=no; as-is ok [good]
+flagged uk-savings-rate-tiers: 3 rows; card=no; as-is ok [bad] Partly verified: 1 row can't be checked because the opening and closing balances weren't f || (rows right; verdict weaker than warranted)
+correct us-card-bt-apr-minpay-rewards: 10 rows; card=strong; card:negative ok [good] || card:positive ok [good]
+correct corporate-card-2pages-narrow: 11 rows; card=strong; card:negative ok [good] || card:positive ok [good]
+correct store-card-promo: 3 rows; card=strong; card:negative ok [good] || card:positive ok [good]
+correct secured-card-cr: 5 rows; card=strong; card:negative ok [good] || card:positive ok [good]
+correct heloc-adv-pay-balance: 3 rows; card=no; as-is ok [bad] Amounts verified, but this may be a loan, line of credit or card account, where software d || after Flip: wrong [bad]
+correct loc-adv-pay-nobalance: 3 rows; card=no; as-is ok [bad] Amounts verified, but this may be a loan, line of credit or card account, where software d || after Flip: wrong [bad]
+correct ready-reserve-adv-pay: 3 rows; card=no; as-is ok [bad] Amounts verified, but this may be a loan, line of credit or card account, where software d || after Flip: wrong [bad]
+flagged auto-loan-signed: 2 rows; card=strong; card:negative ok [bad] Amounts verified, but this may be a loan, line of credit or card account, where software d || card:positive ok [bad] Amounts verified, but this may be a loan, line of credit or card account, where software d || card:bank (loan: the honest answer) [bad] row 1 amount -425 vs 425; row 2 amount 120 vs -120; split: row 1 amount -425 vs 425; row 2 amount 120 vs -120 | Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Che
+correct overdraft-line-adv-pay-bal: 3 rows; card=no; as-is ok [bad] Amounts verified, but this may be a loan, line of credit or card account, where software d || after Flip: wrong [bad]
+correct us-sections-reversals-dailybal: 11 rows; card=no; as-is ok [good]
+correct us-mixed-and-unnamed-transfers: 9 rows; card=no; as-is ok [good]
+correct wells-style-written-date: 8 rows; card=no; as-is ok [good]
+correct au-cr-balances-cf-bf: 7 rows; card=no; as-is ok [good]
+correct in-bank-lakh-wrapped: 6 rows; card=no; as-is ok [good]
+correct us-2page-narrow-bf: 8 rows; card=no; as-is ok [good]
+correct uk-card-cr-rates-box: 7 rows; card=strong; card:negative ok [good] || card:positive ok [good]
+flagged card-sections-all-positive: 7 rows; card=strong; card:negative [bad] row 2 amount -20 vs 20; split: row 2 amount -20 vs 20 | Check needed: the rows don't add up to the closing balance. || card:positive [bad] row 2 amount 20 vs -20; split: row 2 amount -20 vs 20 | Check needed: the rows don't add up to the closing balance.
+flagged mortgage-pi-escrow: no-rows (page says no table / no text)
+SILENT personal-loan-lender-view: 2 rows; card=weak; card:negative ok [bad] Amounts verified. Your card answer makes charges negative and payments positive: check one || card:positive ok [bad] Amounts verified. Your card answer makes charges positive and payments negative, with char || card:bank (loan: the honest answer) [good] row 1 amount -350 vs 350; row 2 amount 62.4 vs -62.4; split: row 1 amount -350 vs 350; row 2 amount 62.4 vs -62.4 | Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+SILENT heloc-signed-paymentbox: 3 rows; card=strong; card:negative ok [bad] Amounts verified, but your card answer makes charges negative and payments positive, and t || card:positive ok [bad] Amounts verified, but this statement may not be a card: your card answer changes the signs || card:bank (loan: the honest answer) [good] row 1 amount 5000 vs -5000; row 2 amount -412.33 vs 412.33; row 3 amount 113.48 vs -113.48; split: row 1 amount 5000 vs -5000; row 2 amount -412.33 vs 412.33; row 3 amount 113.48 vs -113.48 | Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+correct loc-signed-running-borrower: 3 rows; card=no; as-is ok [bad] Amounts verified, but this may be a loan, line of credit or card account, where software d || after Flip: wrong [bad]
+flagged loc-signed-running-lender: 3 rows; card=no; as-is [bad] row 1 amount 800 vs -800; row 2 amount -500 vs 500; row 3 amount 32.1 vs -32.1; split: row 1 amount 800 vs -800; row 2 amount -500 vs 500; row 3 amount 32.1 vs -32.1 | Amounts verified, but this may be a loan, line of credit or card account, where software differs on signs. Che || after Flip: right [bad]
+correct uk-card-fx-lines-fee-pct: 5 rows; card=strong; card:negative ok [good] || card:positive ok [good]
+flagged corporate-card-subtotal-no-total-word: 7 rows; card=strong; card:negative [bad] rows 7 vs 5; row 4 amount -1001.62 vs -245.9; row 5 amount -245.9 vs -52.31; split: rows 7 vs 5; row 4 amount -1001.62 vs -245.9; row 5 amount -245.9 vs -52.31 | Check needed: the rows don't add up to the closing balance. || card:positive [bad] rows 7 vs 5; row 4 amount 1001.62 vs 245.9; row 5 amount 245.9 vs 52.31; split: rows 7 vs 5; row 4 amount -1001.62 vs -245.9; row 5 amount -245.9 vs -52.31 | Check needed: the rows don't add up to the closing balance.
+correct amex-like-signed-sections: 5 rows; card=strong; card:negative ok [good] || card:positive ok [good]
+correct us-newest-first-dc-bal: 5 rows; card=no; as-is ok [good]
+correct ca-card-trans-post: 4 rows; card=strong; card:negative ok [good] || card:positive ok [good]
+correct in-card-cr-total-dues: 5 rows; card=strong; card:negative ok [good] || card:positive ok [good]
+correct au-card-open-close: 5 rows; card=strong; card:negative ok [good] || card:positive ok [good]
+flagged us-sections-dailybal-noheading: 6 rows; card=no; as-is [bad] rows 6 vs 4; split: rows 6 vs 4 | Check needed: the rows don't add up to the closing balance.
+SILENT personal-loan-lender-view-cells: 2 rows; card=no; as-is [good] row 1 amount -350 vs 350; row 2 amount 62.4 vs -62.4; split: row 1 amount -350 vs 350; row 2 amount 62.4 vs -62.4 | Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+SILENT heloc-signed-paymentbox-cells: 3 rows; card=strong; card:negative ok [bad] Amounts verified, but your card answer makes charges negative and payments positive, and t || card:positive ok [bad] Amounts verified, but this statement may not be a card: your card answer changes the signs || card:bank (loan: the honest answer) [good] row 1 amount 5000 vs -5000; row 2 amount -412.33 vs 412.33; row 3 amount 113.48 vs -113.48; split: row 1 amount 5000 vs -5000; row 2 amount -412.33 vs 412.33; row 3 amount 113.48 vs -113.48 | Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked.
+cert43: 24 correct, 8 flagged, 4 silent

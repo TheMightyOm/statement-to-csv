@@ -600,12 +600,15 @@ export function parseStatement(pages, opts = {}) {
   } else {
     newestFirst = isDescending(txns);
   }
+  // A title or label that names a loan or line of credit ("Personal Loan Statement", "Home Equity Line of Credit"); not ads.
+  const loanTitle = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && l.text.length < 90 && /line of credit|\b(personal|auto|car|student|business|home)\s+loan\b|loan (statement|account)|\bheloc\b|home equity|reserve (line|account)|overdraft line|mortgage (statement|account)|\blease (statement|account)\b|principal balance/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)|credit[- ]builder|credit card|cash advance/i.test(l.text); });
   if (!hasBalance && opening != null && closing != null) {
     const sum = txns.reduce((a, t) => a + t.amount, 0);
+    // A loan checked against its owed balance: software differs on which way payments go, so never plain green.
+    if (loanTitle) liabilityHint = true;
     if (Math.abs(opening + sum - closing) >= 0.005 && Math.abs(opening - sum - closing) < 0.005) {
       // A loan or line of credit with Advances / Payments columns: the balance is money owed. Keep the printed columns (advances out,
       // payments in) and say so, instead of flipping to the lender's view.
-      const loanTitle = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && l.text.length < 90 && /line of credit|credit line|\bloan\b|\bheloc\b|home equity|reserve (line|account)|overdraft line|mortgage|\blease\b/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)|credit[- ]builder|credit card/i.test(l.text); });
       if (loanTitle && txns.some(t => t.debit || t.credit)) { balanceSign = -1; liabilityHint = true; }
       else { flipped = true; for (const t of txns) t.amount = -t.amount; }
     }
@@ -659,7 +662,7 @@ export function parseStatement(pages, opts = {}) {
   const loanWords = summaryLines.some(l => l.text.length < 90 && !/credit[- ]builder/i.test(l.text) && l.cells.some(c => amt(c.text) != null) && /\bloan\b|principal|heloc|home equity|mortgage/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|\.com|visit|introductory|rates?\b|pre-?approved|flex\s*loan|plan\s+principal/i.test(l.text));
   // A confident card match stays a card (with the loan note if loan words also appear); loan words only veto a weak guess.
   const looksLikeCard = (cardStrong || cardWeak) && balanceSign === 1 && !(loanWords && !cardStrong);
-  if (looksLikeCard && loanWords) liabilityHint = true;
+  if (looksLikeCard && (loanWords || loanTitle)) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');
