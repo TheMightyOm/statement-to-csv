@@ -622,8 +622,11 @@ export function parseStatement(pages, opts = {}) {
   const payRows = !txns.some(t => t.balance != null) && txns.some(t => PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description) && /thank\s*you|autopay|payment\s+received/i.test(t.description));
   const cardWeak = !cardStrong && !bankLike && !bankSections && (summaryLines.filter(l => CARD_HINTS.test(l.text) && !/debit\s+card/i.test(l.text)).length >= 1 || payRows); // a bank's Visa debit card is not a credit card
   // Loans and lines of credit print "payment due date" and "minimum payment" too: their own words win over the card guess.
-  const loanWords = summaryLines.some(l => /\bloan\b|principal|heloc|home equity|mortgage/i.test(l.text));
-  const looksLikeCard = (cardStrong || cardWeak) && balanceSign === 1 && !loanWords;
+  // Only labelled lines with an amount count ("Principal balance $8,200"), never ads ("Visit chase.com/mortgage").
+  const loanWords = summaryLines.some(l => l.text.length < 90 && l.cells.some(c => amt(c.text) != null) && /\bloan\b|principal|heloc|home equity|mortgage/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|\.com|visit|introductory|rates?\b|pre-?approved|flex\s*loan|plan\s+principal/i.test(l.text));
+  // A confident card match stays a card (with the loan note if loan words also appear); loan words only veto a weak guess.
+  const looksLikeCard = (cardStrong || cardWeak) && balanceSign === 1 && !(loanWords && !cardStrong);
+  if (looksLikeCard && loanWords) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');
