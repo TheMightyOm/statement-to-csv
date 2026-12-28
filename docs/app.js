@@ -1,8 +1,8 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=21152674';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=21152674';
-import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=21152674';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=e926183b';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=e926183b';
+import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=e926183b';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=21152674';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=e926183b';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -11,7 +11,7 @@ const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocale
 const state = {
   name: 'statement', bytes: null, pages: null, opts: {}, res: null, txns: [], opening: null, closing: null,
   userOpening: undefined, userClosing: undefined, newestFirst: false, flipped: false, cardChoice: null, cardSign: 1,
-  generic: null, mismatch: new Set(), loadId: 0, lastRemoved: null,
+  generic: null, mismatch: new Set(), loadId: 0, removed: [],
 };
 
 // ---------------------------------------------------------------- file input
@@ -101,7 +101,7 @@ function show(res, fresh) {
   state.closing = state.userClosing !== undefined ? state.userClosing : res.closing;
   state.newestFirst = res.newestFirst;
   state.checkSign = (res.balanceSign || 1) * (state.flipped ? -1 : 1);
-  state.lastRemoved = null;
+  state.removed = [];
   if (state.flipped) for (const x of state.txns) x.amount = -x.amount; // keep a flip across re-reads
   $('flip').setAttribute('aria-pressed', String(state.flipped));
   $('open-in').value = state.opening == null ? '' : state.opening.toFixed(2);
@@ -129,14 +129,18 @@ function show(res, fresh) {
 
 function renderAll() { renderSummary(); renderTable(); }
 function undoRemove() {
-  if (!state.lastRemoved) return;
-  const { i, row } = state.lastRemoved;
-  state.txns.splice(i, 0, row); state.lastRemoved = null; renderAll();
+  if (!state.removed.length) return;
+  const { i, row } = state.removed.pop();
+  state.txns.splice(i, 0, row); renderAll();
   const b = document.querySelector(`[data-key="${i}:del"]`); if (b) b.focus({ preventScroll: true });
-  status(`Restored row ${i + 1}.`);
+  status(`Restored row ${i + 1}.` + (state.removed.length ? ` Undo again to restore ${state.removed.length === 1 ? 'the other removed row' : 'the other ' + state.removed.length + ' removed rows'}.` : ''), false, state.removed.length ? { label: 'Undo', run: undoRemove } : undefined);
 }
 document.addEventListener('keydown', e => {
-  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && state.lastRemoved && !(document.activeElement && document.activeElement.isContentEditable)) { e.preventDefault(); undoRemove(); }
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && state.removed.length) {
+    const a = document.activeElement; // inside a cell, Cmd/Ctrl+Z undoes typing first; with nothing typed it restores the removed row
+    if (a && a.isContentEditable && a.textContent.trim() !== a.dataset.orig) return;
+    e.preventDefault(); undoRemove();
+  }
 });
 
 function renderAssumptions() {
@@ -258,7 +262,7 @@ function renderTable() {
     if (hasBal) tr.append(el('td', 'n bal', x.balance == null ? '' : fmt(x.balance)));
     const del = el('td', 'del'); const b = el('button', '', '\u00d7'); b.type = 'button'; b.title = 'Remove this row'; b.setAttribute('aria-label', `Remove row ${i + 1}`); b.dataset.key = `${i}:del`;
     b.addEventListener('click', () => {
-      const [row] = state.txns.splice(i, 1); state.lastRemoved = { i, row }; renderAll();
+      const [row] = state.txns.splice(i, 1); state.removed.push({ i, row }); renderAll();
       const nextBtn = document.querySelector(`[data-key="${Math.min(i, state.txns.length - 1)}:del"]`); (nextBtn || $('add-row')).focus({ preventScroll: true });
       status(`Removed row ${i + 1}. Press Undo or ${/Mac/.test(navigator.platform) ? '\u2318' : 'Ctrl+'}Z to put it back.`, false, { label: 'Undo', run: undoRemove });
     });
@@ -276,7 +280,7 @@ function edit(field, text, i, cls) {
   box.spellcheck = false;
   box.setAttribute('role', 'textbox');
   box.setAttribute('aria-label', `${field} of row ${i + 1}`);
-  box.dataset.key = `${i}:${field}`;
+  box.dataset.key = `${i}:${field}`; box.dataset.orig = text;
   // Spreadsheet-style editing: a freshly focused cell has all its text selected, and the first key typed replaces it.
   const selectAll = () => { if (document.activeElement !== box) return; const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
   box.addEventListener('focus', () => { box.dataset.fresh = '1'; selectAll(); setTimeout(selectAll, 0); });
@@ -285,13 +289,15 @@ function edit(field, text, i, cls) {
   box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); state.refocus = box.dataset.key; box.blur(); } if (e.key === 'Escape') { box.textContent = text; box.blur(); } });
   box.addEventListener('blur', e => {
     const v = box.textContent.trim();
-    if (v === text) return;
+    if (v === text) { if (state.refocus === box.dataset.key) { state.refocus = null; setTimeout(() => box.focus({ preventScroll: true }), 0); } return; } // Enter with nothing changed keeps the cell focused
     const x = state.txns[i];
     if (field === 'amount') {
       const vv = v.replace(/\u2212/g, '-').replace(/^(-?[\d,]+)$/, '$1.00');
       const a = parseAmount(vv);
       if (!a) { box.textContent = text; setTimeout(() => box.focus(), 0); status(`"${v}" isn't an amount, so the previous value was kept. Use a number with two decimals, like -12.50.`, true); return; }
-      x.amount = (a.mark === 'DR' ? -Math.abs(a.value) : a.mark === 'CR' ? Math.abs(a.value) : a.value) * (state.cardSign || 1);
+      // CR is money to the account holder: on a card shown with charges positive, a credit is negative.
+      const crSign = state.res.looksLikeCard && state.cardChoice === 'positive' ? -1 : 1;
+      x.amount = (a.mark === 'DR' ? -crSign * Math.abs(a.value) : a.mark === 'CR' ? crSign * Math.abs(a.value) : a.value) * (state.cardSign || 1);
     } else if (field === 'date') {
       const d = parseDate(v, state.res.dateOrder);
       if (!d || !d.y) { box.textContent = text; setTimeout(() => box.focus(), 0); status(`"${v}" isn't a full date, so the previous date was kept. Use 2026-12-31.`, true); return; }
@@ -326,7 +332,7 @@ function flipAll() {
   state.flipped = !state.flipped;
   $('flip').setAttribute('aria-pressed', String(state.flipped));
   for (const x of state.txns) x.amount = -x.amount;
-  if (state.lastRemoved) state.lastRemoved.row.amount = -state.lastRemoved.row.amount;
+  for (const r of state.removed) r.row.amount = -r.row.amount;
   state.checkSign = -(state.checkSign || 1); // Flip changes the sign convention; the balance checks stay consistent
 }
 $('flip').addEventListener('click', () => {
