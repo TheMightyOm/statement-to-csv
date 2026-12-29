@@ -479,6 +479,6 @@ for (const p of probes) {
   const h = path.join(DIR, p.name + '.html'), pdf = path.join(DIR, p.name + '.pdf');
   fs.writeFileSync(h, p.html);
   fs.writeFileSync(path.join(DIR, p.name + '.json'), JSON.stringify({ kind: p.kind, rows: p.rows.map(r => ({ date: r.d, amount: r2(r.a) })), expectFlag: !!p.expectFlag, expectPending: p.expectPending || 0 }, null, 1));
-  execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${pdf}`, 'file://' + h], { stdio: 'ignore' });
+  execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${pdf}`, 'file://' + h], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
 }
 console.log('generated', probes.length);

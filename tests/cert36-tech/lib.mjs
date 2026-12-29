@@ -29,7 +29,7 @@ export async function pdfPages(name, html) {
   const h = dir + name + '.html', p = dir + name + '.pdf';
   fs.writeFileSync(h, html);
   if (!fs.existsSync(p) || fs.statSync(p).mtimeMs < fs.statSync(h).mtimeMs)
-    execFileSync('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--no-pdf-header-footer', '--print-to-pdf=' + p, 'file://' + h], { stdio: 'ignore' });
+    execFileSync('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--no-pdf-header-footer', '--print-to-pdf=' + p, 'file://' + h], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
   return extractPages(new Uint8Array(fs.readFileSync(p)));
 }
 

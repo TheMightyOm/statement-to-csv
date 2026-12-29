@@ -30,6 +30,6 @@ export function build(name, html, expected) {
   const h = DIR + 'out/' + name + '.html', p = DIR + 'out/' + name + '.pdf';
   fs.writeFileSync(h, html);
   fs.writeFileSync(DIR + 'out/' + name + '.json', JSON.stringify(expected, null, 1));
-  execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', '--print-to-pdf=' + p, 'file://' + h], { stdio: 'ignore' });
+  execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', '--print-to-pdf=' + p, 'file://' + h], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
   return p;
 }

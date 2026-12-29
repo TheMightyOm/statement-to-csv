@@ -50,7 +50,7 @@ for (const c of cases) {
     const h = path.join(pdfDir, c.id + '.html'), p = path.join(pdfDir, c.id + '.pdf');
     if (!fs.existsSync(h) || fs.readFileSync(h, 'utf8') !== c.html || !fs.existsSync(p)) {
       fs.writeFileSync(h, c.html);
-      execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, 'file://' + h], { stdio: 'ignore' });
+      execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, 'file://' + h], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
     }
     pages = await extractPages(new Uint8Array(fs.readFileSync(p)));
   }

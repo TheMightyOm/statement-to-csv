@@ -37,7 +37,8 @@ for (const p of probes) {
   if (only && !p.id.includes(only)) continue;
   const pdf = dir + 'pdf/' + p.id + '.pdf';
   if (!fs.existsSync(pdf) || fs.statSync(pdf).mtimeMs < fs.statSync(dir + 'html/' + p.id + '.html').mtimeMs)
-    execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--print-to-pdf=' + pdf, 'file://' + dir + 'html/' + p.id + '.html'], { stdio: 'ignore' });
+    // Chrome sometimes hangs while printing: stop it after 20 seconds and try once more.
+    try { execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--print-to-pdf=' + pdf, 'file://' + dir + 'html/' + p.id + '.html'], { stdio: 'ignore', timeout: 20000, killSignal: 'SIGKILL' }); } catch { execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--print-to-pdf=' + pdf, 'file://' + dir + 'html/' + p.id + '.html'], { stdio: 'ignore', timeout: 20000, killSignal: 'SIGKILL' }); }
   const pages = await extractPages(new Uint8Array(fs.readFileSync(pdf)));
   const res = parseStatement(pages);
   const j = judge(res, p);

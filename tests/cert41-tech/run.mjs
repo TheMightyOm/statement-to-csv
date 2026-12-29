@@ -22,7 +22,7 @@ async function pagesFor(s) {
   const old = fs.existsSync(html) ? fs.readFileSync(html, 'utf8') : null;
   if (old !== s.html || !fs.existsSync(pdf)) {
     fs.writeFileSync(html, s.html);
-    if (fs.existsSync(CHROME)) execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--user-data-dir=${path.join(os.tmpdir(), 'cert41-chrome')}`, `--print-to-pdf=${pdf}`, 'file://' + html], { stdio: 'ignore' });
+    if (fs.existsSync(CHROME)) execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--user-data-dir=${path.join(os.tmpdir(), 'cert41-chrome')}`, `--print-to-pdf=${pdf}`, 'file://' + html], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
   }
   if (!fs.existsSync(pdf)) throw new Error('no PDF for ' + s.name + ' (Chrome missing?)');
   return extractPages(new Uint8Array(fs.readFileSync(pdf)));

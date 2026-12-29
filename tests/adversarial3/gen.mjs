@@ -14,7 +14,7 @@ for (const [name, fn] of Object.entries(cases)) {
   const base = name;
   const htmlPath = path.join(dir, 'html', base + '.html'), pdfPath = path.join(dir, 'pdf', base + '.pdf');
   fs.writeFileSync(htmlPath, c.html);
-  execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--print-to-pdf=' + pdfPath, 'file://' + htmlPath], { stdio: 'ignore' });
+  execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--print-to-pdf=' + pdfPath, 'file://' + htmlPath], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
   const key = t => t.key || (Array.isArray(t.desc) ? t.desc[0] : t.desc).replace(/^[)\s]+/, '').split(/\s+/).slice(0, 2).join(' ');
   const expected = { name, region: c.region, kind: c.kind, notes: c.notes, opening: c.opening, closing: c.closing,
     txns: c.txns.map(t => ({ date: t.d, ...(t.post ? { post: t.post } : {}), amount: round2(t.amt) + 0, desc: key(t), ...(t.optional ? { optional: true } : {}) })) };

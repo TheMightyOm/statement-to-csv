@@ -49,7 +49,7 @@ for (const p of probes.filter(p => !only || p.id.includes(only))) {
   if (!pages) {
     const h = path.join(dir, p.id + '.html'), pdf = path.join(pdfDir, p.id + '.pdf');
     if (!fs.existsSync(h) || fs.readFileSync(h, 'utf8') !== p.html) { fs.writeFileSync(h, p.html); if (fs.existsSync(pdf)) fs.unlinkSync(pdf); }
-    if (!fs.existsSync(pdf)) execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--print-to-pdf=' + pdf, 'file://' + h], { stdio: 'ignore' });
+    if (!fs.existsSync(pdf)) execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--print-to-pdf=' + pdf, 'file://' + h], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
     pages = await extractPages(new Uint8Array(fs.readFileSync(pdf)));
   }
   const res = parseStatement(pages);

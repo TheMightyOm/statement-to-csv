@@ -16,7 +16,7 @@ const out = [];
 function emit(id, title, kind, html, expect, extra = {}) {
   const h = `${dir}${id}.html`, p = `${dir}${id}.pdf`;
   fs.writeFileSync(h, `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${html}</body></html>`);
-  execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, `file://${h}`], { stdio: 'ignore' });
+  execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, `file://${h}`], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
   out.push({ id, title, kind, file: `${id}.pdf`, expect, ...extra });
 }
 

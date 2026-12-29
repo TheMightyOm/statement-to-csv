@@ -8,6 +8,6 @@ for (const c of cases) {
   if (only && c.name !== only) continue;
   const h = `${dir}html/${c.name}.html`, p = `${dir}pdf/${c.name}.pdf`;
   fs.writeFileSync(h, c.html);
-  execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, `file://${h}`], { stdio: 'ignore' });
+  execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, `file://${h}`], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
   console.log('wrote', c.name);
 }

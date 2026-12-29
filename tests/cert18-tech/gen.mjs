@@ -471,6 +471,6 @@ for (const { id, s, expected } of specs) {
   const h = path.join(out, id + '.html'), p = path.join(out, id + '.pdf');
   fs.writeFileSync(h, html(s));
   fs.writeFileSync(path.join(out, id + '.json'), JSON.stringify(expected));
-  execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--print-to-pdf=' + p, 'file://' + h], { stdio: 'ignore' });
+  execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--print-to-pdf=' + p, 'file://' + h], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
 }
 console.log('generated', specs.length);

@@ -32,7 +32,7 @@ export function pdfFor(name, html) {
   const old = fs.existsSync(h) ? fs.readFileSync(h, 'utf8') : null;
   if (old !== html || !fs.existsSync(p)) {
     fs.writeFileSync(h, html);
-    execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, 'file://' + h], { stdio: 'ignore' });
+    execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, 'file://' + h], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
   }
   return p;
 }

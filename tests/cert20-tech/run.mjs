@@ -65,7 +65,7 @@ for (const s of specs) {
   const prev = fs.existsSync(html) ? fs.readFileSync(html, 'utf8') : null;
   if (prev !== s.html || !fs.existsSync(pdf)) {
     fs.writeFileSync(html, s.html);
-    execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${pdf}`, 'file://' + html], { stdio: 'ignore' });
+    execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${pdf}`, 'file://' + html], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
   }
   const pages = await extractPages(new Uint8Array(fs.readFileSync(pdf)));
   const res = parseStatement(pages);

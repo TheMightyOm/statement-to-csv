@@ -15,7 +15,7 @@ const V = {
 for (const [k, f] of Object.entries(V)) {
   const h = `${dir}html/_v.html`, p = `${dir}pdf/_v.pdf`;
   fs.writeFileSync(h, f(base));
-  execFileSync('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, `file://${h}`], { stdio: 'ignore' });
+  execFileSync('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, `file://${h}`], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
   const res = parseStatement(await extractPages(new Uint8Array(fs.readFileSync(p))));
   const pos = chargesArePositive(res.txns, res.opening, res.closing, res.newestFirst);
   const cardSign = res.looksLikeCard ? ((true) === pos ? -1 : 1) : 1; // "negative" answer

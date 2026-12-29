@@ -401,6 +401,6 @@ for (const s of specs) {
   const h = dir + s.name + '.html', p = dir + s.name + '.pdf';
   fs.writeFileSync(h, s.html);
   fs.writeFileSync(dir + s.name + '.json', JSON.stringify({ ...s.exp, rows: s.exp.rows.map(r => ({ date: r.date, desc: Array.isArray(r.desc) ? r.desc.join(' ') : r.desc, amt: r.amt })) }, null, 1));
-  execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, 'file://' + h], { stdio: 'ignore' });
+  execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${p}`, 'file://' + h], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
   console.log('wrote', s.name);
 }

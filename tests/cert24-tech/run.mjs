@@ -63,7 +63,7 @@ async function pdfFor(s) {
   const htmlP = path.join(dir, s.name + '.html'), pdfP = path.join(dir, s.name + '.pdf'), stamp = path.join(dir, '.' + s.name + '.hash');
   fs.writeFileSync(htmlP, s.html);
   if (!fs.existsSync(pdfP) || !fs.existsSync(stamp) || fs.readFileSync(stamp, 'utf8') !== h) {
-    execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${pdfP}`, 'file://' + htmlP], { stdio: 'ignore' });
+    execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${pdfP}`, 'file://' + htmlP], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
     fs.writeFileSync(stamp, h);
   }
   return extractPages(new Uint8Array(fs.readFileSync(pdfP)));

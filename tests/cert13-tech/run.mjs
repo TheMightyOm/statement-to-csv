@@ -54,7 +54,7 @@ for (const p of probes) {
   const htmlChanged = !fs.existsSync(htmlPath) || fs.readFileSync(htmlPath, 'utf8') !== p.html;
   if (htmlChanged) fs.writeFileSync(htmlPath, p.html);
   if (!fs.existsSync(pdfPath) || htmlChanged || process.env.REBUILD) {
-    execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${pdfPath}`, 'file://' + htmlPath], { stdio: 'ignore' });
+    execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${pdfPath}`, 'file://' + htmlPath], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
   }
   const pages = await extractPages(new Uint8Array(fs.readFileSync(pdfPath)));
   const res = parseStatement(pages);
