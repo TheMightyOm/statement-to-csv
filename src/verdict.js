@@ -90,7 +90,9 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
     if (parseInt(a.replace(/\D/g, ''), 10) && seenAmounts.has(a)) pairs++; seenAmounts.add(a);
   }
   if (c.totalCheck === true && !unreadDated && pairs) problems.push('some table lines with amounts that cancel each other out were not read');
-  const lost = (res.dropped || []).filter(d => d.amount), pairsLost = lost.filter(d => lost.some(e => Math.abs(e.amount + d.amount) < 0.005));
+  // On a statement that marks only credits ("38.00 CR", "+15.00"), an unmarked amount is money out.
+  const creditMark = d => /(^|\s)\+\s?[$\u00a3\u20ac]?\d|\d\s*(CR|\+)\s*$/i.test(d.text), all = (res.dropped || []).filter(d => d.amount), onlyCredits = all.some(creditMark) && !all.some(d => d.amount < 0);
+  const lost = onlyCredits ? all.map(d => ({ ...d, amount: creditMark(d) ? d.amount : -d.amount })) : all, pairsLost = lost.filter(d => lost.some(e => Math.abs(e.amount + d.amount) < 0.005));
   // Two purchases and one refund of both cancel out as well, not only equal pairs.
   const left = pairsLost.length ? pairsLost : lost.length > 2 && lost.length <= 12 && cancels(lost.map(d => d.amount)) ? lost : [];
   const datedOnly = (res.unread || []).filter(u => !/\d[.,]\d{2}\b/.test(u.text) && DATED.test(u.text));
@@ -106,6 +108,11 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   if (res.mergedWithGap && !typedClosing) problems.push(`this file holds more than one statement, and page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), so its transactions may be missing`);
   if (res.cancelledBox) problems.push(`${res.cancelledBox.rows} rows under "${res.cancelledBox.title.slice(0, 40)}" cancel each other out, so the totals can't show whether they are real transactions or only a summary box`);
   if (res.signRisk) problems.push('a section has as much money in as out, so nothing confirms which way its signs go');
+  // The total is out by exactly what some left-out lines add up to: name them.
+  if (c.totalCheck === false && !left.length && opening != null && closing != null) {
+    const gap = Math.round((closing - opening) * 100) - txns.reduce((a, t) => a + Math.round(t.amount * 100), 0), named = gap && explains(lost, gap);
+    if (named) problems.push(`${named.length === 1 ? 'a table line that would explain the difference was' : named.length + ' table lines that would explain the difference were'} left out (${named.slice(0, 3).map(d => `"${d.text.replace(/\s+/g, ' ').slice(0, 60)}"`).join(', ')}${named.length > 3 ? ' and more' : ''}). If ${named.length === 1 ? "it's a transaction, add it" : 'they are transactions, add them'} with "Add a missing row"`);
+  }
   if (left.length) problems.push(`${left.length} table lines that cancel each other out were left out because they read like balances or totals ("${left[0].text.replace(/\s+/g, ' ').slice(0, 60)}")`);
   if (res.repeatRisk) problems.push(`a later table lists ${res.repeatRisk} rows with the same dates and amounts as earlier rows, so they may be counted twice`);
   if (res.mixedThousands) problems.push('some amounts group thousands with a space (1 234.56) and others don\'t, so thousands may be missing');
@@ -129,6 +136,17 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   if (inOut === true && res.inOut.in != null && res.inOut.out != null) return { kind: 'good', text: 'Verified: money in and money out match the totals printed on the statement.', check: c };
   if (inOut === true) return { kind: 'bad', text: `Partly verified: money ${res.inOut.in != null ? 'in' : 'out'} matches the statement's total, but no money-${res.inOut.in != null ? 'out' : 'in'} total was found, so the other rows can't be checked. Enter the opening and closing balance below to check everything.`, check: c };
   return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand." + (res.loan ? ' This looks like a loan or mortgage: lenders often print payments as money in, so check the signs of one payment too.' : ''), check: c };
+}
+
+// Which left-out lines add up to this gap (in cents)? The fewest that do, or null.
+function explains(lines, gap) {
+  if (!lines.length || lines.length > 12) return null;
+  let best = null;
+  for (let m = 1; m < 1 << lines.length; m++) {
+    const pick = lines.filter((_, i) => m >> i & 1);
+    if ((!best || pick.length < best.length) && Math.abs(pick.reduce((a, d) => a + Math.round(d.amount * 100), 0)) === Math.abs(gap)) best = pick;
+  }
+  return best;
 }
 
 // Do any of these amounts add up to nothing? Too many to try every mix: assume they might.
