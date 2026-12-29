@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=2fdea3cc';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=15f52355';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -37,11 +37,16 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
   if (credits.length && pays.every(x => /autopay/i.test(x.description) && !/^autopay|thank|payment|pymt/i.test(x.description))) return { positive: credits.filter(x => x.amount < 0).length >= credits.length / 2, conflict: false, reason: 'zero' };
   // In credit at one end or both. A bill (T-MOBILE AUTOPAY, ONLINE PAYMENT GEICO) or a payment that bounced reads like the card's own payment. The
   // card's own names nobody. When the balance crosses zero, rows that add up show charges are positive, because cards print a credit with a minus or CR.
-  const own = pays.filter(x => namesNobody((x.description || '').replace(/thankyou/gi, 'thank you')) && !/\bt-mobile\b|returned|revers|bounced|dishono|\bnsf\b/i.test(x.description));
+  const own = pays.filter(x => /^payment (received )?from\b/i.test(x.description || '') || namesNobody((x.description || '').replace(/thankyou/gi, 'thank you')) && !/\bt-mobile\b|returned|revers|bounced|dishono|\bnsf\b/i.test(x.description));
   if (byPay != null && !zeroNet && opening != null && closing != null && (opening < 0 || closing < 0)) {
     const byOwn = own.length ? own.filter(x => x.amount < 0).length >= own.length / 2 : null;
     if (byOwn != null) return { positive: byOwn, conflict: false };
     return { positive: true, conflict: inCredit || c.totalCheck !== true, reason: 'credit' };
+  }
+  // Settled to zero, and the only "payment" names a company (COMCAST AUTOPAY): one row that clears all the others is the card's payment. Ask to be sure.
+  if (byPay != null && zeroNet && !own.length && txns.length > 2) {
+    const up = txns.filter(x => x.amount > 0), down = txns.filter(x => x.amount < 0);
+    if (up.length === 1 || down.length === 1) return { positive: down.length === 1, conflict: byPay !== (down.length === 1), reason: 'zero' };
   }
   if (byPay != null) return { positive: byPay, conflict: zeroNet && pays.some(x => x.amount > 0) && pays.some(x => x.amount < 0), reason: 'zero' };
   if (inCredit) return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: true, reason: 'credit' };

@@ -842,7 +842,11 @@ export function parseStatement(pages, opts = {}) {
   // Balances printed as money owed (negative, D or DR) that add up with the amounts already show the signs are the holder's.
   const printed = txns.filter(t => t.balance != null).map(t => t.balance);
   const owedNegative = !flipped && balanceSign === 1 && printed.length > 0 && printed.every(v => v < 0);
-  if (lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
+  // A page that names a loan, where the only money in is interest: that is interest charged, whatever savings products or column names stand around it.
+  const inRows = txns.filter(t => t.amount > 0);
+  const fromMe = outRows.every(t => /^(transfer|xfer|payment|pmt|pymt) from\b/i.test(t.description || '')); // "Transfer from share" going out: the lender's view
+  const interestIn = (loanTitle || fromMe) && !looksLikeCard && outRows.length > 0 && inRows.length > 0 && inRows.every(t => /\binterest\b/i.test(t.description || '') && !/earned|\bpaid\b|\bgross\b|\bnet\b|\bcredit(ed)?\b/i.test(t.description || ''));
+  if ((interestIn && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');
