@@ -1,0 +1,1 @@
+import fs from 'fs'; const [a,b]=process.argv.slice(2).map(f=>JSON.parse(fs.readFileSync(f))); let n=0; for(const k in b) if(a[k]!==b[k]){n++; const [x,...p]=(a[k]||'new').split(' '),[y,...q]=b[k].split(' '); console.log(`${x}->${y}${p.join()!==q.join()?' ROWS':''} ${k}`)} console.log(n,'differ');

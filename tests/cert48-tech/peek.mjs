@@ -1,0 +1,3 @@
+// Prints the parsed rows (date, amount, balance, description) and what was not read, for the probes named.
+import fs from 'fs'; import { OUT } from './lib.mjs'; import { extractPages } from '../../src/extract-node.mjs'; import { parseStatement } from '../../src/parse.js';
+for (const n of process.argv.slice(2)) { const r = parseStatement(await extractPages(new Uint8Array(fs.readFileSync(OUT + n + '.pdf')))); console.log('== ' + n, r.kind, 'inOut', JSON.stringify(r.inOut), 'dropped', JSON.stringify(r.dropped)); for (const t of r.txns) console.log('  ', t.date, t.amount, t.balance, '|', t.description, '|', t.ref); for (const u of r.unread || []) console.log('   unread:', u.text); }

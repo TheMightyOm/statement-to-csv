@@ -406,10 +406,10 @@ function attachContinuations(txns, conts) {
 }
 
 // ---------------------------------------------------------------- main
-const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+|account\s+|principal\s+|loan\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
-const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+|principal\s+|loan\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
+const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+|account\s+|principal\s+|loan\s+|ledger\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
+const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+|principal\s+|loan\s+|ledger\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
-const NOISE_RE = /^(page \d+( of \d+)?|continued( on next page| overleaf)?|statement continued)\b/i;
+const NOISE_RE = /^(page \d+( of \d+)?|continued( on (the )?next page| overleaf| from| on)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
 export const PAY_RE = /payment\s*[-\u2013]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(automatic|giro|online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b|\b(web|auto|online|mobile|internet|electronic)\s*pmt\b|^pmt\b|internet\s+transfer\s+from\s+account|transfer\s+from\s+(checking|savings|account)\s+ending/i;
 export const NOT_PAY_RE = /\bfee\b|charge|interest|protection|insurance|paymentus/i;
@@ -511,7 +511,7 @@ export function parseStatement(pages, opts = {}) {
       } else header = base;
     }
     if (ignoring) { if (header.pending && l.cells.some(c => amt(c.text)) && l.cells[0] && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order))) pendingSkipped++; continue; } // count pending rows, not their wrapped lines
-    if (NOISE_RE.test(l.text)) continue;
+    if (NOISE_RE.test(l.text) && !(/^continued\s+[a-z]/i.test(l.text) && !/^continued\s+(on|from|over)/i.test(l.text) && l.cells.length > 1 && amt(l.cells[l.cells.length - 1].text))) continue; // "CONTINUED CARE PHARMACY 24.60" is a purchase
     // A CR or DR printed as its own text run just right of an amount belongs to that amount.
     if (l.cells.some(c => /^(cr|dr)$/i.test(c.text))) {
       const merged = [];
@@ -533,6 +533,10 @@ export function parseStatement(pages, opts = {}) {
     const lead = row.text || '';
     if (row.kind === 'txn') tabled.push({ row, lead, text: l.text });
     if (row.badDate) { badDates++; unread.push({ page: l.page, text: l.text }); continue; }
+    // "Closing totals 395.70 539.12 1,646.08": both columns and the balance in one row is the table's last line, not a transaction.
+    if (row.kind === 'txn' && row.debit && row.credit && row.balance != null && /^((closing|ending)\s+totals?|totals?(\s+balance)?(\s+carried\s+forward)?)\s*:?$/i.test(lead)) {
+      closeC.push(row.balance); if (closing == null) closing = row.balance; tail = { balance: row.balance, after: txns.length }; continue;
+    }
     // A row with an amount and its own running balance is a transaction, whatever its words ("INTEREST PAID 2.75% (AER)", "CASHBACK TESCO").
     const balRow = row.kind === 'txn' && row.balance != null;
     // Interest-rate tables ("Purchases 21.49%(v) $1,234.56 $12.34"): undated lines with a percentage are not transactions.
@@ -653,7 +657,7 @@ export function parseStatement(pages, opts = {}) {
   }
   let flipped = false, newestFirst = false, balanceSign = 1, liabilityHint = false;
   // A deposit account named in a summary line (not an ad, not a payment instruction): loan words there are overdraft boxes or ads.
-  const loanLine = allLines.findIndex(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && l.text.length < 90 && /line of credit|\b(personal|auto|car|vehicle|student|business|home|property|investment)\s+loan\b|loan (statement|account)|\bheloc\b|home equity|reserve (line|account)|overdraft line|mortgage (annual |yearly )?(statement|account|summary)|\blease (statement|account)\b|principal balance|\bcredit line (account|statement)|\b(vehicle|auto|car|equipment) financ(e|ing)\b|\bfinancing (account|statement)/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)|credit[- ]builder|credit card|cash advance/i.test(l.text); });
+  const loanLine = allLines.findIndex(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && l.text.length < 90 && !/\blinked\b|\boffset\b/i.test(l.text) && /line of credit|\b(personal|auto|car|vehicle|student|business|home|property|investment)\s+loan\b|loan (statement|account)|\bheloc\b|home equity|reserve (line|account)|overdraft line|mortgage (annual |yearly )?(statement|account|summary)|\blease (statement|account)\b|principal balance|\bcredit line (account|statement)|\b(vehicle|auto|car|equipment) financ(e|ing)\b|\bfinancing (account|statement)/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)|credit[- ]builder|credit card|cash advance/i.test(l.text); });
   const loanTitle = loanLine >= 0;
   const depositLine = re => allLines.findIndex(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !/\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch|about)|pre-?approved|switch to|borrow|talk to us|need a|rates?\b/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited|linked|to|from|earned|dividends?)\b/i.test(l.text) && re.test(l.text.replace(/savings bank|savings (and|&) loan/gi, ' ')); });
   // A statement titled as a loan stays a loan: deposit words further down name an offset, repayment or discount account. Under a deposit
@@ -746,13 +750,18 @@ export function parseStatement(pages, opts = {}) {
     for (const t of txns) t.amount = -t.amount;
     flipped = !flipped; balanceSign = -1; liabilityHint = true;
   }
+  // A word such as "savings" on the page is no evidence: it can be a lender's name, a fuel card's discount or another account.
+  // A checking or current account does count, unless all the money out is payments, which is how a lender's statement looks.
+  const outRows = txns.filter(t => t.amount < 0);
+  const checking = depositWords(/checking|chequing|current account|everyday account|transaction account/i) && !(outRows.length && outRows.every(t => /payments?\b|\bpymt\b|\bpmt\b|\bautopay\b/i.test(t.description || '')));
+  const allMarked = txns.every(t => t.amountRaw && t.amountRaw.mark); // every amount printed DR or CR
   const named = splitCols || txns.some(t => t.sectionSign); // "Withdrawals" and "Deposits" columns or sections
   const lenderSigned = !looksLikeCard && !named && votes.lender > votes.holder;
   // A lender's own rows: a bare "Payment" or "Repayment" is money out and "Interest" is money in. No deposit account prints that, whatever
   // accounts or lender names stand around it.
   const bare = (re, sign) => txns.some(t => Math.sign(t.amount) === sign && re.test((t.description || '').trim()));
   const lenderRows = !looksLikeCard && bare(/^((extra|loan|mortgage|monthly|regular|additional|scheduled|principal)\s+)?(payments?|repayments?|over-?payments?|instal?lments?)$/i, -1) && bare(/^((loan|mortgage|monthly|daily|debit)\s+)?interest(\s+(charged?|accrued|added|debited))?$/i, 1);
-  const noEvidence = !looksLikeCard && !paysACard && votes.holder <= votes.lender && (autoFlipped || (!depositAccount && !named));
+  const noEvidence = !looksLikeCard && !paysACard && votes.holder <= votes.lender && (autoFlipped || (!named && !allMarked && !checking));
   // Balances printed as money owed (negative, D or DR) that add up with the amounts already show the signs are the holder's.
   const printed = txns.filter(t => t.balance != null).map(t => t.balance);
   const owedNegative = !flipped && balanceSign === 1 && printed.length > 0 && printed.every(v => v < 0);

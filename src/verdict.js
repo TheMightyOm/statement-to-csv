@@ -41,6 +41,12 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
 }
 export const chargesArePositive = (txns, opening, closing, newestFirst) => chargeEvidence(txns, opening, closing, newestFirst).positive;
 
+// A card's typed balances are money owed, so the rows may have to be subtracted: use the direction in which they add up.
+export function typedSign(txns, opening, closing, newestFirst, sign, isCard) {
+  if (!isCard || txns.some(t => t.balance != null)) return sign;
+  return checkBalances(txns, opening, closing, newestFirst, sign).totalCheck === false && checkBalances(txns, opening, closing, newestFirst, -sign).totalCheck === true ? -sign : sign;
+}
+
 export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   const c = checkBalances(txns, opening, closing, newestFirst, res.balanceSign || 1);
   const source = typed ? 'the balances you entered' : 'the balances printed on the statement';

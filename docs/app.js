@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=14862a16';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=14862a16';
-import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=14862a16';
-import { toJournal, currencyCode } from './journal.js?v=14862a16';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=1e074c50';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=1e074c50';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=1e074c50';
+import { toJournal, currencyCode } from './journal.js?v=1e074c50';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=14862a16';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=1e074c50';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -187,6 +187,7 @@ function reparse(change) {
 }
 
 function renderSummary() {
+  if (state.userOpening !== undefined || state.userClosing !== undefined) state.checkSign = typedSign(state.txns, state.opening, state.closing, state.newestFirst, state.checkSign || 1, state.res.looksLikeCard);
   const c = checkBalances(state.txns, state.opening, state.closing, state.newestFirst, state.checkSign || 1);
   const r = state.res;
   const eq = $('equation'); eq.replaceChildren();

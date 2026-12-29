@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=14862a16';
+import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=1e074c50';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -40,6 +40,12 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
   return crossed && !look ? { positive: true, conflict: true, reason: 'crossed' } : { positive: look, conflict: false };
 }
 export const chargesArePositive = (txns, opening, closing, newestFirst) => chargeEvidence(txns, opening, closing, newestFirst).positive;
+
+// A card's typed balances are money owed, so the rows may have to be subtracted: use the direction in which they add up.
+export function typedSign(txns, opening, closing, newestFirst, sign, isCard) {
+  if (!isCard || txns.some(t => t.balance != null)) return sign;
+  return checkBalances(txns, opening, closing, newestFirst, sign).totalCheck === false && checkBalances(txns, opening, closing, newestFirst, -sign).totalCheck === true ? -sign : sign;
+}
 
 export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   const c = checkBalances(txns, opening, closing, newestFirst, res.balanceSign || 1);
