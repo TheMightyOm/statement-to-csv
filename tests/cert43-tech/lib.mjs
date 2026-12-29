@@ -26,8 +26,9 @@ export const doc = body => `<!doctype html><html><head><meta charset="utf-8"><st
 
 export async function pdfPages(name, html) {
   const hf = path.join(DIR, name + '.html'), pf = path.join(DIR, name + '.pdf');
-  fs.writeFileSync(hf, html);
-  if (!fs.existsSync(pf) || fs.statSync(pf).mtimeMs < fs.statSync(hf).mtimeMs) {
+  const same = fs.existsSync(pf) && fs.existsSync(hf) && fs.readFileSync(hf, 'utf8') === html; // unchanged: reuse the PDF
+  if (!same) {
+    fs.writeFileSync(hf, html);
     execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--disable-gpu', `--print-to-pdf=${pf}`, 'file://' + hf], { stdio: 'ignore', timeout: 60000 });
   }
   return extractPages(new Uint8Array(fs.readFileSync(pf)));

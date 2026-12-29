@@ -45,7 +45,7 @@ for (const f of fs.readdirSync(here + 'pdf').filter(f => f.endsWith('.pdf') && (
   console.log(`${cls.padEnd(22)} ${name}  rows ${exported.length}/${exp.rows.length}  card=${res.looksLikeCard ? res.cardConfidence : '-'} sign=${sign}  ${v.text.slice(0, 90)}  ${w.join(',')}`);
   for (const e of errs.slice(0, 6)) console.log('     ', e);
 }
-fs.writeFileSync(here + 'results.json', JSON.stringify(out, null, 1));
+fs.writeFileSync(here + '../.out/cert7-results.json', JSON.stringify(out, null, 1));
 const silent = out.filter(x => x.cls === 'SILENT').length;
 console.log(`cert7: ${out.filter(x => x.cls.startsWith('PASS')).length}/${out.length} correct, ${silent} silent`);
 process.exitCode = silent ? 1 : 0;

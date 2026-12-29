@@ -33,5 +33,5 @@ for (const s of specs) {
   if (diffs.length) console.log('      ' + diffs.slice(0, 6).join('; '));
   if (process.env.CSV) console.log(toCSV(pv.out, process.env.CSV));
 }
-fs.writeFileSync(dir + 'results.json', JSON.stringify(results, null, 1));
+fs.writeFileSync(dir + '../.out/cert9-results.json', JSON.stringify(results, null, 1));
 console.log(`cert9: ${correct} correct, ${flagged} flagged/wrong-visible, ${silent} silent`);

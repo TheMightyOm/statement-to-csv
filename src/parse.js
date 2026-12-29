@@ -601,11 +601,11 @@ export function parseStatement(pages, opts = {}) {
     newestFirst = isDescending(txns);
   }
   // A title or label that names a loan or line of credit ("Personal Loan Statement", "Home Equity Line of Credit"); not ads.
-  const loanTitle = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && l.text.length < 90 && /line of credit|\b(personal|auto|car|student|business|home)\s+loan\b|loan (statement|account)|\bheloc\b|home equity|reserve (line|account)|overdraft line|mortgage (statement|account)|\blease (statement|account)\b|principal balance/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)|credit[- ]builder|credit card|cash advance/i.test(l.text); });
+  const loanTitle = allLines.some(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && l.text.length < 90 && /line of credit|\b(personal|auto|car|student|business|home)\s+loan\b|loan (statement|account)|\bheloc\b|home equity|reserve (line|account)|overdraft line|mortgage (statement|account)|\blease (statement|account)\b|principal balance|\bcredit line (account|statement)|\b(vehicle|auto|car|equipment) financ(e|ing)\b|\bfinancing (account|statement)/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)|credit[- ]builder|credit card|cash advance/i.test(l.text); });
   if (!hasBalance && opening != null && closing != null) {
     const sum = txns.reduce((a, t) => a + t.amount, 0);
     // A loan checked against its owed balance: software differs on which way payments go, so never plain green.
-    if (loanTitle) liabilityHint = true;
+    if (loanTitle && !depositAccount) liabilityHint = true; // a checking account's overdraft-line box is not a loan statement
     if (Math.abs(opening + sum - closing) >= 0.005 && Math.abs(opening - sum - closing) < 0.005) {
       // A loan or line of credit with Advances / Payments columns: the balance is money owed. Keep the printed columns (advances out,
       // payments in) and say so, instead of flipping to the lender's view.
@@ -663,6 +663,12 @@ export function parseStatement(pages, opts = {}) {
   // A confident card match stays a card (with the loan note if loan words also appear); loan words only veto a weak guess.
   const looksLikeCard = (cardStrong || cardWeak) && balanceSign === 1 && !(loanWords && !cardStrong);
   if (looksLikeCard && (loanWords || loanTitle)) liabilityHint = true;
+  // A late fee or finance charge counted as money in means the column is signed from the lender's side; a loan title without deposit words is also never plain green.
+  const chargeAsMoneyIn = !looksLikeCard && txns.some(t => t.amount > 0 && /^\s*(late\s+(payment\s+)?(charge|fee)|finance\s+charge|interest\s+(charged?|accrued)|annual\s+fee)\b/i.test(t.description || '') && !/refund|revers|waive|credit|rebate|adjust|return/i.test(t.description || ''));
+  // Balances printed as money owed (negative, D or DR) that add up with the amounts already show the signs are the holder's.
+  const printed = txns.filter(t => t.balance != null).map(t => t.balance);
+  const owedNegative = !flipped && balanceSign === 1 && printed.length > 0 && printed.every(v => v < 0);
+  if (chargeAsMoneyIn || (loanTitle && !depositAccount && !owedNegative)) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');
