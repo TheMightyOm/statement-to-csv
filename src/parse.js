@@ -146,6 +146,8 @@ function detectDateOrder(lines, amt) {
 // Day/month or month/day for the accounting-app files: the style of the statement's own dates, then its currency and bank codes.
 // "2 Oct 2026" is day-first even though it needs no order to be read.
 function exportOrder(lines, order, settled) {
+  // Canadian banks print "Oct 5" and "10/05" as often as "05 Oct", but Intuit's Canadian help asks for dd/mm/yyyy.
+  if (lines.some(l => /\bchequing\b|\binterac\b|\bcanad(a|ian)\b|\bcdic\b|\bCAD\b/i.test(l.text))) return 'DMY';
   if (settled) return order;
   let day = 0, month = 0;
   for (const l of lines) {
@@ -520,7 +522,7 @@ export function parseStatement(pages, opts = {}) {
     if (isTotal(lead, row.date, row.kind === 'txn' ? Math.abs(rawSigned(row, 0)) : null, groupSum, balRow, !!(row.debit || row.credit))) { if (!row.date && row.kind === 'txn' && /\bcard\s+ending\b/i.test(lead)) dropped.push({ text: l.text }); titleSince = true; groupSum = 0; continue; }
     if (!balRow && !row.date && l.cells.some(c => /^\s*\d{1,2}(\.\d{1,3})?\s?%\s*$|^\s*(about\s+)?\d{1,2}\s+(years?|months?)\s*$/i.test(c.text))) { titleSince = true; groupSum = 0; continue; } // a rate table's row (a cell that is only a percentage) or a minimum-payment warning row ("3 years")
     if ((CLOSE_RE.test(lead) || CLOSE_RE.test(l.text) || /balance\s+carried|carried\s+forward/i.test(lead)) && !row.move && !OPEN_RE.test(lead)) {
-      const amts = l.cells.map(c => amt(c.text)).filter(Boolean); if (amts.length) closeC.push(signedBal(amts[amts.length - 1]));
+      const amts = l.cells.map(c => amt(c.text)).filter(Boolean); if (amts.length) { const v = signedBal(amts[amts.length - 1]); closeC.push(v); tail = { balance: v, after: txns.length }; }
       continue;
     }
     // A closing / new balance printed as a row with the figure in the amount column ("NEW BALANCE 213.10").
@@ -614,9 +616,9 @@ export function parseStatement(pages, opts = {}) {
   }
 
   const hasBalance = txns.some(t => t.balance != null);
-  // "Balance forward" printed after the last row is the closing balance (Irish and some UK banks), but only when it agrees with the
+  // A closing row at the end of the table, or "balance forward" after the last row (Irish and some UK banks), is the closing balance, but only when it agrees with the
   // rows: the same words also open a second account.
-  if (closing == null && !closeC.length && tail && txns.length && tail.after === txns.length && !isDescending(txns)) {
+  if (closing == null && tail && txns.length && tail.after === txns.length && !isDescending(txns)) {
     const last = [...txns].reverse().find(t => t.balance != null);
     const end = last ? last.balance : opening != null ? round2(opening + txns.reduce((a, t) => a + t.amount, 0)) : null;
     if (end != null && Math.abs(end - tail.balance) < 0.005) closing = tail.balance;
@@ -754,7 +756,7 @@ export function parseStatement(pages, opts = {}) {
   // Two or more different labelled opening AND closing balances (not page brought/carried-forward figures): several accounts.
   // Several accounts on one statement: two or more account headings (an account type plus a masked number) with different numbers.
   const acctNums = new Set(allLines.filter(l => !(parseDate(l.cells[0]?.text || '', order)) && !/transfer|\bto\b|\bfrom\b|payment|pmt|xfer/i.test(l.text) && l.text.length < 70 && /checking|chequing|savings|money market|share|current account|everyday|deposit account|\bspend\b|\breserve\b|\bgrowth\b/i.test(l.text))
-    .map(l => (l.text.match(/(?:\*{2,}|x{2,}|#|ending(?:\s+in)?|account\s+(?:no\.?|number|#)?\s*:?\s*[x\-*\d ]*?)\s*(\d{3,})\b/i) || [])[1]).filter(Boolean));
+    .map(l => l.text.replace(/(\d)-(?=\d)/g, '$1')).map(t => (t.match(/(?:\*{2,}|x{2,}|#|ending(?:\s+in)?|\bshares?(?=\s+\d{4})|account\s+(?:no\.?|number|#)?\s*:?\s*[x\-*\d ]*?)\s*(\d{3,})\b/i) || [])[1]).map(n => n && n.slice(-4)).filter(Boolean));
   // Also needs two different labelled opening balances: a transfer row naming another account is not a second account.
   const multiAccount = acctNums.size >= 2 && new Set(openC.filter(v => v != null && !mid.includes(v)).map(v => Math.abs(round2(v)))).size >= 2;
   let balancesSubstituted = false;
@@ -986,6 +988,7 @@ function fullDatesIn(text, order, once = false) {
     push(x[3].length === 2 ? 2000 + +x[3] : +x[3], a, b);
   }
   for (const x of text.matchAll(/\b(\d{4})-(\d{2})-(\d{2})\b/g)) push(+x[1], +x[2], +x[3]);
+  for (const x of text.matchAll(new RegExp('\\b' + MON_RE + '\\s+(\\d{1,2})\\/(\\d{2})(?![\\d/])', 'gi'))) push(2000 + +x[3], MONTHS[x[1].toLowerCase().replace('.', '')], +x[2]); // Canadian "NOV 01/26"
   for (const x of text.matchAll(new RegExp('\\b' + MON_RE + '\\s+(\\d{4})\\b', 'gi'))) {
     if (once && /\b\d{1,2}(st|nd|rd|th)?[ -]$/i.test(text.slice(0, x.index))) continue; // the "Apr 2026" inside "01 Apr 2026" is the same date
     const mo = MONTHS[x[1].toLowerCase().replace('.', '')];

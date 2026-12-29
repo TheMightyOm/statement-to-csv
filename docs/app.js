@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=4cc18072';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=4cc18072';
-import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=4cc18072';
-import { toJournal, currencyCode } from './journal.js?v=4cc18072';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=7306c3cd';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=7306c3cd';
+import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=7306c3cd';
+import { toJournal, currencyCode } from './journal.js?v=7306c3cd';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=4cc18072';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=7306c3cd';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -386,7 +386,7 @@ const dateGroup = () => ($('format').value === 'xero' || $('format').value === '
 function setDateFormat() {
   $('datefmt').value = picked[dateGroup()] || (dateGroup() === 'app' ? (state.res && state.res.exportOrder === 'DMY' ? 'DMY' : 'MDY') : 'ISO');
 }
-$('datefmt').addEventListener('change', () => { picked[dateGroup()] = $('datefmt').value; });
+$('datefmt').addEventListener('change', () => { picked[dateGroup()] = $('datefmt').value; syncDateControl(); });
 
 const isJournal = f => f === 'hledger' || f === 'beancount';
 function syncDateControl() {
@@ -398,6 +398,7 @@ function syncDateControl() {
   iso.disabled = f === 'xero' || f === 'quickbooks';
   setDateFormat();
   note.textContent = f === 'quickbooks' ? 'QuickBooks: 12/31/2026 for US companies, 31/12/2026 for UK, Irish, Australian, New Zealand and (usually) Canadian ones. Match your QuickBooks date setting.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 for UK, Irish, AU, NZ and most Canadian organisations, 12/31/2026 for US. Check your Xero region settings." : '';
+  if (note.textContent) note.textContent = `5 October will be written ${sel.value === 'DMY' ? '05/10/2026' : '10/05/2026'}. ` + note.textContent;
   note.hidden = !note.textContent;
 }
 $('format').addEventListener('change', syncDateControl);
