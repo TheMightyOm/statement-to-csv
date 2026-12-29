@@ -35,7 +35,7 @@ function simulate(p) {
     return v;
   };
   let v = page();
-  if (/press Flip signs/.test(v.text) && p.kind === 'loan') { // follow the page's advice on a loan / line of credit
+  if (/press Flip signs/.test(v.text) && !/If the table shows the opposite/.test(v.text) && p.kind === 'loan') { // follow the page's advice on a loan / line of credit
     flipped = true; txns = txns.map(t => ({ ...t, amount: -t.amount })); checkSign = -checkSign; v = page(); v.followed = 'flip';
   }
   const cardSign = !res.looksLikeCard || !cardChoice || cardChoice === 'bank' ? 1 : ((cardChoice === 'negative') === chargesArePositive(txns, res.opening, res.closing, res.newestFirst) ? -1 : 1);

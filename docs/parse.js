@@ -949,7 +949,8 @@ export function parseStatement(pages, opts = {}) {
     seenRow = true;
     if (t.balance != null) { closeBox(); boxTitle = ''; afterBalance = true; continue; }
     // A dated table under a card, a person's card or a usual section title is part of the statement; one under "Holiday pot" may not be.
-    const usual = !t.undated && /\bcards?\b|\bfees?\b|charges?|credits?|debits?|deposits?|withdrawals?|purchases?|checks?|cheques?|payments?|transfers?|\binterest\b|continued|\bpage\b/i.test(boxTitle);
+    const cardholder = looksLikeCard && /(#|\bending\s+(in\s+)?|x{2,}|\*{2,})\s*-?\d{4}\b/i.test(boxTitle); // "JOHN DOE #9902: Transactions"
+    const usual = cardholder || !t.undated && /\bcards?\b|\bfees?\b|charges?|credits?|debits?|deposits?|withdrawals?|purchases?|checks?|cheques?|payments?|transfers?|\binterest\b|continued|\bpage\b/i.test(boxTitle);
     if (boxTitle && !box) box = { title: boxTitle, rows: [], usual, afterBalance, section: t.section, undated: t.undated };
     boxTitle = '';
     if (box) { if (box.undated && !t.undated) box = null; else box.rows.push(t); }
