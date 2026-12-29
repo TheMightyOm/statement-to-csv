@@ -862,7 +862,15 @@ export function parseStatement(pages, opts = {}) {
   const inRows = txns.filter(t => t.amount > 0);
   const fromMe = outRows.every(t => /^(transfer|xfer|payment|pmt|pymt) from\b/i.test(t.description || '')); // "Transfer from share" going out: the lender's view
   const interestIn = (loanTitle || fromMe) && !looksLikeCard && outRows.length > 0 && inRows.length > 0 && inRows.every(t => /\binterest\b/i.test(t.description || '') && !/earned|\bpaid\b|\bgross\b|\bnet\b|\bcredit(ed)?\b/i.test(t.description || ''));
-  if ((interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
+  // The test that needs no title: on a debt, the only money "in" is interest, fees, advances and payments that bounced. In a bank account
+  // something is earned or paid in. A savings page with only interest in is told apart by its rows out: withdrawals, not payments.
+  const says = t => t.description || '', gain = t => /\bint(erest)?\b.*\b(paid|earned|credit(ed)?|received|refund)|\b(gross|net|credit) interest|refund|rebate|waive|reward|cash\s?back/i.test(says(t));
+  const feeOrAdvance = t => !gain(t) && /\b(fee|charge|penalty|premium|advance|draw-?\s?down|drawn|disbursement)s?\b/i.test(says(t)) && !/\b(deposit|salary|payroll|from)\b/i.test(says(t));
+  const bounced = t => /return|unpaid|revers|bounced|dishono|reject/i.test(says(t)) && outRows.some(o => Math.abs(o.amount + t.amount) < 0.005);
+  const cost = t => feeOrAdvance(t) || bounced(t) || (/\binterest\b/i.test(says(t)) && !gain(t));
+  const paysIt = t => PAY_NOUN.test(says(t)) || /\bfrom\b|\bcredit\b|thank you|received/i.test(says(t));
+  const onlyCosts = !looksLikeCard && !owedNegative && outRows.length > 0 && inRows.length > 0 && inRows.every(cost) && (inRows.some(feeOrAdvance) || (inRows.some(t => !bounced(t)) && outRows.every(paysIt) && !saves));
+  if (onlyCosts || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');

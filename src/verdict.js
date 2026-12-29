@@ -41,7 +41,7 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
   if (byPay != null && !zeroNet && opening != null && closing != null && (opening < 0 || closing < 0)) {
     const byOwn = own.length ? own.filter(x => x.amount < 0).length >= own.length / 2 : null;
     if (byOwn != null) return { positive: byOwn, conflict: false };
-    return { positive: true, conflict: inCredit || c.totalCheck !== true, reason: 'credit' };
+    return { positive: true, conflict: inCredit || c.totalCheck !== true || txns.filter(x => x.amount < 0).length > txns.filter(x => x.amount > 0).length, reason: 'credit' };
   }
   // Settled to zero, and the only "payment" names a company (COMCAST AUTOPAY): one row that clears all the others is the card's payment. Ask to be sure.
   if (byPay != null && zeroNet && !own.length && txns.length > 2) {
@@ -90,7 +90,9 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
     if (parseInt(a.replace(/\D/g, ''), 10) && seenAmounts.has(a)) pairs++; seenAmounts.add(a);
   }
   if (c.totalCheck === true && !unreadDated && pairs) problems.push('some table lines with amounts that cancel each other out were not read');
-  const left = (res.dropped || []).filter(d => d.amount && res.dropped.some(e => Math.abs(e.amount + d.amount) < 0.005));
+  const lost = (res.dropped || []).filter(d => d.amount), pairsLost = lost.filter(d => lost.some(e => Math.abs(e.amount + d.amount) < 0.005));
+  // Two purchases and one refund of both cancel out as well, not only equal pairs.
+  const left = pairsLost.length ? pairsLost : lost.length > 2 && lost.length <= 12 && cancels(lost.map(d => d.amount)) ? lost : [];
   const datedOnly = (res.unread || []).filter(u => !/\d[.,]\d{2}\b/.test(u.text) && DATED.test(u.text));
   if (datedOnly.length) problems.push(`${datedOnly.length === 1 ? 'a line that starts with a date was' : datedOnly.length + ' lines that start with a date were'} not read ("${datedOnly[0].text.slice(0, 50)}"), so a row may be missing or have the wrong date`);
   if (res.doubled) problems.push('every row is in the table twice, so this file may hold the same statement twice');
