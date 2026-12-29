@@ -138,7 +138,8 @@ td.del button:hover { color: var(--red); border-color: var(--line); }
 h2 { font-size: 26px; letter-spacing: -0.015em; margin: 0 0 12px; }
 h3 { font-size: 17px; margin: 0 0 8px; }
 .info p { max-width: 40em; color: var(--muted); }
-.info p a { color: var(--blue); }
+.info p a:not(.btn) { color: var(--blue); }
+::placeholder { color: var(--muted); opacity: 1; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .cols ul { margin: 0; padding-left: 1.1em; color: var(--muted); }
 .cols li { margin: 0 0 6px; }

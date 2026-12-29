@@ -65,7 +65,8 @@ export function typedSign(txns, opening, closing, newestFirst, sign, isCard) {
   return checkBalances(txns, opening, closing, newestFirst, sign).totalCheck === false && checkBalances(txns, opening, closing, newestFirst, -sign).totalCheck === true ? -sign : sign;
 }
 
-export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
+// `typed` is either balance typed by hand; only a typed closing balance (`typedClosing`) says anything about rows missing at the end.
+export function verdict({ txns, opening, closing, newestFirst, res, typed, typedClosing = typed }) {
   const c = checkBalances(txns, opening, closing, newestFirst, res.balanceSign || 1);
   const source = typed ? 'the balances you entered' : 'the balances printed on the statement';
   let inOut = null;
@@ -80,7 +81,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   if (inOut === false) problems.push(`money in and out don't match the statement's totals (${[res.inOut.in != null ? `in ${fmt(res.inOut.in)}` : '', res.inOut.out != null ? `out ${fmt(res.inOut.out)}` : ''].filter(Boolean).join(', ')})`);
   // When the total reconciles, a stray amount (a footnote) is harmless, but an unread line that starts with a date is a missed row.
   const DATED = /^\s*(\d{1,2}[\/.\-]\d{1,2}|\d{4}-\d{2}-\d{2}|\d{1,2}(st|nd|rd|th)?[\s\-]*[A-Za-z]{3}|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s\-]*\d{1,2}\b)/i;
-  const unreadDated = (res.unread || []).filter(u => /\d[.,]\d{2}\b(?!\s*%)/.test(u.text) && DATED.test(u.text)).length;
+  const unreadDated = (res.unread || []).filter(u => /\d[.,]\d{2}\b(?!\s*%)/.test(u.text) && (u.cheque || DATED.test(u.text))).length;
   // Two unread lines with the same amount (a fee and its refund) cancel out, so a matching total can't rule them out.
   const seenAmounts = new Set(); let pairs = 0;
   for (const u of res.unread || []) {
@@ -89,12 +90,14 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   }
   if (c.totalCheck === true && !unreadDated && pairs) problems.push('some table lines with amounts that cancel each other out were not read');
   const left = (res.dropped || []).filter(d => d.amount && res.dropped.some(e => Math.abs(e.amount + d.amount) < 0.005));
-  if (res.closeConflict != null && !typed) problems.push(`the closing balance printed after the last row (${res.closeConflict.toFixed(2)}) doesn't match the rows, so a row may be missing`);
+  if (res.totalRefund) problems.push(`"${res.totalRefund}" reads like a refund but was left out as a total, and so may be the fee it refunds`);
+  if (res.reversedMix && !res.userFlipped) problems.push("every plus and minus printed on the statement was reversed to match its balances, which happens when an overdrawn balance is printed without a minus. If the account was overdrawn, press Flip signs");
+  if (res.closeConflict != null && !typedClosing) problems.push(`the closing balance printed after the last row (${res.closeConflict.toFixed(2)}) doesn't match the rows, so a row may be missing`);
   if (res.payRisk) problems.push('a row that reads like a card payment is cancelled out by an equal row, so their signs may be swapped');
   // A blank back page is normal, so an unreadable page matters only when no printed closing balance proves that nothing is missing.
-  if (res.emptyPages?.length && (closing == null || res.carriedOnly) && !typed) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), and no closing balance was found to show that nothing is missing`);
-  if (res.emptyPages?.length && res.broughtOnly && !typed) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), so its transactions are missing`);
-  if (res.mergedWithGap && !typed) problems.push(`this file holds more than one statement, and page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), so its transactions may be missing`);
+  if (res.emptyPages?.length && (closing == null || res.carriedOnly) && !typedClosing) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), and no closing balance was found to show that nothing is missing`);
+  if (res.emptyPages?.length && res.broughtOnly && !typedClosing) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), so its transactions are missing`);
+  if (res.mergedWithGap && !typedClosing) problems.push(`this file holds more than one statement, and page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), so its transactions may be missing`);
   if (res.cancelledBox) problems.push(`${res.cancelledBox.rows} rows under "${res.cancelledBox.title.slice(0, 40)}" cancel each other out, so the totals can't show whether they are real transactions or only a summary box`);
   if (res.signRisk) problems.push('a section has as much money in as out, so nothing confirms which way its signs go');
   if (left.length) problems.push(`${left.length} table lines that cancel each other out were left out because they read like balances or totals ("${left[0].text.replace(/\s+/g, ' ').slice(0, 60)}")`);
@@ -102,7 +105,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   if (res.mixedThousands) problems.push('some amounts group thousands with a space (1 234.56) and others don\'t, so thousands may be missing');
   if (c.totalCheck === true ? unreadDated : unreadAmounts) problems.push(`${c.totalCheck === true ? unreadDated : unreadAmounts} table line${(c.totalCheck === true ? unreadDated : unreadAmounts) === 1 ? ' with an amount was' : 's with amounts were'} not read`);
   const others = problems.filter(p => !/running balance|add up to the closing/.test(p)); // the currencies explain those two
-  if (res.currencies?.length > 1 && !typed) return { kind: 'bad', text: `Check needed: this statement has accounts in ${res.currencies.join(' and ')}, merged into one table. A balance in one currency doesn't carry over to the next, so they can't be checked together. To check one currency, remove the other currency's rows with the \u00d7 button, then type its opening and closing balance.${others.length ? ' Also found: ' + others.join('; ') + '.' : ''}`, check: c };
+  if (res.currencies?.length > 1 && !typedClosing) return { kind: 'bad', text: `Check needed: this statement has accounts in ${res.currencies.join(' and ')}, merged into one table. A balance in one currency doesn't carry over to the next, so they can't be checked together. To check one currency, remove the other currency's rows with the \u00d7 button, then type its opening and closing balance.${others.length ? ' Also found: ' + others.join('; ') + '.' : ''}`, check: c };
   if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.' + (res.multiAccount ? " This statement lists more than one account, and that may be the only reason: balances don't carry over from one account to the next. For one file per account, remove the other account's rows with the \u00d7 button, then type this account's opening and closing balances." : ''), check: c };
   const unc = uncoveredRows(txns, opening, closing, newestFirst, c);
   if (c.hasBalance && c.checked && unc > 0) {
@@ -110,10 +113,11 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
     return { kind: 'bad', text: `Partly verified: ${unc} row${unc === 1 ? " can't" : "s can't"} be checked because the ${missing} ${opening == null && closing == null ? "weren't" : "wasn't"} found. Enter ${opening == null && closing == null ? 'them' : 'it'} below to check every row.`, check: c };
   }
   const ok = (c.hasBalance && c.checked) || c.totalCheck === true;
-  if (ok && res.cardsAdded && !typed) return { kind: 'bad', text: `Amounts add up, but this bill covers more than one card. It prints ${res.cardsAdded} previous balances (${res.openings.map(v => v.toFixed(2)).join(' and ')}), and together with every row they come to the total on the bill. All the cards' rows are in one table: remove one card's rows with the \u00d7 button if you want them apart.`, check: c };
-  if (ok && res.multiAccount && !typed) return { kind: 'bad', text: 'Amounts add up, but this statement lists more than one account. Their rows are merged into one file: remove the other account\'s rows with the \u00d7 button before downloading if you want only one account.', check: c };
-  if (ok && res.balancesSubstituted && !typed) return { kind: 'bad', text: "Amounts add up, but only with balances printed later in the statement (such as a page's brought-forward figure), so some rows may be missing. Compare the number of rows with your statement, or type the opening and closing balances below.", check: c };
+  if (ok && res.cardsAdded && !typedClosing) return { kind: 'bad', text: `Amounts add up, but this bill covers more than one card. It prints ${res.cardsAdded} previous balances (${res.openings.map(v => v.toFixed(2)).join(' and ')}), and together with every row they come to the total on the bill. All the cards' rows are in one table: remove one card's rows with the \u00d7 button if you want them apart.`, check: c };
+  if (ok && res.multiAccount && !typedClosing) return { kind: 'bad', text: 'Amounts add up, but this statement lists more than one account. Their rows are merged into one file: remove the other account\'s rows with the \u00d7 button before downloading if you want only one account.', check: c };
+  if (ok && res.balancesSubstituted && !typedClosing) return { kind: 'bad', text: "Amounts add up, but only with balances printed later in the statement (such as a page's brought-forward figure), so some rows may be missing. Compare the number of rows with your statement, or type the opening and closing balances below.", check: c };
   if (ok && res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negative, and the payments you made as positive. ' + (res.looksLikeCard ? 'If the table shows the opposite, change the answer to the question above the format box.' : 'If the table shows the opposite, press Flip signs.'), check: c };
+  if (ok && res.userFlipped && res.reversedMix) return { kind: 'bad', text: 'Amounts verified, and every plus and minus is now the one printed on the statement. Check one payment you made: it should be negative.', check: c };
   if (ok && res.userFlipped && !res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but you flipped the signs: money in is now negative and money out positive. Press Flip signs again to undo.', check: c };
   if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}. Dates and descriptions aren't checked.`, check: c };
   if (inOut === true && res.inOut.in != null && res.inOut.out != null) return { kind: 'good', text: 'Verified: money in and money out match the totals printed on the statement.', check: c };
@@ -132,8 +136,8 @@ function cancels(amounts) {
 // The final verdict the page shows: the balance checks above plus the page-level safety rules
 // (blank added rows, card answers, date doubts, flipped signs). Test runners use this too, so they
 // always judge exactly what users see.
-export function finalVerdict({ txns, opening, closing, newestFirst, res: r, typed = false, checkSign = 1, cardChoice = null, cardSign = 1, flipped = false, today = null, removed = [] }) {
-  const v = verdict({ txns, opening, closing, newestFirst, res: { ...r, balanceSign: checkSign || 1, userFlipped: !!flipped }, typed });
+export function finalVerdict({ txns, opening, closing, newestFirst, res: r, typed = false, typedClosing = typed, checkSign = 1, cardChoice = null, cardSign = 1, flipped = false, today = null, removed = [] }) {
+  const v = verdict({ txns, opening, closing, newestFirst, res: { ...r, balanceSign: checkSign || 1, userFlipped: !!flipped }, typed, typedClosing });
   const blank = txns.filter(x => x.added && (x.description === 'New row' || !x.description || x.amount === 0)).length;
   if (blank && v.kind !== 'bad') { v.kind = 'bad'; v.text = `Check needed: ${blank === 1 ? 'the row you added is' : blank + ' rows you added are'} still blank.`; }
   // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
@@ -170,7 +174,7 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   if (v.kind === 'good' && changed >= 2) { v.kind = 'bad'; v.text = `Amounts add up, but you changed ${changed} of them by hand, and changes that cancel each other out can't be seen in the total. Compare the rows marked "edited" with the statement.`; }
   // The same for rows removed or added by hand: if any of the changes add up to nothing, no total or balance can see them.
   const byHand = [...txns.filter(x => x.readAmount != null && Math.abs(x.readAmount - x.amount) >= 0.005).map(x => x.amount - x.readAmount), ...txns.filter(x => x.added).map(x => x.amount), ...removed.map(x => -x.amount)].filter(a => Math.abs(a) >= 0.005);
-  if (v.kind === 'good' && byHand.length >= 2 && cancels(byHand)) { v.kind = 'bad'; v.text = `Amounts add up, but ${removed.length ? `you removed ${removed.length} row${removed.length === 1 ? '' : 's'} by hand` : 'you changed rows by hand'}, and changes that cancel each other out can't be seen in the total. Compare the table with the statement${removed.length ? ', or press Undo to put rows back' : ''}.`; }
+  if (v.kind === 'good' && byHand.length >= 2 && !(typedClosing && (r.multiAccount || r.cardsAdded || r.currencies?.length > 1)) && cancels(byHand)) { v.kind = 'bad'; v.text = `Amounts add up, but ${removed.length ? `you removed ${removed.length} row${removed.length === 1 ? '' : 's'} by hand` : 'you changed rows by hand'}, and changes that cancel each other out can't be seen in the total. Compare the table with the statement${removed.length ? ', or press Undo to put rows back' : ''}.`; }
   // A refund and its charge cancel out, so the totals agree even if their signs are swapped. A refund that leaves the account is the sign of it.
   if (v.kind === 'good' && !(r.looksLikeCard && !cardChoice)) {
     const own = x => x.amount * (cardSign || 1) * (cardChoice === 'positive' ? -1 : 1), says = x => x.description || '';

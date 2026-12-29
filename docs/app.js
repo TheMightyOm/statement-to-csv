@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=15f52355';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=15f52355';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=15f52355';
-import { toJournal, currencyCode } from './journal.js?v=15f52355';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=9da84b7a';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=9da84b7a';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=9da84b7a';
+import { toJournal, currencyCode } from './journal.js?v=9da84b7a';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=15f52355';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=9da84b7a';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -72,7 +72,7 @@ async function open(id, password) {
     status('This file could not be opened as a PDF. It may be damaged. Try downloading the statement again.', true);
     return;
   }
-  $('pw').hidden = true;
+  $('pw').hidden = true; $('pw-input').value = ''; // don't keep the password once the file is open
   try {
     const pages = [];
     for (let i = 1; i <= doc.numPages; i++) {
@@ -201,7 +201,7 @@ function renderSummary() {
     eq.append(term(`${n} transaction${n === 1 ? '' : 's'} total`, fmt(c.sum)));
   }
   const v = finalVerdict({ txns: state.txns, opening: state.opening, closing: state.closing, newestFirst: state.newestFirst, res: r,
-    typed: state.userOpening !== undefined || state.userClosing !== undefined, checkSign: state.checkSign || 1, cardChoice: state.cardChoice, cardSign: state.cardSign || 1, flipped: !!state.flipped, removed: state.removed.map(x => x.row) });
+    typed: state.userOpening !== undefined || state.userClosing !== undefined, typedClosing: state.userClosing !== undefined, checkSign: state.checkSign || 1, cardChoice: state.cardChoice, cardSign: state.cardSign || 1, flipped: !!state.flipped, removed: state.removed.map(x => x.row) });
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
   // The total chip is green only when the whole result is: otherwise it would contradict the verdict.
   const chip = eq.querySelector('.ok'); if (chip && v.kind !== 'good') chip.className = 'okplain';

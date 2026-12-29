@@ -595,6 +595,8 @@ export function parseStatement(pages, opts = {}) {
         row.date = pendingDate.date; row.description = (pendingDate.text + ' ' + row.description).trim(); row.dateNumeric = pendingDate.dateNumeric;
         unread.splice(unread.indexOf(pendingDate.unreadRef), 1);
       }
+      // An undated line with only a cheque number and an amount, right below a dated row, is a second cheque that day: say it wasn't read.
+      if (!proven && !row.date && lastDate && Math.abs(rawSigned(row, 0)) >= 0.005 && /^\d{3,8}$/.test((row.description || '').trim())) { unread.push({ page: l.page, text: l.text, cheque: true }); continue; }
       if (!proven && !row.date && (Math.abs(rawSigned(row, 0)) < 0.005 || row.wordless || !/[a-z]/i.test(row.description))) continue; // undated $0.00 or wordless lines are summaries
       row.undated = !row.date;
       if (!row.date && period && (titleSince ? /interest|fee|charge/i : /\binterest\s+charge\b/i).test(row.description)) { row.endDated = lastDate; row.date = period.end; row.yearInferred = true; } // card interest and fee lines
@@ -712,6 +714,7 @@ export function parseStatement(pages, opts = {}) {
     if (end != null && Math.abs(end - tail.balance) < 0.005) closing = closing ?? tail.balance;
     else if (end != null && last && (closing == null || Math.abs(closing - tail.balance) >= 0.005)) closeConflict = tail.balance;
   }
+  let reversedMix = false; // the statement printed plus and minus amounts, and the balances say the opposite
   let flipped = false, newestFirst = false, balanceSign = 1, liabilityHint = false;
   // A deposit account named in a summary line (not an ad, not a payment instruction): loan words there are overdraft boxes or ads.
   const loanLine = allLines.findIndex(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && l.text.length < 90 && !/\blinked\b|\boffset\b/i.test(l.text) && /line of credit|\b(personal|auto|car|vehicle|student|business|home|property|investment)\s+loan\b|loan (statement|account)|\bheloc\b|home equity|reserve line|\b(overdraft|credit|cash|ready) reserve\b|overdraft line|mortgage (annual |yearly )?(statement|account|summary)|\blease (statement|account)\b|principal balance|\bcredit line (account|statement)|\b(vehicle|auto|car|equipment) financ(e|ing)\b|\bfinancing (account|statement)|interest[- ]free credit|\b(credit|finance|loan|instal?lment) agreement\b|\bpayment plan (statement|account)/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)|credit[- ]builder|credit card|cash advance/i.test(l.text); });
@@ -731,7 +734,7 @@ export function parseStatement(pages, opts = {}) {
     if (best.sg === -1 && txns.some(t => t.debit || t.credit)) { balanceSign = -1; liabilityHint = true; } // money owed: keep the printed column signs and say so // money owed: the printed columns already give the direction
     else if (best.sg === -1 && liabilityWords && depositAccount) { flipped = true; liabilityHint = true; for (const t of txns) t.amount = -t.amount; } // loan and deposit words both: flip to match the balances, but never go green
     else if (best.sg === -1 && liabilityWords) { balanceSign = -1; liabilityHint = true; } // a loan printed the other way: keep the signs and say so
-    else if (best.sg === -1) { flipped = true; for (const t of txns) t.amount = -t.amount; }
+    else if (best.sg === -1) { reversedMix = txns.some(t => t.amountRaw && !t.amountRaw.mark && t.amountRaw.value < 0) && txns.some(t => t.amountRaw && !t.amountRaw.mark && t.amountRaw.value > 0); flipped = true; for (const t of txns) t.amount = -t.amount; }
     else if (liabilityWords && !depositNamed && !txns.some(t => t.debit || t.credit) && txns.filter(t => t.balance != null).every(t => t.balance >= 0)) {
       liabilityHint = true; // never flip on words alone: keep the printed signs and let the page ask
     }
@@ -932,7 +935,7 @@ export function parseStatement(pages, opts = {}) {
   const nums = txns.map(t => t.ref || '').map(x => /^\d{1,4}\.?$/.test(x) ? parseInt(x, 10) : null);
   const serial = nums.length > 1 && nums.every(x => x != null) && (nums.every((x, i) => x === i + 1) || nums.every((x, i) => x === nums.length - i) || nums.every((x, i) => i === 0 ? x === 1 : x === nums[i - 1] + 1 || x === nums[i - 1] + 2));
   // A posting date printed close to the merchant ("OCT 21 LOBLAWS") is not part of the name. Only when every dated row starts with one.
-  const posted = txns.filter(t => !t.undated).map(t => { const m = (t.description || '').match(/^((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}) (?=\S*[a-z])/i), d = m && t.date && parseDate(m[1], order); if (!d) return null; const gap = (Date.UTC(2000, d.m - 1, d.d) - Date.UTC(2000, t.date.m - 1, t.date.d)) / 864e5; return (gap >= 0 && gap <= 10) || gap < -355 ? [t, m[0].length] : null; });
+  const posted = txns.filter(t => !t.undated).map(t => { const m = (t.description || '').match(/^(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}) (?=\S*[a-z])/i), d = m && t.date && parseDate(m[1], order); if (!d) return null; const gap = (Date.UTC(2000, d.m - 1, d.d) - Date.UTC(2000, t.date.m - 1, t.date.d)) / 864e5; return (gap >= 0 && gap <= 10) || gap < -355 ? [t, m[0].length] : null; });
   if (posted.length >= 3 && posted.every(Boolean)) for (const [t, n] of posted) t.description = t.description.slice(n);
   const out = txns.map(t => ({ date: iso(t.date), description: tidy(t.description), ref: serial ? '' : t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
   // A merchant paid by "autopay" on an all-positive card reads like a payment. When an equal row cancels it, the total can't tell.
@@ -979,7 +982,9 @@ export function parseStatement(pages, opts = {}) {
   const mergedWithGap = starts.size > 1 && emptyPages.length > 0;
   // Everything cancels out, so the total agrees with either sign. If amounts printed in brackets came out as money in, ask.
   if (!looksLikeCard && !txns.some(t => t.balance != null) && txns.length > 1 && Math.abs(txns.reduce((x, t) => x + t.amount, 0)) < 0.005 && txns.some(t => t.amountRaw && t.amountRaw.paren && t.amount > 0)) signRisk = true;
-  return { kind: 'statement', currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  // "Total fees for ... refunded  3.00 CR": totals aren't refunded, so this is a refund that was taken for a total, and its fee probably was too.
+  const totalRefund = allLines.find(l => /^total\b.*\b(refunded|reversed|waived)\b/i.test(l.text) && l.cells.some(c => Math.abs(amt(c.text)?.value || 0) >= 0.005) && !out.some(t => /^total\b.*\b(refunded|reversed|waived)\b/i.test(t.description)))?.text.slice(0, 80) || null;
+  return { kind: 'statement', totalRefund, reversedMix, currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
