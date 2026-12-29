@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=aa15ac27';
+import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=8a9cb9a8';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -77,6 +77,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   if (res.payRisk) problems.push('a row that reads like a card payment is cancelled out by an equal row, so their signs may be swapped');
   // A blank back page is normal, so an unreadable page matters only when no printed closing balance proves that nothing is missing.
   if (res.emptyPages?.length && (closing == null || res.carriedOnly) && !typed) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), and no closing balance was found to show that nothing is missing`);
+  if (res.emptyPages?.length && res.broughtOnly && !typed) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), so its transactions are missing`);
   if (res.signRisk) problems.push('a section has as much money in as out, so nothing confirms which way its signs go');
   if (left.length) problems.push(`${left.length} table lines that cancel each other out were left out because they read like balances or totals ("${left[0].text.replace(/\s+/g, ' ').slice(0, 60)}")`);
   if (res.repeatRisk) problems.push(`a later table lists ${res.repeatRisk} rows with the same dates and amounts as earlier rows, so they may be counted twice`);
@@ -135,6 +136,13 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank' && chargeEvidence(txns, opening, closing, newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(txns, opening, closing, newestFirst).reason === 'zero' ? 'Check the card charges: everything on this statement cancels out, so nothing confirms which way charges go. Compare a charge in the table with your statement.' : chargeEvidence(txns, opening, closing, newestFirst).reason === 'crossed' ? 'Check the card charges: the balance went from owing to in credit, or back, and no payment row confirms which way charges go. Compare a charge in the table with your statement.' : chargeEvidence(txns, opening, closing, newestFirst).reason === 'credit' ? 'Check the card charges: both balances are printed as negative, which can mean in credit or money owed, so they can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
+  // A refund and its charge cancel out, so the totals agree even if their signs are swapped. A refund that leaves the account is the sign of it.
+  if (v.kind === 'good' && !(r.looksLikeCard && !cardChoice)) {
+    const own = x => x.amount * (cardSign || 1) * (cardChoice === 'positive' ? -1 : 1), says = x => x.description || '';
+    const back = x => /refund|\breturn\b|revers|waive|rebate|\bcredit\b(?!\s+(card|union|interest))/i.test(says(x)) && !/payment|transfer|deposit|payroll|salary|received/i.test(says(x));
+    const i = txns.findIndex(x => back(x) && own(x) < 0 && x.balance == null && txns.some(y => y !== x && y.balance == null && Math.abs(y.amount + x.amount) < 0.005 && !back(y) && !/deposit|payroll|salary|received|transfer from|interest|refund|credit/i.test(says(y))));
+    if (i >= 0) { v.kind = 'bad'; v.text = `Check needed: row ${i + 1} reads like a refund but comes out as money leaving, and an equal row cancels it, so the two signs may be swapped. Compare both with the statement.`; }
+  }
   if (flipped && v.kind !== 'good' && !/flipped/i.test(v.text)) v.text += r.liabilityHint ? ' Signs are flipped from the statement.' : ' Signs are flipped: press Flip signs again to undo.';
   return v;
 }

@@ -864,7 +864,7 @@ export function parseStatement(pages, opts = {}) {
       const signed = t => key(t) + '|' + Math.sign(t.amount), before = new Set(); let sum = txns.reduce((a, t) => a + t.amount, 0);
       for (const list of secs.values()) {
         const part = list.reduce((a, t) => a + t.amount, 0);
-        if (list.length >= 2 && list.every(t => before.has(signed(t))) && Math.abs(opening + balanceSign * (sum - part) - closing) < 0.005) { summarySkipped += list.length; sum -= part; for (const t of list) txns.splice(txns.indexOf(t), 1); }
+        if (list.length >= 2 && (Math.abs(part) >= 0.005 || /\bfees?\b|\bsummary\b|this period|\binterest\b|\bchecks?\b/i.test(list[0].sectionTitle || '')) && list.every(t => before.has(signed(t))) && Math.abs(opening + balanceSign * (sum - part) - closing) < 0.005) { summarySkipped += list.length; sum -= part; for (const t of list) txns.splice(txns.indexOf(t), 1); }
         else for (const t of list) before.add(signed(t));
       }
     }
@@ -919,7 +919,13 @@ export function parseStatement(pages, opts = {}) {
   const rowAt = new Set(txns.map(t => t.page + ':' + t.y));
   const withClosing = closing == null ? [] : allLines.filter(l => !rowAt.has(l.page + ':' + l.y) && l.cells.some(c => { const a = amt(c.text); return a && Math.abs(Math.abs(a.value) - Math.abs(closing)) < 0.005; }));
   const carriedOnly = withClosing.length > 0 && withClosing.every(l => /carried\s+forward|c\/f/i.test(l.text)) && emptyPages.some(p => p > withClosing[withClosing.length - 1].page);
-  return { kind: 'statement', debtShape, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  // Same at the start: an opening balance that is only a page's brought-forward figure, after a page with no text.
+  const withOpening = opening == null ? [] : allLines.filter(l => !rowAt.has(l.page + ':' + l.y) && l.cells.some(c => { const a = amt(c.text); return a && Math.abs(Math.abs(a.value) - Math.abs(opening)) < 0.005; }));
+  const broughtOnly = withOpening.length > 0 && withOpening.every(l => /(brought|carried)\s+forward|[bc]\/f/i.test(l.text)) && emptyPages.some(p => p < withOpening[0].page);
+  // "Transfer to Checking from Savings": the words point both ways, and an equal transfer hides a mix-up from the totals.
+  const bothWays = t => /\btransfer\b/i.test(t.description || '') && /\bto\b/i.test(t.description) && /\bfrom\b/i.test(t.description);
+  if (!hasBalance && txns.some(t => bothWays(t) && txns.some(x => x !== t && bothWays(x) && Math.abs(x.amount + t.amount) < 0.005))) signRisk = true;
+  return { kind: 'statement', broughtOnly, debtShape, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
