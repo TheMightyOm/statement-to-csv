@@ -32,9 +32,12 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
   if (bal != null) return { positive: bal, conflict: byPay != null && byPay !== bal };
   if (byPay != null) return { positive: byPay, conflict: false };
   if (inCredit) return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: true, reason: 'credit' };
+  // The balance went from money owed to a credit, or back, with no payment row. Cards print money owed as the plain number and a credit
+  // with a minus or CR, so rows that add up make charges positive. If the rows' own look says otherwise, ask.
+  const crossed = c.totalCheck === true && opening * closing < 0;
   const refunds = txns.filter(x => REFUND.test(x.description) && !NOT_PAY.test(x.description));
-  if (refunds.length) return { positive: refunds.filter(x => x.amount < 0).length >= refunds.length / 2, conflict: false };
-  return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: false };
+  const look = refunds.length ? refunds.filter(x => x.amount < 0).length >= refunds.length / 2 : txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length;
+  return crossed && !look ? { positive: true, conflict: true, reason: 'crossed' } : { positive: look, conflict: false };
 }
 export const chargesArePositive = (txns, opening, closing, newestFirst) => chargeEvidence(txns, opening, closing, newestFirst).positive;
 
@@ -117,7 +120,7 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
     const bad = txns.findIndex(x => DEP.test(x.description || '') && !isCardPayment(x.description || '') && Math.sign(x.amount) === chargeSign);
     if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's not a card statement".`; }
   }
-  if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank' && chargeEvidence(txns, opening, closing, newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(txns, opening, closing, newestFirst).reason === 'credit' ? 'Check the card charges: both balances are printed as negative, which can mean in credit or money owed, so they can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
+  if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank' && chargeEvidence(txns, opening, closing, newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(txns, opening, closing, newestFirst).reason === 'crossed' ? 'Check the card charges: the balance went from owing to in credit, or back, and no payment row confirms which way charges go. Compare a charge in the table with your statement.' : chargeEvidence(txns, opening, closing, newestFirst).reason === 'credit' ? 'Check the card charges: both balances are printed as negative, which can mean in credit or money owed, so they can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
   if (flipped && v.kind !== 'good' && !/flipped/i.test(v.text)) v.text += r.liabilityHint ? ' Signs are flipped from the statement.' : ' Signs are flipped: press Flip signs again to undo.';
   return v;
