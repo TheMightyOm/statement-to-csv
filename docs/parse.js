@@ -483,6 +483,7 @@ export function parseStatement(pages, opts = {}) {
       const same = prevHeader && sameLayout(prevHeader, header);
       if (dep !== wd) header.sectionSign = wd ? -1 : 1;
       else header.sectionSign = same && !aboveText.trim() ? prevHeader.sectionSign : 0; // inherit only across a page break with no heading
+      header.sectionTitle = titleText || (same ? prevHeader.sectionTitle : '');
       header.section = same && dep === wd && !aboveText.trim() ? prevHeader.section : ++section;
       recent = []; titleSince = !!aboveText.trim(); pendingDate = null; groupSum = 0;
       continue;
@@ -561,7 +562,7 @@ export function parseStatement(pages, opts = {}) {
       if (!row.date && period && (titleSince ? /interest|fee|charge/i : /\binterest\s+charge\b/i).test(row.description)) { row.date = period.end; row.yearInferred = true; } // card interest and fee lines
       if (!row.date) row.date = lastDate;
       if (!row.date) { unread.push({ page: l.page, text: l.text }); continue; }
-      row.page = l.page; row.y = l.y; row.h = l.h; row.section = header.section; row.sectionSign = header.sectionSign;
+      row.page = l.page; row.y = l.y; row.h = l.h; row.section = header.section; row.sectionSign = header.sectionSign; row.sectionTitle = header.sectionTitle;
       row.hasBalanceCol = header.numeric.some(c => c.role === 'balance');
       row.above = []; row.below = [];
       txns.push(row); lastDate = row.date; titleSince = false; pendingDate = null; groupSum += Math.abs(rawSigned(row, 0));
@@ -599,6 +600,8 @@ export function parseStatement(pages, opts = {}) {
     for (const t of txns) if (t.amountRaw && PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description)) { t.amountRaw = { ...t.amountRaw, value: -Math.abs(t.amountRaw.value) }; t.payNegated = true; }
     // The rest of a "Payments and other credits" section (a store credit) is money back too, when that is what makes the total agree.
     const off = () => txns.reduce((v, t) => v + rawSigned(t, 0), opening - closing);
+    // No balances to check against: the section's own title decides.
+    if (opening == null || closing == null) for (const t of txns) if (!t.payNegated && t.amountRaw && t.amountRaw.value > 0 && /payments?\b.*\bcredits?\b|\bcredits?\b.*\bpayments?\b|\breturns?\b.*\bcredits?\b/i.test(t.sectionTitle || '') && !/charge|purchase|debit/i.test(t.sectionTitle) && txns.some(x => x.payNegated && x.section === t.section) && txns.some(x => x.section !== t.section)) { t.amountRaw = { ...t.amountRaw, value: -t.amountRaw.value }; t.payNegated = true; }
     const inPaySection = txns.filter(t => !t.payNegated && t.amountRaw && txns.some(x => x.payNegated && x.section === t.section) && txns.some(x => x.section !== t.section));
     if (opening != null && closing != null && inPaySection.length && Math.abs(off()) >= 0.005 && Math.abs(off() - 2 * inPaySection.reduce((v, t) => v + t.amountRaw.value, 0)) < 0.005)
       for (const t of inPaySection) t.amountRaw = { ...t.amountRaw, value: -t.amountRaw.value };
@@ -799,7 +802,12 @@ export function parseStatement(pages, opts = {}) {
   const acctNums = new Set(allLines.filter(l => !(parseDate(l.cells[0]?.text || '', order)) && !/transfer|\bto\b|\bfrom\b|payment|pmt|xfer/i.test(l.text) && l.text.length < 70 && /checking|chequing|savings|money market|share|current account|everyday|deposit account|\bspend\b|\breserve\b|\bgrowth\b/i.test(l.text))
     .map(l => l.text.replace(/(\d)-(?=\d)/g, '$1')).map(t => (t.match(/(?:\*{2,}|x{2,}|#|ending(?:\s+in)?|\bshares?(?=\s+\d{4})|account\s+(?:no\.?|number|#)?\s*:?\s*[x\-*\d ]*?)\s*(\d{3,})\b/i) || [])[1]).map(n => n && n.slice(-4)).filter(Boolean));
   // Also needs two different labelled opening balances: a transfer row naming another account is not a second account.
-  const multiAccount = acctNums.size >= 2 && new Set(openC.filter(v => v != null && !mid.includes(v)).map(v => Math.abs(round2(v)))).size >= 2;
+  const opens = new Set(openC.filter(v => v != null && !mid.includes(v)).map(v => Math.abs(round2(v))));
+  // Without two account numbers: a checking heading and a savings heading, each with its own opening and closing balance.
+  const heads = allLines.filter(l => l.text.length < 60 && !parseDate(l.cells[0]?.text || '', order) && !splitLeadingDate(l.cells[0]?.text || '', order) && !/transfer|\bto\b|\bfrom\b|payment|pmt|xfer|interest|overdraft/i.test(l.text));
+  const kinds = [/\bchecking\b|\bchequing\b|share\s+draft|current\s+account/i, /\bsavings\b|money\s+market|regular\s+share/i].every(re => heads.some(l => re.test(l.text)));
+  const closes = new Set(closeC.filter(v => v != null).map(v => Math.abs(round2(v))));
+  const multiAccount = opens.size >= 2 && (acctNums.size >= 2 || (kinds && closes.size >= 2 && [...opens].filter(v => !closes.has(v)).length >= 2));
   let balancesSubstituted = false;
   {
     const sum = round2(txns.reduce((a, t) => a + t.amount, 0));
@@ -812,7 +820,7 @@ export function parseStatement(pages, opts = {}) {
   }
   const out = txns.map(t => ({ date: iso(t.date), description: t.description, ref: t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
   return { kind: 'statement', dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
-    year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
+    year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
 function sameLayout(a, b) {

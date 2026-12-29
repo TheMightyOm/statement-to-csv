@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=38be5499';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=38be5499';
-import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=38be5499';
-import { toJournal, currencyCode } from './journal.js?v=38be5499';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=14862a16';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=14862a16';
+import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=14862a16';
+import { toJournal, currencyCode } from './journal.js?v=14862a16';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=38be5499';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=14862a16';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -117,8 +117,10 @@ function show(res, fresh) {
     for (const r of document.querySelectorAll('input[name="charges"]')) r.checked = r.value === state.cardChoice;
     const fs = $('card-choice'), bank = fs.querySelector('input[value="bank"]').closest('label');
     fs.append(bank); // fixed order: the two card answers first, "not a card" last
-    for (const lab of fs.querySelectorAll('label')) lab.childNodes[1].textContent = lab.childNodes[1].textContent.replace(' Usual for QuickBooks and Xero.', '') + (lab.querySelector('input').value === 'negative' ? ' Usual for QuickBooks and Xero.' : '');
-    $('card-q').textContent = res.cardConfidence === 'strong' && !res.bankLike && !res.liabilityHint ? 'This looks like a credit card statement. In the file, card charges should be:' : 'Is this a credit card statement? Choose how amounts should appear in the file:';
+    const loan = res.loan;
+    const label = { negative: loan ? 'Negative, and my payments positive. Usual for QuickBooks and Xero.' : 'Card charges as negative amounts (money out). Usual for QuickBooks and Xero.', positive: loan ? 'Positive, and my payments negative, as a lender prints them.' : 'Card charges as positive amounts, as printed on the statement.', bank: loan ? "It's not a loan or a card: keep every amount as shown." : "It's not a card statement: keep every amount as shown." };
+    for (const lab of fs.querySelectorAll('label')) lab.childNodes[1].textContent = ' ' + label[lab.querySelector('input').value];
+    $('card-q').textContent = loan ? 'This looks like a loan or line of credit. In the file, borrowing, interest and fees should be:' : res.cardConfidence === 'strong' && !res.bankLike && !res.liabilityHint ? 'This looks like a credit card statement. In the file, card charges should be:' : 'Is this a credit card statement? Choose how amounts should appear in the file:';
   }
   state.cardSign = cardSignFor();
   if (fresh) { setDateFormat(); status(`Read ${state.txns.length} transaction${state.txns.length === 1 ? '' : 's'} from ${state.name}.pdf.`); }
@@ -237,7 +239,7 @@ function renderSummary() {
   if (future) w.push(`${future} date${future === 1 ? ' is' : 's are'} in the future. Check the year.`);
   if (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today')) w.push("No statement period was found, so the year was guessed. Check it, and change it above if needed.");
   if (r.summarySkipped) w.push(`${r.summarySkipped} row${r.summarySkipped === 1 ? ' was' : 's were'} left out because a later table repeats them exactly (same date, amount and description), like a fee summary. If they are real transactions, compare with your statement.`);
-  if (r.looksLikeCard && state.cardChoice && state.cardSign === -1) w.push('The summary above uses the statement\'s own signs; the table and the file use your choice for card charges.');
+  if (r.looksLikeCard && state.cardChoice && state.cardSign === -1) w.push('The summary above uses the statement\'s own signs; the table and the file use your choice for charges and payments.');
   if (r.dateOrderGuessed) w.push("These dates could be month/day or day/month. Check a few against your statement.");
   if (r.pendingSkipped) w.push(r.pendingSkipped === 1 ? '1 pending transaction was left out, because it hasn\'t posted yet.' : `${r.pendingSkipped} pending transactions were left out, because they haven't posted yet.`);
   const ul = $('warnings'); ul.replaceChildren(...w.map(t => el('li', '', t))); ul.hidden = !w.length;
@@ -414,7 +416,7 @@ $('add-row').addEventListener('click', () => {
 
 $('download').addEventListener('click', () => {
   if (state.res.looksLikeCard && !state.cardChoice) {
-    status('Choose how card charges should appear in the file first (above the format box).', true);
+    status('Choose how charges should appear in the file first (above the format box).', true);
     $('card-choice').querySelector('input').focus();
     return;
   }
