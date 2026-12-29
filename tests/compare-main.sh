@@ -22,20 +22,20 @@ norm() { perl -ne '
   print "$k $n\n" if $n && $n !~ /^\d+$/;
 ' | sort -k2; }
 # A runner that hangs is killed after 5 minutes; the count check below then fails the release.
-run() { perl -e 'alarm 300; exec @ARGV' node $1 2>/dev/null | norm; }
+run() { perl -e 'alarm 300; exec @ARGV' node $1 2>>$2 | norm; }
 # One probe set: main and now, then the differences. Prints its lines in one go and leaves a marker file on failure.
 one() {
   local r=$1 bad=0 out='' m n reg
-  (cd $D && run tests/$r/run.mjs) > $D/$r.main; (cd $ROOT && run tests/$r/run.mjs) > $D/$r.next
+  (cd $D && run tests/$r/run.mjs $D/$r.err) > $D/$r.main; (cd $ROOT && run tests/$r/run.mjs $D/$r.err) > $D/$r.next
   m=$(wc -l < $D/$r.main); n=$(wc -l < $D/$r.next)
-  if [ $m -ne $n ] || [ $n -eq 0 ]; then out="INCOMPLETE $r: $m probes on main, $n now"; bad=1; else out="$r: compared $n"; fi
+  if [ $m -ne $n ] || [ $n -eq 0 ]; then out="INCOMPLETE $r: $m probes on main, $n now"$'\n'"$(tail -c 600 $D/$r.err)"; bad=1; else out="$r: compared $n"; fi
   reg=$(join -1 2 -2 2 $D/$r.main $D/$r.next | awk '($2=="correct" && $3!="correct") || ($3=="silent" && $2!="silent") {print $1, $2"->"$3}')
   [ -n "$reg" ] && { out+=$'\n'"REGRESSION in $r:"$'\n'"$reg"; bad=1; }
   print -r -- "$out"; [ $bad = 0 ] || touch $D/failed; touch $D/$r.done
 }
 # Sets don't depend on each other, so run four at a time.
-setopt no_monitor; typeset -i sets=0
-for dir in $ROOT/tests/cert*-tech; do
+setopt no_monitor glob_subst; typeset -i sets=0
+for dir in $ROOT/tests/${ONLY:-cert*-tech}; do # ONLY=cert16-tech reruns one set
   [ -f $dir/run.mjs ] || continue
   while [ ${#jobstates} -ge 4 ]; do sleep 0.2; done
   one ${dir:t} & sets+=1
