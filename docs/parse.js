@@ -82,8 +82,10 @@ export function splitLeadingDate(text, order) {
 // ---------------------------------------------------------------- amounts
 // Accepts: 1,234.56  -1,234.56  (1,234.56)  1,234.56-  +500.00  -.50  $12.30  -$12.30  $-12.30  12.00 CR  10.00 USD
 const AMT_RE = /^([-+(])?\s*([-+])?\s*([$£€₹]|rs\.?|inr)?\s*([-+])?\s*(\d{1,3}(?:[,.]\d{3})*|\d{1,2}(?:,\d{2})+,\d{3}|\d+)?([.,])(\d{2})\s*(\))?\s*(-)?\s*(cr|dr|db|od|o\/d|d|overdrawn)?\.?\s*(usd|gbp|eur|cad|aud|inr)?$/i;
+// "R412.08", "US$45.00", "S$ 3.20": the currency in front is dropped, the sign before it is kept.
+const bareCurrency = s => s.replace(/(^|[\s(+\-\u2212\u2013])(?:(?:US|CA|C|A|AU|NZ|S|HK)\$\s?(?=[-+\u2212\d.])|R\s?(?=[-\u2212]?\d[\d,. ]*[.,]\d\d\b)|(?:CHF|ZAR|SGD|NZD)\s?(?=[-+\u2212\d]))/g, '$1');
 export function parseAmount(s, decimalComma = false) {
-  const m = s.trim().replace(/(\d\)?-?)\s?[*\u2020\u2021]{1,2}$/, '$1').replace(/^([^$£€]*\d)\s?[€£$]$/, '$1').replace(/^([$£€₹])\s*\(/, '(').replace(/[\u2212\u2013](?=\s*[$£€₹]?\s*\d|\.)/g, '-').replace(/^(.*\d)\s*\+$/, '+$1').match(AMT_RE); // "£(10.47)" is (10.47)
+  const m = bareCurrency(s.trim()).replace(/(\d\)?-?)\s?[*\u2020\u2021]{1,2}$/, '$1').replace(/^([^$£€]*\d)\s?[€£$]$/, '$1').replace(/^([$£€₹])\s*\(/, '(').replace(/[\u2212\u2013](?=\s*[$£€₹]?\s*\d|\.)/g, '-').replace(/^(.*\d)\s*\+$/, '+$1').match(AMT_RE); // "£(10.47)" is (10.47)
   if (!m) return null;
   const [, lead, lead2, , lead3, intRaw = '', sep, dec, close, trail, markRaw] = m;
   if (decimalComma ? sep !== ',' : sep !== '.') return null;
@@ -292,7 +294,8 @@ function findBalances(lines, amt, decimalComma) {
     if (!keep.length || EXCLB.test(l.text)) continue;
     const first = l.cells[0]?.text || '';
     if ((parseDate(first, 'MDY') || parseDate(first, 'DMY') || splitLeadingDate(first, 'MDY')) && l.cells.some(c => amt(c.text))) continue;
-    const oc = amountAfter(l.text, OPEN_RE, amt, decimalComma); if (oc != null) openC.push(oc);
+    const oc = amountAfter(l.text, OPEN_RE, amt, decimalComma) ?? (OPEN_RE.test(l.text) && /\bbal(ance)?\s+nil\.?$/i.test(l.text) ? 0 : null); if (oc != null) openC.push(oc);
+    if (opening == null && oc === 0) opening = 0; // "OPENING BALANCE  Nil"
     // 'Total beginning balance' / 'Total ending balance': all accounts added together, never one account's figure.
     if (/\btotal\b/i.test(l.text)) { if (oc != null) totals.push(oc); const tc = amountAfter(l.text, CLOSE_RE, amt, decimalComma, 'last'); if (tc != null) totals.push(tc); }
     // Page-to-page carried/brought-forward figures: usable as a fallback, but never proof that every row was read.
@@ -411,7 +414,7 @@ function attachContinuations(txns, conts) {
 
 // ---------------------------------------------------------------- main
 const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+|account\s+|principal\s+|loan\s+|ledger\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
-const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+|principal\s+|loan\s+|ledger\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
+const CLOSE_RE = /(closing|ending|new|end|total)\s+(statement\s+|account\s+|principal\s+|loan\s+|ledger\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on (the )?next page| overleaf| from| on)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
@@ -442,7 +445,7 @@ export function parseStatement(pages, opts = {}) {
   let period = findPeriod(allLines, order);
   if (period && period.order && period.order !== order && !opts.dateOrder && det.guessed) return parseStatement(pages, { ...opts, dateOrder: period.order });
 
-  let header = null, prevHeader = null, recent = [], ignoring = false, tail = null; const tabled = [];
+  let header = null, prevHeader = null, recent = [], ignoring = false, tail = null; const tabled = [], skippedRows = [];
   let alignedPage = null, baseHeader = null;
   const txns = [], unread = [], conts = [];
   let lastDate = null, section = 0, titleSince = false, pendingDate = null, groupSum = 0, badDates = 0, pendingSkipped = 0, summarySkipped = 0, skipNextBalanceWord = false;
@@ -477,7 +480,9 @@ export function parseStatement(pages, opts = {}) {
       const titleText = (h.extra + ' ' + aboveText).trim();
       const ctx3 = recent.slice(-3).map(x => x.text).join(' ') + ' ' + h.extra;
       const headingLines = recent.slice(-3).filter(x => x.page === l.page && !x.cells.some(c => amt(c.text)) && x.text.split(/\s+/).length <= 6 && !/[.!?]$/.test(x.text.trim())).map(x => x.text);
-      const headingCtx = headingLines.join(' ') + ' ' + h.extra;
+      // "No pending transactions" and "Posted" end whatever pending heading stood above them.
+      const settled = headingLines.findLastIndex(x => /^no\s+(pending|recent)\b|^(posted|completed|cleared|booked)( transactions?| activity)?:?$/i.test(x.trim()));
+      const headingCtx = headingLines.slice(settled + 1).join(' ') + ' ' + h.extra;
       header.pending = /^\s*pending\b/i.test(headingCtx.trim()) || (/\bpending\b|not yet posted|authori[sz]ations?\s+(pending|on hold)/i.test(headingCtx) && !/exclud|not\s+(yet\s+)?includ|does\s+not\s+(show|include)|are\s+not\s+shown|\bappear\b|(when|once|after)\s+(they\s+|it\s+)?(are\s+|is\s+|have\s+|has\s+)?(been\s+)?post/i.test(headingCtx)); // a heading that starts with Pending names a pending table
       // A table with money in, money out and balance columns is the account itself, whatever stands above it ("Plan: Plus").
       const accountTable = !!header.desc && header.numeric.some(c => c.role === 'balance') && header.numeric.some(c => /^(debit|credit|amount)$/.test(c.role)) && !/loan|outstanding|principal|install?ment|remaining/i.test(l.text);
@@ -516,6 +521,7 @@ export function parseStatement(pages, opts = {}) {
         header = { ...base, cols, numeric: base.numeric.map(n => shifted.get(n)), page: base.page };
       } else header = base;
     }
+    if (ignoring && !header.pending && l.cells[0] && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order))) { const vals = l.cells.map(c => amt(c.text)).filter(Boolean); if (vals.length === 1) skippedRows.push({ text: l.text, amount: vals[0].mark === 'CR' ? -Math.abs(vals[0].value) : vals[0].value }); }
     if (ignoring) { if (header.pending && l.cells.some(c => amt(c.text)) && l.cells[0] && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order))) pendingSkipped++; continue; } // count pending rows, not their wrapped lines
     if (NOISE_RE.test(l.text) && !((/^continued\s+[a-z]/i.test(l.text) && !/^continued\s+(on|from|over)/i.test(l.text) || /^page\s+\d+\s+(?!of\b)[a-z]/i.test(l.text)) && l.cells.length > 1 && amt(l.cells[l.cells.length - 1].text))) continue; // "CONTINUED CARE PHARMACY 24.60" is a purchase
     // A CR or DR printed as its own text run just right of an amount belongs to that amount.
@@ -602,7 +608,7 @@ export function parseStatement(pages, opts = {}) {
   attachContinuations(txns, conts);
   // Table rows with an amount that a rule above took for a balance, total or notice. Two that cancel out can't be seen in the totals.
   const kept = new Set(txns), listed = new Set(unread.map(u => u.text));
-  const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(rawSigned(x.row, 0)) }));
+  const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(rawSigned(x.row, 0)) })).concat(skippedRows);
 
   if (!txns.length) return { kind: 'no-rows', txns: [], lines: allLines, opening, closing, unread, badDates, generic: genericTable(allLines) };
 
@@ -785,7 +791,9 @@ export function parseStatement(pages, opts = {}) {
   // A lender's own rows: a bare "Payment" or "Repayment" is money out and "Interest" is money in. No deposit account prints that, whatever
   // accounts or lender names stand around it.
   const bare = (re, sign) => txns.some(t => Math.sign(t.amount) === sign && re.test((t.description || '').trim()));
-  const lenderRows = !looksLikeCard && bare(/^((extra|loan|mortgage|monthly|regular|additional|scheduled|principal)\s+)?(payments?|repayments?|over-?payments?|instal?lments?)$/i, -1) && bare(/^((loan|mortgage|monthly|daily|debit)\s+)?interest(\s+(charged?|accrued|added|debited))?$/i, 1);
+  const lenderPays = bare(/^((extra|loan|mortgage|monthly|regular|additional|scheduled|principal)\s+)?(payments?|repayments?|over-?payments?|instal?lments?)$/i, -1)
+    || (!splitCols && outRows.length > 0 && outRows.every(t => BARE_PAY.test((t.description || '').trim())));
+  const lenderRows = !looksLikeCard && lenderPays && bare(/^((loan|mortgage|monthly|daily|debit)\s+)?interest(\s+(charged?|accrued|added|debited))?$/i, 1);
   const noEvidence = !looksLikeCard && !paysACard && votes.holder <= votes.lender && (autoFlipped || (!named && !allMarked && !checking));
   // Balances printed as money owed (negative, D or DR) that add up with the amounts already show the signs are the holder's.
   const printed = txns.filter(t => t.balance != null).map(t => t.balance);
@@ -881,7 +889,7 @@ function amountAfter(text, re, amt, decimalComma, which = 'first') {
   const hits = [...text.matchAll(g)];
   if (!hits.length) return null;
   const m = which === 'last' ? hits[hits.length - 1] : hits[0];
-  let after = text.slice(m.index + m[0].length);
+  let after = bareCurrency(text.slice(m.index + m[0].length));
   const stop = after.search(new RegExp(OPEN_RE.source + '|' + CLOSE_RE.source, 'i'));
   if (stop > 0) after = after.slice(0, stop);
   after = after.replace(new RegExp('\\b' + MON_RE + '\\s+\\d{1,2}(st|nd|rd|th)?,?(\\s+\\d{4})?', 'gi'), ' ')
@@ -1006,6 +1014,7 @@ function splitTightCells(cells, numericLeft, amt) {
 // signed the other way round. Rows whose words don't settle it ("payment", "interest", a merchant name) don't count.
 const OUT_ROW = /\b(miete|loyer|purchases?|pos|debit card|card payment to|withdrawals?|atm|cash machine|direct debit(?! (received|payment|collected|from))|standing order(?! from)|transfer (to|out)|e-?transfer sent|faster payment to|bill pay(ment)? to|(monthly|service|account|maintenance|late|annual|overdraft|transaction|admin(istration)?|arrangement) (payment )?(fee|charge)s?|finance charge|interest charged?|drawdown|draw|advance|rental|hire charge)\b/i;
 const IN_ROW = /\b(gehalt|lohn|salaire|n[oó]mina|payroll|salary|wages|deposits?|refund(ed)?|dividends?|transfer (from|in)|(payment|standing order) from|wire in|e-?transfer received|payments? received|receipts?|(faster|bacs) payment (from|received)|interest (paid|earned|credit(ed)?)|cash ?back|direct credit|bank credit)\b|thank\s*you/i;
+const BARE_PAY = /^((monthly|regular|online|automatic|by|your|bacs)\s+)*(direct debit|dd|standing order|so|debit card|card|bank transfer|faster payment)(\s+(payment|repayment|instal?ment|received|collected|collection))?(\s+(ref\s*)?[\d/#-]+)?$/i;
 const UNDO_ROW = /revers|refund|return|waive|adjust|correct|cancel|credit back|rebate/i;
 function signVotes(txns, opening) {
   let holder = 0, lender = 0;
@@ -1013,8 +1022,12 @@ function signVotes(txns, opening) {
     const d = t.description || '', out = OUT_ROW.test(d) && !UNDO_ROW.test(d), into = IN_ROW.test(d) && !/revers|adjust|correct|cancel|returned/i.test(d);
     if (opening > 0 && round2(t.amount + opening) === 0 && /pay(ment)?\b|pymt|pmt|direct debit|thank|received|collected/i.test(d)) { lender += 2; continue; } // exactly the opening balance paid off: that balance was money owed
     if (!t.amount || out === into) continue;
+    if (out && BARE_PAY.test(d.trim())) continue; // "Direct Debit" with no name is how a lender lists the borrower's payment
     if ((t.amount < 0) === out) holder++; else lender++;
   }
+  // Money out to several differently named places: on a lender's statement the money that lowers the debt is payments, not shops.
+  const names = sign => new Set(txns.filter(t => Math.sign(t.amount) === sign).map(t => (t.description || '').toLowerCase().replace(/[\d#*]+/g, '').trim()).filter(d => d && !/pay(ment|ments|pal)?\b|pymt|\bpmt\b|direct debit|standing order|instal?lment|thank|received|credit|refund|return|revers|interest|transfer|deposit|fee\b|charge/i.test(d)));
+  const shops = names(-1).size; if (shops >= 3 && shops > names(1).size * 2) holder += 1;
   return { holder, lender };
 }
 
@@ -1087,7 +1100,9 @@ function findPeriod(lines, order) {
   const EXCL = { test: x => /(maturity|matures|due|expir|since|birth|opened|renew|next statement|minimum payment|year-to-date|ytd|promo|intro|offer|\brate\b)/i.test(x) || /\bAPR\b/.test(x) };
   const RANGE = /(period|cycle|from|through|thru|\bto\b|–|—|-|statement)/i;
   const SINGLE = /(statement|closing|ending|as of|period|date|cycle)/i;
-  let cand = lines.slice(0, 80).map(l => ({ text: l.cells.filter(c => !EXCL.test(c.text)).map(c => c.text).join('  ').replace(new RegExp('\\b' + MON_RE + '\\s+(\\d{1,2})(\\s*[-\u2013]\\s*|\\s+(to|through|thru)\\s+)' + MON_RE + '\\s+(\\d{1,2}),?\\s+(\\d{4})', 'gi'), (m, m1, d1, sep, w, m2, d2, y) => `${m1} ${d1}, ${y}${sep}${m2} ${d2}, ${y}`).replace(/(\d)-(?=\d{1,2}\/\d{1,2}\/\d{2,4})/g, '$1 - ') })).filter(l => l.text && !EXCL.test(l.text));
+  // A row that starts with a booking date and a value date and ends in an amount is a transaction, not the period.
+  const isRow = l => l.cells.length > 3 && [0, 1].every(i => /^\d{1,4}[./-]\d{1,2}[./-]\d{1,4}$/.test(l.cells[i].text.trim())) && /\d[.,]\d{2}\s*[-+)]?(\s*(cr|dr))?$/i.test(l.text);
+  let cand = lines.slice(0, 80).filter(l => !isRow(l)).map(l => ({ text: l.cells.filter(c => !EXCL.test(c.text)).map(c => c.text).join('  ').replace(new RegExp('\\b' + MON_RE + '\\s+(\\d{1,2})(\\s*[-\u2013]\\s*|\\s+(to|through|thru)\\s+)' + MON_RE + '\\s+(\\d{1,2}),?\\s+(\\d{4})', 'gi'), (m, m1, d1, sep, w, m2, d2, y) => `${m1} ${d1}, ${y}${sep}${m2} ${d2}, ${y}`).replace(/(\d)-(?=\d{1,2}\/\d{1,2}\/\d{2,4})/g, '$1 - ') })).filter(l => l.text && !EXCL.test(l.text));
   const PRIME = /(statement|period|billing|cycle|closing)/i;
   cand = [...cand.filter(l => PRIME.test(l.text)), ...cand.filter(l => !PRIME.test(l.text))];
   for (const l of cand) {
@@ -1098,7 +1113,7 @@ function findPeriod(lines, order) {
     if (pick) return { start: pick.ds[0], end: pick.ds[pick.ds.length - 1], order: pick.o };
   }
   for (const l of cand) {
-    if (!SINGLE.test(l.text)) continue;
+    if (!SINGLE.test(l.text) || /\b(old|opening|previous|beginning|starting)\s+(statement\s+|account\s+)?balance\b/i.test(l.text)) continue; // that date is the start, not the end
     const ds = fullDatesIn(l.text, order);
     if (ds.length) { const end = ds[ds.length - 1]; const st = new Date(Date.UTC(end.y, end.m - 1, end.d - 35)); return { start: { y: st.getUTCFullYear(), m: st.getUTCMonth() + 1, d: st.getUTCDate() }, end }; }
   }
