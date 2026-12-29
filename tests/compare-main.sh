@@ -17,7 +17,7 @@ norm() { perl -ne '
   s/^== //;
   my ($n, $k);
   if (/^([\w.-]+): (CORRECT-NOT-GREEN|CORRECT|FLAGGED|SILENT|WRONG)(?![\w-])/) { ($n, $k) = ($1, lc $2) }
-  elsif (/^OK\s+(\S+?):?\s+.*verdict=(\w+)/ || /^OK\s+(\S+?):?\s+\[(\w+)\]/) { ($n, $k) = ($1, $2 eq "good" ? "correct" : "correct-not-green") }
+  elsif (/^OK(?:\(desc\))?\s+(\S+?):?\s+.*verdict=(\w+)/ || /^OK(?:\(desc\))?\s+(\S+?):?\s+\[(\w+)\]/) { ($n, $k) = ($1, $2 eq "good" ? "correct" : "correct-not-green") }
   elsif (/^(correct|pass|flagged|silent|visible|false-alarm|wrong)([-\w()]*)\s+(\S+)/i) { my $x = lc $2; $n = $3; $k = lc $1; $k = "correct" if $k eq "pass"; $k .= $x unless $x eq "-green"; $k = "silent" if $k =~ /silent/ }
   print "$k $n\n" if $n && $n !~ /^\d+$/;
 ' | sort -k2; }
