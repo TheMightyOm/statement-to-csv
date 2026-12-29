@@ -1112,8 +1112,9 @@ function findPeriod(lines, order) {
     const pick = short[0] || spans.find(x => x.o === order && x.days <= 400);
     if (pick) return { start: pick.ds[0], end: pick.ds[pick.ds.length - 1], order: pick.o };
   }
+  const startOnly = l => /\b(old|opening|previous|beginning|starting)\s+(statement\s+|account\s+)?balance\b/i.test(l.text);
   for (const l of cand) {
-    if (!SINGLE.test(l.text) || /\b(old|opening|previous|beginning|starting)\s+(statement\s+|account\s+)?balance\b/i.test(l.text)) continue; // that date is the start, not the end
+    if (!SINGLE.test(l.text) || startOnly(l) && cand.some(x => !startOnly(x) && SINGLE.test(x.text) && fullDatesIn(x.text, order).length)) continue; // the opening balance's date is the start, not the end
     const ds = fullDatesIn(l.text, order);
     if (ds.length) { const end = ds[ds.length - 1]; const st = new Date(Date.UTC(end.y, end.m - 1, end.d - 35)); return { start: { y: st.getUTCFullYear(), m: st.getUTCMonth() + 1, d: st.getUTCDate() }, end }; }
   }
