@@ -554,7 +554,7 @@ export function parseStatement(pages, opts = {}) {
     }
     const row = readRow(l, header, order, amt);
     const lead = row.text || '';
-    if (row.kind === 'txn') tabled.push({ row, lead, text: l.text });
+    if (row.kind === 'txn') tabled.push({ row, lead, text: l.text, sign: header.sectionSign === -1 ? -1 : 1 });
     if (row.badDate) { badDates++; unread.push({ page: l.page, text: l.text }); continue; }
     // "Closing totals 395.70 539.12 1,646.08": both columns and the balance in one row is the table's last line, not a transaction.
     if (row.kind === 'txn' && row.debit && row.credit && row.balance != null && /^((closing|ending)\s+totals?|totals?(\s+balance)?(\s+carried\s+forward)?)\s*:?$/i.test(lead)) {
@@ -580,7 +580,9 @@ export function parseStatement(pages, opts = {}) {
     }
     // A closing / new balance printed as a row with the figure in the amount column ("NEW BALANCE 213.10").
     if (row.kind === 'txn' && !row.date && /^(new|closing|ending|end)\s+(statement\s+)?bal(ance)?$/i.test(lead)) { closeC.push(rawSigned(row, 0)); if (closing == null) closing = rawSigned(row, 0); continue; }
-    if (row.kind === 'txn' && row.date && /^(new|closing|ending)\s+(statement\s+)?bal(ance)?$/i.test(lead) && !row.balance) { closeC.push(rawSigned(row, 0)); if (closing == null) closing = rawSigned(row, 0); continue; }
+    // "New Balance" with a date and a figure that isn't the statement's closing balance is the shoe shop.
+    const shoeShop = row.date && /^new\s+balance$/i.test(lead) && closing != null && Math.abs(Math.abs(rawSigned(row, 0)) - Math.abs(closing)) >= 0.005;
+    if (row.kind === 'txn' && row.date && !shoeShop && /^(new|closing|ending)\s+(statement\s+)?bal(ance)?$/i.test(lead) && !row.balance) { closeC.push(rawSigned(row, 0)); if (closing == null) closing = rawSigned(row, 0); continue; }
     // Interest summaries inside a savings table are not transactions.
     if (!proven && !row.date && /(interest|dividends?)\s+(paid|earned)\s+(this\s+(period|statement)|year\s+to\s+date)|year[- ]to[- ]date/i.test(lead)) continue;
     // A wrapped "Opening / balance" label: one word plus a balance figure.
@@ -594,7 +596,9 @@ export function parseStatement(pages, opts = {}) {
         unread.splice(unread.indexOf(pendingDate.unreadRef), 1);
       }
       if (!proven && !row.date && (Math.abs(rawSigned(row, 0)) < 0.005 || row.wordless || !/[a-z]/i.test(row.description))) continue; // undated $0.00 or wordless lines are summaries
-      if (!row.date && period && (titleSince ? /interest|fee|charge/i : /\binterest\s+charge\b/i).test(row.description)) { row.date = period.end; row.yearInferred = true; } // card interest and fee lines
+      if (!row.date && period && (titleSince ? /interest|fee|charge/i : /\binterest\s+charge\b/i).test(row.description)) { row.endDated = lastDate; row.date = period.end; row.yearInferred = true; } // card interest and fee lines
+      // A dated row further down the same table shows that the line above it belonged to its own day, not to the end of the period.
+      else if (row.date) for (let k = txns.length - 1; k >= 0 && txns[k].endDated && txns[k].section === header.section; k--) { txns[k].date = txns[k].endDated; txns[k].yearInferred = false; txns[k].endDated = null; }
       if (!row.date) row.date = lastDate;
       if (!row.date) { unread.push({ page: l.page, text: l.text }); continue; }
       row.page = l.page; row.y = l.y; row.h = l.h; row.section = header.section; row.sectionSign = header.sectionSign; row.sectionTitle = header.sectionTitle;
@@ -620,7 +624,7 @@ export function parseStatement(pages, opts = {}) {
   attachContinuations(txns, conts);
   // Table rows with an amount that a rule above took for a balance, total or notice. Two that cancel out can't be seen in the totals.
   const kept = new Set(txns), listed = new Set(unread.map(u => u.text));
-  const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(rawSigned(x.row, 0)) })).concat(skippedRows);
+  const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(x.sign * rawSigned(x.row, 0)) })).concat(skippedRows);
 
   if (!txns.length) return { kind: 'no-rows', txns: [], lines: allLines, opening, closing, unread, badDates, generic: genericTable(allLines) };
 
@@ -819,7 +823,7 @@ export function parseStatement(pages, opts = {}) {
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');
-    if (closing > 0 && /(new|closing|statement)\s+bal(ance)?[^\n]*?\d\s*CR\b/i.test(txt)) closing = -closing;
+    if (closing > 0 && allLines.some(l => { const m = l.text.match(/(new|closing|statement)\s+bal(ance)?[^\n]*?(\d[\d.,' ]*)\s*CR\b/i), a = m && amt(m[3].trim()); return a && Math.abs(Math.abs(a.value) - closing) < 0.005; })) closing = -closing;
     if (opening > 0 && /(previous|opening)\s+(statement\s+)?bal(ance)?[^\n]*?\d\s*CR\b/i.test(txt)) opening = -opening;
     if (!hasBalance && opening != null && closing != null) { const sm = txns.reduce((a, t) => a + t.amount, 0); if (Math.abs(opening + sm - closing) >= 0.005 && Math.abs(opening - sm - closing) < 0.005) { flipped = !flipped; for (const t of txns) t.amount = -t.amount; } }
   }
@@ -893,7 +897,11 @@ export function parseStatement(pages, opts = {}) {
   // A merchant paid by "autopay" on an all-positive card reads like a payment. When an equal row cancels it, the total can't tell.
   const payRisk = txns.some(t => t.payNegated && !t.inCredits && !/thank|received/i.test(t.description || '') && txns.some(x => x !== t && Math.abs(x.amount + t.amount) < 0.005));
   const emptyPages = pages.map((p, i) => (p.items.some(x => /\S/.test(x.str)) ? 0 : i + 1)).filter(Boolean);
-  return { kind: 'statement', emptyPages, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  // The only closing figure is one page's carried-forward balance: it proves nothing about the pages after it.
+  const rowAt = new Set(txns.map(t => t.page + ':' + t.y));
+  const withClosing = closing == null ? [] : allLines.filter(l => !rowAt.has(l.page + ':' + l.y) && l.cells.some(c => { const a = amt(c.text); return a && Math.abs(Math.abs(a.value) - Math.abs(closing)) < 0.005; }));
+  const carriedOnly = withClosing.length > 0 && withClosing.every(l => /carried\s+forward|c\/f/i.test(l.text)) && emptyPages.some(p => p > withClosing[withClosing.length - 1].page);
+  return { kind: 'statement', emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 

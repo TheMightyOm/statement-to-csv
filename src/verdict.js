@@ -76,7 +76,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   if (res.closeConflict != null && !typed) problems.push(`the closing balance printed after the last row (${res.closeConflict.toFixed(2)}) doesn't match the rows, so a row may be missing`);
   if (res.payRisk) problems.push('a row that reads like a card payment is cancelled out by an equal row, so their signs may be swapped');
   // A blank back page is normal, so an unreadable page matters only when no printed closing balance proves that nothing is missing.
-  if (res.emptyPages?.length && closing == null && !typed) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), and no closing balance was found to show that nothing is missing`);
+  if (res.emptyPages?.length && (closing == null || res.carriedOnly) && !typed) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), and no closing balance was found to show that nothing is missing`);
   if (res.signRisk) problems.push('a section has as much money in as out, so nothing confirms which way its signs go');
   if (left.length) problems.push(`${left.length} table lines that cancel each other out were left out because they read like balances or totals ("${left[0].text.replace(/\s+/g, ' ').slice(0, 60)}")`);
   if (res.repeatRisk) problems.push(`a later table lists ${res.repeatRisk} rows with the same dates and amounts as earlier rows, so they may be counted twice`);

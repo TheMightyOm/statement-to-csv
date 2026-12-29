@@ -1,0 +1,57 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [5 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1528 >>
+stream
+BT /F1 9 Tf 1 0 0 1 50.00 740.00 Tm (Lakeside Bank) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 726.00 Tm (Everyday Checking) Tj ET
+BT /F1 9 Tf 1 0 0 1 300.00 726.00 Tm (November 1, 2026 through November 30, 2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 702.00 Tm (Beginning Balance) Tj ET
+BT /F1 9 Tf 1 0 0 1 467.46 702.00 Tm ($500.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 688.00 Tm (Ending Balance) Tj ET
+BT /F1 9 Tf 1 0 0 1 459.93 688.00 Tm ($1,470.00) Tj ET
+BT /F1 12 Tf 1 0 0 1 50.00 658.00 Tm (Deposits and Additions) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 640.00 Tm (DATE) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 640.00 Tm (DESCRIPTION) Tj ET
+BT /F1 9 Tf 1 0 0 1 461.75 640.00 Tm (AMOUNT) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 626.00 Tm (11/06) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 626.00 Tm (Acme Payroll) Tj ET
+BT /F1 9 Tf 1 0 0 1 464.94 626.00 Tm (1,000.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 612.00 Tm (11/20) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 612.00 Tm (New Balance) Tj ET
+BT /F1 9 Tf 1 0 0 1 477.46 612.00 Tm (89.99) Tj ET
+BT /F1 12 Tf 1 0 0 1 50.00 582.00 Tm (ATM & Debit Card Withdrawals) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 564.00 Tm (DATE) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 564.00 Tm (DESCRIPTION) Tj ET
+BT /F1 9 Tf 1 0 0 1 461.75 564.00 Tm (AMOUNT) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 550.00 Tm (11/09) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 550.00 Tm (Shell Oil) Tj ET
+BT /F1 9 Tf 1 0 0 1 477.46 550.00 Tm (30.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 536.00 Tm (11/12) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 536.00 Tm (New Balance) Tj ET
+BT /F1 9 Tf 1 0 0 1 477.46 536.00 Tm (89.99) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000001792 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1918
+%%EOF

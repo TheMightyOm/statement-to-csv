@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1031 >>
+stream
+BT /F1 9 Tf 1 0 0 1 50.00 740.00 Tm (Coastal Bank) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 726.00 Tm (Everyday Account) Tj ET
+BT /F1 9 Tf 1 0 0 1 280.00 726.00 Tm (Statement period 1 October 2026 to 31 October 2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 500.00 714.00 Tm (Page 1 of 2) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 694.00 Tm (Date) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 694.00 Tm (Transaction) Tj ET
+BT /F1 9 Tf 1 0 0 1 358.65 694.00 Tm (Debit) Tj ET
+BT /F1 9 Tf 1 0 0 1 435.50 694.00 Tm (Credit) Tj ET
+BT /F1 9 Tf 1 0 0 1 506.70 694.00 Tm (Balance) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 680.00 Tm (1 Oct) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 680.00 Tm (Opening balance) Tj ET
+BT /F1 9 Tf 1 0 0 1 512.46 680.00 Tm (100.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 666.00 Tm (5 Oct) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 666.00 Tm (TESCO) Tj ET
+BT /F1 9 Tf 1 0 0 1 357.46 666.00 Tm (20.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 517.46 666.00 Tm (80.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 652.00 Tm (Balance carried forward to next page) Tj ET
+BT /F1 9 Tf 1 0 0 1 517.46 652.00 Tm (80.00) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 24 >>
+stream
+0.7 g 60 80 480 620 re f
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000001301 00000 n 
+0000001427 00000 n 
+0000001501 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+1627
+%%EOF
