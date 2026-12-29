@@ -169,12 +169,12 @@ function exportOrder(lines, order, settled) {
 
 // ---------------------------------------------------------------- header detection
 const ROLE_WORDS = [
-  ['date2', /^(post(ing|ed)?|value|effective|settlement|process(ed)?)\s*(date|dt\.?)$|^post(ed)?$|^date\s+(processed|posted|cleared)$/i],
+  ['date2', /^(post(ing|ed)?|value|effective|settlement|process(ed)?)\s*(date|dt\.?)$|^(post|process)(ed)?$|^date\s+(processed|posted|cleared)$/i],
   ['date', /^sale$|^(trans(action)?\.?\s*|sale\s*|purchase\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
   ['balance', /^(running\s*|closing\s*|available\s*)?bal(ance)?\.?$|^(ending\s*)?daily\s*balance$|^balance\s*(after|remaining)?$/i],
   ['num', /^s\.?\s*no\.?$|^sr\.?\s*no\.?$|^card\s*(used|no\.?|number)$|^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
-  ['debit', /^(debits?|withdrawals?|distributions?|payments?\s*[-\u2013]\s*out|payments?\s+out|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|advances?|withdrawals?\s*\/\s*debits?|debits?\s*\/\s*withdrawals?|(checks|cheques)\s*\/\s*debits?|withdrawn|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*(\/|&|and)\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
-  ['credit', /^(credits?|deposits?|lodg[e]?ments?|contributions?|invested|payments?\s*[-\u2013]\s*in|payments?\s+in|receipts?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|credits?\s*\/\s*deposits?|payments?\s*\/\s*credits?|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
+  ['debit', /^(debits?|draw-?\s?downs?|withdrawals?|distributions?|payments?\s*[-\u2013]\s*out|payments?\s+out|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|advances?|withdrawals?\s*\/\s*debits?|debits?\s*\/\s*withdrawals?|(checks|cheques)\s*\/\s*debits?|withdrawn|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*(\/|&|and)\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
+  ['credit', /^(credits?|repayments?|deposits?|lodg[e]?ments?|contributions?|invested|payments?\s*[-\u2013]\s*in|payments?\s+in|receipts?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|credits?\s*\/\s*deposits?|payments?\s*\/\s*credits?|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
   ['amount', /^(amount|transaction\s*amount|amt|(withdrawal|debit)s?\s*\(dr\.?\)\s*\/\s*(deposit|credit)s?\s*\(cr\.?\))$/i],
   ['drcr', /^(dr\s*\/\s*cr|cr\s*\/\s*dr|type|d\/c|debit\s*\/\s*credit)$/i],
   ['description', /^(description|details?|transaction(s)?|transaction\s*(details|description)|particulars|payee|memo|narrative|narration|remarks|merchant|reference|description\s*of\s*transaction|merchant\s*name(\s*or\s*transaction\s*description)?|(?!.*\b(date|amount|balance|debit|credit)\b)[a-z ]{0,30}\b(details|description))$/i],
@@ -379,7 +379,15 @@ function attachContinuations(txns, conts) {
     if (!sec.length) continue;
     if (c.y > Math.max(...sec.map(t => t.y))) before++; else if (c.y < Math.min(...sec.map(t => t.y))) after++;
   }
-  const mode = before >= 2 && after === 0 ? 'next' : 'nearest';
+  // Lines clearly closer to the row above than to the row below, and none the other way, mean every row starts its own block: a line
+  // left halfway by a blank one still belongs to the row above.
+  let up = 0, down = 0;
+  for (const c of conts) {
+    const sec = txns.filter(t => t.page === c.page && t.section === c.section).map(t => t.y - c.y);
+    const above = Math.min(...sec.filter(d => d > 0)), below = Math.min(...sec.filter(d => d < 0).map(d => -d));
+    if (above < below * 0.6) up++; else if (below < above * 0.6) down++;
+  }
+  const mode = before >= 2 && after === 0 ? 'next' : before === 0 && up >= 2 && down === 0 ? 'above' : 'nearest';
   // Members are transaction lines plus continuation lines already attached; attach in passes so a
   // three-line description chains line by line.
   const members = txns.map(t => ({ y: t.y, page: t.page, section: t.section, t }));
@@ -392,6 +400,7 @@ function attachContinuations(txns, conts) {
       for (const m of members) {
         if (m.page !== c.page || m.section !== c.section) continue;
         if (mode === 'next' && m.y > c.y) continue; // bottom-aligned: a wrapped line belongs to the row at or below it
+        if (mode === 'above' && m.y < c.y) continue;
         const d = Math.abs(m.y - c.y);
         if (d < bd || (d === bd && m.y > c.y)) { bd = d; best = m; }
       }
@@ -952,6 +961,8 @@ function readRow(l, header, order, amt) {
   const dateRight = header.date && header.desc && header.date.x0 > header.desc.x0; // e.g. CHECK NO. | DESCRIPTION | DATE PAID | AMOUNT
   const near = (c, col) => col && c.x0 < col.x1 + 30 && c.x1 > col.x0 - 20;
   const numCol = header.cols.find(c => c.role === 'num');
+  // Particulars, Code and Reference side by side (New Zealand): the reference is part of what the row says, so it stays in the description too.
+  const nzColumns = numCol && /^ref(erence)?$/i.test(normHeader(numCol.text)) && header.cols.some(c => /^(code|particulars)$/i.test(normHeader(c.text)));
   let date = null, dateNumeric = false, drcrMark = null, badDate = false; const desc = []; const numTokens = []; const refs = []; const parts = [];
   const cells = splitTightCells(l.cells, numericLeft, amt);
   for (let i = 0; i < cells.length; i++) {
@@ -970,7 +981,7 @@ function readRow(l, header, order, amt) {
     if (!date && header.date && near(c, header.date) && /^\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?$/.test(clean) && !parseDate(clean, order)) { badDate = true; continue; }
     const a = amt(c.text);
     if (a && c.x1 > numericLeft - 40 && (c.x0 > descLeft - 2 || dateRight)) { numTokens.push({ ...c, a }); continue; }
-    if (numCol && near(c, numCol) && !(header.desc && Math.min(c.x1, header.desc.x1 + 200) - Math.max(c.x0, header.desc.x0) > (c.x1 - c.x0) * 0.6 && Math.abs(c.x0 - header.desc.x0) < Math.abs(c.x0 - numCol.x0))) { refs.push(c.text); parts.push({ x: c.x0, t: c.text }); continue; }
+    if (numCol && near(c, numCol) && !(header.desc && Math.min(c.x1, header.desc.x1 + 200) - Math.max(c.x0, header.desc.x0) > (c.x1 - c.x0) * 0.6 && Math.abs(c.x0 - header.desc.x0) < Math.abs(c.x0 - numCol.x0))) { refs.push(c.text); parts.push({ x: c.x0, t: c.text }); if (nzColumns) desc.push(c.text); continue; }
     desc.push(c.text); parts.push({ x: c.x0, t: c.text });
   }
   let text = desc.join(' ').replace(/\s+/g, ' ').trim();

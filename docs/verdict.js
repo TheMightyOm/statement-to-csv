@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=2242d3d4';
+import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=21393840';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -124,7 +124,7 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   const answerChangesSigns = cardChoice && cardChoice !== 'bank' && ((cardSign || 1) === -1 || (cardChoice === 'positive' && chargesArePositive(txns, opening, closing, newestFirst)));
   if (v.kind === 'good' && r.looksLikeCard && (r.bankLike || txns.some(x => x.balance != null)) && answerChangesSigns && (cardSign || 1) !== -1) { v.kind = 'bad'; v.text = "Amounts verified, but this statement may not be a card: your card answer changes the signs in the split Debit/Credit export. If it's a bank account, choose \"It's not a card statement\"."; }
   if (v.kind === 'good' && r.looksLikeCard && (r.bankLike || txns.some(x => x.balance != null)) && answerChangesSigns) { v.kind = 'bad'; v.text = "Amounts verified, but your card answer makes charges negative and payments positive, and this statement may not be a card. If it's a bank account, choose \"It's not a card statement\"."; }
-  if (v.kind === 'good' && r.looksLikeCard && cardChoice === 'bank' && r.lenderVotes) { v.kind = 'bad'; v.text = "Amounts verified as printed, but charges look positive and payments negative, the way a lender prints them. Check one payment in the table: if it should be money in, answer the card question above or press Flip signs."; }
+  if (v.kind === 'good' && r.looksLikeCard && cardChoice === 'bank' && r.lenderVotes) { v.kind = 'bad'; v.text = "Amounts verified as printed, but charges look positive and payments negative, the way a lender prints them. Check one payment in the table: if it should be money in, change your answer to the card question above."; }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice === 'bank' && r.cardConfidence === 'strong' && !r.bankLike) { v.kind = 'bad'; v.text = "Amounts verified as printed, but this looks like a credit card statement: with \"It's not a card statement\" chosen, charges keep the statement's sign. Check that suits your software."; }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank') {
     // Safety net: a row that reads like a deposit should never carry the charge sign.
