@@ -23,15 +23,25 @@ norm() { perl -ne '
 ' | sort -k2; }
 # A runner that hangs is killed after 5 minutes; the count check below then fails the release.
 run() { perl -e 'alarm 300; exec @ARGV' node $1 2>/dev/null | norm; }
-bad=0
+# One probe set: main and now, then the differences. Prints its lines in one go and leaves a marker file on failure.
+one() {
+  local r=$1 bad=0 out='' m n reg
+  (cd $D && run tests/$r/run.mjs) > $D/$r.main; (cd $ROOT && run tests/$r/run.mjs) > $D/$r.next
+  m=$(wc -l < $D/$r.main); n=$(wc -l < $D/$r.next)
+  if [ $m -ne $n ] || [ $n -eq 0 ]; then out="INCOMPLETE $r: $m probes on main, $n now"; bad=1; else out="$r: compared $n"; fi
+  reg=$(join -1 2 -2 2 $D/$r.main $D/$r.next | awk '($2=="correct" && $3!="correct") || ($3=="silent" && $2!="silent") {print $1, $2"->"$3}')
+  [ -n "$reg" ] && { out+=$'\n'"REGRESSION in $r:"$'\n'"$reg"; bad=1; }
+  print -r -- "$out"; [ $bad = 0 ] || touch $D/failed; touch $D/$r.done
+}
+# Sets don't depend on each other, so run four at a time.
+setopt no_monitor; typeset -i sets=0
 for dir in $ROOT/tests/cert*-tech; do
-  r=${dir:t}; [ -f $dir/run.mjs ] || continue
-  (cd $D && run tests/$r/run.mjs) > $D/main.txt
-  (cd $ROOT && run tests/$r/run.mjs) > $D/next.txt
-  m=$(wc -l < $D/main.txt); n=$(wc -l < $D/next.txt)
-  if [ $m -ne $n ] || [ $n -eq 0 ]; then echo "INCOMPLETE $r: $m probes on main, $n now"; bad=1; else echo "$r: compared $n"; fi
-  reg=$(join -1 2 -2 2 $D/main.txt $D/next.txt | awk '($2=="correct" && $3!="correct") || ($3=="silent" && $2!="silent") {print $1, $2"->"$3}')
-  if [ -n "$reg" ]; then echo "REGRESSION in $r:"; echo "$reg"; bad=1; fi
+  [ -f $dir/run.mjs ] || continue
+  while [ ${#jobstates} -ge 4 ]; do sleep 0.2; done
+  one ${dir:t} & sets+=1
 done
-[ $bad = 0 ] && echo "compare-main: no probe got worse than main"
-exit $bad
+wait
+done_n=$(ls $D/*.done | wc -l)
+[ $done_n -eq $sets ] || { echo "INCOMPLETE: $done_n of $sets sets finished"; touch $D/failed; }
+[ -e $D/failed ] && exit 1
+echo "compare-main: no probe got worse than main ($sets sets)"
