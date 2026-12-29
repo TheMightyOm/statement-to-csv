@@ -55,7 +55,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   const DATED = /^\s*(\d{1,2}[\/.\-]\d{1,2}|\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3}|[A-Za-z]{3}\.?\s+\d{1,2}\b)/;
   const unreadDated = (res.unread || []).filter(u => /\d[.,]\d{2}\b(?!\s*%)/.test(u.text) && DATED.test(u.text)).length;
   if (c.totalCheck === true ? unreadDated : unreadAmounts) problems.push(`${c.totalCheck === true ? unreadDated : unreadAmounts} table line${(c.totalCheck === true ? unreadDated : unreadAmounts) === 1 ? ' with an amount was' : 's with amounts were'} not read`);
-  if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.', check: c };
+  if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.' + (res.multiAccount ? " This statement lists more than one account, and that may be the only reason: balances don't carry over from one account to the next. For one file per account, remove the other account's rows with the \u00d7 button, then type this account's opening and closing balances." : ''), check: c };
   const unc = uncoveredRows(txns, opening, closing, newestFirst, c);
   if (c.hasBalance && c.checked && unc > 0) {
     const missing = opening == null && closing == null ? 'opening and closing balances' : opening == null ? 'opening balance' : 'closing balance';

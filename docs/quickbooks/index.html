@@ -17,7 +17,10 @@
 </header>
 <main class="guide">
   <h1>Import a PDF bank statement into QuickBooks Online</h1>
-  <p class="lede">QuickBooks Online uploads bank transactions from CSV files, not PDFs. If your bank only gives you a PDF statement, convert it first, check it balances, then upload the CSV.</p>
+  <p class="lede">Turn a PDF statement into a CSV file, check it against the printed balances, then upload the CSV to QuickBooks Online.</p>
+  <h2>Do you need this?</h2>
+  <p>Maybe not. <a href="https://quickbooks.intuit.com/learn-support/en-us/help-article/import-transactions/manually-upload-transactions-quickbooks-online/L0rE9OXBz_US_en_US" rel="noopener">Intuit's help page</a> says QuickBooks Online can read a PDF or image of an English-language statement itself, using AI, and that its staff may review a statement when something needs checking. If that works for you, it's fewer steps.</p>
+  <p>Converting first can still help if your QuickBooks doesn't offer PDF upload or misreads your statement, if you want to check the amounts against the balances before anything reaches your books, or if you'd rather not upload the statement itself.</p>
   <h2>1. Convert the statement</h2>
   <ol>
     <li>Open the <a href="../">converter</a> and choose your PDF statement. It is read in your browser and never uploaded.</li>
@@ -28,11 +31,12 @@
   <ol>
     <li>Under Format, choose <strong>QuickBooks Online bank upload (3 columns)</strong>. This gives Date, Description and Amount. Choose 12/31/2026 dates for a US company, or 31/12/2026 for a UK, Australian or (usually) Canadian one; match your QuickBooks date setting.</li>
     <li>Money out should be negative and money in positive. For a credit card statement, the converter asks how charges should appear: choose negative amounts for QuickBooks.</li>
+    <li>For a loan or line of credit, borrowing, interest and fees should be negative, and your payments positive. The converter shows a warning on these statements because lenders print the signs both ways. Compare one payment with your statement, and use Flip signs if it's negative.</li>
     <li>Press Download CSV.</li>
   </ol>
   <h2>3. Upload it to QuickBooks</h2>
   <p>In QuickBooks Online, open your bank transactions and choose the option to upload transactions from a file. Pick the CSV, choose the account it belongs to, and match the columns: Date, Description, and a single Amount column. Choose the same date format you picked in the converter. QuickBooks then shows the transactions for review before adding them.</p>
-  <p class="small">QuickBooks changes its menus from time to time, so the exact names may differ. Upload one statement at a time, and compare the imported total with your statement.</p>
+  <p class="small">QuickBooks changes its menus from time to time, so the exact names may differ. Intuit's page gives a limit of 350 KB and 1,000 lines per CSV file. Upload one statement at a time, and compare the imported total with your statement.</p>
   <h2>Things that go wrong</h2>
   <ul>
     <li><strong>Every amount has the wrong sign.</strong> Use Flip signs in the converter (or, for a card statement, the charges choice) and download again.</li>
