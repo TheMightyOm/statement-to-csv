@@ -1,8 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=ec5942a7';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=ec5942a7';
-import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=ec5942a7';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=30d8592f';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=30d8592f';
+import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=30d8592f';
+import { toJournal, currencyCode } from './journal.js?v=30d8592f';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=ec5942a7';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=30d8592f';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -377,10 +378,13 @@ for (const [id, key, user] of [['open-in', 'opening', 'userOpening'], ['close-in
   });
 }
 
+const isJournal = f => f === 'hledger' || f === 'beancount';
 function syncDateControl() {
   const f = $('format').value, sel = $('datefmt'), note = $('date-note');
   const iso = sel.querySelector('option[value="ISO"]');
   sel.disabled = false;
+  $('date-label').hidden = isJournal(f); $('currency-label').hidden = !isJournal(f); // journals always use 2026-12-31
+  $('download').textContent = isJournal(f) ? 'Download journal' : 'Download CSV';
   iso.disabled = f === 'xero' || f === 'quickbooks';
   if ((f === 'xero' || f === 'quickbooks') && sel.value === 'ISO') sel.value = state.res && state.res.dateOrder === 'DMY' ? 'DMY' : 'MDY';
   note.textContent = f === 'quickbooks' ? 'QuickBooks: 12/31/2026 for US companies, 31/12/2026 for UK, Australian and (usually) Canadian ones. Match your QuickBooks date setting.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 for UK, AU, NZ and most Canadian organisations, 12/31/2026 for US. Check your Xero region settings." : '';
@@ -403,6 +407,11 @@ $('download').addEventListener('click', () => {
     $('card-choice').querySelector('input').focus();
     return;
   }
+  if (isJournal($('format').value) && !currencyCode($('currency').value)) {
+    status('Type the statement\'s currency as a three-letter code, such as USD, GBP or CAD.', true);
+    $('currency').focus();
+    return;
+  }
   const v = $('verdict').classList.contains('bad') || $('verdict').classList.contains('none');
   const blank = state.txns.some(x => x.description === 'New row' || (x.amount === 0 && !x.description));
   if ((v || blank) && !state.downloadAnyway) {
@@ -413,15 +422,21 @@ $('download').addEventListener('click', () => {
   const f = $('format').value;
   const sign = state.cardSign || 1;
   // Split columns name the direction themselves: on a card, charges are money out (Debit) and payments money in (Credit),
-  // whatever sign was chosen for single-column formats.
-  const splitSign = f === 'split' && state.res.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank' ? (chargesPositive(state.txns, state.opening, state.closing, state.newestFirst) ? -1 : 1) : sign;
-  const csv = toCSV(state.txns.map(x => ({ ...x, amount: x.amount * splitSign })), f, $('datefmt').value);
+  // whatever sign was chosen for single-column formats. Journals need the same: a charge always lowers the account.
+  const splitSign = (f === 'split' || isJournal(f)) && state.res.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank' ? (chargesPositive(state.txns, state.opening, state.closing, state.newestFirst) ? -1 : 1) : sign;
+  const rows = state.txns.map(x => ({ ...x, amount: x.amount * splitSign }));
+  if (isJournal(f)) {
+    const text = toJournal(rows, { format: f, currency: $('currency').value, card: state.res.looksLikeCard && state.cardChoice !== 'bank', opening: state.opening, closing: state.closing, verified: $('verdict').classList.contains('good'), isPayment: isCardPayment });
+    save(text, `${state.name}.${f === 'hledger' ? 'journal' : 'beancount'}`, false, 'text/plain');
+    return;
+  }
+  const csv = toCSV(rows, f, $('datefmt').value);
   save(csv, `${state.name}${f === 'standard' ? '' : '-' + f}.csv`, f === 'standard' || f === 'split');
 });
 $('download-generic').addEventListener('click', () => save(tableToCSV(state.generic), `${state.name}-table.csv`, true));
 
-function save(text, name, bom) {
-  const blob = new Blob([bom ? '\ufeff' + text : text], { type: 'text/csv;charset=utf-8' });
+function save(text, name, bom, type = 'text/csv') {
+  const blob = new Blob([bom ? '\ufeff' + text : text], { type: type + ';charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = name;
   document.body.append(a); a.click(); a.remove();
