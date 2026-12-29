@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=187a6577';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=8614808f';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -78,6 +78,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   const problems = [];
   if (c.mismatches.length) problems.push(`${c.mismatches.length} row${c.mismatches.length === 1 ? " doesn't" : "s don't"} match the running balance`);
   if (c.totalCheck === false) problems.push("the rows don't add up to the closing balance");
+  if (c.totalCheck === false && res.checksGrid?.length) problems.push(`the checks printed side by side weren't read (the line "${res.checksGrid[0].slice(0, 60)}"${res.checksGrid.length > 1 ? ` and ${res.checksGrid.length - 1} more` : ''}). Add them with "Add a missing row"`);
   if (inOut === false) problems.push(`money in and out don't match the statement's totals (${[res.inOut.in != null ? `in ${fmt(res.inOut.in)}` : '', res.inOut.out != null ? `out ${fmt(res.inOut.out)}` : ''].filter(Boolean).join(', ')})`);
   // When the total reconciles, a stray amount (a footnote) is harmless, but an unread line that starts with a date is a missed row.
   const DATED = /^\s*(\d{1,2}[\/.\-]\d{1,2}|\d{4}-\d{2}-\d{2}|\d{1,2}(st|nd|rd|th)?[\s\-]*[A-Za-z]{3}|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s\-]*\d{1,2}\b)/i;
@@ -171,6 +172,7 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
     if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's not a card statement".`; }
   }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank' && chargeEvidence(txns, opening, closing, newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(txns, opening, closing, newestFirst).reason === 'zero' ? 'Check the card charges: everything on this statement cancels out, so nothing confirms which way charges go. Compare a charge in the table with your statement.' : chargeEvidence(txns, opening, closing, newestFirst).reason === 'crossed' ? 'Check the card charges: the balance went from owing to in credit, or back, and no payment row confirms which way charges go. Compare a charge in the table with your statement.' : chargeEvidence(txns, opening, closing, newestFirst).reason === 'credit' ? 'Check the card charges: both balances are printed as negative, which can mean in credit or money owed, so they can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
+  if (r.looksLikeCard && r.liabilityHint && cardChoice && cardChoice !== 'bank' && /^Amounts verified, but this may be a loan/.test(v.text)) v.text = `Amounts verified. With your answer, ${cardChoice === 'positive' ? 'charges and borrowing should be positive and your payments negative' : 'charges and borrowing should be negative and your payments positive'}. Check one payment in the table; if it's the other way round, change your answer.`;
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
   // One changed amount is proved by the total. Two can cancel each other out.
   const changed = txns.filter(x => x.readAmount != null && Math.abs(x.readAmount - x.amount) >= 0.005 && x.balance == null).length;

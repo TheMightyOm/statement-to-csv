@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=187a6577';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=187a6577';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=187a6577';
-import { toJournal, currencyCode } from './journal.js?v=187a6577';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=8614808f';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=8614808f';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=8614808f';
+import { toJournal, currencyCode } from './journal.js?v=8614808f';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=187a6577';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=8614808f';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -244,6 +244,7 @@ function renderSummary() {
   const w = [];
   if (r.emptyPages?.length) { const many = r.emptyPages.length > 1; w.push(`Page${many ? 's' : ''} ${r.emptyPages.join(', ')} ${many ? 'have' : 'has'} no readable text. If ${many ? 'they aren\'t' : 'it isn\'t'} blank, any transactions there are missing from this table.`); }
   if (state.removed.length) w.push(`You removed ${state.removed.length} row${state.removed.length === 1 ? '' : 's'} by hand (${state.removed.slice(0, 5).map(x => fmt(x.row.amount)).join(', ')}${state.removed.length > 5 ? ', \u2026' : ''}). ${state.removed.length === 1 ? 'It is' : 'They are'} not in the file. Press ${/Mac/.test(navigator.platform) ? '\u2318' : 'Ctrl+'}Z to put ${state.removed.length === 1 ? 'it' : 'them'} back.`);
+  if (r.cards?.length > 1) w.push(`This bill lists transactions under ${r.cards.length} cards (ending ${r.cards.slice(0, 6).join(', ')}). They are in one list, and the file doesn't say which card each row is from.`);
   if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} ${r.numericDates ? `couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}. Switch the date order above.` : "couldn't be read. Compare those rows with your statement."}`);
   if (r.outOfPeriod) w.push(`${r.outOfPeriod} date${r.outOfPeriod === 1 ? ' falls' : 's fall'} outside the statement period. Check the year and the date order.`);
   const today = new Date().toISOString().slice(0, 10);
