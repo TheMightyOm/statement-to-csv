@@ -3,7 +3,8 @@
 import fs from 'fs'; import path from 'path'; import { execFile } from 'child_process';
 import { extractPages } from '../../src/extract-node.mjs';
 import { parseStatement } from '../../src/parse.js';
-import { finalVerdict, chargesArePositive, typedSign } from '../../src/verdict.js';
+import * as V from '../../src/verdict.js';
+const { finalVerdict, chargesArePositive, typedSign = (t, o, c, n, sign) => sign } = V; // older builds have no typedSign
 
 export const OUT = new URL('./out/', import.meta.url).pathname;
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
