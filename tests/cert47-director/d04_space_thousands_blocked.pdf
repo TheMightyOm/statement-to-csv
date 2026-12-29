@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1276 >>
+stream
+BT
+/F1 9 Tf 1 0 0 1 50.00 760 Tm (Karoo Bank) Tj
+/F1 9 Tf 1 0 0 1 50.00 746 Tm (Cheque account statement) Tj
+/F1 9 Tf 1 0 0 1 50.00 732 Tm (Statement period 1 October 2026 to 31 October 2026) Tj
+/F1 9 Tf 1 0 0 1 50.00 704 Tm (Date) Tj
+/F1 9 Tf 1 0 0 1 110.00 704 Tm (Description) Tj
+/F1 9 Tf 1 0 0 1 379.28 704 Tm (Debit) Tj
+/F1 9 Tf 1 0 0 1 456.29 704 Tm (Credit) Tj
+/F1 9 Tf 1 0 0 1 527.28 704 Tm (Balance) Tj
+/F1 9 Tf 1 0 0 1 50.00 690 Tm (01 Oct) Tj
+/F1 9 Tf 1 0 0 1 110.00 690 Tm (Opening balance) Tj
+/F1 9 Tf 1 0 0 1 519.97 690 Tm (12 900.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 676 Tm (02 Oct) Tj
+/F1 9 Tf 1 0 0 1 110.00 676 Tm (RENT OCTOBER) Tj
+/F1 9 Tf 1 0 0 1 364.97 676 Tm (1 500.00) Tj
+/F1 9 Tf 1 0 0 1 519.97 676 Tm (11 400.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 662 Tm (05 Oct) Tj
+/F1 9 Tf 1 0 0 1 110.00 662 Tm (CHECKERS) Tj
+/F1 9 Tf 1 0 0 1 372.48 662 Tm (120.50) Tj
+/F1 9 Tf 1 0 0 1 519.97 662 Tm (11 279.50) Tj
+/F1 9 Tf 1 0 0 1 50.00 648 Tm (09 Oct) Tj
+/F1 9 Tf 1 0 0 1 110.00 648 Tm (AMAZON US USD 1234.56) Tj
+/F1 9 Tf 1 0 0 1 377.48 648 Tm (80.00) Tj
+/F1 9 Tf 1 0 0 1 519.97 648 Tm (11 199.50) Tj
+/F1 9 Tf 1 0 0 1 50.00 634 Tm (25 Oct) Tj
+/F1 9 Tf 1 0 0 1 110.00 634 Tm (SALARY) Tj
+/F1 9 Tf 1 0 0 1 444.97 634 Tm (2 400.00) Tj
+/F1 9 Tf 1 0 0 1 519.97 634 Tm (13 599.50) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000001540 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1666
+%%EOF

@@ -1,0 +1,76 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 2097 >>
+stream
+BT
+/F1 9 Tf 1 0 0 1 50.00 760 Tm (Prairie Credit Union) Tj
+/F1 9 Tf 1 0 0 1 50.00 746 Tm (Share Draft Account) Tj
+/F1 9 Tf 1 0 0 1 50.00 732 Tm (Statement period October 1, 2026 to October 31, 2026) Tj
+/F1 9 Tf 1 0 0 1 50.00 718 Tm (Beginning balance) Tj
+/F1 9 Tf 1 0 0 1 267.47 718 Tm ($400.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 704 Tm (Ending balance) Tj
+/F1 9 Tf 1 0 0 1 259.97 704 Tm ($1,138.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 676 Tm (Date) Tj
+/F1 9 Tf 1 0 0 1 110.00 676 Tm (Description) Tj
+/F1 9 Tf 1 0 0 1 438.78 676 Tm (Amount) Tj
+/F1 9 Tf 1 0 0 1 527.28 676 Tm (Balance) Tj
+/F1 9 Tf 1 0 0 1 50.00 662 Tm (10/02) Tj
+/F1 9 Tf 1 0 0 1 110.00 662 Tm (Share draft 1051) Tj
+/F1 9 Tf 1 0 0 1 439.48 662 Tm (-250.00) Tj
+/F1 9 Tf 1 0 0 1 532.48 662 Tm (150.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 648 Tm (10/03) Tj
+/F1 9 Tf 1 0 0 1 110.00 648 Tm (Share draft 1051 returned unpaid) Tj
+/F1 9 Tf 1 0 0 1 442.48 648 Tm (250.00) Tj
+/F1 9 Tf 1 0 0 1 532.48 648 Tm (400.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 634 Tm (10/08) Tj
+/F1 9 Tf 1 0 0 1 110.00 634 Tm (Share draft 1051) Tj
+/F1 9 Tf 1 0 0 1 439.48 634 Tm (-250.00) Tj
+/F1 9 Tf 1 0 0 1 532.48 634 Tm (150.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 620 Tm (10/15) Tj
+/F1 9 Tf 1 0 0 1 110.00 620 Tm (Direct deposit) Tj
+/F1 9 Tf 1 0 0 1 434.97 620 Tm (1,000.00) Tj
+/F1 9 Tf 1 0 0 1 524.97 620 Tm (1,150.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 606 Tm (10/31) Tj
+/F1 9 Tf 1 0 0 1 110.00 606 Tm (Service charge) Tj
+/F1 9 Tf 1 0 0 1 444.49 606 Tm (-12.00) Tj
+/F1 9 Tf 1 0 0 1 524.97 606 Tm (1,138.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 578 Tm (Returned and re-presented items) Tj
+/F1 9 Tf 1 0 0 1 50.00 564 Tm (Date) Tj
+/F1 9 Tf 1 0 0 1 110.00 564 Tm (Item) Tj
+/F1 9 Tf 1 0 0 1 438.78 564 Tm (Amount) Tj
+/F1 9 Tf 1 0 0 1 50.00 550 Tm (Date) Tj
+/F1 9 Tf 1 0 0 1 110.00 550 Tm (Description) Tj
+/F1 9 Tf 1 0 0 1 438.78 550 Tm (Amount) Tj
+/F1 9 Tf 1 0 0 1 50.00 536 Tm (10/03) Tj
+/F1 9 Tf 1 0 0 1 110.00 536 Tm (Draft 1051 returned) Tj
+/F1 9 Tf 1 0 0 1 442.48 536 Tm (250.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 522 Tm (10/08) Tj
+/F1 9 Tf 1 0 0 1 110.00 522 Tm (Draft 1051 paid again) Tj
+/F1 9 Tf 1 0 0 1 439.48 522 Tm (-250.00) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000002361 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2487
+%%EOF

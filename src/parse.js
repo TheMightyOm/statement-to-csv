@@ -105,13 +105,18 @@ export function parseAmount(s, decimalComma = false) {
 // commas, close the gaps, or "1 234.56" would be read as a stray 1 and an amount of 234.56.
 function joinSpaceThousands(lines) {
   const cells = lines.flatMap(l => l.cells);
-  const spaced = cells.filter(c => /^[-+(\u2212\u2013]?\s?[$£€]?\s?\d{1,3}(?: \d{3})+[.,]\d{2}\s?[$€]?\)?-?(?:\s?(?:CR|DR|OD))?$/i.test(c.text)).length;
-  if (spaced < 2 || cells.some(c => /(^|[^\d.,])(\d{1,3}([.,])\d{3}(?!\3)[.,]\d{2}|\d{4,}[.,]\d{2})(?!\d)/.test(c.text))) return;
+  const count = re => cells.filter(c => re.test(c.text)).length;
+  const spaced = count(/^[-+(\u2212\u2013]?\s?[A-Z]?[$£€]?\s?\d{1,3}(?: \d{3})+[.,]\d{2}\s?[$€]?\)?-?(?:\s?(?:CR|DR|OD))?$/i);
+  // Only amounts standing in their own cell count: a footer ("insured up to R100,000.00") or a description ("USD 1250.00") says nothing about the columns.
+  const other = count(/^[-+(\u2212\u2013]?\s?[$£€]?\s?(\d{1,3}(?:([.,])\d{3}(?!\2))+[.,]\d{2}|\d{4,}[.,]\d{2})\s?[$€]?\)?-?(?:\s?(?:CR|DR|OD))?$/i);
+  if (spaced < 2) return false;
+  if (other * 3 >= spaced) return other > 0; // both styles in the columns: read as printed, and say so
   const re = /(?<![\d.,\/-])(?<!\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|check|cheque|no)[a-z]*\.? )\d{1,3}(?: \d{3})+(?=[.,]\d{2}(?!\d))/gi;
   for (const l of lines) {
     for (const c of l.cells) c.text = c.text.replace(re, m => m.replace(/ /g, ''));
     l.text = l.cells.map(c => c.text).join('  ');
   }
+  return false;
 }
 
 function detectDecimalComma(lines) {
@@ -417,7 +422,7 @@ export function parseStatement(pages, opts = {}) {
   const totalChars = allLines.reduce((n, l) => n + l.text.length, 0);
   if (totalChars < 20) return { kind: 'no-text', txns: [], lines: allLines };
 
-  joinSpaceThousands(allLines);
+  const mixedThousands = joinSpaceThousands(allLines);
   const decimalComma = opts.decimalComma ?? detectDecimalComma(allLines);
   const amt = s => parseAmount(s, decimalComma);
   const det = detectDateOrder(allLines, amt);
@@ -428,7 +433,7 @@ export function parseStatement(pages, opts = {}) {
   let period = findPeriod(allLines, order);
   if (period && period.order && period.order !== order && !opts.dateOrder && det.guessed) return parseStatement(pages, { ...opts, dateOrder: period.order });
 
-  let header = null, prevHeader = null, recent = [], ignoring = false, tail = null; const dropped = [];
+  let header = null, prevHeader = null, recent = [], ignoring = false, tail = null; const tabled = [];
   let alignedPage = null, baseHeader = null;
   const txns = [], unread = [], conts = [];
   let lastDate = null, section = 0, titleSince = false, pendingDate = null, groupSum = 0, badDates = 0, pendingSkipped = 0, summarySkipped = 0, skipNextBalanceWord = false;
@@ -476,7 +481,11 @@ export function parseStatement(pages, opts = {}) {
       continue;
     }
     recent.push(l);
-    if (!header) continue;
+    if (!header) {
+      // A dated row with an amount and a balance above the first column heading (a page printed without one) is a missed row.
+      if (l.cells.length >= 4 && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order)) && amt(l.cells[l.cells.length - 1].text) && amt(l.cells[l.cells.length - 2].text) && /[a-z]{3}/i.test(l.cells[1].text) && !parseDate(l.cells[1].text, order) && !/balance|payment|\bdue\b|total|limit/i.test(l.text)) unread.push({ page: l.page, text: l.text });
+      continue;
+    }
     // A page that doesn't repeat the column headings may be laid out at a different width: if its dated
     // rows' amounts form as many columns as the heading has money columns, line them up left to right.
     if (header.page != null && l.page !== header.page && alignedPage !== l.page) {
@@ -514,12 +523,13 @@ export function parseStatement(pages, opts = {}) {
     }
     const row = readRow(l, header, order, amt);
     const lead = row.text || '';
+    if (row.kind === 'txn') tabled.push({ row, lead, text: l.text });
     if (row.badDate) { badDates++; unread.push({ page: l.page, text: l.text }); continue; }
     // A row with an amount and its own running balance is a transaction, whatever its words ("INTEREST PAID 2.75% (AER)", "CASHBACK TESCO").
     const balRow = row.kind === 'txn' && row.balance != null;
     // Interest-rate tables ("Purchases 21.49%(v) $1,234.56 $12.34"): undated lines with a percentage are not transactions.
     if (!balRow && /\d{1,2}\.\d{1,3}\s?%\s*\(|^(purchases|cash advances?|balance transfers?|standard purchases)\b.*\d%/i.test(l.text) && !(parseDate(l.cells[0]?.text || '', order) || splitLeadingDate(l.cells[0]?.text || '', order))) continue;
-    if (isTotal(lead, row.date, row.kind === 'txn' ? Math.abs(rawSigned(row, 0)) : null, groupSum, balRow, !!(row.debit || row.credit))) { if (!row.date && row.kind === 'txn' && /\bcard\s+ending\b/i.test(lead)) dropped.push({ text: l.text }); titleSince = true; groupSum = 0; continue; }
+    if (isTotal(lead, row.date, row.kind === 'txn' ? Math.abs(rawSigned(row, 0)) : null, groupSum, balRow, !!(row.debit || row.credit))) { titleSince = true; groupSum = 0; continue; }
     if (!balRow && !row.date && l.cells.some(c => /^\s*\d{1,2}(\.\d{1,3})?\s?%\s*$|^\s*(about\s+)?\d{1,2}\s+(years?|months?)\s*$/i.test(c.text))) { titleSince = true; groupSum = 0; continue; } // a rate table's row (a cell that is only a percentage) or a minimum-payment warning row ("3 years")
     if ((CLOSE_RE.test(lead) || CLOSE_RE.test(l.text) || /balance\s+carried|carried\s+forward/i.test(lead)) && !row.move && !OPEN_RE.test(lead)) {
       const amts = l.cells.map(c => amt(c.text)).filter(Boolean); if (amts.length) { const v = signedBal(amts[amts.length - 1]); closeC.push(v); tail = { balance: v, after: txns.length }; }
@@ -565,6 +575,9 @@ export function parseStatement(pages, opts = {}) {
   }
 
   attachContinuations(txns, conts);
+  // Table rows with an amount that a rule above took for a balance, total or notice. Two that cancel out can't be seen in the totals.
+  const kept = new Set(txns), listed = new Set(unread.map(u => u.text));
+  const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(rawSigned(x.row, 0)) }));
 
   if (!txns.length) return { kind: 'no-rows', txns: [], lines: allLines, opening, closing, unread, badDates, generic: genericTable(allLines) };
 
@@ -753,6 +766,18 @@ export function parseStatement(pages, opts = {}) {
       }
     }
   }
+  // A later table whose rows match earlier rows by date and amount but not by wording, and add up to nothing, may be the same fees listed
+  // again. The totals agree either way.
+  let repeatRisk = 0;
+  {
+    const secs = new Map(); for (const t of txns) { if (!secs.has(t.section)) secs.set(t.section, []); secs.get(t.section).push(t); }
+    const pool = new Map(), k = t => iso(t.date) + '|' + round2(t.amount);
+    for (const list of secs.values()) {
+      const left = new Map(pool);
+      if (list.length >= 2 && Math.abs(list.reduce((a, t) => a + t.amount, 0)) < 0.005 && list.every(t => { const n = left.get(k(t)) || 0; left.set(k(t), n - 1); return n > 0; })) repeatRisk += list.length;
+      for (const t of list) pool.set(k(t), (pool.get(k(t)) || 0) + 1);
+    }
+  }
   // Two or more different labelled opening AND closing balances (not page brought/carried-forward figures): several accounts.
   // Several accounts on one statement: two or more account headings (an account type plus a masked number) with different numbers.
   const acctNums = new Set(allLines.filter(l => !(parseDate(l.cells[0]?.text || '', order)) && !/transfer|\bto\b|\bfrom\b|payment|pmt|xfer/i.test(l.text) && l.text.length < 70 && /checking|chequing|savings|money market|share|current account|everyday|deposit account|\bspend\b|\breserve\b|\bgrowth\b/i.test(l.text))
@@ -770,7 +795,7 @@ export function parseStatement(pages, opts = {}) {
     }
   }
   const out = txns.map(t => ({ date: iso(t.date), description: t.description, ref: t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
-  return { kind: 'statement', dropped, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  return { kind: 'statement', dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 

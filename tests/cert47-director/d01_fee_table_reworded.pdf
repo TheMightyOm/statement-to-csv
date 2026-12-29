@@ -1,0 +1,73 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1947 >>
+stream
+BT
+/F1 9 Tf 1 0 0 1 50.00 760 Tm (Lakeside Community Bank) Tj
+/F1 9 Tf 1 0 0 1 50.00 746 Tm (Everyday Checking) Tj
+/F1 9 Tf 1 0 0 1 50.00 732 Tm (Statement period October 1, 2026 to October 31, 2026) Tj
+/F1 9 Tf 1 0 0 1 50.00 718 Tm (Beginning balance) Tj
+/F1 9 Tf 1 0 0 1 259.97 718 Tm ($1,000.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 704 Tm (Ending balance) Tj
+/F1 9 Tf 1 0 0 1 259.97 704 Tm ($1,554.90) Tj
+/F1 9 Tf 1 0 0 1 50.00 676 Tm (Date) Tj
+/F1 9 Tf 1 0 0 1 110.00 676 Tm (Description) Tj
+/F1 9 Tf 1 0 0 1 438.78 676 Tm (Amount) Tj
+/F1 9 Tf 1 0 0 1 527.28 676 Tm (Balance) Tj
+/F1 9 Tf 1 0 0 1 50.00 662 Tm (10/02) Tj
+/F1 9 Tf 1 0 0 1 110.00 662 Tm (GROCERY OUTLET) Tj
+/F1 9 Tf 1 0 0 1 444.49 662 Tm (-45.10) Tj
+/F1 9 Tf 1 0 0 1 532.48 662 Tm (954.90) Tj
+/F1 9 Tf 1 0 0 1 50.00 648 Tm (10/05) Tj
+/F1 9 Tf 1 0 0 1 110.00 648 Tm (OVERDRAFT ITEM FEE) Tj
+/F1 9 Tf 1 0 0 1 444.49 648 Tm (-35.00) Tj
+/F1 9 Tf 1 0 0 1 532.48 648 Tm (919.90) Tj
+/F1 9 Tf 1 0 0 1 50.00 634 Tm (10/07) Tj
+/F1 9 Tf 1 0 0 1 110.00 634 Tm (REFUND OF OVERDRAFT FEE) Tj
+/F1 9 Tf 1 0 0 1 447.48 634 Tm (35.00) Tj
+/F1 9 Tf 1 0 0 1 532.48 634 Tm (954.90) Tj
+/F1 9 Tf 1 0 0 1 50.00 620 Tm (10/15) Tj
+/F1 9 Tf 1 0 0 1 110.00 620 Tm (PAYROLL ACME INC) Tj
+/F1 9 Tf 1 0 0 1 434.97 620 Tm (1,200.00) Tj
+/F1 9 Tf 1 0 0 1 524.97 620 Tm (2,154.90) Tj
+/F1 9 Tf 1 0 0 1 50.00 606 Tm (10/28) Tj
+/F1 9 Tf 1 0 0 1 110.00 606 Tm (RENT OCTOBER) Tj
+/F1 9 Tf 1 0 0 1 439.48 606 Tm (-600.00) Tj
+/F1 9 Tf 1 0 0 1 524.97 606 Tm (1,554.90) Tj
+/F1 9 Tf 1 0 0 1 50.00 578 Tm (Fees and fee refunds this period) Tj
+/F1 9 Tf 1 0 0 1 50.00 564 Tm (Date) Tj
+/F1 9 Tf 1 0 0 1 110.00 564 Tm (Description) Tj
+/F1 9 Tf 1 0 0 1 438.78 564 Tm (Amount) Tj
+/F1 9 Tf 1 0 0 1 50.00 550 Tm (10/05) Tj
+/F1 9 Tf 1 0 0 1 110.00 550 Tm (Overdraft fee) Tj
+/F1 9 Tf 1 0 0 1 444.49 550 Tm (-35.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 536 Tm (10/07) Tj
+/F1 9 Tf 1 0 0 1 110.00 536 Tm (Fee refund) Tj
+/F1 9 Tf 1 0 0 1 447.48 536 Tm (35.00) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000002211 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2337
+%%EOF

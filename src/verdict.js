@@ -56,8 +56,15 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   const unreadDated = (res.unread || []).filter(u => /\d[.,]\d{2}\b(?!\s*%)/.test(u.text) && DATED.test(u.text)).length;
   // Two unread lines with the same amount (a fee and its refund) cancel out, so a matching total can't rule them out.
   const seenAmounts = new Set(); let pairs = 0;
-  for (const u of [...(res.unread || []), ...(res.dropped || [])]) for (const a of new Set((u.text.match(/\d[\d,. ]*[.,]\d{2}\b(?!\s*%)/g) || []).slice(0, 1).map(x => x.replace(/\D/g, '')))) { if (+a && seenAmounts.has(a)) pairs++; seenAmounts.add(a); }
+  for (const u of res.unread || []) {
+    const a = ((u.text.match(/\d[\d,. ]*[.,]\d{2}\b(?!\s*%)/) || [])[0] || '').replace(/\D/g, '') || (DATED.test(u.text) && (u.text.match(/\s{2}[-+(]?[$£€]?(\d{1,3}(?:,\d{3})*|\d+)\)?$/) || [])[1]) || '';
+    if (parseInt(a.replace(/\D/g, ''), 10) && seenAmounts.has(a)) pairs++; seenAmounts.add(a);
+  }
   if (c.totalCheck === true && !unreadDated && pairs) problems.push('some table lines with amounts that cancel each other out were not read');
+  const left = (res.dropped || []).filter(d => d.amount && res.dropped.some(e => Math.abs(e.amount + d.amount) < 0.005));
+  if (left.length) problems.push(`${left.length} table lines that cancel each other out were left out because they read like balances or totals ("${left[0].text.replace(/\s+/g, ' ').slice(0, 60)}")`);
+  if (res.repeatRisk) problems.push(`a later table lists ${res.repeatRisk} rows with the same dates and amounts as earlier rows, so they may be counted twice`);
+  if (res.mixedThousands) problems.push('some amounts group thousands with a space (1 234.56) and others don\'t, so thousands may be missing');
   if (c.totalCheck === true ? unreadDated : unreadAmounts) problems.push(`${c.totalCheck === true ? unreadDated : unreadAmounts} table line${(c.totalCheck === true ? unreadDated : unreadAmounts) === 1 ? ' with an amount was' : 's with amounts were'} not read`);
   if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.' + (res.multiAccount ? " This statement lists more than one account, and that may be the only reason: balances don't carry over from one account to the next. For one file per account, remove the other account's rows with the \u00d7 button, then type this account's opening and closing balances." : ''), check: c };
   const unc = uncoveredRows(txns, opening, closing, newestFirst, c);
