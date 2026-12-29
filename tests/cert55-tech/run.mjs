@@ -20,7 +20,7 @@ const usd = v => (v < 0 ? '-$' : '$') + n2(v), gbp = v => (v < 0 ? '-£' : '£')
 const lend = r => sg(-r.v);
 const P = (a, b) => m(`Statement period ${a} to ${b}`);
 const CARD = { card: true };
-const NOTE = /lenders print signs|may be a loan/i;              // the lender-signs note, which a loan or credit-line statement deserves
+const NOTE = /lenders print signs|may be a loan|With your answer, charges and borrowing should be/i;              // the lender-signs note, which a loan or credit-line statement deserves
 const LOAN = { loan: true, just: NOTE };
 const TWO = { just: /more than one account|accounts in|merged/i };   // two accounts or currencies in one file deserve a note
 
