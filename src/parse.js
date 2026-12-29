@@ -83,9 +83,9 @@ export function splitLeadingDate(text, order) {
 // Accepts: 1,234.56  -1,234.56  (1,234.56)  1,234.56-  +500.00  -.50  $12.30  -$12.30  $-12.30  12.00 CR  10.00 USD
 const AMT_RE = /^([-+(])?\s*([-+])?\s*([$£€₹]|rs\.?|inr)?\s*([-+])?\s*(\d{1,3}(?:[,.]\d{3})*|\d{1,2}(?:,\d{2})+,\d{3}|\d+)?([.,])(\d{2})\s*(\))?\s*(-)?\s*(cr|dr|db|od|o\/d|c|d|overdrawn)?\.?\s*(usd|gbp|eur|cad|aud|inr)?$/i;
 // "R412.08", "US$45.00", "S$ 3.20": the currency in front is dropped, the sign before it is kept.
-const bareCurrency = s => s.replace(/(^|[\s(+\-\u2212\u2013])(?:(?:US|CA|C|A|AU|NZ|S|HK)\$\s?(?=[-+\u2212\d.])|R\s?(?=[-\u2212]?\d[\d,. ]*[.,]\d\d\b)|(?:CHF|ZAR|SGD|NZD)\s?(?=[-+\u2212\d]))/g, '$1');
+const bareCurrency = s => s.replace(/(^|[\s(+\-\u2212\u2013])(?:(?:US|CA|C|A|AU|NZ|S|HK)\$\s?(?=[-+\u2212\d.])|Rs\.?\s?(?=[-\u2212]?\d[\d,]*\.\d\d\b)|R\s?(?=[-\u2212]?\d[\d,. ]*[.,]\d\d\b)|(?:CHF|ZAR|SGD|NZD)\s?(?=[-+\u2212\d]))/g, '$1');
 export function parseAmount(s, decimalComma = false) {
-  const m = bareCurrency(s.trim()).replace(/(\d\)?-?)\s?[*\u2020\u2021]{1,2}$/, '$1').replace(/^([^$£€]*\d)\s?[€£$]$/, '$1').replace(/^([$£€₹])\s*\(/, '(').replace(/[\u2212\u2013](?=\s*[$£€₹]?\s*\d|\.)/g, '-').replace(/^(.*\d)\s*\+$/, '+$1').match(AMT_RE); // "£(10.47)" is (10.47)
+  const m = bareCurrency(s.trim()).replace(/(\d\)?-?)\s?[*\u2020\u2021]{1,2}$/, '$1').replace(/^([^$£€]*\d)\s?[€£$]$/, '$1').replace(/^([$£€₹])\s*\(/, '(').replace(/[\u2212\u2013\u2010\u2011](?=\s*[$£€₹]?\s*\d|\.)/g, '-').replace(/^(.*\d)\s*\+$/, '+$1').match(AMT_RE); // "£(10.47)" is (10.47)
   if (!m) return null;
   const [, lead, lead2, , lead3, intRaw = '', sep, dec, close, trail, markRaw] = m;
   if (decimalComma ? sep !== ',' : sep !== '.') return null;
@@ -427,7 +427,7 @@ const CLOSE_RE = /(?<!\b(?:previous|prior|opening|beginning|last)\s)(closing|end
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on (the )?next page| overleaf| from| on)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
-export const PAY_RE = /^(cc|card)\s+payment\s+(via\s+|by\s+|-\s*)?(net\s?banking|upi|neft|imps|bbps|billdesk|autopay)\b|payment\s*[-\u2013]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(automatic|giro|online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b|\b(web|auto|online|mobile|internet|electronic)\s*pmt\b|^pmt\b|internet\s+transfer\s+from\s+account|transfer\s+from\s+(checking|savings|account)\s+ending/i;
+export const PAY_RE = /^(cc|card)\s+payment\s+(via\s+|by\s+|-\s*)?(net\s?banking|upi|neft|imps|bbps|billdesk|autopay)\b|payment\s*[-\u2013]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(automatic|giro|online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpa?ymt\b|\b(web|auto|online|mobile|internet|electronic)\s*pmt\b|^pmt\b|internet\s+transfer\s+from\s+account|transfer\s+from\s+(checking|savings|account)\s+ending/i;
 export const NOT_PAY_RE = /\bfee\b|charge|interest|protection|insurance|paymentus/i;
 const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received|incoming|payments? in\b|transfers? in\b|interest (earned|paid)|dividends?)/i;
 const WD_WORDS = /(outgoing|payments? out\b|transfers? out\b|withdrawals|subtractions|deductions|debits|checks paid|\bchecks\b|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
@@ -719,9 +719,9 @@ export function parseStatement(pages, opts = {}) {
   // A statement titled as a loan stays a loan: deposit words further down name an offset, repayment or discount account. Under a deposit
   // account's own title, a loan line is an overdraft box or an ad.
   const depositWords = re => { const at = depositLine(re); return at >= 0 && !(loanTitle && loanLine <= at); };
-  const depositAccount = depositWords(/checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|regular share|share savings|money market|certificate|\bbsb\b|\bifsc\b/i);
+  const depositAccount = depositWords(/checking|chequing|current account|savings|deposit account|building society|everyday account|spending account|transaction account|share draft|regular share|share savings|money market|certificate|\bbsb\b|\bifsc\b/i);
   // "Building society" or a BSB names the lender as easily as a deposit account, so it can't cancel a loan title.
-  const depositNamed = depositWords(/checking|chequing|current account|savings|deposit account|everyday account|transaction account|share draft|regular share|share savings|money market|certificate/i);
+  const depositNamed = depositWords(/checking|chequing|current account|savings|deposit account|everyday account|spending account|transaction account|share draft|regular share|share savings|money market|certificate/i);
   if (hasBalance) {
     const tries = [[1, false], [1, true], [-1, false], [-1, true]].map(([sg, desc]) => ({ sg, desc, m: scoreBalance(txns, opening, sg, desc).matched }));
     const best = tries.reduce((a, b) => (b.m > a.m ? b : a));
@@ -786,11 +786,12 @@ export function parseStatement(pages, opts = {}) {
   const CARD_HINTS = /credit card|\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?|corporate card|business card|charge card|fuel card|card program|card account|card statement/i;
   const AD = /\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch)|pre-?approved|switch to/i;
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !AD.test(l.text); });
-  const bankWords = summaryLines.some(l => l.text.length < 70 && !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s*=|\(savings|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|personal account|spending account|sort code|\bbsb\b|\bifsc\b|\b(beginning|ending)\s+balance\b/i.test(l.text)); // card statements say previous/new balance
+  const bankWords = summaryLines.some(l => l.text.length < 70 && !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s*=|\(savings|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|spending account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|personal account|spending account|sort code|\bbsb\b|\bifsc\b|\b(beginning|ending)\s+balance\b/i.test(l.text)); // card statements say previous/new balance
   const splitCols = txns.some(t => t.debit || t.credit);
   // Card terms never come from a bank's linked-card box ("Your linked card ****1234", "Credit builder card").
   const cardLines = summaryLines.filter(l => !/\blinked\b|credit[- ]builder|your\s+\w*\s*card\s*(ending|\*{2,}|x{2,})/i.test(l.text));
-  const paysACard = txns.some(t => t.amount < 0 && /payment\s+to\s+(credit\s+)?card|card\s+payment\s+to|transfer\s+to\s+card|to\s+(visa|mastercard|card)\s+(ending|\*{2,}|x{2,})/i.test(t.description || '')); // a bank account paying its card
+  const paysACard = txns.some(t => t.amount < 0 && /payment\s+to\s+(credit\s+)?card|card\s+payment\s+to|transfer\s+to\s+card|to\s+(visa|mastercard|card)\s+(ending|\*{2,}|x{2,})/i.test(t.description || ''))
+    && !(txns.filter(t => t.amount > 0).length >= 2 && !txns.some(t => t.amount > 0 && IN_ROW.test(t.description || '')) && txns.filter(t => t.amount < 0).every(t => /\b(card|visa|mastercard)\b/i.test(t.description || ''))); // a bank account paying its card
   const bankLike = paysACard || bankWords || (splitCols && txns.some(t => t.balance != null)) || (splitCols && !summaryLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
   const cardShaped = !txns.some(t => t.balance != null) && !splitCols;
   // On a bank-looking statement, one card phrase (an ad, an overdraft box) is not enough: need two different card terms on short labelled lines.
@@ -818,7 +819,7 @@ export function parseStatement(pages, opts = {}) {
   // A word such as "savings" on the page is no evidence: it can be a lender's name, a fuel card's discount or another account.
   // A checking or current account does count, unless all the money out is payments, which is how a lender's statement looks.
   const outRows = txns.filter(t => t.amount < 0);
-  const checking = depositWords(/checking|chequing|current account|everyday account|transaction account/i) && !(outRows.length && outRows.every(t => namesNobody(t.description || '') || /payments?\b|\bpymt\b|\bpmt\b|\bautopay\b/i.test(t.description || '')));
+  const checking = depositWords(/checking|chequing|current account|everyday account|spending account|transaction account/i) && !(outRows.length && outRows.every(t => namesNobody(t.description || '') || /payments?\b|\bpymt\b|\bpmt\b|\bautopay\b/i.test(t.description || '')));
   const allMarked = txns.every(t => t.amountRaw && t.amountRaw.mark); // every amount printed DR or CR
   const named = splitCols || txns.some(t => t.sectionSign); // "Withdrawals" and "Deposits" columns or sections
   const lenderSigned = !looksLikeCard && !named && votes.lender > votes.holder;
@@ -828,11 +829,18 @@ export function parseStatement(pages, opts = {}) {
   const lenderPays = bare(/^((extra|loan|mortgage|monthly|regular|additional|scheduled|principal)\s+)?(payments?|repayments?|over-?payments?|instal?lments?)$/i, -1)
     || (!splitCols && outRows.length > 0 && outRows.every(t => namesNobody(t.description || '')));
   const lenderRows = !looksLikeCard && lenderPays && bare(/^((loan|mortgage|monthly|daily|debit)\s+)?interest\b(?!\s+(paid|earned|credit(ed)?|received))/i, 1);
+  // The shape of a debt, whatever the words: interest or a charge is added as a plus, and all the money out goes to one payee (or nobody named).
+  // A deposit account has money going to different places, or says that it is one.
+  const lowered = t => UNDO_ROW.test(t.description || '') || /\bdiscount\b|\bgoodwill\b|\ballowance\b|write-?off/i.test(t.description || ''); // a minus that isn't a payment: the lender let something go
+  const payees = new Set(outRows.filter(t => !lowered(t)).map(t => (t.description || '').toLowerCase().replace(PAY_WORDS, ' ').replace(/\S*\d\S*/g, ' ').replace(/[^a-z]+/g, ' ').trim()));
+  const addsCharge = t => t.amount > 0 && /\b(interest|finance charge|charges?|fees?)\b(?!\s+(paid|earned|credit(ed)?|received|refund|revers))/i.test(t.description || '') && !UNDO_ROW.test(t.description || '') && !/^(gross|net|credit)\s+interest|interest\s+(paid|earned|credit)|\bint\.?\s*pd\b/i.test((t.description || '').trim());
+  const onlyPayments = outRows.every(t => PAY_NOUN.test(t.description || '') || lowered(t)) && !txns.some(t => t.amount > 0 && IN_ROW.test(t.description || ''));
+  const debtShape = !named && !allMarked && !depositNamed && outRows.length > 0 && (payees.size <= 1 || onlyPayments) && txns.some(addsCharge);
   const noEvidence = !looksLikeCard && !paysACard && votes.holder <= votes.lender && (autoFlipped || (!named && !allMarked && !checking));
   // Balances printed as money owed (negative, D or DR) that add up with the amounts already show the signs are the holder's.
   const printed = txns.filter(t => t.balance != null).map(t => t.balance);
   const owedNegative = !flipped && balanceSign === 1 && printed.length > 0 && printed.every(v => v < 0);
-  if (lenderSigned || (lenderRows && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
+  if (lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');
@@ -911,7 +919,7 @@ export function parseStatement(pages, opts = {}) {
   const rowAt = new Set(txns.map(t => t.page + ':' + t.y));
   const withClosing = closing == null ? [] : allLines.filter(l => !rowAt.has(l.page + ':' + l.y) && l.cells.some(c => { const a = amt(c.text); return a && Math.abs(Math.abs(a.value) - Math.abs(closing)) < 0.005; }));
   const carriedOnly = withClosing.length > 0 && withClosing.every(l => /carried\s+forward|c\/f/i.test(l.text)) && emptyPages.some(p => p > withClosing[withClosing.length - 1].page);
-  return { kind: 'statement', emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  return { kind: 'statement', debtShape, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
@@ -1198,7 +1206,7 @@ function inferYears(txns, period, lines) {
   const missing = txns.some(t => !t.date.y);
   if (!missing) return txns.some(t => t.yearInferred) ? { source: 'period', assumed: true, year: period ? period.end.y : null } : { source: 'dates', assumed: false };
   if (period) {
-    const lo = dnum(period.start) - 40, hi = dnum(period.end) + 20;
+    const lo = dnum(period.start), hi = dnum(period.end); // inside the period first, then whichever year is nearest to it
     for (const t of txns) {
       if (t.date.y) continue;
       let best = null, bd = Infinity;
