@@ -90,6 +90,9 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   }
   if (c.totalCheck === true && !unreadDated && pairs) problems.push('some table lines with amounts that cancel each other out were not read');
   const left = (res.dropped || []).filter(d => d.amount && res.dropped.some(e => Math.abs(e.amount + d.amount) < 0.005));
+  const datedOnly = (res.unread || []).filter(u => !/\d[.,]\d{2}\b/.test(u.text) && DATED.test(u.text));
+  if (datedOnly.length) problems.push(`${datedOnly.length === 1 ? 'a line that starts with a date was' : datedOnly.length + ' lines that start with a date were'} not read ("${datedOnly[0].text.slice(0, 50)}"), so a row may be missing or have the wrong date`);
+  if (res.doubled) problems.push('every row is in the table twice, so this file may hold the same statement twice');
   if (res.totalRefund) problems.push(`"${res.totalRefund}" reads like a refund but was left out as a total, and so may be the fee it refunds`);
   if (res.reversedMix && !res.userFlipped) problems.push("every plus and minus printed on the statement was reversed to match its balances, which happens when an overdrawn balance is printed without a minus. If the account was overdrawn, press Flip signs");
   if (res.closeConflict != null && !typedClosing) problems.push(`the closing balance printed after the last row (${res.closeConflict.toFixed(2)}) doesn't match the rows, so a row may be missing`);

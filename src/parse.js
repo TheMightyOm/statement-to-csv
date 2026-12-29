@@ -85,7 +85,7 @@ const AMT_RE = /^([-+(])?\s*([-+])?\s*([$£€₹]|rs\.?|inr)?\s*([-+])?\s*(\d{1
 // "R412.08", "US$45.00", "S$ 3.20": the currency in front is dropped, the sign before it is kept.
 const bareCurrency = s => s.replace(/(^|[\s(+\-\u2212\u2013])(?:(?:US|CA|C|A|AU|NZ|S|HK)\$\s?(?=[-+\u2212\d.])|Rs\.?\s?(?=[-\u2212]?\d[\d,]*\.\d\d\b)|R\s?(?=[-\u2212]?\d[\d,. ]*[.,]\d\d\b)|(?:CHF|ZAR|SGD|NZD)\s?(?=[-+\u2212\d]))/g, '$1');
 export function parseAmount(s, decimalComma = false) {
-  const m = bareCurrency(s.trim()).replace(/(\d\)?-?)\s?[*\u2020\u2021]{1,2}$/, '$1').replace(/^([^$£€]*\d)\s?[€£$]$/, '$1').replace(/^([$£€₹])\s*\(/, '(').replace(/[\u2212\u2013\u2010\u2011](?=\s*[$£€₹]?\s*\d|\.)/g, '-').replace(/^(.*\d)\s*\+$/, '+$1').match(AMT_RE); // "£(10.47)" is (10.47)
+  const m = bareCurrency(s.trim()).replace(/(\d\)?-?)\s?[*\u2020\u2021\u00a7\u00b9\u00b2\u00b3\u2070-\u2079]{1,2}$/, '$1').replace(/^([^$£€]*\d)\s?[€£$]$/, '$1').replace(/^([$£€₹])\s*\(/, '(').replace(/[\u2212\u2013\u2010\u2011](?=\s*[$£€₹]?\s*\d|\.)/g, '-').replace(/^(.*\d)\s*\+$/, '+$1').match(AMT_RE); // "£(10.47)" is (10.47)
   if (!m) return null;
   const [, lead, lead2, , lead3, intRaw = '', sep, dec, close, trail, markRaw] = m;
   if (decimalComma ? sep !== ',' : sep !== '.') return null;
@@ -716,7 +716,7 @@ export function parseStatement(pages, opts = {}) {
     if (end != null && Math.abs(end - tail.balance) < 0.005) closing = closing ?? tail.balance;
     else if (end != null && last && (closing == null || Math.abs(closing - tail.balance) >= 0.005)) closeConflict = tail.balance;
   }
-  let reversedMix = false; // the statement printed plus and minus amounts, and the balances say the opposite
+  let sumReversed = false, reversedMix = false; // the statement printed plus and minus amounts, and the balances say the opposite
   let flipped = false, newestFirst = false, balanceSign = 1, liabilityHint = false;
   // A deposit account named in a summary line (not an ad, not a payment instruction): loan words there are overdraft boxes or ads.
   const loanLine = allLines.findIndex(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && l.text.length < 90 && !/\blinked\b|\boffset\b/i.test(l.text) && /line of credit|\b(personal|auto|car|vehicle|student|business|home|property|investment)\s+loan\b|loan (statement|account|activity)|\b(purchase|finance) plan\b|\btrade (current |credit )?account\b|\bheloc\b|home equity|reserve line|\b(overdraft|credit|cash|ready) reserve\b|overdraft line|mortgage (annual |yearly )?(statement|account|summary)|\blease (statement|account)\b|principal balance|\bcredit line (account|statement)|\b(vehicle|auto|car|equipment) financ(e|ing)\b|\bfinancing (account|statement)|interest[- ]free credit|\b(credit|finance|loan|instal?lment) agreement\b|\bpayment plan (statement|account)/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)|credit[- ]builder|credit card|cash advance/i.test(l.text); });
@@ -761,7 +761,13 @@ export function parseStatement(pages, opts = {}) {
       // A loan or line of credit with Advances / Payments columns: the balance is money owed. Keep the printed columns (advances out,
       // payments in) and say so, instead of flipping to the lender's view.
       if (loanTitle && txns.some(t => t.debit || t.credit)) { balanceSign = -1; liabilityHint = true; }
-      else { flipped = true; for (const t of txns) t.amount = -t.amount; }
+      // "- $2,400.00", "2,400.00 in debit", "O/D 2,400.00": an overdrawn balance whose minus wasn't joined to it. The rows are right as printed.
+      else if (owedInWords(allLines, opening) && owedInWords(allLines, closing)) { opening = -opening; closing = -closing; }
+      else {
+        const plain = txns.filter(t => t.amountRaw && !t.amountRaw.mark).map(t => t.amountRaw.value), secs = txns.map(t => t.sectionSign || 0);
+        sumReversed = (plain.some(v => v < 0) && plain.some(v => v > 0)) || (secs.includes(1) && secs.includes(-1)) || (txns.some(t => t.debit) && txns.some(t => t.credit));
+        flipped = true; for (const t of txns) t.amount = -t.amount;
+      }
     }
   }
   const autoFlipped = flipped, votes = signVotes(txns, opening);
@@ -973,7 +979,12 @@ export function parseStatement(pages, opts = {}) {
     if (box) { if (box.undated && !t.undated) box = null; else box.rows.push(t); }
   }
   closeBox();
-  const emptyPages = pages.map((p, i) => (p.items.some(x => /\S/.test(x.str)) ? 0 : i + 1)).filter(Boolean);
+  // A page number, or a header and footer that other pages carry too, doesn't make a scanned page readable.
+  const pageText = pages.map(p => p.items.map(x => x.str.trim()).filter(x => /[^\s.|\/-]/.test(x) && !/^(page )?\d+( ?(of|\/) ?\d+)?$/i.test(x)));
+  const emptyPages = pageText.map((own, i) => (own.some(x => /\d[.,]\d{2}\b/.test(x) || !pageText.some((other, k) => k !== i && other.includes(x))) ? 0 : i + 1)).filter(Boolean);
+  // The same statement twice in one file.
+  const half = out.length / 2, same = (a, b) => a.date === b.date && a.amount === b.amount && a.description === b.description;
+  const doubled = out.length >= 4 && out.length % 2 === 0 && out.slice(0, half).every((t, i) => same(t, out[half + i]));
   // The only closing figure is one page's carried-forward balance: it proves nothing about the pages after it.
   const rowAt = new Set(txns.map(t => t.page + ':' + t.y));
   const withClosing = closing == null ? [] : allLines.filter(l => !rowAt.has(l.page + ':' + l.y) && l.cells.some(c => { const a = amt(c.text); return a && Math.abs(Math.abs(a.value) - Math.abs(closing)) < 0.005; }));
@@ -991,7 +1002,7 @@ export function parseStatement(pages, opts = {}) {
   if (!looksLikeCard && !txns.some(t => t.balance != null) && txns.length > 1 && Math.abs(txns.reduce((x, t) => x + t.amount, 0)) < 0.005 && txns.some(t => t.amountRaw && t.amountRaw.paren && t.amount > 0)) signRisk = true;
   // "Total fees for ... refunded  3.00 CR": totals aren't refunded, so this is a refund that was taken for a total, and its fee probably was too.
   const totalRefund = allLines.find(l => /^total\b.*\b(refunded|reversed|waived)\b/i.test(l.text) && l.cells.some(c => Math.abs(amt(c.text)?.value || 0) >= 0.005) && !out.some(t => /^total\b.*\b(refunded|reversed|waived)\b/i.test(t.description)))?.text.slice(0, 80) || null;
-  return { kind: 'statement', totalRefund, reversedMix, currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape: debtShape || paidIn, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  return { kind: 'statement', doubled, totalRefund, reversedMix: reversedMix || (sumReversed && !looksLikeCard), currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape: debtShape || paidIn, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
@@ -1032,6 +1043,14 @@ function amountAfter(text, re, amt, decimalComma, which = 'first') {
   const a = amt(tok[0]);
   if (!a) return null;
   return a.mark === 'DR' ? -Math.abs(a.value) : a.value;
+}
+
+// Does a balance line print this amount as money owed, in a way parseAmount doesn't join to the number?
+function owedInWords(lines, value) {
+  if (!(value > 0)) return false;
+  const n = value.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',?').replace('.', '\\.');
+  const re = new RegExp('(?:[-\u2212\u2013]\\s*(?:[A-Z]{3}\\s*)?[$\u00a3\u20ac]?\\s*|\\b(?:O/D|OD|DR|DB)\\s*[$\u00a3\u20ac]?\\s*)' + n + '(?!\\d)|(?<![\\d,])' + n + '\\s*(?:[-\u2212\u2013](?!\\s*\\S)|\\(?(?:O/D|OD|DR|DB|overdrawn|in debit)\\b)', 'i');
+  return lines.some(l => /balance|overdrawn/i.test(l.text) && (re.test(l.text) || (/overdrawn/i.test(l.text) && new RegExp('(?<![\\d,])' + n + '(?!\\d)').test(l.text))));
 }
 
 function buildColumns(cells) {
