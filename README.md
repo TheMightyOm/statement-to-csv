@@ -16,7 +16,7 @@ Doesn't work with (the same list as the page):
 
 - Scanned paper statements or photos. These have no text to read.
 - Statements that show money out only by colour, with no minus sign or column.
-- Amounts written without decimals (for example yen), or with spaces or apostrophes as thousands separators.
+- Amounts written without decimals (for example yen), or with apostrophes as thousands separators.
 - Deposits and withdrawals printed as two tables side by side, and side-by-side "checks paid" grids.
 - Wallet and payment-app exports with gross, fee and net columns.
 - Amount columns printed to the left of the description, and brokerage or investment statements.
