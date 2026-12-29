@@ -36,7 +36,7 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
   if (inCredit) return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: true, reason: 'credit' };
   // The balance went from money owed to a credit, or back, with no payment row. Cards print money owed as the plain number and a credit
   // with a minus or CR, so rows that add up make charges positive. If the rows' own look says otherwise, ask.
-  const crossed = c.totalCheck === true && opening * closing < 0;
+  const crossed = c.totalCheck === true && (opening * closing < 0 || (opening === 0 && closing < 0) || (opening < 0 && closing === 0));
   const refunds = txns.filter(x => REFUND.test(x.description) && !NOT_PAY.test(x.description));
   const look = refunds.length ? refunds.filter(x => x.amount < 0).length >= refunds.length / 2 : (n => n > 0 || (n === 0 && txns[newestFirst ? txns.length - 1 : 0]?.amount > 0))(txns.reduce((a, x) => a + Math.sign(x.amount), 0)); // a tie: the charge comes before its refund
   return crossed && !look ? { positive: true, conflict: true, reason: 'crossed' } : { positive: look, conflict: zeroNet && !refunds.length, reason: 'zero' };
@@ -75,6 +75,8 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   const left = (res.dropped || []).filter(d => d.amount && res.dropped.some(e => Math.abs(e.amount + d.amount) < 0.005));
   if (res.closeConflict != null && !typed) problems.push(`the closing balance printed after the last row (${res.closeConflict.toFixed(2)}) doesn't match the rows, so a row may be missing`);
   if (res.payRisk) problems.push('a row that reads like a card payment is cancelled out by an equal row, so their signs may be swapped');
+  // A blank back page is normal, so an unreadable page matters only when no printed closing balance proves that nothing is missing.
+  if (res.emptyPages?.length && closing == null && !typed) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), and no closing balance was found to show that nothing is missing`);
   if (res.signRisk) problems.push('a section has as much money in as out, so nothing confirms which way its signs go');
   if (left.length) problems.push(`${left.length} table lines that cancel each other out were left out because they read like balances or totals ("${left[0].text.replace(/\s+/g, ' ').slice(0, 60)}")`);
   if (res.repeatRisk) problems.push(`a later table lists ${res.repeatRisk} rows with the same dates and amounts as earlier rows, so they may be counted twice`);

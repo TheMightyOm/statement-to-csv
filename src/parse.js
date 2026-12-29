@@ -522,6 +522,8 @@ export function parseStatement(pages, opts = {}) {
       } else header = base;
     }
     if (ignoring && !header.pending && l.cells[0] && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order))) { const vals = l.cells.map(c => amt(c.text)).filter(Boolean); if (vals.length === 1) skippedRows.push({ text: l.text, amount: vals[0].mark === 'CR' ? -Math.abs(vals[0].value) : vals[0].value }); }
+    // Under an ignored table that ended on an earlier page, or one with only dates and balances, a row with a description is a missed transaction.
+    if (ignoring && !header.pending && (l.page !== header.page || (header.numeric.length === 1 && l.cells.filter(c => amt(c.text)).length === 2)) && l.cells.length >= 3 && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order)) && amt(l.cells[l.cells.length - 1].text) && /[a-z]{3}/i.test(l.cells[1].text) && !parseDate(l.cells[1].text, order) && !/balance|\bdue\b|total|limit/i.test(l.text)) unread.push({ page: l.page, text: l.text });
     if (ignoring) { if (header.pending && l.cells.some(c => amt(c.text)) && l.cells[0] && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order))) pendingSkipped++; continue; } // count pending rows, not their wrapped lines
     if (NOISE_RE.test(l.text) && !((/^continued\s+[a-z]/i.test(l.text) && !/^continued\s+(on|from|over)/i.test(l.text) || /^page\s+\d+\s+(?!of\b)[a-z]/i.test(l.text)) && l.cells.length > 1 && amt(l.cells[l.cells.length - 1].text))) continue; // "CONTINUED CARE PHARMACY 24.60" is a purchase
     // A CR or DR printed as its own text run just right of an amount belongs to that amount.
@@ -852,18 +854,25 @@ export function parseStatement(pages, opts = {}) {
   const multiAccount = opens.size >= 2 && (acctNums.size >= 2 || (kinds && closes.size >= 2 && ![...opens].slice(1).every((v, i) => v === [...closes][i])));
   let balancesSubstituted = false;
   {
+    // Every row under "Payments and Other Credits" lowers a card's balance; an unsigned one is turned round when that makes the balances agree.
+    if (looksLikeCard && !hasBalance && opening != null && closing != null) {
+      const credits = txns.filter(t => t.amount > 0 && t.amountRaw && !t.amountRaw.mark && /payments?\b.*\bcredits?\b|\bcredits?\b.*\bpayments?\b|\breturns?\b.*\bcredits?\b/i.test(t.sectionTitle || '') && !/charge|purchase|debit/i.test(t.sectionTitle));
+      const total = txns.reduce((a, t) => a + t.amount, 0), turned = total - 2 * credits.reduce((a, t) => a + t.amount, 0);
+      if (credits.length && Math.abs(opening + total - closing) >= 0.005 && Math.abs(opening + turned - closing) < 0.005) for (const t of credits) t.amount = -t.amount;
+    }
     const sum = round2(txns.reduce((a, t) => a + t.amount, 0));
     const ok = (o, c) => o != null && c != null && Math.abs(o + sum - c) < 0.005;
     if (!ok(opening, closing)) {
       let found = null;
-      for (const o of new Set([opening, ...openC])) for (const c of new Set([closing, ...closeC])) if (!found && ok(o, c)) found = [o, c];
+      for (const o of new Set([opening, ...openC])) for (const c of new Set([closing, ...closeC])) if (!found && ok(o, c) && !(closing < 0 && c === -closing && o >= 0)) found = [o, c]; // a balance printed as a credit isn't swapped for the same figure owed
       if (found) { balancesSubstituted = (opening != null && found[0] !== opening && mid.includes(found[0])) || (closing != null && found[1] !== closing && mid.includes(found[1])) || (found[0] !== opening && totals.includes(found[0])) || (found[1] !== closing && totals.includes(found[1])); [opening, closing] = found; } // swapping to an all-accounts total may hide another account's rows
     }
   }
   const out = txns.map(t => ({ date: iso(t.date), description: t.description, ref: t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
   // A merchant paid by "autopay" on an all-positive card reads like a payment. When an equal row cancels it, the total can't tell.
   const payRisk = txns.some(t => t.payNegated && !t.inCredits && !/thank|received/i.test(t.description || '') && txns.some(x => x !== t && Math.abs(x.amount + t.amount) < 0.005));
-  return { kind: 'statement', closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  const emptyPages = pages.map((p, i) => (p.items.some(x => /\S/.test(x.str)) ? 0 : i + 1)).filter(Boolean);
+  return { kind: 'statement', emptyPages, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 

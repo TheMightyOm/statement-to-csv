@@ -1,0 +1,70 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Length 1176 >>
+stream
+BT /F1 9 Tf 1 0 0 1 40.0 780.0 Tm (Everyday Checking) Tj ET
+BT /F1 9 Tf 1 0 0 1 40.0 764.0 Tm (Period 10/01/2026 to 10/31/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 40.0 748.0 Tm (Beginning balance 500.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 40.0 718.0 Tm (Date) Tj ET
+BT /F1 9 Tf 1 0 0 1 100.0 718.0 Tm (Description) Tj ET
+BT /F1 9 Tf 1 0 0 1 410.9 718.0 Tm (Amount) Tj ET
+BT /F1 9 Tf 1 0 0 1 508.3 718.0 Tm (Balance) Tj ET
+BT /F1 9 Tf 1 0 0 1 40.0 704.0 Tm (10/02/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 100.0 704.0 Tm (POS A) Tj ET
+BT /F1 9 Tf 1 0 0 1 414.8 704.0 Tm (-20.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 512.4 704.0 Tm (480.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 40.0 690.0 Tm (10/05/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 100.0 690.0 Tm (POS B) Tj ET
+BT /F1 9 Tf 1 0 0 1 414.8 690.0 Tm (-30.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 512.4 690.0 Tm (450.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 40.0 646.0 Tm (Daily balance summary) Tj ET
+BT /F1 9 Tf 1 0 0 1 40.0 630.0 Tm (Date) Tj ET
+BT /F1 9 Tf 1 0 0 1 168.3 630.0 Tm (Balance) Tj ET
+BT /F1 9 Tf 1 0 0 1 40.0 616.0 Tm (10/02/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 172.4 616.0 Tm (480.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 40.0 602.0 Tm (10/05/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 172.4 602.0 Tm (450.00) Tj ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 404 >>
+stream
+BT /F1 9 Tf 1 0 0 1 40.0 780.0 Tm (10/09/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 100.0 780.0 Tm (POS C) Tj ET
+BT /F1 9 Tf 1 0 0 1 414.8 780.0 Tm (-50.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 512.4 780.0 Tm (400.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 40.0 766.0 Tm (10/11/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 100.0 766.0 Tm (POS D) Tj ET
+BT /F1 9 Tf 1 0 0 1 414.8 766.0 Tm (-10.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 512.4 766.0 Tm (390.00) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000106 00000 n 
+0000001333 00000 n 
+0000001459 00000 n 
+0000001913 00000 n 
+0000002039 00000 n 
+0000002102 00000 n 
+trailer << /Size 8 /Root 7 0 R >>
+startxref
+2151
+%%EOF
