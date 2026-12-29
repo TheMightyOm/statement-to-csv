@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=9405ed1c';
+import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=26ebd7f4';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -89,7 +89,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   if (res.mixedThousands) problems.push('some amounts group thousands with a space (1 234.56) and others don\'t, so thousands may be missing');
   if (c.totalCheck === true ? unreadDated : unreadAmounts) problems.push(`${c.totalCheck === true ? unreadDated : unreadAmounts} table line${(c.totalCheck === true ? unreadDated : unreadAmounts) === 1 ? ' with an amount was' : 's with amounts were'} not read`);
   const others = problems.filter(p => !/running balance|add up to the closing/.test(p)); // the currencies explain those two
-  if (res.currencies?.length > 1 && !typed) return { kind: 'bad', text: `Check needed: this statement has accounts in ${res.currencies.join(' and ')}, merged into one table. A balance in one currency doesn't carry over to the next, so they can't be checked together, and a marked row may be right. To check one currency, remove the other currency's rows with the \u00d7 button, then type its opening and closing balance.${others.length ? ' Also found: ' + others.join('; ') + '.' : ''}`, check: c };
+  if (res.currencies?.length > 1 && !typed) return { kind: 'bad', text: `Check needed: this statement has accounts in ${res.currencies.join(' and ')}, merged into one table. A balance in one currency doesn't carry over to the next, so they can't be checked together. To check one currency, remove the other currency's rows with the \u00d7 button, then type its opening and closing balance.${others.length ? ' Also found: ' + others.join('; ') + '.' : ''}`, check: c };
   if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.' + (res.multiAccount ? " This statement lists more than one account, and that may be the only reason: balances don't carry over from one account to the next. For one file per account, remove the other account's rows with the \u00d7 button, then type this account's opening and closing balances." : ''), check: c };
   const unc = uncoveredRows(txns, opening, closing, newestFirst, c);
   if (c.hasBalance && c.checked && unc > 0) {

@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=9405ed1c';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=9405ed1c';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=9405ed1c';
-import { toJournal, currencyCode } from './journal.js?v=9405ed1c';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=26ebd7f4';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=26ebd7f4';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=26ebd7f4';
+import { toJournal, currencyCode } from './journal.js?v=26ebd7f4';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=9405ed1c';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=26ebd7f4';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -213,7 +213,7 @@ function renderSummary() {
   if (c.hasBalance && c.checked) {
     if (!c.mismatches.length) note.textContent = (c.checked === 1 ? 'The printed balance matches the running total' : c.checked === 2 ? 'Both printed balances match the running total' : `All ${c.checked} printed balances match the running total`) + (c.totalCheck === false ? ", but the total doesn't reach the closing balance: check the closing figure and any rows after the last balance." : '.');
     else if (c.mismatches.length === c.checked && c.checked > 1) note.textContent = r.looksLikeCard ? 'None of the printed balances match. Compare a few rows with your statement.' : 'None of the printed balances match. Compare a few rows with your statement.';
-    else note.textContent = state.res.multiAccount ? "Mismatched rows are marked below. The first row of each account is often marked even when it's right." : "Mismatched rows are marked below: check the amount and its sign, or a row above may be missing.";
+    else note.textContent = state.res.multiAccount || state.res.currencies?.length > 1 ? "Mismatched rows are marked below. The first row of each account is often marked even when it's right." : "Mismatched rows are marked below: check the amount and its sign, or a row above may be missing.";
   } else if (c.totalCheck === false) {
     const flippedOk = Math.abs(state.opening - c.sum - state.closing) < 0.005;
     const diff = Math.round((state.closing - state.opening - c.sum) * 100) / 100;
