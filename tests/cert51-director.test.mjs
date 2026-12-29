@@ -6,6 +6,8 @@ for (const f of fs.readdirSync(new URL('./cert51-director/', import.meta.url)).f
   const pos = r.looksLikeCard && chargesArePositive(r.txns, r.opening, r.closing, r.newestFirst);
   const card = r.looksLikeCard ? { cardChoice: 'negative', cardSign: pos ? -1 : 1 } : {};
   const v = finalVerdict({ txns: r.txns, opening: r.opening, closing: r.closing, newestFirst: r.newestFirst, res: r, checkSign: r.balanceSign, today: '2026-12-29', ...card });
-  assert.equal(v.kind, 'bad', f + ': ' + v.text); n++;
+  // S5 is read correctly since round 52: with charges as money out, the charge is negative and its refund positive.
+  if (f.startsWith('S5')) { assert.equal(v.kind, 'good', v.text); assert.deepEqual(r.txns.map(t => t.amount * card.cardSign), [-85, 85]); } else assert.equal(v.kind, 'bad', f + ': ' + v.text);
+  n++;
 }
 console.log(`${n} round-51 director tests passed`);

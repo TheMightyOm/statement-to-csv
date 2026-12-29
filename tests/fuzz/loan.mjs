@@ -5,19 +5,22 @@ let s = +process.argv[2] || 1; const N = +process.argv[3] || 20000;
 const rnd = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const pick = a => a[Math.floor(rnd() * a.length)], L = (x, t) => [x, t], m = v => (v < 0 ? '-' : '') + Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), amt = (lo, hi) => Math.round((lo + rnd() * (hi - lo)) * 100) / 100;
 const TITLE = ['Statement', 'Account Statement', 'Annual Statement', 'Finance Agreement Statement', 'Hire Purchase Statement', 'Your agreement', 'Personal Loan Statement', 'Credit Agreement', 'Pay Later Account', 'Dental Plan Account', 'Retail Instalment Contract', 'Mortgage Statement', 'Business Growth Facility', 'Student Finance Account', 'Equipment Lease', 'Northgate Motor Finance', 'Car Payment Plan', 'Customer Account Activity'];
-const METHOD = ['Direct Debit', 'DD', 'Standing order', 'Debit card payment', 'Card payment', 'Bank transfer', 'Faster payment', 'Payment', 'Payment received', 'Payment by Direct Debit', 'Online payment', 'ACH payment', 'Autopay', 'Repayment', 'Instalment', 'Monthly payment', 'BPAY payment', 'Cheque payment', 'Payment - thank you', 'EMI'];
+const METHOD = ['Direct Debit', 'DD', 'Standing order', 'Debit card payment', 'Card payment', 'Bank transfer', 'Faster payment', 'Payment', 'Payment received', 'Payment by Direct Debit', 'Online payment', 'ACH payment', 'Autopay', 'Repayment', 'Instalment', 'Monthly payment', 'BPAY payment', 'Payment - ACH withdrawal', 'ACH withdrawal payment', 'Cheque payment', 'Payment - thank you', 'EMI'];
 const PAYEE = ['', '', '', 'Barclays Bank PLC', 'Visa 4417', 'NatWest', 'J Smith', 'MR A PATEL', 'Chase checking 8841', 'from current account 2210', 'ref 88120', 'No. 14 of 60', 'Mastercard ending 0091', 'Santander UK', 'Commonwealth Bank', 'thank you'];
 const COST = ['Interest', 'Interest charged', 'Monthly interest', 'INTEREST', 'Interest for the month', 'Finance charge', 'Interest accrued', 'Interest charge', 'Daily interest', 'Interest at 9.9%'], EXTRA = ['Late payment fee', 'Arrangement fee', 'Statement fee', 'Goods - gas boiler', 'Drawdown', 'Insurance premium', 'Delivery charge', 'Admin fee', 'Treatment - crown'];
+const GOODS = ['Oak sofa', 'Corner sofa 3 seat', 'Dental treatment', 'Delivery', 'Laptop 15 inch', 'Gas boiler', 'Mattress king', 'Amount financed', 'New purchase', 'Engagement ring'];
 const EXTRA_OUT = ['Goodwill adjustment', 'Fee waived', 'Overpayment', 'Settlement discount'];
 const agg = {}, ex = {}; let g = 0, w = 0;
 for (let it = 0; it < N; it++) {
+  const free = rnd() < .35; // interest-free plans: goods and payments only, no charge ever added
   const running = rnd() < .5, mixed = rnd() < .2, meth = pick(METHOD), payee = pick(PAYEE), T = [], open = pick([0, amt(500, 40000), amt(500, 9000)]), c = [];
   const months = 1 + Math.floor(rnd() * 4); let bal = open;
   const add = (d, t, a) => { bal = Math.round((bal + a) * 100) / 100; T.push([d, t, a, bal]); };
-  if (!open) add('01/07/2026', pick(EXTRA), amt(900, 5000));
+  if (!open) add('01/07/2026', free ? pick(GOODS) : pick(EXTRA), amt(900, 5000));
   for (let k = 0; k < months; k++) {
     const mo = String(8 + k).padStart(2, '0'), pay = () => `${mixed ? pick(METHOD) : meth} ${mixed ? pick(PAYEE) : payee}`.trim();
     if (rnd() < .92) add(`05/${mo}/2026`, pay(), -amt(40, 400));
+    if (free) { if (rnd() < .15) add(`12/${mo}/2026`, pick(GOODS), amt(10, 900)); continue; }
     if (rnd() < .12) add(`12/${mo}/2026`, pick(EXTRA), amt(10, 90));
     if (rnd() < .08) add(`15/${mo}/2026`, pick(EXTRA_OUT), -amt(5, 30));
     add(`28/${mo}/2026`, mixed ? pick(COST) : COST[it % COST.length], amt(4, 160));

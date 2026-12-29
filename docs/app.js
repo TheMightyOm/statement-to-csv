@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=8a9cb9a8';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=8a9cb9a8';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=8a9cb9a8';
-import { toJournal, currencyCode } from './journal.js?v=8a9cb9a8';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=1337b782';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=1337b782';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=1337b782';
+import { toJournal, currencyCode } from './journal.js?v=1337b782';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=8a9cb9a8';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=1337b782';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -76,7 +76,7 @@ async function open(id, password) {
   try {
     const pages = [];
     for (let i = 1; i <= doc.numPages; i++) {
-      const tc = await (await doc.getPage(i)).getTextContent();
+      const page = await doc.getPage(i), tc = await page.getTextContent();
       pages.push({ items: tc.items.map(it => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: it.height || Math.abs(it.transform[3]) })) });
     }
     await task.destroy(); // releases this document; the shared worker stays up
@@ -233,6 +233,7 @@ function renderSummary() {
 
   // Date and coverage warnings: things the balance check cannot see.
   const w = [];
+  if (r.emptyPages?.length) { const many = r.emptyPages.length > 1; w.push(`Page${many ? 's' : ''} ${r.emptyPages.join(', ')} ${many ? 'have' : 'has'} no readable text. If ${many ? 'they aren\'t' : 'it isn\'t'} blank, any transactions there are missing from this table.`); }
   if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} ${r.numericDates ? `couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}. Switch the date order above.` : "couldn't be read. Compare those rows with your statement."}`);
   if (r.outOfPeriod) w.push(`${r.outOfPeriod} date${r.outOfPeriod === 1 ? ' falls' : 's fall'} outside the statement period. Check the year and the date order.`);
   const today = new Date().toISOString().slice(0, 10);
@@ -265,6 +266,7 @@ function renderTable() {
     const per = state.res.period; if (per && (x.date < isoOf(per.start, -45) || x.date > isoOf(per.end, 15))) idx.append(el('span', 'flag', ' \u26a0 outside period'));
     tr.append(idx);
     tr.append(edit('date', x.date, i, 'date'), edit('description', x.description, i, 'desc'), edit('amount', fmt(x.amount * (state.cardSign || 1)), i, 'n amt'));
+    if (x.edited && !x.added) idx.append(el('span', 'edited', ' edited'));
     if (x.ref && !x.description.includes(x.ref)) tr.querySelector('.desc').append(el('span', 'ref', `Ref ${x.ref}`));
     if (hasBal) tr.append(el('td', 'n bal', x.balance == null ? '' : fmt(x.balance)));
     const del = el('td', 'del'); const b = el('button', '', '\u00d7'); b.type = 'button'; b.title = 'Remove this row'; b.setAttribute('aria-label', `Remove row ${i + 1}`); b.dataset.key = `${i}:del`;
@@ -304,12 +306,14 @@ function edit(field, text, i, cls) {
       if (!a) { box.textContent = text; setTimeout(() => box.focus(), 0); status(`"${v}" isn't an amount, so the previous value was kept. Use a number with two decimals, like -12.50.`, true); return; }
       // CR is money to the account holder: on a card shown with charges positive, a credit is negative.
       const crSign = state.res.looksLikeCard && state.cardChoice === 'positive' ? -1 : 1;
+      if (x.readAmount == null && !x.added) x.readAmount = x.amount; // what the PDF said, to mark the row and to doubt edits that cancel out
       x.amount = (a.mark === 'DR' ? -crSign * Math.abs(a.value) : a.mark === 'CR' ? crSign * Math.abs(a.value) : a.value) * (state.cardSign || 1);
     } else if (field === 'date') {
       const d = parseDate(v, state.res.dateOrder);
       if (!d || !d.y) { box.textContent = text; setTimeout(() => box.focus(), 0); status(`"${v}" isn't a full date, so the previous date was kept. Use 2026-12-31.`, true); return; }
       x.date = `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
     } else x.description = v;
+    x.edited = true;
     status('Saved your change.');
     let focusKey = (e.relatedTarget && e.relatedTarget.dataset ? e.relatedTarget.dataset.key : null) || state.refocus || null;
     state.refocus = null;

@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=8a9cb9a8';
+import { checkBalances, PAY_RE, NOT_PAY_RE } from './parse.js?v=1337b782';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -32,6 +32,9 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
   if (bal != null) return { positive: bal, conflict: byPay != null && byPay !== bal };
   // Everything cancels out: only the rows' words can say which way charges go.
   const zeroNet = txns.length > 0 && Math.abs(c.sum) < 0.005;
+  // A shop's own "autopay" (VERIZON WIRELESS AUTOPAY) is a charge as often as a payment: when all cancels out, a refund says more.
+  const credits = zeroNet ? txns.filter(x => /refund|\breturn\b|revers|waive|rebate|\bcredit\b(?!\s+(card|union))/i.test(x.description) && !PAY.test(x.description)) : [];
+  if (credits.length && pays.every(x => /autopay/i.test(x.description) && !/^autopay|thank|payment|pymt/i.test(x.description))) return { positive: credits.filter(x => x.amount < 0).length >= credits.length / 2, conflict: false, reason: 'zero' };
   if (byPay != null) return { positive: byPay, conflict: zeroNet && pays.some(x => x.amount > 0) && pays.some(x => x.amount < 0), reason: 'zero' };
   if (inCredit) return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: true, reason: 'credit' };
   // The balance went from money owed to a credit, or back, with no payment row. Cards print money owed as the plain number and a credit
@@ -78,6 +81,8 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   // A blank back page is normal, so an unreadable page matters only when no printed closing balance proves that nothing is missing.
   if (res.emptyPages?.length && (closing == null || res.carriedOnly) && !typed) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), and no closing balance was found to show that nothing is missing`);
   if (res.emptyPages?.length && res.broughtOnly && !typed) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), so its transactions are missing`);
+  if (res.mergedWithGap && !typed) problems.push(`this file holds more than one statement, and page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), so its transactions may be missing`);
+  if (res.cancelledBox) problems.push(`${res.cancelledBox.rows} rows under "${res.cancelledBox.title.slice(0, 40)}" cancel each other out, so the totals can't show whether they are real transactions or only a summary box`);
   if (res.signRisk) problems.push('a section has as much money in as out, so nothing confirms which way its signs go');
   if (left.length) problems.push(`${left.length} table lines that cancel each other out were left out because they read like balances or totals ("${left[0].text.replace(/\s+/g, ' ').slice(0, 60)}")`);
   if (res.repeatRisk) problems.push(`a later table lists ${res.repeatRisk} rows with the same dates and amounts as earlier rows, so they may be counted twice`);
@@ -97,7 +102,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}. Dates and descriptions aren't checked.`, check: c };
   if (inOut === true && res.inOut.in != null && res.inOut.out != null) return { kind: 'good', text: 'Verified: money in and money out match the totals printed on the statement.', check: c };
   if (inOut === true) return { kind: 'bad', text: `Partly verified: money ${res.inOut.in != null ? 'in' : 'out'} matches the statement's total, but no money-${res.inOut.in != null ? 'out' : 'in'} total was found, so the other rows can't be checked. Enter the opening and closing balance below to check everything.`, check: c };
-  return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand.", check: c };
+  return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand." + (res.loan ? ' This looks like a loan or mortgage: lenders often print payments as money in, so check the signs of one payment too.' : ''), check: c };
 }
 
 // The final verdict the page shows: the balance checks above plus the page-level safety rules
@@ -136,6 +141,9 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   }
   if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank' && chargeEvidence(txns, opening, closing, newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(txns, opening, closing, newestFirst).reason === 'zero' ? 'Check the card charges: everything on this statement cancels out, so nothing confirms which way charges go. Compare a charge in the table with your statement.' : chargeEvidence(txns, opening, closing, newestFirst).reason === 'crossed' ? 'Check the card charges: the balance went from owing to in credit, or back, and no payment row confirms which way charges go. Compare a charge in the table with your statement.' : chargeEvidence(txns, opening, closing, newestFirst).reason === 'credit' ? 'Check the card charges: both balances are printed as negative, which can mean in credit or money owed, so they can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
+  // One changed amount is proved by the total. Two can cancel each other out.
+  const changed = txns.filter(x => x.readAmount != null && Math.abs(x.readAmount - x.amount) >= 0.005 && x.balance == null).length;
+  if (v.kind === 'good' && changed >= 2) { v.kind = 'bad'; v.text = `Amounts add up, but you changed ${changed} of them by hand, and changes that cancel each other out can't be seen in the total. Compare the rows marked "edited" with the statement.`; }
   // A refund and its charge cancel out, so the totals agree even if their signs are swapped. A refund that leaves the account is the sign of it.
   if (v.kind === 'good' && !(r.looksLikeCard && !cardChoice)) {
     const own = x => x.amount * (cardSign || 1) * (cardChoice === 'positive' ? -1 : 1), says = x => x.description || '';

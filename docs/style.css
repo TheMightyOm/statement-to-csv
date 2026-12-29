@@ -192,3 +192,5 @@ h3 { font-size: 17px; margin: 0 0 8px; }
 #result:focus { outline: none; }
 
 td.desc .ref { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+
+#table .edited { display: block; font-size: 12.5px; color: var(--muted); }
