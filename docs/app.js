@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=1337b782';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=1337b782';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=1337b782';
-import { toJournal, currencyCode } from './journal.js?v=1337b782';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=9405ed1c';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=9405ed1c';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=9405ed1c';
+import { toJournal, currencyCode } from './journal.js?v=9405ed1c';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=1337b782';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=9405ed1c';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -154,7 +154,7 @@ function renderAssumptions() {
   if (r.numericDates) {
     const order = el('label', '', 'Dates read as ');
     const sel = el('select'); sel.id = 'order-sel';
-    for (const [v, t] of [['MDY', 'month/day (US)'], ['DMY', 'day/month (UK)']]) { const o = el('option', '', t); o.value = v; sel.append(o); }
+    for (const [v, t] of [['MDY', 'month/day (US)'], ['DMY', 'day/month (most other countries)']]) { const o = el('option', '', t); o.value = v; sel.append(o); }
     sel.value = r.dateOrder;
     sel.addEventListener('change', () => reparse({ dateOrder: sel.value }));
     order.append(sel);

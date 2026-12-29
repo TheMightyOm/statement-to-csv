@@ -893,7 +893,21 @@ export function parseStatement(pages, opts = {}) {
   const heads = allLines.filter(l => l.text.length < 60 && !parseDate(l.cells[0]?.text || '', order) && !splitLeadingDate(l.cells[0]?.text || '', order) && !/transfer|\bto\b|\bfrom\b|payment|pmt|xfer|interest|overdraft/i.test(l.text));
   const kinds = [/\bchecking\b|\bchequing\b|share\s+draft|current\s+account/i, /\bsavings\b|money\s+market|regular\s+share/i].every(re => heads.some(l => re.test(l.text)));
   const closes = new Set(closeC.filter(v => v != null).map(v => Math.abs(round2(v))));
-  const multiAccount = opens.size >= 2 && (acctNums.size >= 2 || (kinds && closes.size >= 2 && ![...opens].slice(1).every((v, i) => v === [...closes][i])));
+  let multiAccount = opens.size >= 2 && (acctNums.size >= 2 || (kinds && closes.size >= 2 && ![...opens].slice(1).every((v, i) => v === [...closes][i])));
+  // Two currencies in one file ("CURRENCY: US DOLLAR", "USD Account"): balances of one never carry over to the other.
+  const CCY = { SGD: /singapore dollar/i, USD: /\bu\.?s\.? dollar|united states dollar/i, EUR: /\beuros?\b/i, GBP: /pounds? sterling|british pound/i, AUD: /australian dollar/i, NZD: /new zealand dollar/i, CAD: /canadian dollar/i, HKD: /hong kong dollar/i, INR: /indian rupee/i, JPY: /japanese yen/i, CNY: /chinese yuan|renminbi/i };
+  const ccyOf = t => Object.keys(CCY).filter(k => new RegExp('\\b' + k + '\\b').test(t) || CCY[k].test(t));
+  const ccyHeads = heads.filter(l => /^currency\b|\baccount\b|\bbalances?\b/i.test(l.text) && !l.cells.some(c => amt(c.text)) && !/rate|convert|exchange|fee|foreign/i.test(l.text)).map(l => ccyOf(l.text)).filter(c => c.length === 1).map(c => c[0]);
+  const currencies = opens.size >= 2 || heads.filter(l => /^currency\s*:/i.test(l.text) && ccyOf(l.text).length === 1).length >= 2 ? [...new Set(ccyHeads)] : [];
+  // Several cards on one bill, each with its own previous balance: they may add up, with all the rows, to a total printed on the bill.
+  let cardsAdded = null;
+  if (!multiAccount && currencies.length < 2 && opens.size >= 2 && !txns.some(t => t.balance != null) && checkBalances(txns, opening, closing, newestFirst).totalCheck !== true) {
+    const start = round2([...opens].reduce((a, v) => a + v, 0)), sum = round2(txns.reduce((a, t) => a + t.amount, 0));
+    for (const sign of [1, -1]) {
+      const end = round2(start + sign * sum);
+      if (Math.abs(sum) >= 0.005 && end > 0 && allLines.some(l => /\btotal\b.*\b(balance|due|outstanding|owing)\b|\bnew balance\b/i.test(l.text) && l.cells.some(c => { const a = amt(c.text); return a && Math.abs(Math.abs(a.value) - end) < 0.005; }))) { opening = start; closing = end; balanceSign = sign; multiAccount = true; cardsAdded = opens.size; break; }
+    }
+  }
   let balancesSubstituted = false;
   {
     // Every row under "Payments and Other Credits" lowers a card's balance; an unsigned one is turned round when that makes the balances agree.
@@ -950,7 +964,7 @@ export function parseStatement(pages, opts = {}) {
   // A page that is a picture may hold another month. With several statements in one file, nothing proves that it doesn't.
   const starts = new Set(allLines.filter(l => !rowAt.has(l.page + ':' + l.y) && /^(opening|beginning|previous|starting)\s+balance/i.test(l.text)).map(l => l.cells.map(c => amt(c.text)).filter(Boolean).map(a => a.value)[0]).filter(v => v != null));
   const mergedWithGap = starts.size > 1 && emptyPages.length > 0;
-  return { kind: 'statement', cancelledBox, mergedWithGap, broughtOnly, debtShape, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  return { kind: 'statement', currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 

@@ -159,8 +159,8 @@ h3 { font-size: 17px; margin: 0 0 8px; }
   .lede { margin-bottom: 12px; }
   .controls #download, .controls #download-generic { margin-left: 0; width: 100%; }
   .controls label, .controls select { width: 100%; }
-  .top nav { gap: 14px; }
-  .top nav a { display: inline-block; min-height: 28px; padding: 4px 0; }
+  .top nav { gap: 0 14px; }
+  .top nav a { display: inline-block; min-height: 36px; padding: 7px 0; }
   /* Phones: each transaction becomes a small card: date and amount on top, description below. */
   #table thead { display: none; }
   #table, #table tbody { display: block; }
@@ -173,7 +173,7 @@ h3 { font-size: 17px; margin: 0 0 8px; }
   #table td.amt { grid-area: amt; font-weight: 600; }
   #table td.desc { grid-area: desc; min-width: 0; overflow-wrap: anywhere; }
   #table td.bal { grid-area: bal; color: var(--muted); font-size: 13px; text-align: left; }
-  #table .ed { min-height: 32px; padding: 6px 4px; }
+  #table .ed { min-height: 36px; padding: 8px 4px; }
   .balances input, .assume input, .assume select, .settings select, .settings input { font-size: 16px; min-height: 40px; } /* 16px stops iPhones zooming in on tap */
   #table td.bal:not(:empty)::before { content: "Balance "; }
   #table tr.mismatch { background: color-mix(in srgb, var(--amber) 14%, transparent); }
