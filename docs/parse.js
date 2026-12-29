@@ -423,7 +423,7 @@ function attachContinuations(txns, conts) {
 
 // ---------------------------------------------------------------- main
 const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+|account\s+|total\s+|principal\s+|loan\s+|ledger\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
-const CLOSE_RE = /(?<!\b(?:previous|prior|opening|beginning|last)\s)(closing|ending|new|end|total)\s+(statement\s+|account\s+|principal\s+|loan\s+|ledger\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
+const CLOSE_RE = /(?<!\b(?:previous|prior|opening|beginning|last)\s)(closing|ending|new|end|total)\s+(statement\s+|account\s+|principal\s+|loan\s+|ledger\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?close(\s+of\s+business)?|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on (the )?next page| overleaf| from| on)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
@@ -870,7 +870,13 @@ export function parseStatement(pages, opts = {}) {
   const cost = t => feeOrAdvance(t) || bounced(t) || (/\binterest\b/i.test(says(t)) && !gain(t));
   const paysIt = t => PAY_NOUN.test(says(t)) || /\bfrom\b|\bcredit\b|thank you|received/i.test(says(t));
   const onlyCosts = !looksLikeCard && !owedNegative && outRows.length > 0 && inRows.length > 0 && inRows.every(cost) && (inRows.some(feeOrAdvance) || (inRows.some(t => !bounced(t)) && outRows.every(paysIt) && !saves));
-  if (onlyCosts || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
+  // Seen from the account holder's side already: their own income is money in, or the bank's fees are money out. A lender prints both the other way.
+  const takenBack = /refund|waive|revers|rebate|return|credit|cancel|adjust|paid|payment|pymt|thank/i;
+  const income = inRows.some(t => /\b(salary|wages|payroll|rent received|sale proceeds|dividend|pension|direct deposit)\b/i.test(says(t)) && !/\b(draw|advance|loan|purchase)/i.test(says(t)));
+  const feeOut = outRows.some(t => /\b(fee|charge)s?\b/i.test(says(t)) && !takenBack.test(says(t))) && !inRows.some(t => /\b(fee|charge)s?\b/i.test(says(t)) && !takenBack.test(says(t)));
+  const holderSide = !loanTitle && !loanWords && !looksLikeCard && (income || feeOut);
+  if (holderSide) { /* nothing to warn about */ }
+  else if (onlyCosts || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');

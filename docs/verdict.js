@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=162ee3b7';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=94edbb45';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -113,7 +113,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
     const gap = Math.round((closing - opening) * 100) - txns.reduce((a, t) => a + Math.round(t.amount * 100), 0), named = gap && explains(lost, gap);
     if (named) problems.push(`${named.length === 1 ? 'a table line that would explain the difference was' : named.length + ' table lines that would explain the difference were'} left out (${named.slice(0, 3).map(d => `"${d.text.replace(/\s+/g, ' ').slice(0, 60)}"`).join(', ')}${named.length > 3 ? ' and more' : ''}). If ${named.length === 1 ? "it's a transaction, add it" : 'they are transactions, add them'} with "Add a missing row"`);
   }
-  if (left.length) problems.push(`${left.length} table lines that cancel each other out were left out because they read like balances or totals ("${left[0].text.replace(/\s+/g, ' ').slice(0, 60)}")`);
+  if (left.length) problems.push(`${left.length} table lines that cancel each other out were left out because they read like balances or totals (${left.slice(0, 4).map(d => `"${d.text.replace(/\s+/g, ' ').slice(0, 60)}"`).join(', ')}${left.length > 4 ? ' and more' : ''}). If they are transactions, add them with "Add a missing row"`);
   if (res.repeatRisk) problems.push(`a later table lists ${res.repeatRisk} rows with the same dates and amounts as earlier rows, so they may be counted twice`);
   if (res.mixedThousands) problems.push('some amounts group thousands with a space (1 234.56) and others don\'t, so thousands may be missing');
   if (c.totalCheck === true ? unreadDated : unreadAmounts) problems.push(`${c.totalCheck === true ? unreadDated : unreadAmounts} table line${(c.totalCheck === true ? unreadDated : unreadAmounts) === 1 ? ' with an amount was' : 's with amounts were'} not read`);
