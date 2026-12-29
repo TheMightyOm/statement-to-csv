@@ -45,7 +45,8 @@ function simulate(p) {
   if (res.summarySkipped) w.push('summarySkipped ' + res.summarySkipped); if (res.dateOrderGuessed) w.push('order guessed');
   if (res.pendingSkipped) w.push('pending ' + res.pendingSkipped); if (res.unread && res.unread.length) w.push('unread ' + res.unread.length);
   const exp = txns.map(x => ({ ...x, amount: x.amount * cardSign }));
-  const csv = toCSV(exp, 'standard', 'ISO').trim().split('\r\n').slice(1).map(r => { const c = r.split(','); return [c[0], +c[c.length - (exp.some(t => t.balance != null) ? 2 : 1)]]; });
+  const csvHead = toCSV(exp, 'standard', 'ISO').split('\r\n')[0]; // builds since v1.25 may add a Reference column at the end
+  const csv = toCSV(exp, 'standard', 'ISO').trim().split('\r\n').slice(1).map(r => { const c = r.split(','); return [c[0], +c[c.length - (exp.some(t => t.balance != null) ? 2 : 1) - (csvHead.endsWith(',Reference') ? 1 : 0)]]; });
   // split format sign (as the page computes it) must agree with the standard export
   const splitSign = res.looksLikeCard && cardChoice !== 'bank' ? (chargesArePositive(txns, res.opening, res.closing, res.newestFirst) ? -1 : 1) : cardSign;
   const splitOk = txns.every(x => Math.sign(x.amount * splitSign) === Math.sign(x.amount * cardSign) || x.amount === 0);
