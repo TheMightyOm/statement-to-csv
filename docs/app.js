@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=29c9fbd9';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=29c9fbd9';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=29c9fbd9';
-import { toJournal, currencyCode } from './journal.js?v=29c9fbd9';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=2fdea3cc';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=2fdea3cc';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=2fdea3cc';
+import { toJournal, currencyCode } from './journal.js?v=2fdea3cc';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=29c9fbd9';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=2fdea3cc';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -96,7 +96,7 @@ function show(res, fresh) {
   if (res.kind === 'no-rows') {
     state.generic = res.generic;
     if (!res.generic.length) { status('No table of transactions was found in this PDF.', true); return; }
-    status(`No transaction table found in ${state.name}.pdf.`);
+    status(`No transaction table found in ${state.name}.pdf. It has only been tested with statements in English.`);
     renderGeneric(); $('generic').hidden = false; return;
   }
   state.txns = res.txns.map(t => ({ ...t }));
@@ -201,7 +201,7 @@ function renderSummary() {
     eq.append(term(`${n} transaction${n === 1 ? '' : 's'} total`, fmt(c.sum)));
   }
   const v = finalVerdict({ txns: state.txns, opening: state.opening, closing: state.closing, newestFirst: state.newestFirst, res: r,
-    typed: state.userOpening !== undefined || state.userClosing !== undefined, checkSign: state.checkSign || 1, cardChoice: state.cardChoice, cardSign: state.cardSign || 1, flipped: !!state.flipped });
+    typed: state.userOpening !== undefined || state.userClosing !== undefined, checkSign: state.checkSign || 1, cardChoice: state.cardChoice, cardSign: state.cardSign || 1, flipped: !!state.flipped, removed: state.removed.map(x => x.row) });
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
   // The total chip is green only when the whole result is: otherwise it would contradict the verdict.
   const chip = eq.querySelector('.ok'); if (chip && v.kind !== 'good') chip.className = 'okplain';
@@ -234,6 +234,7 @@ function renderSummary() {
   // Date and coverage warnings: things the balance check cannot see.
   const w = [];
   if (r.emptyPages?.length) { const many = r.emptyPages.length > 1; w.push(`Page${many ? 's' : ''} ${r.emptyPages.join(', ')} ${many ? 'have' : 'has'} no readable text. If ${many ? 'they aren\'t' : 'it isn\'t'} blank, any transactions there are missing from this table.`); }
+  if (state.removed.length) w.push(`You removed ${state.removed.length} row${state.removed.length === 1 ? '' : 's'} by hand (${state.removed.slice(0, 5).map(x => fmt(x.row.amount)).join(', ')}${state.removed.length > 5 ? ', \u2026' : ''}). ${state.removed.length === 1 ? 'It is' : 'They are'} not in the file. Press ${/Mac/.test(navigator.platform) ? '\u2318' : 'Ctrl+'}Z to put ${state.removed.length === 1 ? 'it' : 'them'} back.`);
   if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} ${r.numericDates ? `couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}. Switch the date order above.` : "couldn't be read. Compare those rows with your statement."}`);
   if (r.outOfPeriod) w.push(`${r.outOfPeriod} date${r.outOfPeriod === 1 ? ' falls' : 's fall'} outside the statement period. Check the year and the date order.`);
   const today = new Date().toISOString().slice(0, 10);
@@ -242,6 +243,7 @@ function renderSummary() {
   if (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today')) w.push("No statement period was found, so the year was guessed. Check it, and change it above if needed.");
   if (r.summarySkipped) w.push(`${r.summarySkipped} row${r.summarySkipped === 1 ? ' was' : 's were'} left out because a later table repeats them exactly (same date, amount and description), like a fee summary. If they are real transactions, compare with your statement.`);
   if (r.looksLikeCard && state.cardChoice && state.cardSign === -1) w.push('The summary above uses the statement\'s own signs; the table and the file use your choice for charges and payments.');
+  else if (state.checkSign === -1 && !r.looksLikeCard) w.push('The summary above uses the statement\'s own signs, which are the opposite of the signs in the table and the file.');
   if (r.dateOrderGuessed) w.push("These dates could be month/day or day/month. Check a few against your statement.");
   if (r.pendingSkipped) w.push(r.pendingSkipped === 1 ? '1 pending transaction was left out, because it hasn\'t posted yet.' : `${r.pendingSkipped} pending transactions were left out, because they haven't posted yet.`);
   const ul = $('warnings'); ul.replaceChildren(...w.map(t => el('li', '', t))); ul.hidden = !w.length;
@@ -310,7 +312,7 @@ function edit(field, text, i, cls) {
       x.amount = (a.mark === 'DR' ? -crSign * Math.abs(a.value) : a.mark === 'CR' ? crSign * Math.abs(a.value) : a.value) * (state.cardSign || 1);
     } else if (field === 'date') {
       const d = parseDate(v, state.res.dateOrder);
-      if (!d || !d.y) { box.textContent = text; setTimeout(() => box.focus(), 0); status(`"${v}" isn't a full date, so the previous date was kept. Use 2026-12-31.`, true); return; }
+      if (!d || !d.y) { box.textContent = text; setTimeout(() => box.focus(), 0); status(`"${v}" isn't a complete, real date, so the previous date was kept. Write dates like 2026-12-31.`, true); return; }
       x.date = `${d.y}-${String(d.m).padStart(2, '0')}-${String(d.d).padStart(2, '0')}`;
     } else x.description = v;
     x.edited = true;
@@ -342,7 +344,7 @@ function renderGeneric() {
 function flipAll() {
   state.flipped = !state.flipped;
   $('flip').setAttribute('aria-pressed', String(state.flipped));
-  for (const x of state.txns) x.amount = -x.amount;
+  for (const x of state.txns) { x.amount = -x.amount; if (x.readAmount != null) x.readAmount = -x.readAmount; }
   for (const r of state.removed) r.row.amount = -r.row.amount;
   state.checkSign = -(state.checkSign || 1); // Flip changes the sign convention; the balance checks stay consistent
 }

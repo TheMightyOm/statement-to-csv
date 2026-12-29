@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=29c9fbd9';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=2fdea3cc';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -116,10 +116,18 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand." + (res.loan ? ' This looks like a loan or mortgage: lenders often print payments as money in, so check the signs of one payment too.' : ''), check: c };
 }
 
+// Do any of these amounts add up to nothing? Too many to try every mix: assume they might.
+function cancels(amounts) {
+  if (amounts.length > 12) return true;
+  let sums = [0];
+  for (const a of amounts.map(x => Math.round(x * 100))) { if (sums.includes(-a)) return true; sums = [...new Set([...sums, ...sums.map(s => s + a)])]; }
+  return false;
+}
+
 // The final verdict the page shows: the balance checks above plus the page-level safety rules
 // (blank added rows, card answers, date doubts, flipped signs). Test runners use this too, so they
 // always judge exactly what users see.
-export function finalVerdict({ txns, opening, closing, newestFirst, res: r, typed = false, checkSign = 1, cardChoice = null, cardSign = 1, flipped = false, today = null }) {
+export function finalVerdict({ txns, opening, closing, newestFirst, res: r, typed = false, checkSign = 1, cardChoice = null, cardSign = 1, flipped = false, today = null, removed = [] }) {
   const v = verdict({ txns, opening, closing, newestFirst, res: { ...r, balanceSign: checkSign || 1, userFlipped: !!flipped }, typed });
   const blank = txns.filter(x => x.added && (x.description === 'New row' || !x.description || x.amount === 0)).length;
   if (blank && v.kind !== 'bad') { v.kind = 'bad'; v.text = `Check needed: ${blank === 1 ? 'the row you added is' : blank + ' rows you added are'} still blank.`; }
@@ -155,6 +163,9 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   // One changed amount is proved by the total. Two can cancel each other out.
   const changed = txns.filter(x => x.readAmount != null && Math.abs(x.readAmount - x.amount) >= 0.005 && x.balance == null).length;
   if (v.kind === 'good' && changed >= 2) { v.kind = 'bad'; v.text = `Amounts add up, but you changed ${changed} of them by hand, and changes that cancel each other out can't be seen in the total. Compare the rows marked "edited" with the statement.`; }
+  // The same for rows removed or added by hand: if any of the changes add up to nothing, no total or balance can see them.
+  const byHand = [...txns.filter(x => x.readAmount != null && Math.abs(x.readAmount - x.amount) >= 0.005).map(x => x.amount - x.readAmount), ...txns.filter(x => x.added).map(x => x.amount), ...removed.map(x => -x.amount)].filter(a => Math.abs(a) >= 0.005);
+  if (v.kind === 'good' && byHand.length >= 2 && cancels(byHand)) { v.kind = 'bad'; v.text = `Amounts add up, but ${removed.length ? `you removed ${removed.length} row${removed.length === 1 ? '' : 's'} by hand` : 'you changed rows by hand'}, and changes that cancel each other out can't be seen in the total. Compare the table with the statement${removed.length ? ', or press Undo to put rows back' : ''}.`; }
   // A refund and its charge cancel out, so the totals agree even if their signs are swapped. A refund that leaves the account is the sign of it.
   if (v.kind === 'good' && !(r.looksLikeCard && !cardChoice)) {
     const own = x => x.amount * (cardSign || 1) * (cardChoice === 'positive' ? -1 : 1), says = x => x.description || '';

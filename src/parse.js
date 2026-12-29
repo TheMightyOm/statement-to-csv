@@ -927,6 +927,9 @@ export function parseStatement(pages, opts = {}) {
   // A column that only counts the rows (1, 2, 3 ...) is not a reference.
   const nums = txns.map(t => t.ref || '').map(x => /^\d{1,4}\.?$/.test(x) ? parseInt(x, 10) : null);
   const serial = nums.length > 1 && nums.every(x => x != null) && (nums.every((x, i) => x === i + 1) || nums.every((x, i) => x === nums.length - i) || nums.every((x, i) => i === 0 ? x === 1 : x === nums[i - 1] + 1 || x === nums[i - 1] + 2));
+  // A posting date printed close to the merchant ("OCT 21 LOBLAWS") is not part of the name. Only when every dated row starts with one.
+  const posted = txns.filter(t => !t.undated).map(t => { const m = (t.description || '').match(/^((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}) (?=\S*[a-z])/i), d = m && t.date && parseDate(m[1], order); if (!d) return null; const gap = (Date.UTC(2000, d.m - 1, d.d) - Date.UTC(2000, t.date.m - 1, t.date.d)) / 864e5; return (gap >= 0 && gap <= 10) || gap < -355 ? [t, m[0].length] : null; });
+  if (posted.length >= 3 && posted.every(Boolean)) for (const [t, n] of posted) t.description = t.description.slice(n);
   const out = txns.map(t => ({ date: iso(t.date), description: tidy(t.description), ref: serial ? '' : t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
   // A merchant paid by "autopay" on an all-positive card reads like a payment. When an equal row cancels it, the total can't tell.
   // A row under "Payments and credits" that has the same sign as the purchases, with an equal purchase the other way: the two are swapped.
