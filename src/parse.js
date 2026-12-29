@@ -100,7 +100,7 @@ export function parseAmount(s, decimalComma = false) {
   const neg = lead === '(' || [lead, lead2, lead3].includes('-') || trail === '-';
   const mark = markRaw ? (/^cr?$/i.test(markRaw) ? 'CR' : 'DR') : null; // DR, DB, OD and D all mean money out / overdrawn
   if (neg) v = -v;
-  return { value: v, mark, paren: lead === '(' };
+  return { value: v, mark, paren: lead === '(', plus: !neg && [lead, lead2, lead3].includes('+') };
 }
 
 // "1 234.56" and "1 234,56" (French Canada, much of Europe): when the statement groups thousands with spaces and never with
@@ -427,7 +427,7 @@ const CLOSE_RE = /(?<!\b(?:previous|prior|opening|beginning|last)\s)(closing|end
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on (the )?next page| overleaf| from| on)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
-export const PAY_RE = /payment\s*[-\u2013]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(automatic|giro|online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b|\b(web|auto|online|mobile|internet|electronic)\s*pmt\b|^pmt\b|internet\s+transfer\s+from\s+account|transfer\s+from\s+(checking|savings|account)\s+ending/i;
+export const PAY_RE = /^(cc|card)\s+payment\s+(via\s+|by\s+|-\s*)?(net\s?banking|upi|neft|imps|bbps|billdesk|autopay)\b|payment\s*[-\u2013]?\s*thank\s*you|thank\s*you|\bautopay\b|payment\s+received|(automatic|giro|online|internet|mobile|electronic|direct\s+debit)\s+payment\b|^payment\b|\bpymt\b|\b(web|auto|online|mobile|internet|electronic)\s*pmt\b|^pmt\b|internet\s+transfer\s+from\s+account|transfer\s+from\s+(checking|savings|account)\s+ending/i;
 export const NOT_PAY_RE = /\bfee\b|charge|interest|protection|insurance|paymentus/i;
 const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received|incoming|payments? in\b|transfers? in\b|interest (earned|paid)|dividends?)/i;
 const WD_WORDS = /(outgoing|payments? out\b|transfers? out\b|withdrawals|subtractions|deductions|debits|checks paid|\bchecks\b|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
@@ -635,6 +635,10 @@ export function parseStatement(pages, opts = {}) {
   // Not on a bank statement: headings like "Deposits and additions" and "Electronic withdrawals" already give the direction, and an ad
   // or an overdraft box can say "credit limit".
   const signedSections = txns.some(t => t.sectionSign) && allLines.some(l => l.text.length < 60 && !l.cells.some(c => amt(c.text)) && /\bwithdrawals?\b|\bdeposits? (and|&)|^\s*deposits?\s*$|\bchecks paid\b/i.test(l.text));
+  // Some amounts printed with a plus, the rest bare, no minus anywhere: the plus is what marks money in.
+  const withAmount = txns.filter(t => t.amountRaw);
+  const plus = withAmount.filter(t => t.amountRaw.plus);
+  if (plus.length && plus.length < withAmount.length && withAmount.every(t => !t.amountRaw.mark && t.amountRaw.value >= 0 && !t.sectionSign)) for (const t of plus) t.amountRaw = { ...t.amountRaw, mark: 'CR' };
   if (!signedSections && !txns.some(t => (t.amountRaw && (t.amountRaw.value < 0 || t.amountRaw.mark)) || t.debit || t.credit) && allLines.some(l => /minimum (re)?payment|credit limit|payment due|available credit/i.test(l.text))) {
     for (const t of txns) if (t.amountRaw && PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description)) { t.amountRaw = { ...t.amountRaw, value: -Math.abs(t.amountRaw.value) }; t.payNegated = true; }
     // The rest of a "Payments and other credits" section (a store credit) is money back too, when that is what makes the total agree.
@@ -732,6 +736,15 @@ export function parseStatement(pages, opts = {}) {
     }
   } else {
     newestFirst = isDescending(txns);
+  }
+  {
+    const sum = round2(txns.reduce((a, t) => a + t.amount, 0));
+    // "Current balance", "Total balance", "Total outstanding balance": other names for the closing balance, trusted only when the rows add up to it.
+    if (closing == null && opening != null && sum && !hasBalance) for (const l of allLines) {
+      if (l.text.length > 90 || !/\b(balance|amount\s+(owing|owed)|total\s+(amount\s+)?(due|dues|payable))\b/i.test(l.text) || /previous|opening|beginning|available|average|minimum|credit limit|last statement|daily|overdue|past due/i.test(l.text)) continue;
+      const vals = l.cells.map(c => amt(c.text.replace(/\s*=$/, ''))).filter(Boolean);
+      if (vals.length === 1 && (Math.abs(opening + sum - vals[0].value) < 0.005 || Math.abs(opening - sum - vals[0].value) < 0.005)) { closing = vals[0].value; break; }
+    }
   }
   // A title or label that names a loan or line of credit ("Personal Loan Statement", "Home Equity Line of Credit"); not ads.
   if (!hasBalance && opening != null && closing != null) {
@@ -880,12 +893,6 @@ export function parseStatement(pages, opts = {}) {
       if (credits.length && Math.abs(opening + total - closing) >= 0.005 && Math.abs(opening + turned - closing) < 0.005) for (const t of credits) t.amount = -t.amount;
     }
     const sum = round2(txns.reduce((a, t) => a + t.amount, 0));
-    // "Current balance", "Total balance", "Total outstanding balance": other names for the closing balance, trusted only when the rows add up to it.
-    if (closing == null && opening != null && sum && !hasBalance) for (const l of allLines) {
-      if (l.text.length > 90 || !/\b(balance|amount\s+(owing|owed))\b/i.test(l.text) || /previous|opening|beginning|available|average|minimum|credit limit|last statement|daily/i.test(l.text)) continue;
-      const vals = l.cells.map(c => amt(c.text.replace(/\s*=$/, ''))).filter(Boolean);
-      if (vals.length === 1 && Math.abs(opening + sum - vals[0].value) < 0.005) { closing = vals[0].value; break; }
-    }
     const ok = (o, c) => o != null && c != null && Math.abs(o + sum - c) < 0.005;
     if (!ok(opening, closing)) {
       let found = null;
@@ -893,7 +900,10 @@ export function parseStatement(pages, opts = {}) {
       if (found) { balancesSubstituted = (opening != null && found[0] !== opening && mid.includes(found[0])) || (closing != null && found[1] !== closing && mid.includes(found[1])) || (found[0] !== opening && totals.includes(found[0])) || (found[1] !== closing && totals.includes(found[1])); [opening, closing] = found; } // swapping to an all-accounts total may hide another account's rows
     }
   }
-  const out = txns.map(t => ({ date: iso(t.date), description: t.description, ref: t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
+  // A column that only counts the rows (1, 2, 3 ...) is not a reference.
+  const nums = txns.map(t => t.ref || '').map(x => /^\d{1,4}\.?$/.test(x) ? parseInt(x, 10) : null);
+  const serial = nums.length > 1 && nums.every(x => x != null) && (nums.every((x, i) => x === i + 1) || nums.every((x, i) => x === nums.length - i) || nums.every((x, i) => i === 0 ? x === 1 : x === nums[i - 1] + 1 || x === nums[i - 1] + 2));
+  const out = txns.map(t => ({ date: iso(t.date), description: tidy(t.description), ref: serial ? '' : t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
   // A merchant paid by "autopay" on an all-positive card reads like a payment. When an equal row cancels it, the total can't tell.
   const payRisk = txns.some(t => t.payNegated && !t.inCredits && !/thank|received/i.test(t.description || '') && txns.some(x => x !== t && Math.abs(x.amount + t.amount) < 0.005));
   const emptyPages = pages.map((p, i) => (p.items.some(x => /\S/.test(x.str)) ? 0 : i + 1)).filter(Boolean);
@@ -1247,6 +1257,8 @@ export function genericTable(lines) {
 }
 
 // ---------------------------------------------------------------- CSV
+// Left over from other columns: a wrapped value date ("02-Nov- "), the dash of an empty cheque column, currency signs from the amount column.
+const tidy = d => (d || '').replace(/^\d{1,2}-[a-z]{3}-\s+(?=\S)/i, '').replace(/^[-\u2013]\s+(?=[a-z0-9])/i, '').replace(/(\s+[$£€₹])+$/, '');
 const FORMULA = /^\s*[=+\-@\t\r\uff1d\uff0b\uff0d\uff20]/; // leading spaces don't stop a spreadsheet from reading a formula
 function cell(v, text) {
   let s = v == null ? '' : String(v);
@@ -1260,7 +1272,8 @@ export function fmtDate(isoDate, f) {
 export function toCSV(txns, format = 'standard', dateFormat = 'ISO') {
   const rows = [];
   const money = v => v == null ? '' : v.toFixed(2);
-  const hasBal = txns.some(t => t.balance != null);
+  const hasBal = txns.some(t => t.balance != null), hasRef = txns.some(t => t.ref);
+  const ref = t => hasRef ? [cell(t.ref || '', true)] : [];
   if (format === 'quickbooks') {
     rows.push(['Date', 'Description', 'Amount']);
     for (const t of txns) rows.push([fmtDate(t.date, dateFormat === 'DMY' ? 'DMY' : 'MDY'), cell(t.description, true), money(t.amount)]);
@@ -1268,11 +1281,11 @@ export function toCSV(txns, format = 'standard', dateFormat = 'ISO') {
     rows.push(['*Date', '*Amount', 'Payee', 'Description', 'Reference']);
     for (const t of txns) rows.push([fmtDate(t.date, dateFormat === 'ISO' ? 'DMY' : dateFormat), money(t.amount), '', cell(t.description, true), cell(t.ref || '', true)]);
   } else if (format === 'split') {
-    rows.push(['Date', 'Description', 'Debit', 'Credit', ...(hasBal ? ['Balance'] : [])]);
-    for (const t of txns) rows.push([fmtDate(t.date, dateFormat), cell(t.description, true), t.amount < 0 ? money(-t.amount) : '', t.amount > 0 ? money(t.amount) : '', ...(hasBal ? [money(t.balance)] : [])]);
+    rows.push(['Date', 'Description', 'Debit', 'Credit', ...(hasBal ? ['Balance'] : []), ...(hasRef ? ['Reference'] : [])]);
+    for (const t of txns) rows.push([fmtDate(t.date, dateFormat), cell(t.description, true), t.amount < 0 ? money(-t.amount) : '', t.amount > 0 ? money(t.amount) : '', ...(hasBal ? [money(t.balance)] : []), ...ref(t)]);
   } else {
-    rows.push(['Date', 'Description', 'Amount', ...(hasBal ? ['Balance'] : [])]);
-    for (const t of txns) rows.push([fmtDate(t.date, dateFormat), cell(t.description, true), money(t.amount), ...(hasBal ? [money(t.balance)] : [])]);
+    rows.push(['Date', 'Description', 'Amount', ...(hasBal ? ['Balance'] : []), ...(hasRef ? ['Reference'] : [])]);
+    for (const t of txns) rows.push([fmtDate(t.date, dateFormat), cell(t.description, true), money(t.amount), ...(hasBal ? [money(t.balance)] : []), ...ref(t)]);
   }
   return rows.map(r => r.join(',')).join('\r\n') + '\r\n';
 }

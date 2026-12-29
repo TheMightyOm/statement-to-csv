@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=8f1710b4';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=8f1710b4';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=8f1710b4';
-import { toJournal, currencyCode } from './journal.js?v=8f1710b4';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=ee161fcc';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=ee161fcc';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=ee161fcc';
+import { toJournal, currencyCode } from './journal.js?v=ee161fcc';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=8f1710b4';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=ee161fcc';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -265,6 +265,7 @@ function renderTable() {
     const per = state.res.period; if (per && (x.date < isoOf(per.start, -45) || x.date > isoOf(per.end, 15))) idx.append(el('span', 'flag', ' \u26a0 outside period'));
     tr.append(idx);
     tr.append(edit('date', x.date, i, 'date'), edit('description', x.description, i, 'desc'), edit('amount', fmt(x.amount * (state.cardSign || 1)), i, 'n amt'));
+    if (x.ref && !x.description.includes(x.ref)) tr.querySelector('.desc').append(el('span', 'ref', `Ref ${x.ref}`));
     if (hasBal) tr.append(el('td', 'n bal', x.balance == null ? '' : fmt(x.balance)));
     const del = el('td', 'del'); const b = el('button', '', '\u00d7'); b.type = 'button'; b.title = 'Remove this row'; b.setAttribute('aria-label', `Remove row ${i + 1}`); b.dataset.key = `${i}:del`;
     b.addEventListener('click', () => {

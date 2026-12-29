@@ -164,14 +164,14 @@ h3 { font-size: 17px; margin: 0 0 8px; }
   /* Phones: each transaction becomes a small card: date and amount on top, description below. */
   #table thead { display: none; }
   #table, #table tbody { display: block; }
-  #table tr { display: grid; grid-template-columns: auto 1fr auto 40px; grid-template-areas: "idx date amt del" "desc desc desc del" "bal bal bal del"; padding: 8px 10px; border-bottom: 1px solid var(--line); gap: 2px 10px; }
+  #table tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 40px; grid-template-areas: "idx date amt del" "desc desc desc del" "bal bal bal del"; padding: 8px 10px; border-bottom: 1px solid var(--line); gap: 2px 10px; }
   #table td { border: none; padding: 2px 0; }
   #table td.idx { grid-area: idx; font-size: 13.5px; } /* notes refer to rows by number */
   #table tr.mismatch { grid-template-areas: "idx idx idx del" "date date amt del" "desc desc desc del" "bal bal bal del"; } /* the flag gets its own line above the date */
   #table tr.mismatch td.idx { display: block; grid-area: idx; padding: 0; }
   #table td.date { grid-area: date; color: var(--muted); font-size: 13.5px; }
   #table td.amt { grid-area: amt; font-weight: 600; }
-  #table td.desc { grid-area: desc; }
+  #table td.desc { grid-area: desc; min-width: 0; overflow-wrap: anywhere; }
   #table td.bal { grid-area: bal; color: var(--muted); font-size: 13px; text-align: left; }
   #table .ed { min-height: 32px; padding: 6px 4px; }
   .balances input, .assume input, .assume select, .settings select, .settings input { font-size: 16px; min-height: 40px; } /* 16px stops iPhones zooming in on tap */
@@ -190,3 +190,5 @@ h3 { font-size: 17px; margin: 0 0 8px; }
 .guide ol, .guide ul { padding-left: 1.3em; }
 .guide li { margin-bottom: 6px; }
 #result:focus { outline: none; }
+
+td.desc .ref { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
