@@ -25,19 +25,21 @@ export const isCardPayment = d => PAY.test(d) && !NOT_PAY.test(d);
 // The statement's own arithmetic comes first when the card stays on one side of zero; payment wording is next.
 export function chargeEvidence(txns, opening, closing, newestFirst) {
   const c = checkBalances(txns, opening, closing, newestFirst);
-  const bal = c.totalCheck === true && opening != null && closing != null && opening >= 0 && closing >= 0 && !(opening === 0 && closing === 0) ? closing + opening >= 0 : null;
+  const bal = c.totalCheck === true && opening != null && closing != null && opening >= 0 && closing >= 0 && !(opening === 0 && closing === 0) && Math.abs(c.sum) >= 0.005 ? closing + opening >= 0 : null;
   const inCredit = opening != null && closing != null && opening < 0 && closing < 0; // in credit at both ends: the balances say nothing about the sign
   const pays = txns.filter(x => isCardPayment(x.description));
   const byPay = pays.length ? pays.filter(x => x.amount < 0).length >= pays.length / 2 : null;
   if (bal != null) return { positive: bal, conflict: byPay != null && byPay !== bal };
-  if (byPay != null) return { positive: byPay, conflict: false };
+  // Everything cancels out: only the rows' words can say which way charges go.
+  const zeroNet = txns.length > 0 && Math.abs(c.sum) < 0.005;
+  if (byPay != null) return { positive: byPay, conflict: zeroNet && pays.some(x => x.amount > 0) && pays.some(x => x.amount < 0), reason: 'zero' };
   if (inCredit) return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: true, reason: 'credit' };
   // The balance went from money owed to a credit, or back, with no payment row. Cards print money owed as the plain number and a credit
   // with a minus or CR, so rows that add up make charges positive. If the rows' own look says otherwise, ask.
   const crossed = c.totalCheck === true && opening * closing < 0;
   const refunds = txns.filter(x => REFUND.test(x.description) && !NOT_PAY.test(x.description));
-  const look = refunds.length ? refunds.filter(x => x.amount < 0).length >= refunds.length / 2 : txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length;
-  return crossed && !look ? { positive: true, conflict: true, reason: 'crossed' } : { positive: look, conflict: false };
+  const look = refunds.length ? refunds.filter(x => x.amount < 0).length >= refunds.length / 2 : (n => n > 0 || (n === 0 && txns[newestFirst ? txns.length - 1 : 0]?.amount > 0))(txns.reduce((a, x) => a + Math.sign(x.amount), 0)); // a tie: the charge comes before its refund
+  return crossed && !look ? { positive: true, conflict: true, reason: 'crossed' } : { positive: look, conflict: zeroNet && !refunds.length, reason: 'zero' };
 }
 export const chargesArePositive = (txns, opening, closing, newestFirst) => chargeEvidence(txns, opening, closing, newestFirst).positive;
 
@@ -71,6 +73,9 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   }
   if (c.totalCheck === true && !unreadDated && pairs) problems.push('some table lines with amounts that cancel each other out were not read');
   const left = (res.dropped || []).filter(d => d.amount && res.dropped.some(e => Math.abs(e.amount + d.amount) < 0.005));
+  if (res.closeConflict != null && !typed) problems.push(`the closing balance printed after the last row (${res.closeConflict.toFixed(2)}) doesn't match the rows, so a row may be missing`);
+  if (res.payRisk) problems.push('a row that reads like a card payment is cancelled out by an equal row, so their signs may be swapped');
+  if (res.signRisk) problems.push('a section has as much money in as out, so nothing confirms which way its signs go');
   if (left.length) problems.push(`${left.length} table lines that cancel each other out were left out because they read like balances or totals ("${left[0].text.replace(/\s+/g, ' ').slice(0, 60)}")`);
   if (res.repeatRisk) problems.push(`a later table lists ${res.repeatRisk} rows with the same dates and amounts as earlier rows, so they may be counted twice`);
   if (res.mixedThousands) problems.push('some amounts group thousands with a space (1 234.56) and others don\'t, so thousands may be missing');
@@ -126,7 +131,7 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
     const bad = txns.findIndex(x => DEP.test(x.description || '') && !isCardPayment(x.description || '') && Math.sign(x.amount) === chargeSign);
     if (bad >= 0) { v.kind = 'bad'; v.text = `Row ${bad + 1} reads like a deposit but has the charge sign. Check this really is a card statement; if it isn't, choose "It's not a card statement".`; }
   }
-  if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank' && chargeEvidence(txns, opening, closing, newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(txns, opening, closing, newestFirst).reason === 'crossed' ? 'Check the card charges: the balance went from owing to in credit, or back, and no payment row confirms which way charges go. Compare a charge in the table with your statement.' : chargeEvidence(txns, opening, closing, newestFirst).reason === 'credit' ? 'Check the card charges: both balances are printed as negative, which can mean in credit or money owed, so they can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
+  if (v.kind === 'good' && r.looksLikeCard && cardChoice && cardChoice !== 'bank' && chargeEvidence(txns, opening, closing, newestFirst).conflict) { v.kind = 'bad'; v.text = chargeEvidence(txns, opening, closing, newestFirst).reason === 'zero' ? 'Check the card charges: everything on this statement cancels out, so nothing confirms which way charges go. Compare a charge in the table with your statement.' : chargeEvidence(txns, opening, closing, newestFirst).reason === 'crossed' ? 'Check the card charges: the balance went from owing to in credit, or back, and no payment row confirms which way charges go. Compare a charge in the table with your statement.' : chargeEvidence(txns, opening, closing, newestFirst).reason === 'credit' ? 'Check the card charges: both balances are printed as negative, which can mean in credit or money owed, so they can\'t show which way charges go. Compare a charge in the table with your statement.' : "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."; }
   if (v.kind === 'good' && dateDoubt) { v.kind = 'bad'; v.text = 'Amounts verified, but check the dates: see the notes below.'; }
   if (flipped && v.kind !== 'good' && !/flipped/i.test(v.text)) v.text += r.liabilityHint ? ' Signs are flipped from the statement.' : ' Signs are flipped: press Flip signs again to undo.';
   return v;
