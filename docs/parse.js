@@ -716,7 +716,7 @@ export function parseStatement(pages, opts = {}) {
   // A deposit account named in a summary line (not an ad, not a payment instruction): loan words there are overdraft boxes or ads.
   const loanLine = allLines.findIndex(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && l.text.length < 90 && !/\blinked\b|\boffset\b/i.test(l.text) && /line of credit|\b(personal|auto|car|vehicle|student|business|home|property|investment)\s+loan\b|loan (statement|account)|\bheloc\b|home equity|reserve line|\b(overdraft|credit|cash|ready) reserve\b|overdraft line|mortgage (annual |yearly )?(statement|account|summary)|\blease (statement|account)\b|principal balance|\bcredit line (account|statement)|\b(vehicle|auto|car|equipment) financ(e|ing)\b|\bfinancing (account|statement)|interest[- ]free credit|\b(credit|finance|loan|instal?lment) agreement\b|\bpayment plan (statement|account)/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|introductory|ask (us|in branch|about)|pre-?approved|switch to|borrow|could help|talk to us|need a|thinking (of|about)|credit[- ]builder|credit card|cash advance/i.test(l.text); });
   const loanTitle = loanLine >= 0;
-  const depositLine = re => allLines.findIndex(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !/\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch|about)|pre-?approved|switch to|borrow|talk to us|need a|rates?\b/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited|linked|to|from|earned|dividends?)\b/i.test(l.text) && re.test(l.text.replace(/savings bank|savings (and|&) loan/gi, ' ')); });
+  const depositLine = re => allLines.findIndex(l => { const f = l.cells[0]?.text || ''; return !/\bmortgages\b|\binsurance\b|\bloans\b|\binvestments\b/i.test(l.text) && !(parseDate(f, order) || splitLeadingDate(f, order)) && !/\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch|about)|pre-?approved|switch to|borrow|talk to us|need a|rates?\b/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited|linked|to|from|earned|dividends?)\b/i.test(l.text) && re.test(l.text.replace(/savings bank|savings (and|&) loan/gi, ' ')); });
   // A statement titled as a loan stays a loan: deposit words further down name an offset, repayment or discount account. Under a deposit
   // account's own title, a loan line is an overdraft box or an ad.
   const depositWords = re => { const at = depositLine(re); return at >= 0 && !(loanTitle && loanLine <= at); };
@@ -835,7 +835,7 @@ export function parseStatement(pages, opts = {}) {
   const lowered = t => UNDO_ROW.test(t.description || '') || /\bdiscount\b|\bgoodwill\b|\ballowance\b|write-?off/i.test(t.description || ''); // a minus that isn't a payment: the lender let something go
   const payees = new Set(outRows.filter(t => !lowered(t)).map(t => (t.description || '').toLowerCase().replace(PAY_WORDS, ' ').replace(/\S*\d\S*/g, ' ').replace(/[^a-z]+/g, ' ').trim()));
   const addsCharge = t => t.amount > 0 && /\b(interest|finance charge|charges?|fees?)\b(?!\s+(paid|earned|credit(ed)?|received|refund|revers))/i.test(t.description || '') && !UNDO_ROW.test(t.description || '') && !/^(gross|net|credit)\s+interest|interest\s+(paid|earned|credit)|\bint\.?\s*pd\b/i.test((t.description || '').trim());
-  const onlyPayments = outRows.every(t => PAY_NOUN.test(t.description || '') || lowered(t)) && !txns.some(t => t.amount > 0 && IN_ROW.test(t.description || ''));
+  const onlyPayments = outRows.every(t => PAY_NOUN.test(t.description || '') || /\bdeposit (paid|taken)\b|\bdown\s?payment\b/i.test(t.description || '') || lowered(t)) && !txns.some(t => t.amount > 0 && IN_ROW.test(t.description || ''));
   // An interest-free plan adds no charge at all: then every minus must be a payment, worded as one.
   const debtShape = !named && !allMarked && !depositNamed && outRows.length > 0 && (((payees.size <= 1 || onlyPayments) && txns.some(addsCharge)) || (onlyPayments && outRows.some(t => PAY_NOUN.test(t.description || ''))));
   const noEvidence = !looksLikeCard && !paysACard && votes.holder <= votes.lender && (autoFlipped || (!named && !allMarked && !checking));
@@ -929,11 +929,16 @@ export function parseStatement(pages, opts = {}) {
   const serial = nums.length > 1 && nums.every(x => x != null) && (nums.every((x, i) => x === i + 1) || nums.every((x, i) => x === nums.length - i) || nums.every((x, i) => i === 0 ? x === 1 : x === nums[i - 1] + 1 || x === nums[i - 1] + 2));
   const out = txns.map(t => ({ date: iso(t.date), description: tidy(t.description), ref: serial ? '' : t.ref || '', amount: round2(t.amount), balance: t.balance ?? null, page: t.page }));
   // A merchant paid by "autopay" on an all-positive card reads like a payment. When an equal row cancels it, the total can't tell.
-  const payRisk = txns.some(t => t.payNegated && !t.inCredits && !/thank|received/i.test(t.description || '') && txns.some(x => x !== t && Math.abs(x.amount + t.amount) < 0.005));
+  // A row under "Payments and credits" that has the same sign as the purchases, with an equal purchase the other way: the two are swapped.
+  const isCredits = t => /payments?\b.*\bcredits?\b|\bcredits?\b.*\bpayments?\b/i.test(t.sectionTitle || ''), purchases = txns.filter(t => /purchases?|charges/i.test(t.sectionTitle || '') && !isCredits(t));
+  const swapped = txns.some(t => isCredits(t) && purchases.some(x => Math.abs(x.amount + t.amount) < 0.005 && purchases.some(y => y !== x && Math.sign(y.amount) === Math.sign(t.amount))));
+  const payRisk = swapped || txns.some(t => t.payNegated && !t.inCredits && !/thank|received/i.test(t.description || '') && txns.some(x => x !== t && Math.abs(x.amount + t.amount) < 0.005));
   // Rows from a small box with its own title ("Service charge summary": 15.00, then -15.00 waived) that cancel out: the totals can't tell whether they
   // belong to the account. A box is a title, then rows with no date, or a second table with its own headings.
-  const rowOf = new Map(txns.map(t => [t.page + ':' + t.y, t])); let box = null, boxTitle = '', cancelledBox = null, seenRow = false;
-  const closeBox = () => { if (box && box.rows.length >= 2 && box.rows.length < txns.length && Math.abs(box.rows.reduce((a, t) => a + t.amount, 0)) < 0.005) cancelledBox ||= { title: box.title, rows: box.rows.length }; box = null; };
+  const rowOf = new Map(txns.map(t => [t.page + ':' + t.y, t])); let box = null, boxTitle = '', cancelledBox = null, seenRow = false, afterBalance = false;
+  // A usual title clears a box, unless the table above it ran a balance and this one doesn't, or its rows were all listed before.
+  const listedBefore = t => txns.some(x => x !== t && !box.rows.includes(x) && Math.abs(Math.abs(x.amount) - Math.abs(t.amount)) < 0.005 && (x.description || '').toLowerCase() === (t.description || '').toLowerCase());
+  const closeBox = () => { if (box && box.rows.length >= 2 && box.rows.length < txns.length && Math.abs(box.rows.reduce((a, t) => a + t.amount, 0)) < 0.005 && (!box.usual || box.afterBalance || box.rows.every(listedBefore))) cancelledBox ||= { title: box.title, rows: box.rows.length }; box = null; };
   for (const l of allLines) {
     const t = rowOf.get(l.page + ':' + l.y);
     if (!t) {
@@ -942,10 +947,10 @@ export function parseStatement(pages, opts = {}) {
       continue;
     }
     seenRow = true;
-    if (t.balance != null) { closeBox(); boxTitle = ''; continue; }
+    if (t.balance != null) { closeBox(); boxTitle = ''; afterBalance = true; continue; }
     // A dated table under a card, a person's card or a usual section title is part of the statement; one under "Holiday pot" may not be.
-    const usual = !t.undated && /\bcards?\b|\bfees?\b|charges?|credits?|debits?|deposits?|withdrawals?|purchases?|checks?|cheques?|activity|transactions?|payments?|transfers?|\binterest\b|continued|\bpage\b/i.test(boxTitle);
-    if (boxTitle && !box && !usual) box = { title: boxTitle, rows: [], section: t.section, undated: t.undated };
+    const usual = !t.undated && /\bcards?\b|\bfees?\b|charges?|credits?|debits?|deposits?|withdrawals?|purchases?|checks?|cheques?|payments?|transfers?|\binterest\b|continued|\bpage\b/i.test(boxTitle);
+    if (boxTitle && !box) box = { title: boxTitle, rows: [], usual, afterBalance, section: t.section, undated: t.undated };
     boxTitle = '';
     if (box) { if (box.undated && !t.undated) box = null; else box.rows.push(t); }
   }
@@ -964,6 +969,8 @@ export function parseStatement(pages, opts = {}) {
   // A page that is a picture may hold another month. With several statements in one file, nothing proves that it doesn't.
   const starts = new Set(allLines.filter(l => !rowAt.has(l.page + ':' + l.y) && /^(opening|beginning|previous|starting)\s+balance/i.test(l.text)).map(l => l.cells.map(c => amt(c.text)).filter(Boolean).map(a => a.value)[0]).filter(v => v != null));
   const mergedWithGap = starts.size > 1 && emptyPages.length > 0;
+  // Everything cancels out, so the total agrees with either sign. If amounts printed in brackets came out as money in, ask.
+  if (!looksLikeCard && !txns.some(t => t.balance != null) && txns.length > 1 && Math.abs(txns.reduce((x, t) => x + t.amount, 0)) < 0.005 && txns.some(t => t.amountRaw && t.amountRaw.paren && t.amount > 0)) signRisk = true;
   return { kind: 'statement', currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
@@ -1127,7 +1134,7 @@ const IN_ROW = /\b(gehalt|lohn|salaire|n[oó]mina|payroll|salary|wages|deposits?
 // borrower's payments, so such a row says nothing about which way the signs go.
 const PAY_WORDS = /\b(payments?|repayments?|over-?payments?|pymt|pmt|paid|by|direct|debit|dd|card|standing|order|so|monthly|weekly|fortnightly|quarterly|annual|regular|scheduled|contractual|normal|extra|additional|lump|sum|online|web|app|mobile|phone|telephone|internet|branch|auto|automatic|autopay|bank|transfer|faster|bacs|chaps|ach|eft|giro|bpay|emi|instal?lments?|number|no|nr|of|for|the|your|a|an|thank|you|received|collected|collection|due|loan|mortgage|finance|agreement|contract|account|current|cheque|check|cash|principal|capital|made|made|via|from|on|in|at|with|ref|reference|first|final|last|jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?)\b/gi;
 const PAY_NOUN = /\b(payments?|repayments?|over-?payments?|pymt|pmt|direct debit|dd|standing order|debit card|instal?lments?|bank transfer|faster payment|autopay|emi)\b/i;
-const namesNobody = d => PAY_NOUN.test(d) && !/[a-z]{2}/i.test(d.replace(PAY_WORDS, ' ').replace(/\b\w*\d\w*\b/g, ' '));
+export const namesNobody = d => PAY_NOUN.test(d) && !/[a-z]{2}/i.test(d.replace(PAY_WORDS, ' ').replace(/\b\w*\d\w*\b/g, ' '));
 const UNDO_ROW = /revers|refund|return|waive|adjust|correct|cancel|credit back|rebate/i;
 function signVotes(txns, opening) {
   let holder = 0, lender = 0;
