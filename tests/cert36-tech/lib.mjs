@@ -28,9 +28,10 @@ export async function pdfPages(name, html) {
   const dir = new URL('./pdf/', import.meta.url).pathname; fs.mkdirSync(dir, { recursive: true });
   const h = dir + name + '.html', p = dir + name + '.pdf';
   fs.writeFileSync(h, html);
-  if (!fs.existsSync(p) || fs.statSync(p).mtimeMs < fs.statSync(h).mtimeMs)
+  if (!fs.existsSync(p) || fs.statSync(p).mtimeMs < fs.statSync(h).mtimeMs) {
     const print = () => execFileSync('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--no-pdf-header-footer', '--print-to-pdf=' + p, 'file://' + h], { stdio: 'ignore', timeout: 30000, killSignal: 'SIGKILL' });
     try { print(); } catch { print(); } // a slow Chrome gets one more try
+  }
   return extractPages(new Uint8Array(fs.readFileSync(p)));
 }
 
