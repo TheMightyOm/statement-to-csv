@@ -351,7 +351,11 @@ function findBalances(lines, amt, decimalComma) {
     }
   }
   const asOn = [];
-  for (const l of lines) { const parts = l.text.split(/(?=balance\s+(?:as\s+)?(?:on|at|of)\b)/i); for (const part of parts) { const v = amountAfter(part, /balance\s+(as\s+)?(on|at|of)\b/i, amt, decimalComma); if (v != null) asOn.push(v); } }
+  lines.forEach((l, i) => {
+    // "Balance on 30 November 2026" at the end of a line, its amount alone on the next one
+    const next = lines[i + 1], wrapped = /balance\s+(as\s+)?(on|at|of)\s+[\w\s/.,-]{4,20}$/i.test(l.text) && !amt(l.cells[l.cells.length - 1].text) && next && next.page === l.page && l.y - next.y <= l.h * 2.6 && next.cells.length === 1 && amt(next.cells[0].text);
+    const parts = (wrapped ? l.text + ' ' + next.text : l.text).split(/(?=balance\s+(?:as\s+)?(?:on|at|of)\b)/i); for (const part of parts) { const v = amountAfter(part, /balance\s+(as\s+)?(on|at|of)\b/i, amt, decimalComma); if (v != null) asOn.push(v); }
+  });
   if (asOn.length >= 2) { if (opening == null) opening = asOn[0]; if (closing == null) closing = asOn[asOn.length - 1]; openC.push(asOn[0]); closeC.push(asOn[asOn.length - 1]); }
   return { opening, closing, openC, closeC, mid, totals };
 }

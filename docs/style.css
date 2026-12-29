@@ -173,6 +173,8 @@ h3 { font-size: 17px; margin: 0 0 8px; }
   #table td.amt { grid-area: amt; font-weight: 600; }
   #table td.desc { grid-area: desc; }
   #table td.bal { grid-area: bal; color: var(--muted); font-size: 13px; text-align: left; }
+  #table .ed { min-height: 32px; padding: 6px 4px; }
+  .balances input, .assume input, .assume select, .settings select, .settings input { font-size: 16px; min-height: 40px; } /* 16px stops iPhones zooming in on tap */
   #table td.bal:not(:empty)::before { content: "Balance "; }
   #table tr.mismatch { background: color-mix(in srgb, var(--amber) 14%, transparent); }
   #table tr.mismatch td { background: none; }

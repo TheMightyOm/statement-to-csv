@@ -19,7 +19,7 @@
   <h1>Import a PDF bank statement into Xero</h1>
   <p class="lede">Turn a PDF statement into a CSV file, check it against the printed balances, then import the CSV into the bank account in Xero.</p>
   <h2>Do you need this?</h2>
-  <p>Maybe not. <a href="https://www.xero.com/us/accounting-software/connect-your-bank/" rel="noopener">Xero's US site</a> says you can import a PDF statement directly from a supported bank. If yours is supported, it's fewer steps.</p>
+  <p>Maybe not. <a href="https://www.xero.com/us/accounting-software/connect-your-bank/" rel="noopener">Xero's US site</a> says you can import a PDF statement directly from a supported bank. When Xero <a href="https://blog.xero.com/uk/news-events/whats-new-in-xero-may-2024/" rel="noopener">announced it in May 2024</a>, it was for the US and Canada only. If your Xero offers it and your bank is supported, it's fewer steps.</p>
   <p>Converting first can still help if your bank or country isn't supported, if you want to check the amounts against the balances before importing, or if you'd rather not upload the statement itself.</p>
   <h2>1. Convert the statement</h2>
   <ol>
@@ -36,6 +36,12 @@
   <h2>3. Import it in Xero</h2>
   <p>In Xero, open the bank account, find the option to import a statement, and choose the CSV file. Xero asks you to confirm which column is which; the column names already match its template. Then review the imported lines before reconciling.</p>
   <p class="small">Xero's menu names can change, so the exact wording may differ. Import one statement at a time and check the statement balance in Xero afterwards.</p>
+  <h2>Things that go wrong</h2>
+  <ul>
+    <li><strong>Every amount has the wrong sign.</strong> Use Flip signs in the converter (or, for a card statement, the charges choice) and download again.</li>
+    <li><strong>A loan has the wrong signs.</strong> For a loan or line of credit, borrowing, interest and fees should be negative, and your payments positive. If the converter asks how borrowing should appear, choose Negative. Otherwise, use Flip signs if your payments show as negative.</li>
+    <li><strong>Duplicates.</strong> Xero's <a href="https://central.xero.com/0/article/Import-a-CSV-bank-statement" rel="noopener">CSV help page</a> says it skips lines that match transactions already there. If your bank feed is also connected, still upload only the period the feed is missing, because the wording can differ.</li>
+  </ul>
   <p><a class="btn" href="../">Open the converter</a></p>
 </main>
 <footer class="foot">
