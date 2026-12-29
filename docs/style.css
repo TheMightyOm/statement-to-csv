@@ -48,7 +48,7 @@ h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.08; letter-spacing: -0.
 
 .tool { padding: 24px 0 8px; }
 .drop { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; min-height: 168px;
-  border: 1.5px dashed var(--line); border-radius: 14px; background: var(--surface); cursor: pointer; padding: 28px 20px; transition: border-color .15s, background .15s; }
+  border: 1.5px dashed #6b7587; border-radius: 14px; background: var(--surface); cursor: pointer; padding: 28px 20px; transition: border-color .15s, background .15s; }
 .drop:hover, .drop.over { border-color: var(--blue); background: var(--raise); }
 .drop:focus-within { outline: 2px solid var(--blue); outline-offset: 3px; }
 .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -62,7 +62,7 @@ h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.08; letter-spacing: -0.
 .pw { margin-top: 14px; background: var(--surface); border-radius: var(--radius); padding: 16px; }
 .pw-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
 input, select, button { font: inherit; font-size: 15px; color: var(--text); }
-input, select { background: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; min-height: 40px; }
+input, select { background: var(--ink); border: 1px solid #6b7587; border-radius: 8px; padding: 9px 11px; min-height: 40px; }
 select { max-width: 100%; }
 button { border-radius: 8px; padding: 9px 16px; min-height: 40px; cursor: pointer; border: 1px solid var(--line); background: var(--raise); }
 button:hover { border-color: var(--muted); }
@@ -187,3 +187,4 @@ h3 { font-size: 17px; margin: 0 0 8px; }
 .guide strong { color: var(--text); font-weight: 600; }
 .guide ol, .guide ul { padding-left: 1.3em; }
 .guide li { margin-bottom: 6px; }
+#result:focus { outline: none; }

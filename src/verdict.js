@@ -52,8 +52,12 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed }) {
   if (c.totalCheck === false) problems.push("the rows don't add up to the closing balance");
   if (inOut === false) problems.push(`money in and out don't match the statement's totals (${[res.inOut.in != null ? `in ${fmt(res.inOut.in)}` : '', res.inOut.out != null ? `out ${fmt(res.inOut.out)}` : ''].filter(Boolean).join(', ')})`);
   // When the total reconciles, a stray amount (a footnote) is harmless, but an unread line that starts with a date is a missed row.
-  const DATED = /^\s*(\d{1,2}[\/.\-]\d{1,2}|\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3}|[A-Za-z]{3}\.?\s+\d{1,2}\b)/;
+  const DATED = /^\s*(\d{1,2}[\/.\-]\d{1,2}|\d{4}-\d{2}-\d{2}|\d{1,2}(st|nd|rd|th)?[\s\-]*[A-Za-z]{3}|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s\-]*\d{1,2}\b)/i;
   const unreadDated = (res.unread || []).filter(u => /\d[.,]\d{2}\b(?!\s*%)/.test(u.text) && DATED.test(u.text)).length;
+  // Two unread lines with the same amount (a fee and its refund) cancel out, so a matching total can't rule them out.
+  const seenAmounts = new Set(); let pairs = 0;
+  for (const u of [...(res.unread || []), ...(res.dropped || [])]) for (const a of new Set((u.text.match(/\d[\d,. ]*[.,]\d{2}\b(?!\s*%)/g) || []).slice(0, 1).map(x => x.replace(/\D/g, '')))) { if (+a && seenAmounts.has(a)) pairs++; seenAmounts.add(a); }
+  if (c.totalCheck === true && !unreadDated && pairs) problems.push('some table lines with amounts that cancel each other out were not read');
   if (c.totalCheck === true ? unreadDated : unreadAmounts) problems.push(`${c.totalCheck === true ? unreadDated : unreadAmounts} table line${(c.totalCheck === true ? unreadDated : unreadAmounts) === 1 ? ' with an amount was' : 's with amounts were'} not read`);
   if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.' + (res.multiAccount ? " This statement lists more than one account, and that may be the only reason: balances don't carry over from one account to the next. For one file per account, remove the other account's rows with the \u00d7 button, then type this account's opening and closing balances." : ''), check: c };
   const unc = uncoveredRows(txns, opening, closing, newestFirst, c);

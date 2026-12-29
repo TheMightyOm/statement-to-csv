@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=d16fd303';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=d16fd303';
-import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=d16fd303';
-import { toJournal, currencyCode } from './journal.js?v=d16fd303';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=4cc18072';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=4cc18072';
+import { verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=4cc18072';
+import { toJournal, currencyCode } from './journal.js?v=4cc18072';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=d16fd303';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=4cc18072';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -25,7 +25,9 @@ drop.addEventListener('drop', e => {
   if (!files.length) return;
   load(files[0], files.length > 1 ? `One file at a time: converting ${files[0].name}.` : '');
 });
-$('pw').addEventListener('submit', e => { e.preventDefault(); open(state.loadId, $('pw-input').value); });
+$('pw').addEventListener('submit', e => { e.preventDefault(); open(state.loadId, $('pw-input').value).then(() => {
+  if ($('pw').hidden && !$('result').hidden) { $('result').tabIndex = -1; $('result').focus({ preventScroll: true }); } // the box that had focus is gone
+}); });
 
 function status(msg, err = false, action) {
   const s = $('status'); s.textContent = msg; s.classList.toggle('err', err);
@@ -64,7 +66,7 @@ async function open(id, password) {
     if (id !== state.loadId) return;
     if (e && e.name === 'PasswordException') {
       $('pw').hidden = false; $('pw-input').value = ''; $('pw-input').focus();
-      status(e.code === 2 ? 'That password is wrong. Try again.' : '', e.code === 2);
+      status(''); $('pw-err').textContent = e.code === 2 ? 'That password is wrong. Try again.' : ''; // next to the box, not a pop-up that can cover it
       return;
     }
     status('This file could not be opened as a PDF. It may be damaged. Try downloading the statement again.', true);
@@ -119,7 +121,7 @@ function show(res, fresh) {
     $('card-q').textContent = res.cardConfidence === 'strong' && !res.bankLike && !res.liabilityHint ? 'This looks like a credit card statement. In the file, card charges should be:' : 'Is this a credit card statement? Choose how amounts should appear in the file:';
   }
   state.cardSign = cardSignFor();
-  if (fresh) { $('datefmt').value = $('format').value === 'xero' ? (res.dateOrder === 'DMY' ? 'DMY' : 'MDY') : 'ISO'; status(`Read ${state.txns.length} transaction${state.txns.length === 1 ? '' : 's'} from ${state.name}.pdf.`); }
+  if (fresh) { setDateFormat(); status(`Read ${state.txns.length} transaction${state.txns.length === 1 ? '' : 's'} from ${state.name}.pdf.`); }
   $('result').hidden = false;
   for (const x of document.querySelectorAll('.hero .proof, .hero .proof-cap')) x.hidden = true;
   renderAssumptions();
@@ -378,6 +380,14 @@ for (const [id, key, user] of [['open-in', 'opening', 'userOpening'], ['close-in
   });
 }
 
+// QuickBooks and Xero don't get 2026-12-31 here, so start from the statement's own style. A style you pick stays for later files, until the page is closed.
+const picked = {};
+const dateGroup = () => ($('format').value === 'xero' || $('format').value === 'quickbooks' ? 'app' : 'sheet');
+function setDateFormat() {
+  $('datefmt').value = picked[dateGroup()] || (dateGroup() === 'app' ? (state.res && state.res.exportOrder === 'DMY' ? 'DMY' : 'MDY') : 'ISO');
+}
+$('datefmt').addEventListener('change', () => { picked[dateGroup()] = $('datefmt').value; });
+
 const isJournal = f => f === 'hledger' || f === 'beancount';
 function syncDateControl() {
   const f = $('format').value, sel = $('datefmt'), note = $('date-note');
@@ -386,8 +396,8 @@ function syncDateControl() {
   $('date-label').hidden = isJournal(f); $('currency-label').hidden = !isJournal(f); // journals always use 2026-12-31
   $('download').textContent = isJournal(f) ? 'Download journal' : 'Download CSV';
   iso.disabled = f === 'xero' || f === 'quickbooks';
-  if ((f === 'xero' || f === 'quickbooks') && sel.value === 'ISO') sel.value = state.res && state.res.dateOrder === 'DMY' ? 'DMY' : 'MDY';
-  note.textContent = f === 'quickbooks' ? 'QuickBooks: 12/31/2026 for US companies, 31/12/2026 for UK, Australian and (usually) Canadian ones. Match your QuickBooks date setting.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 for UK, AU, NZ and most Canadian organisations, 12/31/2026 for US. Check your Xero region settings." : '';
+  setDateFormat();
+  note.textContent = f === 'quickbooks' ? 'QuickBooks: 12/31/2026 for US companies, 31/12/2026 for UK, Irish, Australian, New Zealand and (usually) Canadian ones. Match your QuickBooks date setting.' : f === 'xero' ? "Xero needs your organisation's date style: 31/12/2026 for UK, Irish, AU, NZ and most Canadian organisations, 12/31/2026 for US. Check your Xero region settings." : '';
   note.hidden = !note.textContent;
 }
 $('format').addEventListener('change', syncDateControl);
