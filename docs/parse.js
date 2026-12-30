@@ -467,6 +467,11 @@ export function parseStatement(pages, opts = {}) {
     for (const c of l.cells) c.text = c.text.replace(/(sort\s*code\W{0,3}|^)(\d\d)-(\d\d)-(\d\d)(?!\d)/i, '$1$2$3$4');
     l.text = l.cells.map(c => c.text).join('  ');
   }
+  // "11/12/26*": the mark points to a footnote ("*Indicates posting date").
+  for (const l of allLines) if (l.cells.length && /^[\w/.\- ]{4,12}?\s?[*\u2020\u2021]/.test(l.cells[0].text)) {
+    const bare = l.cells[0].text.replace(/^(\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{2,4})?|[a-z]{3,9}\.? \d{1,2}|\d{1,2} [a-z]{3,9})\s?[*\u2020\u2021]+(?=\s|$)/i, '$1');
+    if (bare !== l.cells[0].text) { l.cells[0].text = bare; l.text = l.cells.map(c => c.text).join('  '); }
+  }
   const mixedThousands = joinSpaceThousands(allLines);
   const decimalComma = opts.decimalComma ?? detectDecimalComma(allLines);
   const amt = s => parseAmount(s, decimalComma);
@@ -478,6 +483,15 @@ export function parseStatement(pages, opts = {}) {
   }
   const det = detectDateOrder(allLines, amt);
   const order = opts.dateOrder ?? det.order;
+  // "Payments | Card Number | Amount" over dated rows (American Express): the first heading names the table, not its column of dates.
+  for (let i = 0; i < allLines.length - 1; i++) {
+    const h = allLines[i], n = h.cells.length, r = allLines[i + 1];
+    if (n < 2 || n > 3 || !/^(payments?|credits?|payments and( other)? credits|refunds?|fees)$/i.test(h.cells[0].text.trim()) || !/^amount$/i.test(h.cells[n - 1].text.trim()) || (n === 3 && !/^(card (number|no\.?)|description|details)$/i.test(h.cells[1].text.trim()))) continue;
+    if (r.page !== h.page || r.cells.length < 3 || !parseDate(r.cells[0].text, order) || !amt(r.cells[r.cells.length - 1].text)) continue;
+    const name = { ...h, cells: [h.cells[0]], text: h.cells[0].text, y: h.y + 0.1 };
+    const cells = [{ ...h.cells[0], text: 'Date', x0: r.cells[0].x0, x1: r.cells[0].x1 }, { ...r.cells[1], text: 'Description' }, h.cells[n - 1]];
+    allLines.splice(i, 1, name, { ...h, cells, text: cells.map(c => c.text).join('  ') }); i++;
+  }
   const dateOrderGuessed = opts.dateOrder ? false : det.guessed;
 
   let { opening, closing, openC, closeC, mid, totals } = findBalances(allLines, amt, decimalComma);
@@ -1307,7 +1321,9 @@ export function parseStatement(pages, opts = {}) {
     if (upcoming || pendingLines.has(l) || l.cells.length < 2 || !/[a-z]{3}/i.test(l.text.replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/ig, ''))) return false;
     if (/balance|\bb\/f\b|\bc\/f\b|brought|carried|\bdue\b|minimum|limit|total|statement|\biban\b|%|\bperiod\b/i.test(l.text)) return false;
     const vals = l.cells.slice(1).map(c => /[.,]\d{2}\b/.test(c.text) ? amt(c.text) : null).filter(Boolean).map(a => Math.abs(a.value).toFixed(2));
-    return vals.length > 0 && !vals.some(v => +v === 0 || have.has(v));
+    // The same amount in the table excuses the line only if that row is near in date and shares a word: a returned payment may equal a purchase.
+    const day = d => d && d.m ? d.m * 31 + d.d : null, words = x => (x || '').toLowerCase().replace(/\bcheque/g, 'check').match(/[a-z]{3,}/g) || [], here = new Set(words(l.text)), near = v => txns.some(t => (!words(t.description).length || words(t.description).some(w => here.has(w))) && [t.amount, t.balance].some(x => x != null && Math.abs(x).toFixed(2) === v) && (!t.date || day(dated.date || dated) == null || day(t.date) == null || Math.abs(day(t.date) - day(dated.date || dated)) <= 5));
+    return vals.length > 0 && !vals.some(v => +v === 0 || (have.has(v) && near(v)));
   }).map(l => l.text);
   // Only the balances say which way the amounts go, and they may be overdrawn without a mark we know ("OD 1,240.00"): the rows' words must not
   // contradict them. Spending can't be money in, and a printed DR can't either.
@@ -1445,7 +1461,8 @@ function readRow(l, header, order, amt) {
     if (header.date2 && (near(c, header.date2) || closerToDate2) && parseDate(clean, order) && !amt(c.text)) continue;
     const dc = header.cols.find(k => k.role === 'drcr');
     if (dc && !header.typeWords && near(c, dc) && /^(dr|cr|d|c|debit|credit)\.?$/i.test(c.text)) { drcrMark = /^(cr|c|credit)/i.test(c.text) ? 'CR' : 'DR'; continue; }
-    if (!date && header.date && near(c, header.date) && /^\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?$/.test(clean) && !parseDate(clean, order)) { badDate = true; continue; }
+    if (!date && header.date && near(c, header.date) && /^\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?$/.test(clean) && !parseDate(clean, order)
+      && !(amt(c.text) && cells.slice(i + 1).some(k => near(k, header.date) && parseDate(k.text, order)))) { badDate = true; continue; } // "60.00" just before "NOV 16" is an amount
     const a = amt(c.text), descLast = !!header.desc && header.numeric.length > 0 && header.numeric.every(k => k.x1 < header.desc.x0); // "Remarks" printed after the balance
     if (a && c.x1 > numericLeft - 40 && (c.x0 > descLeft - 2 || dateRight || descLast)) { numTokens.push({ ...c, a }); continue; }
     if (numCol && near(c, numCol) && !(header.desc && Math.min(c.x1, header.desc.x1 + 200) - Math.max(c.x0, header.desc.x0) > (c.x1 - c.x0) * 0.6 && Math.abs(c.x0 - header.desc.x0) < Math.abs(c.x0 - numCol.x0))) { refs.push(c.text); parts.push({ x: c.x0, t: c.text }); if (nzColumns) desc.push(c.text); continue; }

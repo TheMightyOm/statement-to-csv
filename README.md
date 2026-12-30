@@ -22,7 +22,7 @@ Doesn't work with (the page lists these too, plus a note on QuickBooks Desktop):
 - Amount columns printed to the left of the description, and brokerage or investment statements.
 - Statements that mix several currencies in one table.
 - Combined statements that list several accounts (for example checking and savings): their rows are merged into one file, and the check usually says Check needed. If a bank statement also prints a credit card's summary box and the card question appears, choose "It's not a card statement".
-- Layouts with the date column printed after the amounts (some Canadian banks) may lose rows; the check will flag it.
+- Layouts with the date column printed after the amounts (some Canadian banks) are read, but unusual ones may lose rows; the check will flag it.
 - Long descriptions that wrap over several lines in some Indian bank layouts may be split between rows; amounts and balances are still checked, but read the descriptions before importing.
 - Some credit card layouts that print every amount as positive: refunds may get the charge sign, and the verdict will say Check needed or Not verified, so check refunds by hand.
 - Card statements with a rewards column beside the amount, such as Apple Card's Daily Cash: the check usually says Check needed.
