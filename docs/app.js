@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=138e29b2';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=138e29b2';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=138e29b2';
-import { toJournal, currencyCode } from './journal.js?v=138e29b2';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=e605dd04';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=e605dd04';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=e605dd04';
+import { toJournal, currencyCode } from './journal.js?v=e605dd04';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=138e29b2';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=e605dd04';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -96,7 +96,8 @@ function show(res, fresh) {
   if (res.kind === 'no-rows') {
     state.generic = res.generic;
     if (!res.generic.length) { status('No table of transactions was found in this PDF.', true); return; }
-    status(`No transaction table found in ${state.name}.pdf.${foreignWords(state.pages) ? ' It has only been tested with statements in English.' : ''}`);
+    const words = (res.lines || []).map(l => l.text).join(' ');
+    status(`No transaction table found in ${state.name}.pdf.${/\bprincipal\b/i.test(words) && /\binterest\b/i.test(words) ? ' Loan statements that split each payment into principal and interest can\'t be read yet.' : ''}${foreignWords(state.pages) ? ' It has only been tested with statements in English.' : ''}`);
     renderGeneric(); $('generic').hidden = false; return;
   }
   state.txns = res.txns.map(t => ({ ...t }));

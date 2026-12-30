@@ -1110,6 +1110,20 @@ export function parseStatement(pages, opts = {}) {
   const looseMark = !ownColumns && !looksLikeCard && !liabilityHint && txns.filter(t => t.amount > 0 && t.balance != null && /\s(OD|O\/D|DR|DB|-)$/.test(t.description || '')).length;
   // Every amount printed with a minus, and all turned into money in because the balances grow.
   const allMinus = !looksLikeCard && !liabilityHint && txns.length > 0 && txns.every(t => t.amount > 0 && t.amountRaw && !t.amountRaw.mark && t.amountRaw.value < 0);
+  // A box under the table ("Your account fees this month": fee 17.95, rebate -17.95) explains fees that never reached the account.
+  // Only when every row's printed balance follows from the one before and the last one is the closing balance: posted fees would be in the table.
+  const chained = closing != null && !isDescending(txns) && txns.length > 1 && txns.every((t, i) => t.balance != null && (!i || Math.abs(txns[i - 1].balance + t.amount - t.balance) < 0.005)) && Math.abs(txns[txns.length - 1].balance - closing) < 0.005;
+  if (chained) {
+    const last = txns[txns.length - 1]; let inBox = false; const boxed = new Set();
+    for (const l of allLines) {
+      if (l.page < last.page || (l.page === last.page && l.y >= last.y)) continue;
+      const money = l.cells.some(c => amt(c.text));
+      if (!money) inBox = l.text.length < 70 && /\b(account|monthly|service|maintenance|plan)\b.*\bfees?\b/i.test(l.text);
+      else if (inBox && !parseDate(l.cells[0].text, order) && !splitLeadingDate(l.cells[0].text, order) && /\b(fee|plan|rebate|waive[dr]?|discount)\b/i.test(l.text)) boxed.add(l.text);
+      else inBox = false;
+    }
+    for (let i = unread.length - 1; i >= 0; i--) if (boxed.has(unread[i].text)) unread.splice(i, 1);
+  }
   const checksGrid = allLines.filter(l => l.cells.filter(c => amt(c.text)).length >= 2 && (l.text.match(/(^|\s)(\d{3,6}\*?\s+\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?|\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?\s+\d{3,6}\*?)(?=\s+\$?[\d,]*\.\d{2})/g) || []).length >= 2);
   return { kind: 'statement', inOutShort: inOutShort && !looksLikeCard && !liabilityHint, wrongWay: wrongWay.length ? wrongWay[0].description : looseMark || allMinus ? 'OD' : '', lostDated, cards: [...cards], checksGrid: checksGrid.map(l => l.text), doubled, totalRefund, reversedMix: reversedMix || (sumReversed && !looksLikeCard), currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape: debtShape || paidIn, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
