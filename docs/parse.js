@@ -881,10 +881,15 @@ export function parseStatement(pages, opts = {}) {
   const feeOut = outRows.some(t => /\b(fee|charge)s?\b/i.test(says(t)) && !takenBack.test(says(t))) && !inRows.some(t => /\b(fee|charge)s?\b/i.test(says(t)) && !takenBack.test(says(t)));
   // Proof that this is a deposit account: one row a lender would never print. On a debt, money out is only payments and money taken back,
   // and money in is only what the lender adds. No proof means the page asks, whatever the title says.
-  const spent = outRows.filter(t => !/payment|direct debit|transfer|cheque|check|\bach\b|bacs|standing order|refund|return|waive|revers|credit|adjust|autopay|thank|instal|settlement|deposit paid/i.test(says(t)));
-  const earned = inRows.filter(t => gain(t) || !/interest|fee|charge|insurance|\bplan\b|premium|cover|protection|advance|draw-?\s?down|disburse|loan|escrow|tax|return|unpaid|warranty|service/i.test(says(t)));
+  const spent = outRows.filter(t => !/payment|direct debit|transfer|cheque|check|\bach\b|bacs|standing order|refund|return|waive|revers|credit|adjust|autopay|thank|instal|settlement|deposit paid|giro|mandate|receipt|\b(dd|emi|s\/?o|fp[io]?|bp|eft|pmt|pymt|sepa|neft|imps|rtgs|nach|bpay|zelle|ref)\b/i.test(says(t)));
+  // Money in counts only when it is a kind of income we know: a charge can be called anything ("Valuation", "Arrears letter").
+  const INCOME = /salary|wages|payroll|\bpay\b|deposit|lodge?ment|dividend|pension|annuity|benefit|soc(ial)? sec|\bfrom\b|received|transfer|credit|refund|interest (paid|earned)|gross interest|\bsales?\b|invoice|takings|\bcash\b|contribution|gift|bonus|reward|\brent\b|grant|\b(neft|upi|imps|rtgs|bgc|fpi|cr)\b|faster payment|giro|paid in|top.?up|pay-?out|stripe|paypal|sumup|square|cheque|bacs/i;
+  const earned = inRows.filter(t => gain(t) || (INCOME.test(says(t)) && !/interest|fee|charge|insurance|\bplan\b|premium|cover|protection|advance|draw-?\s?down|disburse|loan|escrow|tax|return|unpaid|warranty|service/i.test(says(t))));
   const noProof = !looksLikeCard && !owedNegative && !saves && outRows.length > 0 && !spent.length && !earned.length;
-  const holderSide = !loanTitle && !loanWords && !looksLikeCard && (income || feeOut);
+  // Two different things bought, or cash withdrawn: a lender has no such rows with a minus, whatever its page says about loans elsewhere.
+  const bought = spent.filter(t => !/receipt|credit note|received|from\b|deposit|repaid|cleared|collected/i.test(says(t)));
+  const spends = new Set(bought.map(t => says(t).replace(/[\d\W]+/g, ' ').trim().toLowerCase())).size >= 2 && !inRows.some(t => /\binterest\b/i.test(says(t)) && !gain(t) && !/bonus/i.test(says(t))) || bought.some(t => /\bwithdrawals?\b|\batm\b/i.test(says(t)));
+  const holderSide = !looksLikeCard && !loanTitle && (spends || income || (feeOut && !loanWords));
   if (holderSide) { /* nothing to warn about */ }
   else if (noProof || (onlyCosts && spent.length < 2) || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.

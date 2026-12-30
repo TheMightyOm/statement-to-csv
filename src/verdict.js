@@ -25,7 +25,9 @@ export const isCardPayment = d => PAY.test(d) && !NOT_PAY.test(d);
 // The statement's own arithmetic comes first when the card stays on one side of zero; payment wording is next.
 export function chargeEvidence(txns, opening, closing, newestFirst) {
   const c = checkBalances(txns, opening, closing, newestFirst);
-  const bal = c.totalCheck === true && opening != null && closing != null && opening >= 0 && closing >= 0 && !(opening === 0 && closing === 0) && Math.abs(c.sum) >= 0.005 ? closing + opening >= 0 : null;
+  const bal = c.totalCheck === true && opening != null && closing != null && opening >= 0 && closing >= 0 && !(opening === 0 && closing === 0) && Math.abs(c.sum) >= 0.005 ? closing + opening >= 0
+    // The same sum with every sign the other way round: charges are the negative rows.
+    : c.totalCheck === false && opening >= 0 && closing >= 0 && opening + closing > 0 && Math.abs(c.sum) >= 0.005 && checkBalances(txns, opening, closing, newestFirst, -1).totalCheck === true ? false : null;
   const inCredit = opening != null && closing != null && opening < 0 && closing < 0; // in credit at both ends: the balances say nothing about the sign
   const pays = txns.filter(x => isCardPayment(x.description));
   const byPay = pays.length ? pays.filter(x => x.amount < 0).length >= pays.length / 2 : null;
@@ -135,6 +137,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   if (ok && res.userFlipped && res.reversedMix) return { kind: 'bad', text: 'Amounts verified, and every plus and minus is now the one printed on the statement. Check one payment you made: it should be negative.', check: c };
   if (ok && res.userFlipped && !res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but you flipped the signs: money in is now negative and money out positive. Press Flip signs again to undo.', check: c };
   if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}. Dates and descriptions aren't checked.`, check: c };
+  if (inOut === true && res.liabilityHint) return { kind: 'bad', text: 'The totals match, but this may be a loan, store or credit account, and those print signs from their own side. Most software and spreadsheets want what you bought or borrowed as negative, and the payments you made as positive. If the table shows the opposite, press Flip signs.', check: c };
   if (inOut === true && res.inOut.in != null && res.inOut.out != null) return { kind: 'good', text: 'Verified: money in and money out match the totals printed on the statement.', check: c };
   if (inOut === true) return { kind: 'bad', text: `Partly verified: money ${res.inOut.in != null ? 'in' : 'out'} matches the statement's total, but no money-${res.inOut.in != null ? 'out' : 'in'} total was found, so the other rows can't be checked. Enter the opening and closing balance below to check everything.`, check: c };
   return { kind: 'none', text: "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand." + (res.loan ? ' This looks like a loan or mortgage: lenders often print payments as money in, so check the signs of one payment too.' : ''), check: c };

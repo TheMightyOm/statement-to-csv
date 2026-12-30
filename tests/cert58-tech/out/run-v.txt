@@ -1,0 +1,246 @@
+correct us-health-savings-account-contributions-and-distributions-activity
+    -:good | card=no liab=false bs=1 flip=false open=1804.66 close=1922.69 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 175, 11-06 -32.18, 11-13 -240, 11-16 175, 11-24 40, 11-30 0.21
+correct us-card-reference-and-account-number-columns-with-a-cancelled-stay
+    negative:good; positive:good; bank:bad WRONG (untrue answer) | card=strong liab=false bs=1 flip=false open=512.6 close=194.33 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 10-27 88.14, 11-01 41.07, 11-03 -512.6, 11-09 402.9, 11-18 -402.9, 11-21 63.22, 11-25 1.9
+correct us-student-checking-newest-first-credit-column-left-of-debit-column
+    -:good | card=no liab=false bs=1 flip=false open=77.02 close=218.61 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-20 -118.75, 11-17 64.5, 11-11 3, 11-10 -3, 11-10 -83, 11-05 -41.16, 11-03 320
+flagged us-dealer-installment-contract-statement-late-charge-forgiven-signed-by-the-lender
+    -:bad WRONG | card=no liab=true bs=1 flip=false open=8204.1 close=7534.37 unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 10-12 -385, 10-31 61.12, 11-12 -385, 11-20 -19.25, 11-30 58.4
+silent us-lumber-yard-charge-account-new-charges-and-payments-sections-signed-by-the-store
+    -:good WRONG | card=no liab=false bs=1 flip=false open=412.8 close=331.48 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-04 214.6, 11-12 71.88, 11-19 45, 11-10 -412.8
+silent us-home-equity-loan-from-a-savings-named-lender-sections-with-attorney-costs
+    -:good WRONG | card=no liab=false bs=1 flip=false open=41200 close=40922.3 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-05 -640, 11-30 212.3, 11-30 150
+flagged ctl-us-home-equity-loan-from-a-savings-named-lender-sections-without-attorney-costs
+    -:bad WRONG | card=no liab=true bs=1 flip=false open=41200 close=40772.3 unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 11-05 -640, 11-30 212.3
+correct us-new-money-market-account-opened-at-zero-with-equal-transfers-no-running-balance
+    -:good | card=no liab=false bs=1 flip=false open=0 close=3756.18 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 5000, 11-09 -1250, 11-16 -400, 11-18 400, 11-30 6.18
+correct us-regional-checking-balance-column-first-after-date-is-last-with-minus-suffix-and-stars
+    -:good | card=no liab=false bs=1 flip=false open=402.18 close=null unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 1904.33, 11-03 -1210.5, 11-08 -74.9, 11-15 -150, 11-15 -12, 11-30 -10, 11-30 10
+flagged us-credit-union-visa-debits-and-credits-columns-with-principal-balance [right rows, warned]
+    -:bad | card=no liab=true bs=-1 flip=false open=611.05 close=732.71 unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 11-04 -52.11, 11-06 300, 11-13 -318.4, 11-22 -44.02, 11-30 -7.13
+correct us-business-checking-two-identical-deposits-and-a-returned-change-order-in-unsigned-sections
+    -:good | card=no liab=false bs=1 flip=false open=3310.4 close=4320.18 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 1204.75, 11-02 1204.75, 11-09 300, 11-04 -988.12, 11-09 -300, 11-23 -411.6
+flagged uk-motor-finance-quarterly-statement-late-payment-fee-removed-signed-by-the-lender
+    -:bad WRONG | card=no liab=true bs=1 flip=false open=7120.55 close=6582.42 unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 09-14 -215.4, 09-30 41.18, 10-14 -215.4, 10-20 -12, 10-31 40.02, 11-14 -215.4, 11-30 38.87
+silent uk-wedding-loan-naming-the-nominated-current-account-with-an-arrears-letter-charge
+    -:good WRONG | card=no liab=false bs=1 flip=false open=3408.2 close=3257.8 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-05 -188, 11-12 15, 11-30 22.6
+flagged ctl-uk-wedding-loan-same-rows-without-the-nominated-account-line
+    -:bad WRONG | card=no liab=true bs=1 flip=false open=3408.2 close=3257.8 unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 11-05 -188, 11-12 15, 11-30 22.6
+silent uk-bridging-loan-payments-received-and-interest-and-charges-sections-with-a-valuation-charge
+    -:good WRONG | card=no liab=false bs=1 flip=false open=3408.2 close=3257.8 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-05 -188, 11-12 15, 11-30 22.6
+flagged uk-credit-card-in-credit-at-both-ends-worded-in-credit-no-payment-this-month
+    negative:bad WRONG; positive:bad WRONG; bank:bad (untrue answer) | card=strong liab=false bs=1 flip=true open=140 close=43.51 unread=0 skipped=0/0
+      "Amounts verified, but this may not be a card: it has no card payment row, and row 1 looks like money paid in. Your card answer changes the signs; if it's a bank account, choose "It's not a card statem"
+      got 11-03 -24.99, 11-11 -41.5, 11-20 -30
+correct uk-student-account-overdrawn-throughout-pound-minus-signs-single-amount-no-running
+    -:good | card=no liab=false bs=1 flip=false open=-902.77 close=-762.17 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 1420, 11-02 -1310, 11-07 -23.41, 11-15 60, 11-21 -5.99
+correct uk-business-account-returned-salary-and-replacement-over-two-pages-with-sheet-numbers
+    -:good | card=no liab=false bs=1 flip=false open=6014.9 close=10853.3 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-06 -8420.16, 11-06 1102.4, 11-09 -1102.4, 11-12 14250, 11-20 -960, 11-30 -31.44
+correct uk-basic-account-full-month-names-date-once-pound-in-headings-refund-of-one-of-two-equal-buys
+    -:good | card=no liab=false bs=1 flip=false open=212.6 close=238.71 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 -4.35, 11-03 -4.35, 11-05 4.35, 11-14 45, 11-28 -14.54
+correct uk-mortgage-summary-by-year-debit-credit-columns-capital-repayment [justified note]
+    -:bad | card=no liab=true bs=-1 flip=false open=150220.4 close=146911.51 unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 12-31 -402.11, 03-02 905, 06-15 -99, 09-01 905, 11-30 2000
+correct uk-instant-saver-equal-transfers-in-and-out-minus-after-the-amount
+    -:good | card=no liab=false bs=1 flip=false open=1500 close=1503.04 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 250, 11-16 -250, 11-30 3.04
+correct uk-limited-company-overdraft-balance-with-od-suffix-crossing-zero-and-back
+    -:good | card=no liab=false bs=1 flip=false open=-1250 close=588.83 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 2180.4, 11-05 -1604.22, 11-11 -88, 11-16 -640.1, 11-24 1990.75
+correct ie-current-account-debit-credit-with-c-f-row-at-the-foot-of-page-one
+    -:good | card=no liab=false bs=1 flip=false open=640.05 close=null unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 -112.4, 11-04 -38.75, 11-06 1866.2, 11-10 -100, 11-12 -18.2, 11-24 -1400
+flagged eu-berlin-app-bank-english-booking-date-value-date-line-under-each-row-euro-suffix [right rows, warned]
+    -:bad | card=no liab=false bs=1 flip=false open=318.44 close=1814.36 unread=0 skipped=0/0
+      "Amounts verified, but check the dates: see the notes below."
+      got 11-03 2450, 11-04 -890, 11-09 -54.18, 11-15 -100, 11-22 100, 11-27 -9.9
+correct eu-spain-english-headings-operation-date-value-date-item-amount-balance-euro-suffix [justified note]
+    -:bad | card=no liab=false bs=1 flip=false open=null close=null unread=0 skipped=0/0
+      "Partly verified: 1 row can't be checked because the opening and closing balances weren't found. Enter them below to check every row."
+      got 11-02 -71.3, 11-05 1720.55, 11-12 -64.08, 11-18 -25, 11-29 -6
+correct eu-business-app-account-debit-credit-with-state-column-newest-first
+    -:good | card=no liab=false bs=1 flip=false open=2010 close=3721 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-30 -9, 11-12 -1480, 11-05 60.49, 11-05 -60.49, 11-03 3200
+correct ie-mortgage-half-yearly-lump-sum-redemption-debit-credit-DR-balance
+    -:good | card=no liab=false bs=1 flip=false open=-188420.9 close=null unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-05 1104.2, 11-18 5000, 11-30 -388.61
+correct ca-day-to-day-banking-description-withdrawals-deposits-dollar-headings-date-once-with-rebate
+    -:good | card=no liab=false bs=1 flip=false open=340.2 close=1474.67 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 85, 11-02 -36.12, 11-05 -91.53, 11-13 1488.07, 11-13 -300, 11-30 -16.95, 11-30 6
+correct ca-high-interest-savings-iso-dates-newest-first-spaced-dollar-signs [justified note]
+    -:bad | card=no liab=false bs=1 flip=false open=null close=null unread=0 skipped=0/0
+      "Partly verified: 1 row can't be checked because the opening and closing balances weren't found. Enter them below to check every row."
+      got 11-30 4.77, 11-15 -150, 11-03 600
+correct ca-mastercard-two-payments-partial-return-same-shop-same-day-number-column
+    negative:good; positive:good; bank:bad WRONG (untrue answer) | card=strong liab=false bs=1 flip=false open=388.9 close=205.02 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 10-28 6.42, 11-02 -250, 11-09 112.77, 11-09 -18.07, 11-19 -100, 11-22 5, 11-22 60
+correct ca-commercial-account-foreign-exchange-and-per-item-fees-balance-after-each-cheques-and-debits
+    -:good | card=no liab=false bs=1 flip=false open=11020.75 close=null unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-04 22000, 11-05 -17.5, 11-10 -9450, 11-19 -6856, 11-30 -17.5
+flagged ca-secured-line-of-credit-amount-column-minus-for-payments-with-credit-limit-box
+    -:bad WRONG | card=no liab=true bs=1 flip=false open=4210.4 close=4670.48 unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 11-03 140.22, 11-10 -500, 11-20 800, 11-30 19.86
+correct au-smart-access-value-date-wrapped-lines-year-column-heading-debit-credit-CR-balance
+    -:good | card=no liab=false bs=1 flip=false open=218.15 close=1207.05 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 1642.8, 11-04 -86.4, 11-09 -520, 11-18 12.5, 11-25 -60
+correct au-business-loan-facility-debits-credits-balance-debit-minus-prefix-dollar
+    -:good | card=no liab=false bs=1 flip=false open=-30500 close=-38237.42 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 -12400, 11-09 5000, 11-16 -150, 11-30 -201.44, 11-30 14.02
+correct au-cash-management-term-deposit-matures-and-is-reinvested-signed-amounts
+    -:good | card=no liab=false bs=1 flip=false open=65.4 close=276.63 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 20000, 11-02 412.33, 11-03 -20000, 11-14 -201.1
+correct au-new-credit-card-first-statement-from-nil-with-annual-fee-reversal-minus-credits
+    negative:good; positive:good; bank:bad WRONG (untrue answer) | card=strong liab=false bs=1 flip=false open=0 close=602.5 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-01 899, 11-13 -300, 11-19 3.5, 11-26 99, 11-27 -99
+correct nz-everyday-tran-type-prefix-overdrawn-start-OD-suffix-two-digit-year
+    -:good | card=no liab=false bs=1 flip=false open=-88.2 close=726.79 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 -540, 11-04 1322.6, 11-06 -97.33, 11-06 -12.4, 11-20 143, 11-30 -0.88
+correct nz-home-loan-fortnightly-payment-interest-signed-debt-as-negative-balance [justified note]
+    -:bad | card=no liab=false bs=1 flip=false open=null close=null unread=0 skipped=0/0
+      "Partly verified: 1 row can't be checked because the opening and closing balances weren't found. Enter them below to check every row."
+      got 11-10 720, 11-10 -301.18, 11-24 720, 11-24 -298.9
+correct in-savings-tran-date-chq-no-particulars-debit-credit-balance-branch-code-column
+    -:good | card=no liab=false bs=1 flip=false open=142310.55 close=195622.55 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 -412, 11-05 84200, 11-06 -26000, 11-12 -5000, 11-19 206, 11-30 318
+correct in-credit-card-type-column-dr-cr-after-amount-lakh-dues-box
+    negative:good; positive:good; bank:bad WRONG (untrue answer) | card=strong liab=false bs=1 flip=true open=18450 close=5246.25 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 642, 11-08 -18450, 11-14 2210.5, 11-17 -1105.25, 11-23 3499
+flagged in-personal-loan-statement-of-account-dues-and-receipts-first-disbursal [right rows, warned]
+    -:bad | card=no liab=false bs=1 flip=false open=0 close=null unread=0 skipped=0/0
+      "Amounts verified, but check the dates: see the notes below."
+      got 04-05 -300000, 05-05 10250, 05-05 -3125, 06-05 10250, 06-05 -3050.8
+correct sg-passbook-savings-withdrawal-minus-and-deposit-plus-in-headings
+    -:good | card=no liab=false bs=1 flip=false open=2901.1 close=6588.62 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 4120, 11-05 -68.5, 11-09 -54.2, 11-15 -310.4, 11-30 0.62
+flagged sg-live-fresh-card-previous-balance-row-in-table-CR-only-and-cancelled-order
+    negative:none WRONG typed:good WRONG; positive:none WRONG typed:good WRONG; bank:none (untrue answer); GREEN-BUT-WRONG after typing the true balances | card=strong liab=false bs=1 flip=false open=640.15 close=null unread=0 skipped=0/0
+      "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand."
+      got 11-03 -18.4, 11-08 640.15, 11-12 -88, 11-15 88, 11-21 -74.9
+flagged za-aspire-cheque-amount-with-Cr-suffix-and-balance-Cr-date-without-year
+    -:bad WRONG | card=no liab=false bs=1 flip=false open=1204.3 close=4197.22 unread=0 skipped=0/0
+      "Check needed: 1 row doesn't match the running balance; the rows don't add up to the closing balance."
+      got 11-02 3500, 11-03 -412.08, 11-05 -5.1, 11-07 880, 11-07 -35, 11-30 -60
+correct za-home-loan-access-facility-debit-credit-R-spaces [justified note]
+    -:bad | card=no liab=true bs=-1 flip=false open=812450.6 close=812239.32 unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 11-01 9120.4, 11-01 2500, 11-15 -4000, 11-30 -7340.12, 11-30 -69
+silent edge-store-credit-account-settled-in-the-month-only-total-debits-and-credits-printed [edge]
+    -:good WRONG | card=no liab=true bs=1 flip=false open=null close=null unread=0 skipped=0/0
+      "Verified: money in and money out match the totals printed on the statement."
+      got 11-04 240, 11-18 -240
+flagged edge-app-printout-with-the-words-today-and-yesterday-in-the-date-column [edge]
+    -:bad WRONG; rows 1/3 | card=no liab=false bs=1 flip=false open=null close=null unread=2 skipped=0/0
+      "Check needed: 2 table lines with amounts were not read."
+      got 12-24 -88.4
+flagged edge-formula-link-image-tag-and-at-sign-descriptions-running-balance [edge] [right rows, warned]
+    -:bad | card=no liab=true bs=1 flip=false open=100 close=null unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 11-02 -10, 11-03 -20, 11-04 -5, 11-05 50
+correct edge-headings-centred-over-wide-columns-with-numbers-flush-right-absolute-layout [edge]
+    -:good | card=no liab=false bs=1 flip=false open=500 close=794.5 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 -30, 11-09 -75.5, 11-20 400
+correct edge-130-rows-column-headings-only-on-the-first-page [edge]
+    -:good | card=no liab=false bs=1 flip=false open=50 close=932.82 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 08-15 -2.4, 08-15 -3.1, 08-16 41.25, 08-17 -7.99, 08-17 -2.4, 08-18 -3.1, 08-19 41.25, 08-19 -7.99, 08-20 -2.4, 08-21 -3.1, 08-22 41.25, 08-22 -7.99, 08-23 -2.4, 08-24 -3.1, 08-24 41.25, 08-25 -7.99, 08-26 -2.4, 08-26 -3.1, 08-27 41.25, 08-28 -7.99, 08-29 -2.4, 08-29 -3.1, 08-30 41.25, 08-31 -7.99, 08-31 -2.4, 09-01 -3.1, 09-02 
+flagged edge-krone-account-kr-prefix-on-every-amount [edge]
+    -:bad WRONG | card=no liab=false bs=1 flip=true open=null close=null unread=0 skipped=0/0
+      "Check needed: 1 row doesn't match the running balance."
+      got 11-02 -42, 11-05 -28000, 11-09 -311.5, 11-20 -2000
+flagged edge-current-account-with-balances-then-a-reserve-table-that-mirrors-two-sweeps [edge] [green, but the notes say lines were left out]
+    -:good WRONG; rows 3/5 | card=no liab=false bs=1 flip=false open=300 close=1650 unread=0 skipped=0/2
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 2100, 11-10 -500, 11-24 -250
+flagged edge-boat-club-account-opening-equals-closing-withdrawals-positive-deposits-in-brackets [edge]
+    -:bad WRONG | card=no liab=true bs=1 flip=false open=2000 close=2000 unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 11-04 310, 11-09 120, 11-21 -430
+flagged ctl-sg-live-fresh-card-same-page-without-a-bill-on-autopay [right rows, warned]
+    negative:none typed:good; positive:none typed:good; bank:none (untrue answer) | card=strong liab=false bs=1 flip=false open=640.15 close=null unread=0 skipped=0/0
+      "Not verified: this statement doesn't print balances or totals that could be found, so the amounts can't be checked. Enter its opening and closing balance below, or compare the total by hand."
+      got 11-03 -18.4, 11-08 640.15, 11-12 -88, 11-15 88, 11-21 -74.9
+flagged uk-home-improvement-loan-sections-with-a-late-payment-penalty
+    -:bad WRONG | card=no liab=true bs=1 flip=false open=9800 close=9576.4 unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 11-05 -310, 11-12 25, 11-30 61.4
+flagged ctl-uk-personal-loan-statement-same-sections-with-a-late-payment-penalty
+    -:bad WRONG | card=no liab=true bs=1 flip=false open=9800 close=9576.4 unread=0 skipped=0/0
+      "Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negat"
+      got 11-05 -310, 11-12 25, 11-30 61.4
+correct uk-app-bank-pdf-in-before-out-with-currency-in-brackets-before-the-column-name
+    -:good | card=no liab=false bs=1 flip=false open=301.77 close=322.13 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 -31.2, 11-06 120, 11-09 -28.44, 11-27 -40
+flagged us-cash-back-card-category-column-directpay-and-a-utility-online-payment [right rows, warned]
+    negative:bad; positive:bad; bank:bad WRONG (untrue answer) | card=strong liab=false bs=1 flip=false open=210.08 close=169.92 unread=0 skipped=0/0
+      "Check the card charges: the statement's balances and its payment rows point different ways. Compare a charge in the table with your statement."
+      got 11-07 -210.08, 11-19 -19.5, 11-03 54.16, 11-15 38.95, 11-24 96.31
+correct us-card-cardholder-number-headings-payments-then-transactions-spaced-minus
+    negative:good; positive:good; bank:bad WRONG (untrue answer) | card=strong liab=false bs=1 flip=false open=480.2 close=451.49 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-04 -150, 11-16 -64.95, 11-08 129.9, 11-13 47.2, 11-29 9.14
+correct us-savings-deposits-and-withdrawals-sections-with-equal-branch-deposit-and-withdrawal
+    -:good | card=no liab=false bs=1 flip=false open=900 close=951.12 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 1.12, 11-15 200, 11-28 50, 11-22 -200
+correct uk-building-society-passbook-style-receipts-before-payments
+    -:good | card=no liab=false bs=1 flip=false open=1020.4 close=null unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-04 742.15, 11-05 -200, 11-12 -88.02, 11-19 14.6
+61 probes, 53 realistic; realistic: 34 correct, 15 flagged, 4 silent; right rows but warned: 6
+cert58: 36 correct, 20 flagged, 5 silent
