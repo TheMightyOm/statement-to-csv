@@ -130,6 +130,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   if (res.payRisk) problems.push('a row that reads like a card payment is cancelled out by an equal row, so their signs may be swapped');
   // A blank back page is normal, so an unreadable page matters only when no printed closing balance proves that nothing is missing.
   if (res.emptyPages?.length && (closing == null || res.carriedOnly) && !typedClosing) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), and no closing balance was found to show that nothing is missing`);
+  if (res.failedRows) problems.push(`${res.failedRows} row${res.failedRows === 1 ? ' is' : 's are'} marked failed or declined. If ${res.failedRows === 1 ? 'that payment' : 'those payments'} never happened, remove ${res.failedRows === 1 ? 'it' : 'them'}`);
   if (res.emptyPages?.length && res.broughtOnly && !typedClosing) problems.push(`page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), so its transactions are missing`);
   if (res.mergedWithGap && !typedClosing) problems.push(`this file holds more than one statement, and page ${res.emptyPages.join(', ')} has no readable text (it may be a picture), so its transactions may be missing`);
   if (res.cancelledBox) problems.push(`${res.cancelledBox.rows} rows under "${res.cancelledBox.title.slice(0, 40)}" cancel each other out, so the totals can't show whether they are real transactions or only a summary box`);

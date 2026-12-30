@@ -366,12 +366,15 @@ function findBalances(lines, amt, decimalComma) {
       if (isClose && closing == null) { closing = val; closeC.push(val); }
     }
   }
-  const asOn = [];
+  const asOn = [], asOnDates = [];
   lines.forEach((l, i) => {
     // "Balance on 30 November 2026" at the end of a line, its amount alone on the next one
     const next = lines[i + 1], wrapped = /balance\s+(as\s+)?(on|at|of)\s+[\w\s/.,-]{4,20}$/i.test(l.text) && !amt(l.cells[l.cells.length - 1].text) && next && next.page === l.page && l.y - next.y <= l.h * 2.6 && next.cells.length === 1 && amt(next.cells[0].text);
-    const parts = (wrapped ? l.text + ' ' + next.text : l.text).split(/(?=balance\s+(?:as\s+)?(?:on|at|of)\b)/i); for (const part of parts) { const v = amountAfter(part, /balance\s+(as\s+)?(on|at|of)\b/i, amt, decimalComma); if (v != null) asOn.push(v); }
+    const parts = (wrapped ? l.text + ' ' + next.text : l.text).split(/(?=balance\s+(?:as\s+)?(?:on|at|of)\b)/i); for (const part of parts) { const v = amountAfter(part, /balance\s+(as\s+)?(on|at|of)\b/i, amt, decimalComma); if (v != null) { asOn.push(v); asOnDates.push(part.match(/^balance\s+(?:as\s+)?(?:on|at|of)\s+(\d{1,2}(?:st|nd|rd|th)?[\s\/.-]+[a-z\d]+[\s\/.,-]+\d{2,4}|[a-z]{3,9}\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}|\d{4}-\d\d-\d\d)(?![\d,.]*\d)/i)?.[1]); } }
   });
+  // The dates say which one is the opening balance; a page may print the latest first.
+  const when = ['DMY', 'MDY'].map(o => asOnDates.map(d => { const x = d && parseDate(d.replace(/(\d)(st|nd|rd|th)\b/i, '$1'), o); return x ? iso(x) : null; })).find(list => list.every(Boolean));
+  if (when && asOn.length >= 2 && when[0] > when[when.length - 1]) asOn.reverse();
   if (asOn.length >= 2) { if (opening == null) opening = asOn[0]; if (closing == null) closing = asOn[asOn.length - 1]; openC.push(asOn[0]); closeC.push(asOn[asOn.length - 1]); }
   return { opening, closing, openC, closeC, mid, totals };
 }
@@ -862,7 +865,7 @@ export function parseStatement(pages, opts = {}) {
     if (best.sg === -1 && txns.some(t => t.debit || t.credit)) { balanceSign = -1; liabilityHint = true; } // money owed: keep the printed column signs and say so // money owed: the printed columns already give the direction
     else if (best.sg === -1 && liabilityWords && depositAccount) { flipped = true; liabilityHint = true; for (const t of txns) t.amount = -t.amount; } // loan and deposit words both: flip to match the balances, but never go green
     else if (best.sg === -1 && liabilityWords) { balanceSign = -1; liabilityHint = true; } // a loan printed the other way: keep the signs and say so
-    else if (best.sg === -1) { reversedMix = txns.some(t => t.amountRaw && !t.amountRaw.mark && t.amountRaw.value < 0) && txns.some(t => t.amountRaw && !t.amountRaw.mark && t.amountRaw.value > 0); flipped = true; for (const t of txns) t.amount = -t.amount; }
+    else if (best.sg === -1 && !txns.some(t => t.amountRaw?.plus)) { reversedMix = txns.some(t => t.amountRaw && !t.amountRaw.mark && t.amountRaw.value < 0) && txns.some(t => t.amountRaw && !t.amountRaw.mark && t.amountRaw.value > 0); flipped = true; for (const t of txns) t.amount = -t.amount; }
     else if (liabilityWords && !depositNamed && !txns.some(t => t.debit || t.credit) && txns.filter(t => t.balance != null).every(t => t.balance >= 0)) {
       liabilityHint = true; // never flip on words alone: keep the printed signs and let the page ask
     }
@@ -892,7 +895,8 @@ export function parseStatement(pages, opts = {}) {
       else {
         const plain = txns.filter(t => t.amountRaw && !t.amountRaw.mark).map(t => t.amountRaw.value), secs = txns.map(t => t.sectionSign || 0);
         sumReversed = (plain.some(v => v < 0) && plain.some(v => v > 0)) || (secs.includes(1) && secs.includes(-1)) || (txns.some(t => t.debit) && txns.some(t => t.credit));
-        flipped = true; for (const t of txns) t.amount = -t.amount;
+        // A printed plus is money in, whatever the balances say: leave the rows as they are, and the total shows the mismatch.
+        if (!txns.some(t => t.amountRaw?.plus)) { flipped = true; for (const t of txns) t.amount = -t.amount; }
       }
     }
   }
@@ -1001,7 +1005,7 @@ export function parseStatement(pages, opts = {}) {
   const paidIn = !allMarked && outRows.length > 0 && !depositNamed && outRows.every(t => namesNobody(t.description || '') && /^payments? (made|received)\b/i.test(t.sectionTitle || '')) && !txns.some(t => t.amount > 0 && IN_ROW.test(t.description || ''));
   const supplier = outRows.some(t => /\bcredit note\b/i.test(t.description || '')) && txns.some(t => t.amount > 0 && /\binvoice\b/i.test(t.description || ''));
   // Only savings pages print a yield or call themselves an ISA. With no loan named, interest there is the holder's.
-  const saves = !loanTitle && !flipped && balanceSign === 1 && allLines.some(l => /annual percentage yield|\bapy\b|^(\S+ ){0,4}isa( statement| account)?$/i.test(l.text.trim())) && !allLines.some(l => /\b(loan|mortgage|heloc|line of credit)\b/i.test(l.text));
+  const saves = !loanTitle && !flipped && balanceSign === 1 && allLines.some(l => /annual percentage yield|\bapy\b|^(\S+ ){0,4}(isa|saver|savings)( statement| account)*$/i.test(l.text.trim())) && !allLines.some(l => /\b(loan|mortgage|heloc|line of credit)\b/i.test(l.text));
   const noEvidence = !looksLikeCard && !saves && !paysACard && votes.holder <= votes.lender && (autoFlipped || (!named && !allMarked && !checking));
   // Balances printed as money owed (negative, D or DR) that add up with the amounts already show the signs are the holder's.
   const printed = txns.filter(t => t.balance != null).map(t => t.balance);
@@ -1294,7 +1298,9 @@ export function parseStatement(pages, opts = {}) {
   const cardTitle = allLines.slice(0, 6).some(l => l.text.length < 70 && /\bcredit card\b|\bmaster\s?card\b|\bvisa\b/i.test(l.text) && !/\bdebit\b|\bloan\b|line of credit/i.test(l.text));
   const isPay = t => PAY_RE.test(t.description || '') && !NOT_PAY_RE.test(t.description || '');
   const cardProven = cardTitle && !looksLikeCard && txns.some(t => isPay(t) && t.amount > 0) && txns.some(t => t.amount < 0) && !txns.some(t => t.amount < 0 && (isPay(t) || /refund|\breturn(ed)?\b|revers|\bcredit\b/i.test(t.description || '')));
-  return { kind: 'statement', cardProven, cardCredit: cardCredit && !looksLikeCard, twoAmounts: tabled.some(x => x.row.twoAmounts), inOutShort: inOutShort && !looksLikeCard && !liabilityHint, wrongWay: wrongWay.length ? wrongWay[0].description : looseMark || allMinus ? 'OD' : '', lostDated, cards: [...cards], checksGrid: checksGrid.map(l => l.text), doubled, totalRefund, sumReversed, reversedMix: reversedMix || (sumReversed && !looksLikeCard), currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape: debtShape || paidIn, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  // A "Status" column: payments that failed or were declined are listed but never moved any money.
+  const failedRows = allLines.some(l => l.cells.length > 2 && l.cells.some(c => /^status$/i.test(c.text.trim()))) ? txns.filter(t => /\b(failed|declined|rejected|cancelled|canceled)$/i.test((t.description || '').trim())).length : 0;
+  return { kind: 'statement', failedRows, cardProven, cardCredit: cardCredit && !looksLikeCard, twoAmounts: tabled.some(x => x.row.twoAmounts), inOutShort: inOutShort && !looksLikeCard && !liabilityHint, wrongWay: wrongWay.length ? wrongWay[0].description : looseMark || allMinus ? 'OD' : '', lostDated, cards: [...cards], checksGrid: checksGrid.map(l => l.text), doubled, totalRefund, sumReversed, reversedMix: reversedMix || (sumReversed && !looksLikeCard), currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape: debtShape || paidIn, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
