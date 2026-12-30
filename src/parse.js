@@ -173,9 +173,9 @@ const ROLE_WORDS = [
   ['date', /^sale$|^(trans(action)?\.?\s*|sale\s*|purchase\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
   ['balance', /^(running\s*|closing\s*|available\s*)?bal(ance)?\.?$|^balance\s+(owing|owed|due)$|^(ending\s*)?daily\s*balance$|^balance\s*(after|remaining)?$/i],
   ['num', /^s\.?\s*no\.?$|^sr\.?\s*no\.?$|^card\s*(used|no\.?|number)$|^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
-  ['debit', /^(debits?|disbursements?|draw-?\s?downs?|(amount\s+)?borrow(ed|ings?)|withdrawals?|distributions?|payments?\s*[-\u2013]\s*out|payments?\s+out|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|advances?|withdrawals?\s*\/\s*debits?|debits?\s*\/\s*withdrawals?|(checks|cheques)\s*\/\s*debits?|withdrawn|(amounts?\s*)?subtracted|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*(\/|&|and)\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
-  ['credit', /^(credits?|repayments?|deposits?|lodg[e]?ments?|contributions?|invested|payments?\s*[-\u2013]\s*in|payments?\s+in|receipts?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|credits?\s*\/\s*deposits?|payments?\s*\/\s*credits?|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
-  ['amount', /^(amount|transaction\s*amount|amt|(withdrawal|debit)s?\s*\(dr\.?\)\s*\/\s*(deposit|credit)s?\s*\(cr\.?\))$/i],
+  ['debit', /^(debits?|disbursements?|draw-?\s?downs?|(amount\s+)?borrow(ed|ings?)|withdrawals?|distributions?|payments?\s*[-\u2013]\s*out|payments?\s+out|paid\s*out|(money|funds)\s*out|funds\s+advanced|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|advances?|withdrawals?\s*\/\s*debits?|debits?\s*\/\s*withdrawals?|(checks|cheques)\s*\/\s*debits?|withdrawn|(amounts?\s*)?subtracted|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*(\/|&|and)\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
+  ['credit', /^(credits?|repayments?|deposits?|lodg[e]?ments?|contributions?|invested|payments?\s*[-\u2013]\s*in|payments?\s+in|receipts?|paid\s*in|(money|funds)\s*in|payments?\s+received|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|credits?\s*\/\s*deposits?|payments?\s*\/\s*credits?|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
+  ['amount', /^(debits\s*\/\s*credits|amount|transaction\s*amount|amt|(withdrawal|debit)s?\s*\(dr\.?\)\s*\/\s*(deposit|credit)s?\s*\(cr\.?\))$/i],
   ['drcr', /^(dr\s*\/\s*cr|cr\s*\/\s*dr|type|d\/c|debit\s*\/\s*credit)$/i],
   ['description', /^(description|details?|transaction(s)?|transaction\s*(details|description)|particulars|payee|memo|narrative|narration|remarks|merchant|reference|description\s*of\s*transaction|merchant\s*name(\s*or\s*transaction\s*description)?|(?!.*\b(date|amount|balance|debit|credit)\b)[a-z ]{0,30}\b(details|description))$/i],
 ];
@@ -232,6 +232,9 @@ function findHeader(line) {
   if (/minimum (re)?payment|credit limit|payment due|available credit/i.test(line.text)) return null; // a card's payment box, not a table
   const cells = splitHeaderCells(line);
   if (!cells.some(c => c.role === 'date') && cells.some(c => c.role === 'date2')) cells.find(c => c.role === 'date2').role = 'date';
+  // A plain "Payments" column is whatever the column beside it isn't: out beside "Deposits", in beside "Charges".
+  const pays = cells.filter(c => !c.role && /^payments?$/i.test(normHeader(c.text))), has = r => cells.some(c => c.role === r);
+  if (pays.length === 1 && has('credit') !== has('debit')) pays[0].role = has('credit') ? 'debit' : 'credit';
   const roles = cells.map(c => c.role).filter(Boolean);
   const numeric = roles.filter(r => ['debit', 'credit', 'amount', 'balance'].includes(r)).length;
   if (cells.length === 2 && roles.includes('date') && roles.includes('amount')) cells.find(c => c.role === 'amount').role = 'balance'; // DATE | AMOUNT with no description: a daily balance table
@@ -898,7 +901,13 @@ export function parseStatement(pages, opts = {}) {
   const CARD_HINTS = /credit card|\bvisa\b|mastercard|american express|\bamex\b|discover card|card used|cardholder|cardmember|purchases|interest charged|balance transfers?|corporate card|business card|charge card|fuel card|card program|card account|card statement/i;
   const AD = /\bapply\b|offer|learn more|www\.|introductory|rates? from|ask (us|in branch)|pre-?approved|switch to/i;
   const summaryLines = allLines.filter(l => { const f = l.cells[0]?.text || ''; return !(parseDate(f, order) || splitLeadingDate(f, order)) && !AD.test(l.text); });
-  const bankWords = summaryLines.some(l => l.text.length < 70 && !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s*=|\(savings|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|spending account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|personal account|spending account|sort code|\bbsb\b|\bifsc\b|\b(beginning|ending)\s+balance\b/i.test(l.text)); // card statements say previous/new balance
+  // The page's own title says "Credit Card Statement" and nothing there names a deposit account. "Beginning balance" doesn't outweigh that.
+  const titleLines = allLines.slice(0, 8).filter(l => l.text.length < 70 && !l.cells.some(c => amt(c.text)) && !parseDate(l.cells[0]?.text || '', order));
+  // Sections called "Purchases" and "Payments and Credits" side by side are how a card bill is laid out, too.
+  const heading = re => allLines.some(l => re.test(l.text.trim()));
+  const cardTitled = (heading(/^purchases( and (other )?(debits|adjustments|charges))?$/i) && heading(/^payments?( (and|&) (other )?credits)?$/i) && !heading(/^(deposits?|withdrawals?)\b[^\d]*$/i)
+    || titleLines.some(l => /\b(credit|store|charge|rewards)\s+card\b|\bmaster\s?card\b|\bamerican express\b|\bvisa\b/i.test(l.text) && !/debit|prepaid|payroll|linked|payment|\bto\b|\bfrom\b|builder/i.test(l.text))) && !titleLines.some(l => /checking|chequing|savings|current account|deposit account|money market|prepaid|debit/i.test(l.text));
+  const bankWords = summaryLines.some(l => l.text.length < 70 && !(cardTitled && /\b(beginning|ending)\s+balance\b/i.test(l.text)) && !/\bapy\b|%|cash\s*back|rewards?|redcard|savings\s*=|\(savings|savings\s+(earned|this|to date|program)|you\s+saved/i.test(l.text) && !/\b(pay(ment)?s?|autopay|direct debit|collected|withdrawn|taken|deducted|debited)\b/i.test(l.text) && /overdraft|line of credit|checking|chequing|current account|savings|deposit account|building society|everyday account|spending account|transaction account|share draft|share account|regular shares?|share savings|money market|certificate account|personal account|spending account|sort code|\bbsb\b|\bifsc\b|\b(beginning|ending)\s+balance\b/i.test(l.text)); // card statements say previous/new balance
   const splitCols = txns.some(t => t.debit || t.credit);
   // Card terms never come from a bank's linked-card box ("Your linked card ****1234", "Credit builder card").
   const cardLines = summaryLines.filter(l => !/\blinked\b|credit[- ]builder|your\s+\w*\s*card\s*(ending|\*{2,}|x{2,})/i.test(l.text));
@@ -917,7 +926,7 @@ export function parseStatement(pages, opts = {}) {
   const anyTerms = new Set(cardLines.map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()).filter(t => !/credit limit|available credit/.test(t)));
   // Wages paid in by direct deposit: a bank account, whatever box about a card is printed beside it.
   const wagesIn = !allLines.some(l => /credit card|card services|master\s?card|american express/i.test(l.text)) && txns.some(t => t.amount > 0 && /\b(direct|dir)\s?dep(osit)?\b|\bsalary\b|\bpayroll\b.*\bdep(osit)?\b|\bdep(osit)?\b.*\bpayroll\b/i.test((t.description || '') + ' ' + (t.type || '')));
-  const cardStrong = !wagesIn && !bankSections && ((!bankLike && cardLines.some(l => CARD_TERMS.test(l.text))) || (bankLike && cardShaped && anyTerms.size >= 2) || (bankLike && cardShaped && labelledTerms.size >= 2 && [...labelledTerms].some(t => !/credit limit|available credit/.test(t)))); // overdraft lines also print a limit and available credit; only bills print a minimum payment or due date
+  const cardStrong = !wagesIn && !bankSections && ((cardTitled && cardShaped && !bankWords) || (!bankLike && cardLines.some(l => CARD_TERMS.test(l.text))) || (bankLike && cardShaped && anyTerms.size >= 2) || (bankLike && cardShaped && labelledTerms.size >= 2 && [...labelledTerms].some(t => !/credit limit|available credit/.test(t)))); // overdraft lines also print a limit and available credit; only bills print a minimum payment or due date
   const payRows = !txns.some(t => t.balance != null) && txns.some(t => PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description) && /thank\s*you|autopay|payment\s+received/i.test(t.description));
   const cardWeak = !cardStrong && !wagesIn && !bankLike && !bankSections && (cardLines.filter(l => CARD_HINTS.test(l.text) && !/debit\s+card/i.test(l.text)).length >= 1 || payRows); // a bank's Visa debit card is not a credit card
   // Loans and lines of credit print "payment due date" and "minimum payment" too: their own words win over the card guess.
@@ -1020,8 +1029,13 @@ export function parseStatement(pages, opts = {}) {
   const limitLine = !top.some(t => /\b(checking|chequing|cheque|savings?|saver|current account|deposit|everyday|transaction account|isa|money market|bank account)\b/i.test(t)) && !bankWords
     && allLines.some(l => l.text.length < 90 && l.cells.some(c => amt(c.text)) && /\b(spending|credit|borrowing|facility|purchase|funding)\s+limit\b|\bavailable\s+(to\s+(use|spend|draw|borrow)|credit|facility)\b|\bunused\s+(credit|facility|limit)\b/i.test(l.text) && !/overdraft/i.test(l.text));
   const titleDebt = (creditTitle || limitLine) && !looksLikeCard && !named && !allMarked && !owedNegative && outRows.length > 0;
-  if (holderSide && !titleDebt) { /* nothing to warn about */ }
-  else if (titleDebt || noProof || shopRefunds || (onlyCosts && spent.length < 2) || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
+  // Rows alone can't prove whose side the signs are on: a draw can be called "Payroll" and a repayment "Mastercard ending 8821". With one plain amount
+  // column and no running balance, the page itself has to name a deposit account.
+  const pageProof = looksLikeCard || named || allMarked || owedNegative || depositNamed || hasBalance || outRows.length === 0 || inOutCheck === true
+    || allLines.slice(0, 14).some(l => l.text.length < 90 && !/\b(loan|finance|credit|mortgage|lend(er|ing)|facility|advance|instal?lment)\b/i.test(l.text) && /\biban\b|\bsort code\b|\bbsb\b|\bifsc\b|\bprepaid\b|\bwallet\b|\bpassbook\b|\b(visa|mastercard) debit\b|\bisa\b|\bfixed (rate )?(bond|deposit)\b|^bank statement$|\bbanking$|^spending$|^((?!store|customer|charge|purchase|supplier|trade|billing|shop)\S+ ){1,3}account( transactions| statement)?$|^account (transactions|statement)\b|^(\S+ ){0,4}(checking|chequing)( account)?( statement)?($|\s{2,})/i.test(l.text.trim()))
+    || allLines.some(l => /^total\s+(overdraft|returned\s+item)\s+fees\b/i.test(l.text.trim())); // the fee box US law puts on deposit accounts only
+  if (holderSide && !titleDebt && pageProof) { /* nothing to warn about */ }
+  else if (!pageProof || titleDebt || noProof || shopRefunds || (onlyCosts && spent.length < 2) || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');
@@ -1353,8 +1367,8 @@ function readRow(l, header, order, amt) {
     const dc = header.cols.find(k => k.role === 'drcr');
     if (dc && !header.typeWords && near(c, dc) && /^(dr|cr|d|c|debit|credit)\.?$/i.test(c.text)) { drcrMark = /^(cr|c|credit)/i.test(c.text) ? 'CR' : 'DR'; continue; }
     if (!date && header.date && near(c, header.date) && /^\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?$/.test(clean) && !parseDate(clean, order)) { badDate = true; continue; }
-    const a = amt(c.text);
-    if (a && c.x1 > numericLeft - 40 && (c.x0 > descLeft - 2 || dateRight)) { numTokens.push({ ...c, a }); continue; }
+    const a = amt(c.text), descLast = !!header.desc && header.numeric.length > 0 && header.numeric.every(k => k.x1 < header.desc.x0); // "Remarks" printed after the balance
+    if (a && c.x1 > numericLeft - 40 && (c.x0 > descLeft - 2 || dateRight || descLast)) { numTokens.push({ ...c, a }); continue; }
     if (numCol && near(c, numCol) && !(header.desc && Math.min(c.x1, header.desc.x1 + 200) - Math.max(c.x0, header.desc.x0) > (c.x1 - c.x0) * 0.6 && Math.abs(c.x0 - header.desc.x0) < Math.abs(c.x0 - numCol.x0))) { refs.push(c.text); parts.push({ x: c.x0, t: c.text }); if (nzColumns) desc.push(c.text); continue; }
     desc.push(c.text); parts.push({ x: c.x0, t: c.text });
   }

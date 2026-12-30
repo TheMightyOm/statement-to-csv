@@ -1,0 +1,69 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1957 >>
+stream
+BT /F1 8.5 Tf 40.00 800.00 Td (Business Credit Card Statement) Tj ET
+BT /F1 8.5 Tf 40.00 786.00 Td (Account ending in 4471) Tj ET
+BT /F1 8.5 Tf 40.00 772.00 Td (Statement period 10/01/2026 - 10/31/2026) Tj ET
+BT /F1 8.5 Tf 40.00 750.00 Td (Beginning balance) Tj ET
+BT /F1 8.5 Tf 269.90 750.00 Td ($800.00) Tj ET
+BT /F1 8.5 Tf 40.00 736.00 Td (Payments and credits) Tj ET
+BT /F1 8.5 Tf 265.30 736.00 Td (-$800.00) Tj ET
+BT /F1 8.5 Tf 40.00 722.00 Td (Purchases) Tj ET
+BT /F1 8.5 Tf 269.90 722.00 Td ($562.35) Tj ET
+BT /F1 8.5 Tf 40.00 708.00 Td (Ending balance) Tj ET
+BT /F1 8.5 Tf 269.90 708.00 Td ($562.35) Tj ET
+BT /F1 8.5 Tf 40.00 694.00 Td (Credit limit) Tj ET
+BT /F1 8.5 Tf 262.80 694.00 Td ($5,000.00) Tj ET
+BT /F1 8.5 Tf 40.00 670.00 Td (Payments and credits) Tj ET
+BT /F1 8.5 Tf 40.00 656.00 Td (Date) Tj ET
+BT /F1 8.5 Tf 110.00 656.00 Td (Description) Tj ET
+BT /F1 8.5 Tf 511.70 656.00 Td (Amount) Tj ET
+BT /F1 8.5 Tf 40.00 642.00 Td (10/14) Tj ET
+BT /F1 8.5 Tf 110.00 642.00 Td (Payment - thank you) Tj ET
+BT /F1 8.5 Tf 505.30 642.00 Td (-$800.00) Tj ET
+BT /F1 8.5 Tf 40.00 620.00 Td (Purchases) Tj ET
+BT /F1 8.5 Tf 40.00 606.00 Td (Date) Tj ET
+BT /F1 8.5 Tf 110.00 606.00 Td (Description) Tj ET
+BT /F1 8.5 Tf 511.70 606.00 Td (Amount) Tj ET
+BT /F1 8.5 Tf 40.00 592.00 Td (10/02) Tj ET
+BT /F1 8.5 Tf 110.00 592.00 Td (AWS EMEA) Tj ET
+BT /F1 8.5 Tf 509.90 592.00 Td ($120.50) Tj ET
+BT /F1 8.5 Tf 40.00 578.00 Td (10/06) Tj ET
+BT /F1 8.5 Tf 110.00 578.00 Td (SLACK T02) Tj ET
+BT /F1 8.5 Tf 514.50 578.00 Td ($49.00) Tj ET
+BT /F1 8.5 Tf 40.00 564.00 Td (10/09) Tj ET
+BT /F1 8.5 Tf 110.00 564.00 Td (HERTZ RENT A CAR) Tj ET
+BT /F1 8.5 Tf 509.90 564.00 Td ($310.25) Tj ET
+BT /F1 8.5 Tf 40.00 550.00 Td (10/19) Tj ET
+BT /F1 8.5 Tf 110.00 550.00 Td (UBER TRIP) Tj ET
+BT /F1 8.5 Tf 514.50 550.00 Td ($18.40) Tj ET
+BT /F1 8.5 Tf 40.00 536.00 Td (10/22) Tj ET
+BT /F1 8.5 Tf 110.00 536.00 Td (STAPLES 0118) Tj ET
+BT /F1 8.5 Tf 514.50 536.00 Td ($64.20) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000002221 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2347
+%%EOF
