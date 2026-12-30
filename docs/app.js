@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=2982030b';
-import { parseStatement, toCSV, inRange, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=2982030b';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=2982030b';
-import { toJournal, currencyCode } from './journal.js?v=2982030b';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=87fbf460';
+import { parseStatement, toCSV, inRange, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=87fbf460';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=87fbf460';
+import { toJournal, currencyCode } from './journal.js?v=87fbf460';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=2982030b';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=87fbf460';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -245,7 +245,8 @@ function renderSummary() { syncRange();
   // Date and coverage warnings: things the balance check cannot see.
   const w = [];
   if (r.emptyPages?.length) { const many = r.emptyPages.length > 1; w.push(`Page${many ? 's' : ''} ${r.emptyPages.join(', ')} ${many ? 'have' : 'has'} no readable text. If ${many ? 'they aren\'t' : 'it isn\'t'} blank, any transactions there are missing from this table.`); }
-  if (state.removed.length) w.push(`You removed ${state.removed.length} row${state.removed.length === 1 ? '' : 's'} by hand (${state.removed.slice(0, 5).map(x => fmt(x.row.amount)).join(', ')}${state.removed.length > 5 ? ', \u2026' : ''}). ${state.removed.length === 1 ? 'It is' : 'They are'} not in the file. Press ${/Mac/.test(navigator.platform) ? '\u2318' : 'Ctrl+'}Z to put ${state.removed.length === 1 ? 'it' : 'them'} back.`);
+  if (state.removed.length) w.push(`You removed ${state.removed.length} row${state.removed.length === 1 ? '' : 's'} by hand (${state.removed.slice(0, 5).map(x => fmt(x.row.amount)).join(', ')}${state.removed.length > 5 ? ', \u2026' : ''}). ${state.removed.length === 1 ? 'It is' : 'They are'} not in the file.`);
+  const removedNote = state.removed.length ? w[w.length - 1] : null;
   if (r.cards?.length > 1) w.push(`This bill lists transactions under ${r.cards.length} cards (ending ${r.cards.slice(0, 6).join(', ')}). They are in one list, and the file doesn't say which card each row is from.`);
   if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} ${r.numericDates ? `couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}. Switch the date order above.` : "couldn't be read. Compare those rows with your statement."}`);
   if (r.outOfPeriod) w.push(`${r.outOfPeriod} date${r.outOfPeriod === 1 ? ' falls' : 's fall'} well outside the statement period. Check the year and the date order.`);
@@ -253,12 +254,16 @@ function renderSummary() { syncRange();
   const future = state.txns.filter(x => x.date > today).length;
   if (future) w.push(`${future} date${future === 1 ? ' is' : 's are'} in the future. Check the year.`);
   if (r.year && r.year.assumed && (r.year.source === 'text' || r.year.source === 'today')) w.push("No statement period was found, so the year was guessed. Check it, and change it above if needed.");
-  if (r.summarySkipped) w.push(`${r.summarySkipped} row${r.summarySkipped === 1 ? ' was' : 's were'} left out because a later table repeats them exactly (same date, amount and description), like a fee summary. If they are real transactions, compare with your statement.`);
+  if (r.summarySkipped) w.push(`${r.summarySkipped} row${r.summarySkipped === 1 ? ' was' : 's were'} left out because a later table repeats rows already listed, like a fee summary. If they are real transactions, compare with your statement.`);
   if (r.looksLikeCard && state.cardChoice && state.cardSign === -1) w.push('The summary above uses the statement\'s own signs; the table and the file use your choice for charges and payments.');
   else if (state.checkSign === -1 && !r.looksLikeCard) w.push('The summary above uses the statement\'s own signs, which are the opposite of the signs in the table and the file.');
   if (r.dateOrderGuessed) w.push("These dates could be month/day or day/month. Check a few against your statement.");
   if (r.pendingSkipped) w.push(r.pendingSkipped === 1 ? '1 pending transaction was left out, because it hasn\'t posted yet.' : `${r.pendingSkipped} pending transactions were left out, because they haven't posted yet.`);
-  const ul = $('warnings'); ul.replaceChildren(...w.map(t => el('li', '', t))); ul.hidden = !w.length;
+  const ul = $('warnings'); ul.replaceChildren(...w.map(t => {
+    const li = el('li', '', t);
+    if (t === removedNote) { const b = el('button', 'link', state.removed.length === 1 ? 'Put it back' : 'Put the last one back'); b.type = 'button'; b.addEventListener('click', undoRemove); li.append(' ', b); } // phones have no Ctrl key
+    return li;
+  })); ul.hidden = !w.length;
   state.mismatch = new Set(c.mismatches);
 }
 
@@ -291,7 +296,7 @@ function renderTable() {
       renderAll();
       const nextBtn = document.querySelector(`[data-key="${Math.min(i, state.txns.length - 1)}:del"]`); (nextBtn || $('add-row')).focus({ preventScroll: true });
       if (unused) status('Removed the blank row.');
-      else status(`Removed row ${i + 1}. Press Undo or ${/Mac/.test(navigator.platform) ? '\u2318' : 'Ctrl+'}Z to put it back.`, false, { label: 'Undo', run: undoRemove });
+      else status(`Removed row ${i + 1}. ${matchMedia('(pointer: coarse)').matches ? 'Press Undo' : `Press Undo or ${/Mac/.test(navigator.platform) ? '\u2318' : 'Ctrl+'}Z`} to put it back.`, false, { label: 'Undo', run: undoRemove });
     });
     del.append(b); tr.append(del);
     body.append(tr);

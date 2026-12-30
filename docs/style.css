@@ -112,6 +112,7 @@ button.quiet[aria-pressed="true"] { border-color: var(--blue); color: var(--blue
 .controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); max-width: 100%; }
 .controls #download, .controls #download-generic { margin-left: auto; }
 button.link { background: none; border: none; color: var(--blue); padding: 0 4px; min-height: 0; text-decoration: underline; font-size: inherit; }
+#warnings button.link { min-height: 36px; padding: 0 6px; }
 .date-note { font-size: 13px; color: var(--muted); align-self: center; }
 select:disabled { opacity: .55; }
 .hint { font-size: 14px; color: var(--muted); margin: 6px 0 10px; }
