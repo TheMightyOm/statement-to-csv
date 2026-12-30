@@ -461,7 +461,7 @@ export function parseStatement(pages, opts = {}) {
   let period = findPeriod(allLines, order);
   if (period && period.order && period.order !== order && !opts.dateOrder && det.guessed) return parseStatement(pages, { ...opts, dateOrder: period.order });
 
-  let header = null, prevHeader = null, recent = [], ignoring = false, tail = null; const tabled = [], skippedRows = [];
+  let header = null, prevHeader = null, recent = [], ignoring = false, tail = null, inSummary = false, recap = false; const tabled = [], skippedRows = [];
   let alignedPage = null, baseHeader = null;
   const txns = [], unread = [], conts = []; let openCol = null, closeCol = null, cardCredit = false, bottomOpen = null;
   let lastDate = null, section = 0, titleSince = false, pendingDate = null, groupSum = 0, badDates = 0, pendingSkipped = 0, summarySkipped = 0, skipNextBalanceWord = false;
@@ -535,7 +535,7 @@ export function parseStatement(pages, opts = {}) {
       const accountTable = !!header.desc && header.numeric.some(c => c.role === 'balance') && header.numeric.some(c => /^(debit|credit|amount)$/.test(c.role)) && !/loan|outstanding|principal|install?ment|remaining/i.test(l.text);
       const firstRow = allLines.slice(li + 1, li + 6).find(x => x.page === l.page && x.cells.length > 2 && (parseDate(x.cells[0].text, order) || splitLeadingDate(x.cells[0].text, order)));
       if (accountTable && header.pending && firstRow && firstRow.cells.filter(c => amt(c.text)).length >= 2 && !/^\s*pending( transactions?)?\s*$/i.test(headingCtx.trim())) header.pending = false; // pending items carry no running balance
-      header.ignore = header.pending || /\bAPR\b|annual percentage rate/i.test(l.text) || (/your plans|install?ment plans?|plan balance|minimum payment warning|if you make (only )?the minimum/i.test(l.text + ' ' + h.extra) || /minimum payment warning|if you make (only )?the minimum/i.test(headingCtx) || !accountTable && headingLines.some(x => /^\s*(your\s+)?(plans?\b(?!\s*[:\-\u2013]|.*\baccount\b)|install?ment\s+plans?|plan\s+balances?)/i.test(x))) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
+      header.ignore = header.pending || /\bAPR\b|annual percentage rate|\bpromotional\s+balance\b|\bdeferred\s+(interest|balance)\b/i.test(l.text) || (/your plans|install?ment plans?|plan balance|minimum payment warning|if you make (only )?the minimum/i.test(l.text + ' ' + h.extra) || /minimum payment warning|if you make (only )?the minimum/i.test(headingCtx) || !accountTable && headingLines.some(x => /^\s*(your\s+)?(plans?\b(?!\s*[:\-\u2013]|.*\baccount\b)|install?ment\s+plans?|plan\s+balances?)/i.test(x))) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
       ignoring = header.ignore;
       // Deposits that bounced are money out, and beside them, your own checks sent back unpaid are money in again.
       const depBack = /\bcredits?\s+reversed\b|\breversed\s+credits?\b|\b(returned|reversed|unpaid)\s+deposit(s|ed)\b|\bdeposit(s|ed(\s+(items?|checks?))?)\s+(returned|reversed)\b/i.test(titleText);
@@ -623,6 +623,7 @@ export function parseStatement(pages, opts = {}) {
       }
     }
     const row = readRow(l, header, order, amt);
+    if (l.cells.length > 1 && !l.cells.some(c => amt(c.text)) && /^(this\s+(month|period|statement)|(total\s+)?year[- ]to[- ]date)$/i.test(l.cells[l.cells.length - 1].text.trim())) recap = true;
     const lead = row.text || '';
     if (row.kind === 'txn') tabled.push({ row, lead, text: l.text, sign: header.sectionSign === -1 ? -1 : 1 });
     if (row.badDate) { badDates++; unread.push({ page: l.page, text: l.text }); continue; }
@@ -681,6 +682,14 @@ export function parseStatement(pages, opts = {}) {
         // Date and description on one line, amount on the next (vertically centred cells).
         row.date = pendingDate.date; row.description = (pendingDate.text + ' ' + row.description).trim(); row.dateNumeric = pendingDate.dateNumeric;
         unread.splice(unread.indexOf(pendingDate.unreadRef), 1);
+      }
+      // The next account's own summary ("Beginning balance on 11/1", "Deposits/Additions", "Ending balance on 11/30") printed under this account's columns.
+      if (row.date) inSummary = recap = false;
+      else if (!proven && !balRow) {
+        const says = (row.description || '').trim(), start = /^(beginning|opening|starting|previous)\s+balance\b/i.test(says), end = inSummary && /^(ending|closing|new)\s+balance\b/i.test(says);
+        if (start || inSummary) { tabled.pop(); if (start) openC.push(Math.abs(rawSigned(row, 0))); if (end) closeC.push(Math.abs(rawSigned(row, 0))); inSummary = !end; continue; }
+        // "Fees at a glance: Fee | This month": undated amounts that were all listed above with their dates.
+        if (recap && txns.some(t => !t.undated && Math.abs(Math.abs(rawSigned(t, 0)) - Math.abs(rawSigned(row, 0))) < 0.005)) { tabled.pop(); summarySkipped++; continue; }
       }
       // An undated line with only a cheque number and an amount, right below a dated row, is a second cheque that day: say it wasn't read.
       if (!proven && !row.date && lastDate && Math.abs(rawSigned(row, 0)) >= 0.005 && /^\d{3,8}$/.test((row.description || '').trim())) { unread.push({ page: l.page, text: l.text, cheque: true }); continue; }
@@ -1020,6 +1029,16 @@ export function parseStatement(pages, opts = {}) {
     if (opening > 0 && /(previous|opening)\s+(statement\s+)?bal(ance)?[^\n]*?\d\s*CR\b/i.test(txt)) opening = -opening;
     if (!hasBalance && opening != null && closing != null) { const sm = txns.reduce((a, t) => a + t.amount, 0); if (Math.abs(opening + sm - closing) >= 0.005 && Math.abs(opening - sm - closing) < 0.005) { flipped = !flipped; for (const t of txns) t.amount = -t.amount; } }
   }
+  // "Deposit Corrections -$20.00" in the summary: a section's own printed total says its unmarked amounts are money out. Used only when the totals agree with it.
+  if (!hasBalance && opening != null && closing != null) {
+    const off = () => Math.abs(opening + balanceSign * txns.reduce((a, t) => a + t.amount, 0) - closing), plainName = x => (x || '').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+    if (off() >= 0.005) {
+      const secs = new Map(); for (const t of txns) { if (!secs.has(t.section)) secs.set(t.section, []); secs.get(t.section).push(t); }
+      const minus = [...secs.values()].filter(list => list.every(t => t.amount > 0 && t.amountRaw && !t.amountRaw.mark) && allLines.some(l => l.cells.length > 1 && plainName(l.cells[0].text) === plainName(list[0].sectionTitle) && plainName(l.cells[0].text)
+        && l.cells.slice(1).some(c => { const a = amt(c.text); return a && a.value < 0 && Math.abs(a.value + list.reduce((x, t) => x + t.amount, 0)) < 0.005; }))).flat();
+      if (minus.length) { for (const t of minus) t.amount = -t.amount; if (off() >= 0.005) for (const t of minus) t.amount = -t.amount; }
+    }
+  }
   // a16: a later table without balances whose every row repeats an earlier row is a summary, not new transactions
   {
     // The whole description must match (not just its start): a savings row mirroring a checking transfer has a
@@ -1193,7 +1212,7 @@ export function parseStatement(pages, opts = {}) {
   let upcoming = false;
   const lostDated = allLines.filter(l => {
     const dated = l.cells[0] && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order));
-    if (!dated) { if (!l.cells.some(c => amt(c.text))) upcoming = /pending|upcoming|scheduled|not yet|future|authori[sz]ed|install?ments?\b.*\b(plan|summary|balance)|plan balance|\bdue to\b/i.test(l.text) || (upcoming && l.cells.length > 1); return false; }
+    if (!dated) { if (!l.cells.some(c => amt(c.text))) upcoming = /pending|upcoming|scheduled|not yet|future|authori[sz]ed|install?ments?\b.*\b(plan|summary|balance)|plan balance|promotional\s+(balance|purchase)|\bdue to\b/i.test(l.text) || (upcoming && l.cells.length > 1); return false; }
     if (upcoming || pendingLines.has(l) || l.cells.length < 2 || !/[a-z]{3}/i.test(l.text.replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/ig, ''))) return false;
     if (/balance|\bb\/f\b|\bc\/f\b|brought|carried|\bdue\b|minimum|limit|total|statement|\biban\b|%|\bperiod\b/i.test(l.text)) return false;
     const vals = l.cells.slice(1).map(c => /[.,]\d{2}\b/.test(c.text) ? amt(c.text) : null).filter(Boolean).map(a => Math.abs(a.value).toFixed(2));
@@ -1345,7 +1364,7 @@ function readRow(l, header, order, amt) {
   if (ref && (!/[a-z]/i.test(words) || /^(check|cheque|chq)$/i.test(words.trim())) && /^\d+\s*[*#^]?$/.test(ref) && numCol) text = 'Check ' + ref.replace(/[\s*#^]+$/, '');
   else if (!/[a-z0-9]/i.test(text) && ref) text = ref;
   else if (ref && /[a-z]{2,}/i.test(ref) && numCol && /^(your\s+)?ref(erence)?$/i.test(normHeader(numCol.text || ''))) text = parts.sort((p, q) => p.x - q.x).map(p => p.t).join(' ').replace(/\s+/g, ' ').trim(); // a plain "Reference" column holds words: keep column order
-  const wordless = !/[a-z]/i.test(words);
+  const wordless = !/[a-z]/i.test(words) && !(!date && !words.trim() && /\binterest\s+charge|\b(late|annual|membership|transaction|cash\s+advance|returned\s+payment)\s+fee\b/i.test(ref)); // a card's undated interest or fee line that starts under the reference column
   let nums = {}, anyNum = numTokens.length > 0, twoAmounts = false;
   if (numTokens.length) {
     const cols = assignNumbers(numTokens, header.numeric, header.cols);
