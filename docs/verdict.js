@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=c5fd508a';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=8462844f';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -132,8 +132,10 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   if (problems.length) return { kind: 'bad', text: 'Check needed: ' + problems.join('; ') + '.' + (res.multiAccount ? " This statement lists more than one account, and that may be the only reason: balances don't carry over from one account to the next. For one file per account, remove the other account's rows with the \u00d7 button, then type this account's opening and closing balances." : ''), check: c };
   const unc = uncoveredRows(txns, opening, closing, newestFirst, c);
   if (c.hasBalance && c.checked && unc > 0) {
-    const missing = opening == null && closing == null ? 'opening and closing balances' : opening == null ? 'opening balance' : 'closing balance';
-    return { kind: 'bad', text: `Partly verified: ${unc} row${unc === 1 ? " can't" : "s can't"} be checked because the ${missing} ${opening == null && closing == null ? "weren't" : "wasn't"} found. Enter ${opening == null && closing == null ? 'them' : 'it'} below to check every row.`, check: c };
+    // With a balance printed on every row, only the opening one is needed to check the first row.
+    const both = opening == null && closing == null && !txns.every(t => t.balance != null);
+    const missing = both ? 'opening and closing balances' : opening == null ? 'opening balance' : 'closing balance';
+    return { kind: 'bad', text: `Partly verified: ${unc} row${unc === 1 ? " can't" : "s can't"} be checked because the ${missing} ${both ? "weren't" : "wasn't"} found. Enter ${both ? 'them' : 'it'} below to check every row.`, check: c };
   }
   const ok = (c.hasBalance && c.checked) || c.totalCheck === true;
   if (ok && res.cardsAdded && !typedClosing) return { kind: 'bad', text: `Amounts add up, but this bill covers more than one card. It prints ${res.cardsAdded} previous balances (${res.openings.map(v => v.toFixed(2)).join(' and ')}), and together with every row they come to the total on the bill. All the cards' rows are in one table: remove one card's rows with the \u00d7 button if you want them apart.`, check: c };
