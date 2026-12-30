@@ -17,7 +17,7 @@ S.push({ name: 'uk_current_account_cf_bf_daily_balance', build() {
   d.row([[40, 'Sort code 20-11-44  Account 12345678']]);
   d.row([[40, 'Start balance'], [300, '£' + mu(1204.55), 'r']]);
   d.row([[40, 'Money in'], [300, '£' + mu(2761.62), 'r']]);
-  d.row([[40, 'Money out'], [300, '£' + mu(2777.93), 'r']]);
+  d.row([[40, 'Money out'], [300, '£' + mu(1777.93), 'r']]);
   d.row([[40, 'End balance'], [300, '£' + mu(rows.at(-1).bal), 'r']]);
   const head = () => d.row([[40, 'Date'], [95, 'Description'], [400, 'Money out', 'r'], [475, 'Money in', 'r'], [550, 'Balance', 'r']]);
   d.gap(8); head();
