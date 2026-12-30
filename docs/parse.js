@@ -192,6 +192,7 @@ function roleOf(text) {
 function splitHeaderCells(line) {
   const out = [];
   for (const c of line.cells) {
+    if (/^(vat|gst|hst|tax)\b|\baccrued\b/i.test(normHeader(c.text))) { out.push({ ...c, role: null }); continue; } // for information only
     const r0 = roleOf(c.text);
     if (r0) { out.push({ ...c, role: r0 }); continue; }
     // A merged cell like "Date Description": find role phrases inside it, positioned proportionally.
@@ -216,6 +217,10 @@ function splitHeaderCells(line) {
   // Beside a money-out column (Advances, Withdrawals, Purchases), a bare "Payments" column is money paid in.
   if (out.some(c => c.role === 'debit') && !out.some(c => c.role === 'credit'))
     for (const c of out) if (!c.role && /^payments?(\s*received)?$/i.test(normHeader(c.text))) c.role = 'credit';
+  // Between "Debits", "Credits" and "Balance", a "Charges" column is the bank's own fee on that line, not a second money-out column.
+  const feeName = /^(bank\s+|service\s+)?(fees?|charges?)$/i;
+  if (['credit', 'balance'].every(r => out.some(c => c.role === r)) && out.some(c => c.role === 'debit' && !feeName.test(normHeader(c.text))))
+    for (const c of out) if (c.role === 'debit' && feeName.test(normHeader(c.text))) c.role = null;
   // Beside a money-in column (Receipts), a bare "Payments" column is money paid out.
   if (out.some(c => c.role === 'credit' && /receipt/i.test(c.text)) && !out.some(c => c.role === 'debit'))
     for (const c of out) if (!c.role && /^payments?$/i.test(normHeader(c.text))) c.role = 'debit';
@@ -459,6 +464,24 @@ export function parseStatement(pages, opts = {}) {
   const txns = [], unread = [], conts = [];
   let lastDate = null, section = 0, titleSince = false, pendingDate = null, groupSum = 0, badDates = 0, pendingSkipped = 0, summarySkipped = 0, skipNextBalanceWord = false;
   const pendingLines = new Set();
+  // "Details, Service Fee, Debits, Credits, Date, Balance" with dates like "11 02": the date stands after the amounts, month first, no slash. Move it
+  // to the front and name the month. Which part is the month shows in the column itself: it changes less often than the day.
+  allLines.forEach((h, i) => {
+    const d = h.cells.find(c => /^date$/i.test(normHeader(c.text)));
+    if (!d || h.cells.indexOf(d) < 3 || !h.cells.some(c => /^balance$/i.test(normHeader(c.text))) || h.cells.some(c => amt(c.text))) return;
+    const rows = [];
+    for (let j = i + 1; j < allLines.length; j++) { const c = allLines[j].cells.find(x => /^\d{2} \d{2}$/.test(x.text.trim()) && Math.abs((x.x0 + x.x1) / 2 - (d.x0 + d.x1) / 2) < 8); if (c) rows.push({ j, c, a: +c.text.trim().slice(0, 2), b: +c.text.trim().slice(3) }); }
+    const kinds = k => new Set(rows.map(r => r[k])).size, monthFirst = kinds('a') < kinds('b');
+    if (rows.length < 2 || kinds('a') === kinds('b') || rows.some(r => (monthFirst ? r.a : r.b) > 12 || (monthFirst ? r.a : r.b) < 1)) return;
+    const edge = Math.min(...h.cells.map(c => c.x0)) - 60;
+    for (const { j, c, a, b } of rows) {
+      const l = allLines[j], rest = l.cells.filter(x => x !== c && !/^#+$/.test(x.text.trim()));
+      const cells = [{ ...c, text: `${monthFirst ? b : a} ${MONTH_NAMES[(monthFirst ? a : b) - 1]}`, x0: edge, x1: edge + 30 }, ...rest];
+      allLines[j] = { ...l, cells, text: cells.map(y => y.text).join('  ') };
+    }
+    const cells = [{ ...d, x0: edge, x1: edge + 30 }, ...h.cells.filter(c => c !== d)];
+    allLines[i] = { ...h, cells, text: cells.map(y => y.text).join('  ') };
+  });
   // A summary table ("Product, Opening balance, Money out, Money in, Closing balance") further down, before a second currency's rows, holds totals, not rows.
   const totalsOnly = new Set();
   allLines.forEach((l, i) => {
@@ -511,7 +534,9 @@ export function parseStatement(pages, opts = {}) {
       const depBack = /\bcredits?\s+reversed\b|\breversed\s+credits?\b|\b(returned|reversed|unpaid)\s+deposit(s|ed)\b|\bdeposit(s|ed(\s+(items?|checks?))?)\s+(returned|reversed)\b/i.test(titleText);
       const checkBack = !depBack && /\b(debits?|withdrawals?)\s+reversed\b|\breversed\s+(debits?|withdrawals?)\b/i.test(titleText) || !depBack && /\breturned\s+(checks|cheques)\b|\b(checks|cheques)\s+returned\b/i.test(titleText) && allLines.some(l => /^\W*((returned|reversed|unpaid)\s+deposit(s|ed)\b|deposit(s|ed(\s+(items?|checks?))?)\s+(returned|reversed)\b)/i.test(l.text));
       const dep = checkBack || (!depBack && DEP_WORDS.test(titleText)), wd = depBack || (!checkBack && WD_WORDS.test(titleText) && !/received|thank you|incoming|payments? in\b|transfers? in\b|^\s*payments\s*$/i.test(titleText));
-      const feeHead = l.cells.find(c => !roleOf(c.text) && /^(bank\s+)?(fees?|charges?)$/i.test(normHeader(c.text)));
+      const feeHead = l.cells.find(c => !header.numeric.some(k => Math.abs(k.x0 - c.x0) < 3) && /^(bank\s+|service\s+)?(fees?|charges?)$/i.test(normHeader(c.text)));
+      // VAT inside the amount beside it, and charges that build up until a later row takes them, are for information: they move no balance.
+      header.infoCols = l.cells.filter(c => /^(vat|gst|hst|tax)\b|\baccrued\b/i.test(normHeader(c.text))).map(c => ({ x0: c.x0, x1: c.x1, cx: (c.x0 + c.x1) / 2 }));
       header.feeCol = feeHead && { x0: feeHead.x0, x1: feeHead.x1, cx: (feeHead.x0 + feeHead.x1) / 2 };
       // A "Type" column that also says Transfer or Dividend, beside amounts with their own minus signs, names kinds of rows: "Credit" there marks no sign.
       const kinds = header.cols.find(k => k.role === 'drcr' && /^type$/i.test(normHeader(k.text)));
@@ -572,11 +597,15 @@ export function parseStatement(pages, opts = {}) {
         continue;
       }
     }
+    const near = (c, k) => Math.min(Math.abs(c.x1 - k.x1), Math.abs((c.x0 + c.x1) / 2 - k.cx));
+    if (header.infoCols?.length && header.numeric.some(c => c.role === 'balance') && header.numeric.length > 1) {
+      const kept = l.cells.filter(c => !amt(c.text) || !header.infoCols.some(i => header.numeric.every(k => near(c, i) < near(c, k))));
+      if (kept.length < l.cells.length && kept.filter(c => amt(c.text)).length >= 2) l = allLines[li] = { ...l, cells: kept, text: kept.map(c => c.text).join('  ') };
+    }
     // "Money In / Money Out / Fee / Balance": the bank's fee sits on the payment's own line. It becomes a row of its own, so both amounts keep their size.
     const feeCol = header.numeric.some(c => c.role === 'balance') && header.numeric.length > 1 && header.feeCol;
     if (feeCol && !l.feeSplit) {
-      const gap = (c, k) => Math.min(Math.abs(c.x1 - k.x1), Math.abs((c.x0 + c.x1) / 2 - k.cx));
-      const feeCell = l.cells.find(c => amt(c.text) && header.numeric.every(k => gap(c, feeCol) < gap(c, k)));
+      const feeCell = l.cells.find(c => amt(c.text) && header.numeric.every(k => near(c, feeCol) < near(c, k)));
       const others = l.cells.filter(c => c !== feeCell && amt(c.text)), balCell = others[others.length - 1], out = header.numeric.find(k => k.role === 'debit' || k.role === 'amount');
       const words = l.cells.find(c => /[a-z]{2}/i.test(c.text) && !parseDate(c.text, order));
       if (feeCell && out && words && others.length === 2 && Math.abs(amt(feeCell.text).value) >= 0.005) {
@@ -1392,6 +1421,7 @@ function fullDatesIn(text, order, once = false) {
 }
 const dnum = d => Date.UTC(d.y, d.m - 1, d.d) / 864e5;
 
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const monthNo = m => 'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m.slice(0, 3).toLowerCase()); // to compare two month names
 function findPeriod(lines, order) {
   const EXCL = { test: x => /(maturity|matures|due|expir|since|birth|opened|renew|next statement|minimum payment|year-to-date|ytd|promo|intro|offer|\brate\b)/i.test(x) || /\bAPR\b/.test(x) };
