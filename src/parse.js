@@ -459,8 +459,15 @@ export function parseStatement(pages, opts = {}) {
   const txns = [], unread = [], conts = [];
   let lastDate = null, section = 0, titleSince = false, pendingDate = null, groupSum = 0, badDates = 0, pendingSkipped = 0, summarySkipped = 0, skipNextBalanceWord = false;
   const pendingLines = new Set();
+  // A summary table ("Product, Opening balance, Money out, Money in, Closing balance") further down, before a second currency's rows, holds totals, not rows.
+  const totalsOnly = new Set();
+  allLines.forEach((l, i) => {
+    if (!/\bopening balance\b/i.test(l.text) || !/\bclosing balance\b/i.test(l.text) || l.cells.length < 3 || l.cells.some(c => amt(c.text))) return;
+    for (const m of allLines.slice(i + 1, i + 6)) { if (m.cells.filter(c => amt(c.text)).length < 3 || parseDate(m.cells[0].text, order)) break; totalsOnly.add(m); }
+  });
   for (let li = 0; li < allLines.length; li++) {
     let l = allLines[li];
+    if (totalsOnly.has(l)) continue;
     let h = findHeader(l), used = 0;
     // A line that starts with a date is a transaction ("11/02/2026 POINT OF SALE WITHDRAWAL"), never a column heading.
     if (h && l.cells[0] && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order))) h = null;
@@ -993,8 +1000,8 @@ export function parseStatement(pages, opts = {}) {
   // Two currencies in one file ("CURRENCY: US DOLLAR", "USD Account"): balances of one never carry over to the other.
   const CCY = { SGD: /singapore dollar/i, USD: /\bu\.?s\.? dollar|united states dollar/i, EUR: /\beuros?\b/i, GBP: /pounds? sterling|british pound/i, AUD: /australian dollar/i, NZD: /new zealand dollar/i, CAD: /canadian dollar/i, HKD: /hong kong dollar/i, INR: /indian rupee/i, JPY: /japanese yen/i, CNY: /chinese yuan|renminbi/i };
   const ccyOf = t => Object.keys(CCY).filter(k => new RegExp('\\b' + k + '\\b').test(t) || CCY[k].test(t));
-  const ccyHeads = heads.filter(l => /^currency\b|\baccount\b|\bbalances?\b/i.test(l.text) && !l.cells.some(c => amt(c.text)) && !/rate|convert|exchange|fee|foreign/i.test(l.text)).map(l => ccyOf(l.text)).filter(c => c.length === 1).map(c => c[0]);
-  const currencies = opens.size >= 2 || heads.filter(l => /^currency\s*:/i.test(l.text) && ccyOf(l.text).length === 1).length >= 2 ? [...new Set(ccyHeads)] : [];
+  const ccyHeads = heads.filter(l => /^currency\b|\baccount\b|\bbalances?\b|^[A-Z]{3}\s+statement$/i.test(l.text.trim()) && !l.cells.some(c => amt(c.text)) && !/rate|convert|exchange|fee|foreign/i.test(l.text)).map(l => ccyOf(l.text)).filter(c => c.length === 1).map(c => c[0]);
+  const currencies = opens.size >= 2 || heads.filter(l => /^currency\s*:/i.test(l.text) && ccyOf(l.text).length === 1).length >= 2 || new Set(heads.map(l => (l.text.trim().match(/^([A-Z]{3})\s+statement$/i) || [])[1]).filter(c => c && CCY[c.toUpperCase()])).size >= 2 ? [...new Set(ccyHeads)] : [];
   // Several cards on one bill, each with its own previous balance: they may add up, with all the rows, to a total printed on the bill.
   let cardsAdded = null;
   if (!multiAccount && currencies.length < 2 && opens.size >= 2 && !txns.some(t => t.balance != null) && checkBalances(txns, opening, closing, newestFirst).totalCheck !== true) {
@@ -1382,7 +1389,7 @@ const dnum = d => Date.UTC(d.y, d.m - 1, d.d) / 864e5;
 
 function findPeriod(lines, order) {
   const EXCL = { test: x => /(maturity|matures|due|expir|since|birth|opened|renew|next statement|minimum payment|year-to-date|ytd|promo|intro|offer|\brate\b)/i.test(x) || /\bAPR\b/.test(x) };
-  const RANGE = /(period|cycle|from|through|thru|\bto\b|–|—|-|statement)/i;
+  const RANGE = /(period|cycle|from|through|thru|until|\btill\b|\bto\b|–|—|-|statement)/i;
   const SINGLE = /(statement|closing|ending|as of|period|date|cycle)/i;
   // A row that starts with a booking date and a value date and ends in an amount is a transaction, not the period.
   const isRow = l => l.cells.length > 3 && [0, 1].every(i => /^\d{1,4}[./-]\d{1,2}[./-]\d{1,4}$/.test(l.cells[i].text.trim())) && /\d[.,]\d{2}\s*[-+)]?(\s*(cr|dr))?$/i.test(l.text);
@@ -1499,8 +1506,8 @@ export function fmtDate(isoDate, f) {
   const [y, m, d] = isoDate.split('-');
   return f === 'MDY' ? `${m}/${d}/${y}` : f === 'DMY' ? `${d}/${m}/${y}` : isoDate;
 }
-export function toCSV(txns, format = 'standard', dateFormat = 'ISO') {
-  const rows = [];
+export function toCSV(txns, format = 'standard', dateFormat = 'ISO', account = '') {
+  const rows = [], named = account.trim(), acc = v => named ? [v] : []; // spreadsheets only: an Account column, so files can share one sheet
   const money = v => v == null ? '' : v.toFixed(2);
   const hasBal = txns.some(t => t.balance != null), hasRef = txns.some(t => t.ref);
   const ref = t => hasRef ? [cell(t.ref || '', true)] : [];
@@ -1511,11 +1518,11 @@ export function toCSV(txns, format = 'standard', dateFormat = 'ISO') {
     rows.push(['*Date', '*Amount', 'Payee', 'Description', 'Reference']);
     for (const t of txns) rows.push([fmtDate(t.date, dateFormat === 'ISO' ? 'DMY' : dateFormat), money(t.amount), '', cell(t.description, true), cell(t.ref || '', true)]);
   } else if (format === 'split') {
-    rows.push(['Date', 'Description', 'Debit', 'Credit', ...(hasBal ? ['Balance'] : []), ...(hasRef ? ['Reference'] : [])]);
-    for (const t of txns) rows.push([fmtDate(t.date, dateFormat), cell(t.description, true), t.amount < 0 ? money(-t.amount) : '', t.amount > 0 ? money(t.amount) : '', ...(hasBal ? [money(t.balance)] : []), ...ref(t)]);
+    rows.push(['Date', 'Description', 'Debit', 'Credit', ...(hasBal ? ['Balance'] : []), ...(hasRef ? ['Reference'] : []), ...acc('Account')]);
+    for (const t of txns) rows.push([fmtDate(t.date, dateFormat), cell(t.description, true), t.amount < 0 ? money(-t.amount) : '', t.amount > 0 ? money(t.amount) : '', ...(hasBal ? [money(t.balance)] : []), ...ref(t), ...acc(cell(named, true))]);
   } else {
-    rows.push(['Date', 'Description', 'Amount', ...(hasBal ? ['Balance'] : []), ...(hasRef ? ['Reference'] : [])]);
-    for (const t of txns) rows.push([fmtDate(t.date, dateFormat), cell(t.description, true), money(t.amount), ...(hasBal ? [money(t.balance)] : []), ...ref(t)]);
+    rows.push(['Date', 'Description', 'Amount', ...(hasBal ? ['Balance'] : []), ...(hasRef ? ['Reference'] : []), ...acc('Account')]);
+    for (const t of txns) rows.push([fmtDate(t.date, dateFormat), cell(t.description, true), money(t.amount), ...(hasBal ? [money(t.balance)] : []), ...ref(t), ...acc(cell(named, true))]);
   }
   return rows.map(r => r.join(',')).join('\r\n') + '\r\n';
 }

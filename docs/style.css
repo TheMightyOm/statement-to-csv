@@ -161,7 +161,7 @@ h3 { font-size: 17px; margin: 0 0 8px; }
   .hero { padding-bottom: 8px; }
   .lede { margin-bottom: 12px; }
   .controls #download, .controls #download-generic { margin-left: 0; width: 100%; }
-  .controls label, .controls select { width: 100%; }
+  .controls label, .controls select, .controls input { width: 100%; }
   .top nav { gap: 0 14px; }
   .top nav a { display: inline-block; min-height: 36px; padding: 7px 0; }
   /* Phones: each transaction becomes a small card: date and amount on top, description below. */

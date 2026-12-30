@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=e74b1286';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=e74b1286';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=e74b1286';
-import { toJournal, currencyCode } from './journal.js?v=e74b1286';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=e6ca8d73';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=e6ca8d73';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=e6ca8d73';
+import { toJournal, currencyCode } from './journal.js?v=e6ca8d73';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=e74b1286';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=e6ca8d73';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -81,7 +81,7 @@ async function open(id, password) {
     }
     await task.destroy(); // releases this document; the shared worker stays up
     if (id !== state.loadId) return;
-    state.pages = pages; state.opts = {}; state.userOpening = undefined; state.userClosing = undefined; state.cardChoice = null; state.flipped = false;
+    state.pages = pages; state.opts = {}; state.userOpening = undefined; state.userClosing = undefined; state.cardChoice = null; state.flipped = false; $('account').value = '';
     show(parseStatement(pages), true);
   } catch (e) {
     status('Something went wrong while reading this PDF. Please report the layout using the link below (without attaching the file).', true);
@@ -389,7 +389,8 @@ for (const r of document.querySelectorAll('input[name="charges"]')) r.addEventLi
 function readBalanceInput(v) {
   v = v.trim().replace(/\u2212/g, '-');
   if (!v) return { value: null };
-  const a = parseAmount(v) || parseAmount(v.replace(/(\.\d)$/, '$10')) || parseAmount(v.replace(/(\d)$/, '$1.00')) || (/^-?[\d,]+$/.test(v) ? { value: +v.replace(/,/g, '') } : null);
+  if (/^\D*(\d{1,3}(\.\d{3})+|\d+),\d{1,2}\D*$/.test(v)) v = v.replace(/\./g, '').replace(',', '.'); // 1250,33 and 1.250,33: a decimal comma
+  const a = parseAmount(v) || parseAmount(v.replace(/(\.\d)$/, '$10')) || parseAmount(v.replace(/(\d)$/, '$1.00')) || (/^-?\d{1,3}(,\d{2,3})*,\d{3}$|^-?\d+$/.test(v) ? { value: +v.replace(/,/g, '') } : null);
   if (!a) return null;
   return { value: a.mark === 'DR' ? -Math.abs(a.value) : a.value };
 }
@@ -420,7 +421,7 @@ function syncDateControl() {
   const f = $('format').value, sel = $('datefmt'), note = $('date-note');
   const iso = sel.querySelector('option[value="ISO"]');
   sel.disabled = false;
-  $('date-label').hidden = isJournal(f); $('currency-label').hidden = !isJournal(f); // journals always use 2026-12-31
+  $('date-label').hidden = isJournal(f); $('currency-label').hidden = !isJournal(f); $('account-label').hidden = f !== 'standard' && f !== 'split'; // journals always use 2026-12-31
   $('download').textContent = isJournal(f) ? 'Download journal' : 'Download CSV';
   iso.disabled = f === 'xero' || f === 'quickbooks';
   setDateFormat();
@@ -468,7 +469,7 @@ $('download').addEventListener('click', () => {
     save(text, `${state.name}.${f === 'hledger' ? 'journal' : 'beancount'}`, false, 'text/plain');
     return;
   }
-  const csv = toCSV(rows, f, $('datefmt').value);
+  const csv = toCSV(rows, f, $('datefmt').value, $('account').value);
   save(csv, `${state.name}${f === 'standard' ? '' : '-' + f}.csv`, f === 'standard' || f === 'split');
 });
 $('download-generic').addEventListener('click', () => save(tableToCSV(state.generic), `${state.name}-table.csv`, true));
