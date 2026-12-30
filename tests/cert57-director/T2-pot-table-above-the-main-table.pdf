@@ -1,0 +1,66 @@
+%PDF-1.4
+1 0 obj
+<</Type/Catalog/Pages 2 0 R>>
+endobj
+2 0 obj
+<</Type/Pages/Kids[5 0 R]/Count 1>>
+endobj
+3 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>
+endobj
+4 0 obj
+<</Length 1310>>
+stream
+BT /F1 9 Tf
+1 0 0 1 50.00 756 Tm (Sample App Bank) Tj
+1 0 0 1 50.00 742 Tm (Statement 1 November 2026 to 30 November 2026) Tj
+1 0 0 1 50.00 728 Tm (Sort code 00-00-00) Tj
+1 0 0 1 50.00 714 Tm (Opening balance) Tj
+1 0 0 1 507.47 714 Tm (£500.00) Tj
+1 0 0 1 50.00 700 Tm (Closing balance) Tj
+1 0 0 1 499.97 700 Tm (£1,725.10) Tj
+1 0 0 1 50.00 666 Tm (Holiday pot) Tj
+1 0 0 1 50.00 652 Tm (Date) Tj
+1 0 0 1 120.00 652 Tm (Description) Tj
+1 0 0 1 508.69 652 Tm (Amount) Tj
+1 0 0 1 50.00 638 Tm (04 Nov 2026) Tj
+1 0 0 1 120.00 638 Tm (Moved in) Tj
+1 0 0 1 512.48 638 Tm (100.00) Tj
+1 0 0 1 50.00 624 Tm (21 Nov 2026) Tj
+1 0 0 1 120.00 624 Tm (Moved out) Tj
+1 0 0 1 509.48 624 Tm (-100.00) Tj
+1 0 0 1 50.00 590 Tm (Current account) Tj
+1 0 0 1 50.00 576 Tm (Date) Tj
+1 0 0 1 120.00 576 Tm (Description) Tj
+1 0 0 1 398.69 576 Tm (Amount) Tj
+1 0 0 1 507.19 576 Tm (Balance) Tj
+1 0 0 1 50.00 562 Tm (02 Nov 2026) Tj
+1 0 0 1 120.00 562 Tm (Tesco Stores) Tj
+1 0 0 1 404.49 562 Tm (-24.90) Tj
+1 0 0 1 512.48 562 Tm (475.10) Tj
+1 0 0 1 50.00 548 Tm (10 Nov 2026) Tj
+1 0 0 1 120.00 548 Tm (Salary Acme Ltd) Tj
+1 0 0 1 394.97 548 Tm (2,000.00) Tj
+1 0 0 1 504.97 548 Tm (2,475.10) Tj
+1 0 0 1 50.00 534 Tm (28 Nov 2026) Tj
+1 0 0 1 120.00 534 Tm (Rent) Tj
+1 0 0 1 399.48 534 Tm (-750.00) Tj
+1 0 0 1 504.97 534 Tm (1,725.10) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 3 0 R>>>>/Contents 4 0 R>>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000054 00000 n 
+0000000105 00000 n 
+0000000193 00000 n 
+0000001553 00000 n 
+trailer<</Size 6/Root 1 0 R>>
+startxref
+1665
+%%EOF

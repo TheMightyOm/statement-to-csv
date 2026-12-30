@@ -96,6 +96,8 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   // Two purchases and one refund of both cancel out as well, not only equal pairs.
   const left = pairsLost.length ? pairsLost : lost.length > 2 && lost.length <= 12 && cancels(lost.map(d => d.amount)) ? lost : [];
   const datedOnly = (res.unread || []).filter(u => !/\d[.,]\d{2}\b/.test(u.text) && DATED.test(u.text));
+  const lostRows = (res.lostDated || []).filter(x => !(res.unread || []).some(u => u.text === x) && !lost.some(d => d.text === x));
+  if (lostRows.length) problems.push(`${lostRows.length === 1 ? 'a line with a date and an amount is' : lostRows.length + ' lines with a date and an amount are'} not in the table (${lostRows.slice(0, 3).map(x => `"${x.replace(/\s+/g, ' ').slice(0, 60)}"`).join(', ')}${lostRows.length > 3 ? ' and more' : ''})`);
   if (datedOnly.length) problems.push(`${datedOnly.length === 1 ? 'a line that starts with a date was' : datedOnly.length + ' lines that start with a date were'} not read ("${datedOnly[0].text.slice(0, 50)}"), so a row may be missing or have the wrong date`);
   if (res.doubled) problems.push('every row is in the table twice, so this file may hold the same statement twice');
   if (res.totalRefund) problems.push(`"${res.totalRefund}" reads like a refund but was left out as a total, and so may be the fee it refunds`);
@@ -203,7 +205,7 @@ export function finalVerdict({ txns, opening, closing, newestFirst, res: r, type
   // A refund and its charge cancel out, so the totals agree even if their signs are swapped. A refund that leaves the account is the sign of it.
   if (v.kind === 'good' && !(r.looksLikeCard && !cardChoice)) {
     const own = x => x.amount * (cardSign || 1) * (cardChoice === 'positive' ? -1 : 1), says = x => x.description || '';
-    const back = x => /refund|\breturn\b|revers|waive|rebate|\bcredit\b(?!\s+(card|union|interest))/i.test(says(x)) && !/payment|transfer|deposit|payroll|salary|received/i.test(says(x));
+    const back = x => /refund|\breturn\b|revers|waive|rebate|adjustment|correct(ion|ed)|\bvoid(ed)?\b|\bcredit\b(?!\s+(card|union|interest))/i.test(says(x)) && !/payment|transfer|deposit|payroll|salary|received/i.test(says(x));
     const i = txns.findIndex(x => back(x) && own(x) < 0 && x.balance == null && txns.some(y => y !== x && y.balance == null && Math.abs(y.amount + x.amount) < 0.005 && !back(y) && !/deposit|payroll|salary|received|transfer from|interest|refund|credit/i.test(says(y))));
     if (i >= 0) { v.kind = 'bad'; v.text = `Check needed: row ${i + 1} reads like a refund but comes out as money leaving, and an equal row cancels it, so the two signs may be swapped. Compare both with the statement.`; }
   }
