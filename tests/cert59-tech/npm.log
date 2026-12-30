@@ -1,0 +1,139 @@
+
+> statement-to-csv@1.0.0 test
+> mkdir -p tests/.out && node tests/tolerance.test.mjs && node tests/final-verdict.test.mjs && node tests/unit.mjs && node tests/regress.mjs && node tests/regress2.mjs && node tests/regress3.mjs && node tests/regress4.mjs && node tests/regress5.mjs && node tests/verdict.test.mjs && node tests/run.mjs && node tests/adversarial/run.mjs && (rm -f tests/adversarial2/results.json; node tests/adversarial2/run.mjs > /dev/null || true) && node tests/adv2-gate.mjs && (node tests/adversarial3/run.mjs > tests/.out/adversarial3.txt 2>&1 || true) && node tests/adv3-gate.mjs && node tests/gates.mjs && node tests/signs-strict.test.mjs && node tests/overdrawn.test.mjs && node tests/export-order.test.mjs && node tests/cert46-director.test.mjs && node tests/cert47-director.test.mjs && node tests/cert48-customer.test.mjs && node tests/cert48-director.test.mjs && node tests/cert49-customer.test.mjs && node tests/cert49-director.test.mjs && node tests/cert50-customer.test.mjs && node tests/cert50-director.test.mjs && node tests/cert51-customer.test.mjs && node tests/cert51-director.test.mjs && node tests/cert52-customer.test.mjs && node tests/cert52-director.test.mjs && node tests/cert53-customer.test.mjs && node tests/cert54-customer.test.mjs && node tests/cert55-customer.test.mjs && node tests/cert56-customer.test.mjs && node tests/cert57-customer.test.mjs && node tests/cert58-customer.test.mjs && node tests/cert58-tech.test.mjs && node tests/cert58-director.test.mjs && node tests/cert53-director.test.mjs && node tests/cert54-director.test.mjs && node tests/cert55-director.test.mjs && node tests/cert56-director.test.mjs && node tests/cert57-director.test.mjs && node tests/fuzz/bank.mjs 3 10500 > tests/.out/fuzz-bank.txt && node tests/fuzz/card.mjs 1 5000 > tests/.out/fuzz-card.txt && node tests/fuzz/loan.mjs 1 6000 > tests/.out/fuzz-loan.txt && node tests/journal.test.mjs && node tests/check-build.mjs
+
+tolerance: 2/2 pass
+10 finalVerdict tests passed, 0 failed
+33 unit tests passed
+22 regression tests passed, 0 failed
+19 regression-2 tests passed, 0 failed
+9 regression-3 tests passed, 0 failed
+5 regression-4 tests passed, 0 failed
+6 regression-5 tests passed, 0 failed
+13 verdict tests passed, 0 failed
+PASS L1-debit-credit-columns.pdf (70 rows)
+PASS L10-sections-positive-amounts.pdf (26 rows)
+PASS L11-daily-ending-balance.pdf (40 rows)
+PASS L12-in-table-begin-end.pdf (34 rows)
+PASS L2-signed-amount-year-rollover.pdf (30 rows)
+PASS L3-wrapped-desc-crdr.pdf (24 rows)
+PASS L4-credit-card-paren.pdf (22 rows)
+PASS L5-generic-price-list.pdf (0 rows)
+PASS L6-scanned-image-only.pdf (0 rows)
+PASS L7-newest-first.pdf (28 rows)
+PASS L8-uk-dmy-once-per-day.pdf (60 rows)
+PASS L9-trailing-minus-2digit-year.pdf (18 rows)
+PASS P1-password-sample123.pdf (34 rows)
+PASS                     A01-sectioned-checking  rows 13/13  check={"hasBalance":false,"checked":0,"mismatches":0,"totalCheck":true,"opening":4210.55,"closing":6093.5,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2026}
+PASS                     A02-detail-zip-year  rows 19/19  check={"hasBalance":true,"checked":19,"mismatches":0,"totalCheck":true,"opening":1820.4,"closing":2694.74,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2026}
+PASS                     A03-boa-signed-sections  rows 10/10  check={"hasBalance":false,"checked":0,"mismatches":0,"totalCheck":true,"opening":2534.18,"closing":5192.97,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"dates","assumed":false}
+PASS (cosmetic)          A04-wf-daily-balance  rows 11/11  check={"hasBalance":true,"checked":8,"mismatches":0,"totalCheck":true,"opening":3000,"closing":5504.25,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2026}
+PASS                     A05-card-horizontal-summary  rows 7/7  check={"hasBalance":false,"checked":0,"mismatches":0,"totalCheck":true,"opening":1045.18,"closing":1171.73,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2027}
+PASS                     A06-card-posting-star-fees  rows 7/7  check={"hasBalance":false,"checked":0,"mismatches":0,"totalCheck":true,"opening":820,"closing":470.89,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"dates","assumed":false}
+PASS                     A07-uk-paidout-overdrawn-D  rows 11/11  check={"hasBalance":true,"checked":6,"mismatches":0,"totalCheck":true,"opening":312.4,"closing":1591.64,"flipped":false,"newestFirst":false,"dateOrder":"DMY","decimalComma":false} unread=0 guessed=false year={"source":"dates","assumed":false}
+PASS                     A08-two-line-header-units  rows 8/8  check={"hasBalance":true,"checked":8,"mismatches":0,"totalCheck":true,"opening":980.25,"closing":2878.14,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"dates","assumed":false}
+PASS                     A09-european-comma-decimal  rows 8/8  check={"hasBalance":true,"checked":8,"mismatches":0,"totalCheck":true,"opening":2345.67,"closing":3863.28,"flipped":false,"newestFirst":false,"dateOrder":"DMY","decimalComma":true} unread=0 guessed=false year={"source":"dates","assumed":false}
+PASS                     A10-tight-no-borders  rows 8/8  check={"hasBalance":true,"checked":8,"mismatches":0,"totalCheck":true,"opening":640,"closing":1256.07,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2026}
+PASS                     A11-fintech-middle-valign  rows 7/7  check={"hasBalance":true,"checked":7,"mismatches":0,"totalCheck":true,"opening":1204.33,"closing":2959.51,"flipped":false,"newestFirst":false,"dateOrder":"DMY","decimalComma":false} unread=0 guessed=false year={"source":"dates","assumed":false}
+PASS                     A12-newest-first-new-year  rows 7/7  check={"hasBalance":true,"checked":7,"mismatches":0,"totalCheck":true,"opening":1500,"closing":2878.06,"flipped":false,"newestFirst":true,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2027}
+PASS                     A13-uk-interim-ddmm-ambiguous  rows 7/7  check={"hasBalance":true,"checked":7,"mismatches":0,"totalCheck":true,"opening":845.1,"closing":1541.06,"flipped":false,"newestFirst":false,"dateOrder":"DMY","decimalComma":false} unread=0 guessed=false year={"source":"dates","assumed":false}
+PASS                     A14-cu-trailing-minus-summary-after  rows 8/8  check={"hasBalance":true,"checked":8,"mismatches":0,"totalCheck":true,"opening":5120,"closing":5274.8,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2026}
+PASS                     A15-posting-date-only  rows 7/7  check={"hasBalance":false,"checked":0,"mismatches":0,"totalCheck":true,"opening":2210,"closing":4808.53,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2026}
+PASS (cosmetic)          A16-india-lakh-grouping  rows 6/6  check={"hasBalance":true,"checked":6,"mismatches":0,"totalCheck":true,"opening":123456.78,"closing":258301.28,"flipped":false,"newestFirst":false,"dateOrder":"DMY","decimalComma":false} unread=0 guessed=false year={"source":"dates","assumed":false}
+PASS                     A17-line-printer-monospace  rows 7/7  check={"hasBalance":true,"checked":7,"mismatches":0,"totalCheck":true,"opening":1234.56,"closing":3443.2,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2026}
+PASS (cosmetic)          A18-india-sbi-lakh  rows 6/6  check={"hasBalance":true,"checked":6,"mismatches":0,"totalCheck":true,"opening":123456.78,"closing":258301.28,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"dates","assumed":false}
+PASS                     A19-inline-group-subheadings  rows 7/7  check={"hasBalance":true,"checked":7,"mismatches":0,"totalCheck":true,"opening":2200,"closing":3856.35,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2026}
+PASS                     A20-combined-checking-savings  rows 6/6  check={"hasBalance":true,"checked":6,"mismatches":1,"totalCheck":false,"opening":1500,"closing":2966.7,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2026}
+PASS                     A21-uk-interim-ddmm-small-amounts  rows 7/7  check={"hasBalance":true,"checked":7,"mismatches":0,"totalCheck":true,"opening":412.66,"closing":402.76,"flipped":false,"newestFirst":false,"dateOrder":"DMY","decimalComma":false} unread=0 guessed=false year={"source":"dates","assumed":false}
+PASS                     A22-cu-certificate-maturity-year  rows 6/6  check={"hasBalance":true,"checked":6,"mismatches":0,"totalCheck":true,"opening":1310,"closing":2553.74,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2026}
+PASS                     A24-section-continues-page2  rows 25/25  check={"hasBalance":false,"checked":0,"mismatches":0,"totalCheck":true,"opening":3020,"closing":4256.79,"flipped":false,"newestFirst":false,"dateOrder":"MDY","decimalComma":false} unread=0 guessed=false year={"source":"period","assumed":true,"year":2026}
+adversarial: 23/23 pass
+adversarial2: 28/41 correct rows, 0 new silent
+adversarial3: 43/45 pass, 0 silent
+ok   cert55 probes: cert55: 39 correct, 17 flagged, 0 silent
+ok   cert58 probes: cert58: 37 correct, 24 flagged, 0 silent
+ok   cert57 probes: cert57: 34 correct, 29 flagged, 0 silent
+ok   cert56 probes: cert56: 34 correct, 32 flagged, 0 silent
+ok   cert54 probes: cert54: 40 correct, 20 flagged, 0 silent
+ok   cert53 probes: cert53: 37 correct, 26 flagged, 0 silent
+ok   cert51 probes: cert51: 37 correct, 21 flagged, 0 silent
+ok   cert52 probes: cert52: 40 correct, 24 flagged, 0 silent
+ok   cert50 probes: cert50: 40 correct, 15 flagged, 0 silent
+ok   cert47 probes: cert47: 28 correct, 23 flagged, 0 silent
+ok   cert49 probes: cert49: 39 correct, 16 flagged, 0 silent
+ok   cert48 probes: cert48: 37 correct, 16 flagged, 1 silent
+ok   cert44 probes: cert44: 20 correct, 17 flagged, 0 silent
+ok   cert43 probes: cert43: 26 correct, 10 flagged, 0 silent
+ok   cert46 probes: cert46: 32 correct, 24 flagged, 0 silent
+ok   cert45 probes: cert45: 40 correct, 17 flagged, 0 silent
+ok   cert42 probes: cert42: 27 correct, 6 flagged, 0 silent
+ok   cert40 probes: cert40: 33 correct, 1 flagged, 0 silent
+ok   cert39 probes: cert39: 24 correct, 4 flagged, 0 silent
+ok   cert41 probes: cert41: 32 correct, 4 flagged, 0 silent
+ok   cert38 probes: cert38: 23 correct, 11 flagged, 0 silent
+ok   cert35 probes: cert35: 22 correct, 8 flagged, 0 silent
+ok   cert37 probes: cert37: 34 correct, 2 flagged, 0 silent
+ok   cert33 probes: cert33: 36 correct, 5 flagged, 0 silent
+ok   cert32 probes: cert32: 42 correct, 0 flagged, 0 silent
+ok   cert30 probes: cert30: 38 correct, 2 flagged, 0 silent
+ok   cert31 probes: cert31: 77 correct, 1 flagged, 0 silent
+ok   cert29 probes: cert29: 30 correct, 1 flagged, 0 silent
+ok   cert28 probes: cert28: 30 correct, 2 flagged, 0 silent
+ok   cert27 probes: cert27: 32 correct, 3 flagged, 0 silent
+ok   cert25 probes: cert25: 38 correct, 5 flagged, 0 silent
+ok   cert26 probes: cert26: 33 correct, 2 flagged, 0 silent
+ok   cert24 probes: cert24: 29 correct, 4 flagged, 0 silent
+ok   cert23 probes: cert23: 28 correct, 4 flagged, 0 silent
+ok   cert36 probes: cert36: 21 correct, 11 flagged, 0 silent
+ok   cert21 probes: cert21: 30 correct, 4 flagged, 0 silent
+ok   cert22 probes: cert22: 35 correct, 0 flagged, 0 silent
+ok   cert19 probes: cert19: 25 correct, 7 flagged, 0 silent
+ok   cert18 probes: cert18: 32 correct, 2 flagged, 0 silent
+ok   cert20 probes: cert20: 29 correct, 8 flagged, 0 silent
+ok   cert17 probes: cert17: 25 correct, 2 flagged, 0 silent
+ok   cert16 probes: cert16: 17 correct, 2 correct-not-green, 1 flagged, 0 silent
+ok   cert15 probes: cert15: 20 correct, 1 flagged, 0 silent
+ok   cert14 probes: cert14: 27 correct, 1 flagged, 0 silent
+ok   cert13 probes: cert13: 31 correct, 1 flagged, 0 silent
+ok   cert12 probes: cert12: 23 correct, 1 flagged, 0 green-with-warning, 0 silent
+ok   cert11 probes: cert11: 31 correct, 3 flagged, 0 green-with-warning, 0 silent
+ok   cert10 probes: cert10: 25 correct, 1 flagged, 0 silent
+ok   cert8 probes: cert8: 24 correct, 0 flagged-wrong, 0 silent
+ok   cert9 probes: cert9: 59 correct, 1 flagged/wrong-visible, 0 silent
+ok   cert6 probes: 20 pass, 0 silent
+ok   cert7 probes: cert7: 25/25 correct, 0 silent; hand probes: 5/7 correct, 0 silent
+ok   cert34 probes: cert34: 42 correct, 4 flagged, 0 silent
+gates: 53 of 53 rounds passed
+3 sign-strict tests passed, 0 failed
+12 overdrawn tests passed
+12 export-order tests passed
+5 round-46 director tests passed
+8 round-47 director tests passed
+9 round-48 customer checks passed
+12 round-48 director tests passed
+2 round-49 customer tests passed
+5 round-49 director tests passed
+4 round-50 customer tests passed
+4 round-50 director tests passed
+5 round-51 customer tests passed
+5 round-51 director tests passed
+7 round-52 customer checks passed
+5 round-52 director tests passed
+6 round-53 customer checks passed
+9 round-54 customer tests passed
+2 round-55 customer checks passed
+5 round-56 customer checks passed
+8 round-57 customer checks passed
+9 round-58 customer checks passed
+3 round-58 technical checks passed
+14 round-58 director checks passed
+flip advice check passed
+7 round-53 director tests passed
+10 round-54 director tests passed
+7 round-55 director tests passed
+13 round-56 director checks passed
+21 round-57 director checks passed
+journal: all passed
+build check: docs/parse.js matches src/parse.js
+npm test  145.11s user 51.50s system 213% cpu 1:32.10 total
+exit 0

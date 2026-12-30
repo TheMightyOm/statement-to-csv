@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=55138fdb';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=0877e92a';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -93,7 +93,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   }
   if (c.totalCheck === true && !unreadDated && pairs) problems.push('some table lines with amounts that cancel each other out were not read');
   // On a statement that marks only credits ("38.00 CR", "+15.00"), an unmarked amount is money out.
-  const creditMark = d => /(^|\s)\+\s?[$\u00a3\u20ac]?\d|\d\s*(CR|\+)\s*$/i.test(d.text), all = (res.dropped || []).filter(d => d.amount), onlyCredits = all.some(creditMark) && !all.some(d => d.amount < 0);
+  const creditMark = d => d.mark === 'CR' || /(^|\s)\+\s?[$\u00a3\u20ac]?\d|\d\s*(CR|\+)\s*$/i.test(d.text), all = (res.dropped || []).filter(d => d.amount), onlyCredits = all.some(creditMark) && !all.some(d => d.amount < 0);
   const lost = onlyCredits ? all.map(d => ({ ...d, amount: creditMark(d) ? d.amount : -d.amount })) : all, pairsLost = lost.filter(d => lost.some(e => Math.abs(e.amount + d.amount) < 0.005));
   // Two purchases and one refund of both cancel out as well, not only equal pairs.
   const left = pairsLost.length ? pairsLost : lost.length > 2 && lost.length <= 12 && cancels(lost.map(d => d.amount)) ? lost : [];
@@ -102,6 +102,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   if (lostRows.length) problems.push(`${lostRows.length === 1 ? 'a line with a date and an amount is' : lostRows.length + ' lines with a date and an amount are'} not in the table (${lostRows.slice(0, 3).map(x => `"${x.replace(/\s+/g, ' ').slice(0, 60)}"`).join(', ')}${lostRows.length > 3 ? ' and more' : ''})`);
   if (datedOnly.length) problems.push(`${datedOnly.length === 1 ? 'a line that starts with a date was' : datedOnly.length + ' lines that start with a date were'} not read ("${datedOnly[0].text.slice(0, 50)}"), so a row may be missing or have the wrong date`);
   if (res.wrongWay && !res.userFlipped) problems.push(res.wrongWay === 'OD' ? 'the balances look overdrawn, so money in and money out may be the wrong way round. Compare one row with the statement, and press Flip signs if they are' : `"${res.wrongWay.replace(/\s+/g, ' ').slice(0, 50)}" reads like money out but comes out as money in, so the signs may be the wrong way round (this can happen when an account is overdrawn). Press Flip signs if they are`);
+  if (res.inOutShort && c.totalCheck === true && !res.userFlipped) problems.push('the money in or money out adds up to less than the total printed on the statement, so rows may be missing');
   if (res.doubled) problems.push('every row is in the table twice, so this file may hold the same statement twice');
   if (res.totalRefund) problems.push(`"${res.totalRefund}" reads like a refund but was left out as a total, and so may be the fee it refunds`);
   if (res.reversedMix && !res.userFlipped) problems.push("every plus and minus printed on the statement was reversed to match its balances, which happens when an overdrawn balance is printed without a minus. If the account was overdrawn, press Flip signs");

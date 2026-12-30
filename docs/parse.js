@@ -504,6 +504,11 @@ export function parseStatement(pages, opts = {}) {
       const depBack = /\b(returned|reversed|unpaid)\s+deposit(s|ed)\b|\bdeposit(s|ed(\s+(items?|checks?))?)\s+(returned|reversed)\b/i.test(titleText);
       const checkBack = !depBack && /\breturned\s+(checks|cheques)\b|\b(checks|cheques)\s+returned\b/i.test(titleText) && allLines.some(l => /^\W*((returned|reversed|unpaid)\s+deposit(s|ed)\b|deposit(s|ed(\s+(items?|checks?))?)\s+(returned|reversed)\b)/i.test(l.text));
       const dep = checkBack || (!depBack && DEP_WORDS.test(titleText)), wd = depBack || (!checkBack && WD_WORDS.test(titleText) && !/received|thank you|incoming|payments? in\b|transfers? in\b|^\s*payments\s*$/i.test(titleText));
+      const feeHead = l.cells.find(c => !roleOf(c.text) && /^(bank\s+)?(fees?|charges?)$/i.test(normHeader(c.text)));
+      header.feeCol = feeHead && { x0: feeHead.x0, x1: feeHead.x1, cx: (feeHead.x0 + feeHead.x1) / 2 };
+      // A "Type" column that also says Transfer or Dividend, beside amounts with their own minus signs, names kinds of rows: "Credit" there marks no sign.
+      const kinds = header.cols.find(k => k.role === 'drcr' && /^type$/i.test(normHeader(k.text)));
+      if (kinds) { const below = allLines.slice(li + 1).filter(x => x.page === l.page), at = below.flatMap(x => x.cells.filter(c => Math.abs(c.x0 - kinds.x0) < 6 && /^[a-z][a-z ]+$/i.test(c.text))); header.typeWords = at.some(c => !/^(dr|cr|d|c|debit|credit)\.?$/i.test(c.text)) && below.some(x => x.cells.some(c => /^[-\u2212(]\s*\S*\d/.test(c.text) && amt(c.text))); }
       const same = prevHeader && sameLayout(prevHeader, header);
       if (dep !== wd) header.sectionSign = wd ? -1 : 1;
       else header.sectionSign = same && !aboveText.trim() ? prevHeader.sectionSign : 0; // inherit only across a page break with no heading
@@ -539,7 +544,7 @@ export function parseStatement(pages, opts = {}) {
     // "Paid last month / Paid year to date" heads a mortgage form's breakdown of payments already listed above.
     if (header && !l.cells.some(c => amt(c.text)) && l.cells.length <= 4 && /\bpaid\b.*\b(year[- ]to[- ]date|ytd)\b/i.test(l.text)) { ignoring = true; continue; }
     // "Transaction type / Number / Free / Unit price / Fee charged": a price list for the month's fees, which the account table already holds.
-    if (header && !ignoring && !/\d/.test(l.text) && /\b(unit (price|cost|fee)|(price|cost|fee) (per|each))\b/i.test(l.text) && /\b(number|free|quantity|qty|volume)\b/i.test(l.text) && !l.cells.some(c => amt(c.text))) { ignoring = true; continue; }
+    if (header && !ignoring && !/\d/.test(l.text) && /\b(unit (price|cost|fee)|(price|cost|fee) (per|each)|per[- ]item)\b/i.test(l.text) && /\b(number|free|quantity|qty|volume)\b/i.test(l.text) && !l.cells.some(c => amt(c.text))) { ignoring = true; continue; }
     if (ignoring && !header.pending && (l.page !== header.page || (header.numeric.length === 1 && l.cells.filter(c => amt(c.text)).length === 2)) && l.cells.length >= 3 && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order)) && amt(l.cells[l.cells.length - 1].text) && /[a-z]{3}/i.test(l.cells[1].text) && !parseDate(l.cells[1].text, order) && !/balance|\bdue\b|total|limit/i.test(l.text)) unread.push({ page: l.page, text: l.text });
     if (ignoring) { if (header.pending && l.cells.some(c => amt(c.text)) && l.cells[0] && (parseDate(l.cells[0].text, order) || splitLeadingDate(l.cells[0].text, order))) { pendingSkipped++; pendingLines.add(l); } continue; } // count pending rows, not their wrapped lines
     if (NOISE_RE.test(l.text) && !((/^continued\s+[a-z]/i.test(l.text) && !/^continued\s+(on|from|over)/i.test(l.text) || /^page\s+\d+\s+(?!of\b)[a-z]/i.test(l.text)) && l.cells.length > 1 && amt(l.cells[l.cells.length - 1].text))) continue; // "CONTINUED CARE PHARMACY 24.60" is a purchase
@@ -560,6 +565,20 @@ export function parseStatement(pages, opts = {}) {
         continue;
       }
     }
+    // "Money In / Money Out / Fee / Balance": the bank's fee sits on the payment's own line. It becomes a row of its own, so both amounts keep their size.
+    const feeCol = header.numeric.some(c => c.role === 'balance') && header.numeric.length > 1 && header.feeCol;
+    if (feeCol && !l.feeSplit) {
+      const gap = (c, k) => Math.min(Math.abs(c.x1 - k.x1), Math.abs((c.x0 + c.x1) / 2 - k.cx));
+      const feeCell = l.cells.find(c => amt(c.text) && header.numeric.every(k => gap(c, feeCol) < gap(c, k)));
+      const others = l.cells.filter(c => c !== feeCell && amt(c.text)), balCell = others[others.length - 1], out = header.numeric.find(k => k.role === 'debit' || k.role === 'amount');
+      const words = l.cells.find(c => /[a-z]{2}/i.test(c.text) && !parseDate(c.text, order));
+      if (feeCell && out && words && others.length === 2 && Math.abs(amt(feeCell.text).value) >= 0.005) {
+        const wide = feeCell.x1 - feeCell.x0, line = (cells, text) => ({ ...l, cells, text, feeSplit: true });
+        const main = l.cells.filter(c => c !== feeCell && c !== balCell);
+        const fee = l.cells.filter(c => c !== words && c !== balCell && c !== feeCell && !amt(c.text)).concat({ ...words, text: 'Fee: ' + words.text }, { ...feeCell, x0: out.x1 - wide, x1: out.x1 }, balCell).sort((a, b) => a.x0 - b.x0);
+        allLines.splice(li, 1, line(main, main.map(c => c.text).join('  ')), line(fee, fee.map(c => c.text).join('  '))); li--; continue;
+      }
+    }
     const row = readRow(l, header, order, amt);
     const lead = row.text || '';
     if (row.kind === 'txn') tabled.push({ row, lead, text: l.text, sign: header.sectionSign === -1 ? -1 : 1 });
@@ -578,9 +597,24 @@ export function parseStatement(pages, opts = {}) {
       let sum = rawSigned(row, 0), k = txns.length - 1;
       while (k >= 0 && txns[k].balance == null) sum += rawSigned(txns[k--], 0);
       proven = k >= 0 && Math.abs(txns[k].balance + sum - row.balance) < 0.005;
+      // On a page that marks only money in ("149.13 CR"), an amount without a mark is money out.
+      if (!proven && k >= 0 && txns.concat(row).some(t => t.amountRaw?.mark === 'CR') && !txns.concat(row).some(t => t.amountRaw?.mark === 'DR')) {
+        const crOnly = t => t.amountRaw ? (t.amountRaw.mark === 'CR' ? 1 : -1) * Math.abs(t.amountRaw.value) : rawSigned(t, 0);
+        proven = Math.abs(txns[k].balance + [row, ...txns.slice(k + 1)].reduce((a, t) => a + crOnly(t), 0) - row.balance) < 0.005;
+      }
     }
     if (!proven && !row.date && l.cells.some(c => amt(c.text)) && /^(payments?|(other |payments and (other )?)credits|purchases( (and|&) (other )?(debits|charges))?|other (debits|charges))$/i.test(lead.trim())) continue; // a group name with its subtotal
-    if (!proven && isTotal(lead, row.date, row.kind === 'txn' ? Math.abs(rawSigned(row, 0)) : null, groupSum, balRow, !!(row.debit || row.credit))) { titleSince = true; groupSum = 0; continue; }
+    // "SUBTOTAL: 166.40" with the figure in the balance column is the balance after the row above it.
+    if (!row.date && /^sub-?\s?totals?\s*:?$/i.test(lead.trim())) {
+      const bal = header.numeric.find(k => k.role === 'balance'), figs = l.cells.filter(c => amt(c.text)), prev = txns[txns.length - 1];
+      if (bal && header.numeric.length > 1 && figs.length === 1 && header.numeric.every(k => k === bal || Math.abs(figs[0].x1 - bal.x1) < Math.abs(figs[0].x1 - k.x1))) {
+        const v = amt(figs[0].text); if (prev && prev.balance == null) prev.balance = signedBal(v);
+        tail = { balance: signedBal(v), after: txns.length }; continue;
+      }
+    }
+    // "Foreign amount 102.50 EUR" under a purchase explains the amount above it; it is not another one.
+    if (!balRow && !row.date && txns.length && /^((foreign|original|local|overseas)\s+(currency\s+)?(amount|value|spend)|amount in (foreign|original|local) currency)\b/i.test(l.text.trim())) { if (tabled[tabled.length - 1]?.row === row) tabled.pop(); conts.push({ page: l.page, y: l.y, h: l.h, text: l.cells.map(c => c.text).join(' '), section: header.section }); continue; }
+    if (!proven && isTotal(lead, row.date, row.kind === 'txn' ? Math.abs(rawSigned(row, 0)) : null, groupSum, balRow, !!(row.debit || row.credit) || header.numeric.some(k => k.role === 'balance'))) { titleSince = true; groupSum = 0; continue; }
     if (!balRow && !row.date && l.cells.some(c => /^\s*\d{1,2}(\.\d{1,3})?\s?%\s*$|^\s*(about\s+)?\d{1,2}\s+(years?|months?)\s*$/i.test(c.text))) { titleSince = true; groupSum = 0; continue; } // a rate table's row (a cell that is only a percentage) or a minimum-payment warning row ("3 years")
     if ((CLOSE_RE.test(lead) || CLOSE_RE.test(l.text) || /balance\s+carried|carried\s+forward/i.test(lead)) && !row.move && !OPEN_RE.test(lead)) {
       const amts = l.cells.map(c => amt(c.text)).filter(Boolean); if (amts.length) { const v = signedBal(amts[amts.length - 1]); closeC.push(v); tail = { balance: v, after: txns.length }; }
@@ -635,7 +669,7 @@ export function parseStatement(pages, opts = {}) {
   attachContinuations(txns, conts);
   // Table rows with an amount that a rule above took for a balance, total or notice. Two that cancel out can't be seen in the totals.
   const kept = new Set(txns), listed = new Set(unread.map(u => u.text));
-  const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(x.sign * rawSigned(x.row, 0)) })).concat(skippedRows);
+  const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(x.sign * rawSigned(x.row, 0)), mark: x.row.amountRaw?.mark || null })).concat(skippedRows);
 
   if (!txns.length) return { kind: 'no-rows', txns: [], lines: allLines, opening, closing, unread, badDates, generic: genericTable(allLines) };
 
@@ -793,9 +827,10 @@ export function parseStatement(pages, opts = {}) {
     if (other.kind === 'statement' && other.outOfPeriod + other.badDates > 0) orderAmbiguous = false;
   }
   const inOut = findInOutTotals(allLines, amt, decimalComma);
-  let inOutCheck = null;
+  let inOutCheck = null, inOutShort = false; // short: the rows add up to less than a printed total. More is normal, as checks and fees often have totals of their own
   if (inOut.in != null || inOut.out != null) {
     const pos = round2(txns.filter(t => t.amount > 0).reduce((a, t) => a + t.amount, 0)), neg = round2(-txns.filter(t => t.amount < 0).reduce((a, t) => a + t.amount, 0));
+    inOutShort = inOut.in != null && inOut.out != null && (pos < inOut.in - 0.005 || neg < inOut.out - 0.005);
     inOutCheck = (inOut.in == null || Math.abs(pos - inOut.in) < 0.005) && (inOut.out == null || Math.abs(neg - inOut.out) < 0.005);
   }
   // Card statements: strong card-account terms, or weaker clues (card network, "interest charged", "purchases")
@@ -892,8 +927,10 @@ export function parseStatement(pages, opts = {}) {
   const earned = inRows.filter(t => gain(t) || incoming(t) || (INCOME.test(says(t)) && !/interest|fee|charge|insurance|\bplan\b|premium|cover|protection|advance|draw-?\s?down|disburse|loan|escrow|tax|return|unpaid|warranty|service/i.test(says(t))));
   const noProof = !looksLikeCard && !owedNegative && !saves && outRows.length > 0 && !spent.length && !earned.length;
   // Two different things bought, or cash withdrawn: a lender has no such rows with a minus, whatever its page says about loans elsewhere.
-  const bought = spent.filter(t => !/receipt|credit note|received|from\b|deposit|repaid|cleared|collected/i.test(says(t)));
-  const spends = new Set(bought.map(t => says(t).replace(/[\d\W]+/g, ' ').trim().toLowerCase())).size >= 2 && !inRows.some(t => /\binterest\b/i.test(says(t)) && !gain(t) && !/bonus/i.test(says(t))) || bought.some(t => /\bwithdrawals?\b|\batm\b/i.test(says(t)));
+  // Not a refund from a shop that also has a plus on the page, and not cash or a money order handed in to settle an account.
+  const plain = t => says(t).replace(/[\d\W]+/g, ' ').trim().toLowerCase(), charged = new Set(inRows.map(plain));
+  const bought = spent.filter(t => !charged.has(plain(t)) && !/^cash\b(?!.*(withdraw|wdl|atm|machine|point))|\bmoney order\b|at (the )?counter\b/i.test(says(t)) && !/receipt|credit note|received|from\b|deposit|repaid|cleared|collected/i.test(says(t)));
+  const spends = new Set(bought.map(plain)).size >= 2 && !inRows.some(t => /\binterest\b/i.test(says(t)) && !gain(t) && !/bonus/i.test(says(t))) || bought.some(t => /\bwithdrawals?\b|\batm\b/i.test(says(t)));
   // A bills account: a page headed "Joint Current Account" with money-out and money-in columns, no loan in sight, paying three or more different companies.
   const billed = new Set(outRows.map(t => (says(t).match(/^(?:direct debit|dd)\s+([a-z][a-z'&.-]+)/i) || [])[1]?.toLowerCase()).filter(w => w && !/^(payment|ref|thank|from|bank)$/.test(w)));
   const billsAccount = splitCols && !loanWords && billed.size >= 3 && allLines.some(l => /^(\S+ ){0,3}(current|chequing|checking) account( statement)?$/i.test(l.text.trim())) && !allLines.some(l => /\b(loan|mortgage|heloc|line of credit|finance|agreement)\b/i.test(l.text));
@@ -1074,7 +1111,7 @@ export function parseStatement(pages, opts = {}) {
   // Every amount printed with a minus, and all turned into money in because the balances grow.
   const allMinus = !looksLikeCard && !liabilityHint && txns.length > 0 && txns.every(t => t.amount > 0 && t.amountRaw && !t.amountRaw.mark && t.amountRaw.value < 0);
   const checksGrid = allLines.filter(l => l.cells.filter(c => amt(c.text)).length >= 2 && (l.text.match(/(^|\s)(\d{3,6}\*?\s+\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?|\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?\s+\d{3,6}\*?)(?=\s+\$?[\d,]*\.\d{2})/g) || []).length >= 2);
-  return { kind: 'statement', wrongWay: wrongWay.length ? wrongWay[0].description : looseMark || allMinus ? 'OD' : '', lostDated, cards: [...cards], checksGrid: checksGrid.map(l => l.text), doubled, totalRefund, reversedMix: reversedMix || (sumReversed && !looksLikeCard), currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape: debtShape || paidIn, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  return { kind: 'statement', inOutShort: inOutShort && !looksLikeCard && !liabilityHint, wrongWay: wrongWay.length ? wrongWay[0].description : looseMark || allMinus ? 'OD' : '', lostDated, cards: [...cards], checksGrid: checksGrid.map(l => l.text), doubled, totalRefund, reversedMix: reversedMix || (sumReversed && !looksLikeCard), currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape: debtShape || paidIn, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
@@ -1178,7 +1215,7 @@ function readRow(l, header, order, amt) {
     }
     if (header.date2 && (near(c, header.date2) || closerToDate2) && parseDate(clean, order) && !amt(c.text)) continue;
     const dc = header.cols.find(k => k.role === 'drcr');
-    if (dc && near(c, dc) && /^(dr|cr|d|c|debit|credit)\.?$/i.test(c.text)) { drcrMark = /^(cr|c|credit)/i.test(c.text) ? 'CR' : 'DR'; continue; }
+    if (dc && !header.typeWords && near(c, dc) && /^(dr|cr|d|c|debit|credit)\.?$/i.test(c.text)) { drcrMark = /^(cr|c|credit)/i.test(c.text) ? 'CR' : 'DR'; continue; }
     if (!date && header.date && near(c, header.date) && /^\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?$/.test(clean) && !parseDate(clean, order)) { badDate = true; continue; }
     const a = amt(c.text);
     if (a && c.x1 > numericLeft - 40 && (c.x0 > descLeft - 2 || dateRight)) { numTokens.push({ ...c, a }); continue; }
