@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=c8990852';
-import { parseStatement, toCSV, inRange, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=c8990852';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=c8990852';
-import { toJournal, currencyCode } from './journal.js?v=c8990852';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=de216da0';
+import { parseStatement, toCSV, inRange, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=de216da0';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=de216da0';
+import { toJournal, currencyCode } from './journal.js?v=de216da0';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=c8990852';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=de216da0';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -66,7 +66,7 @@ async function open(id, password) {
     if (id !== state.loadId) return;
     if (e && e.name === 'PasswordException') {
       $('pw').hidden = false; $('pw-input').value = ''; $('pw-input').focus();
-      status(''); $('pw-err').textContent = e.code === 2 ? 'That password is wrong. Try again.' : ''; // next to the box, not a pop-up that can cover it
+      status(''); $('pw-err').textContent = e.code === 2 ? 'That password is wrong. Try again.' : ''; if (e.code === 2) requestAnimationFrame(() => $('pw-err').scrollIntoView({ block: 'center' })); // next to the box, not a pop-up that can cover it
       return;
     }
     status('This file could not be opened as a PDF. It may be damaged. Try downloading the statement again.', true);
@@ -402,7 +402,7 @@ function readBalanceInput(v) {
 }
 for (const [id, key, user] of [['open-in', 'opening', 'userOpening'], ['close-in', 'closing', 'userClosing']]) {
   $(id).addEventListener('change', e => {
-    if (!e.target.value.trim()) { state[user] = undefined; state[key] = key === 'opening' ? state.res.opening : state.res.closing; e.target.value = state[key] == null ? '' : state[key].toFixed(2); e.target.classList.remove('bad-input'); renderSummary(); renderTable(); status('Restored the balance printed on the statement.'); return; }
+    if (!e.target.value.trim()) { state[user] = undefined; state[key] = key === 'opening' ? state.res.opening : state.res.closing; e.target.value = state[key] == null ? '' : state[key].toFixed(2); e.target.classList.remove('bad-input'); renderSummary(); renderTable(); status(state[key] == null ? 'Cleared. The statement prints no balance to use instead.' : 'Back to the balance found on the statement.'); return; }
     const a = readBalanceInput(e.target.value);
     e.target.classList.toggle('bad-input', !a);
     e.target.setAttribute('aria-invalid', String(!a));

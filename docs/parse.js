@@ -700,7 +700,7 @@ export function parseStatement(pages, opts = {}) {
       if (!proven && !row.date && lastDate && Math.abs(rawSigned(row, 0)) >= 0.005 && /^\d{3,8}$/.test((row.description || '').trim())) { unread.push({ page: l.page, text: l.text, cheque: true }); continue; }
       if (!proven && !row.date && (Math.abs(rawSigned(row, 0)) < 0.005 || row.wordless || !/[a-z]/i.test(row.description))) continue; // undated $0.00 or wordless lines are summaries
       row.undated = !row.date;
-      if (!row.date && period && (titleSince ? /interest|fee|charge/i : /\binterest\s+charge\b/i).test(row.description)) { row.endDated = lastDate; row.date = period.end; row.yearInferred = true; } // card interest and fee lines
+      if (!row.date && period && (titleSince ? /interest|fee|charge/i : /\binterest\s+charge\b/i).test(row.description)) { row.endDated = lastDate; row.underTitle = titleSince; row.date = period.end; row.yearInferred = true; } // card interest and fee lines
       // A dated row further down the same table shows that the line above it belonged to its own day, not to the end of the period.
       else if (row.date) for (let k = txns.length - 1; k >= 0 && txns[k].undated && txns[k].section === header.section; k--) if (txns[k].endDated) { txns[k].date = txns[k].endDated; txns[k].yearInferred = false; txns[k].endDated = null; }
       if (!row.date) row.date = lastDate;
@@ -736,6 +736,8 @@ export function parseStatement(pages, opts = {}) {
   const kept = new Set(txns), listed = new Set(unread.map(u => u.text));
   const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^\d+\s+(items?|transactions?|entries)$/i.test(x.lead.trim()) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(x.sign * rawSigned(x.row, 0)), mark: x.row.amountRaw?.mark || null })).concat(skippedRows);
 
+  // The same when the statement prints each date once: other rows without a date follow their day, so an interest line right under them does too.
+  for (const t of txns) if (t.endDated && !t.underTitle && txns.some(x => x !== t && x.undated && !x.endDated && x.section === t.section)) { t.date = t.endDated; t.yearInferred = false; t.endDated = null; }
   if (!txns.length) return { kind: 'no-rows', txns: [], lines: allLines, opening, closing, unread, badDates, generic: genericTable(allLines) };
 
   // years
@@ -797,6 +799,16 @@ export function parseStatement(pages, opts = {}) {
     else if (t0.sectionSign === -1 && list.length >= 2 && list.every(t => t.amountRaw && !t.amountRaw.mark) && list.filter(t => t.amountRaw.value < 0).length * 2 <= list.length) for (const t of list) t.amountRaw = { ...t.amountRaw, value: -t.amountRaw.value };
   }
 
+  // One plain amount column, no sign or mark anywhere, and a balance on every row: when each balance moves by exactly its row's amount, the way it moves is the direction.
+  let signsByBalance = false;
+  if (opening != null && txns.length > 1 && txns.every(t => t.amountRaw && !t.amountRaw.mark && !t.amountRaw.plus && !t.amountRaw.paren && t.amountRaw.value >= 0 && !t.sectionSign && t.balance != null)) {
+    const moves = list => { let b = opening; return list.map(t => { const d = t.balance - b; b = t.balance; return Math.abs(Math.abs(d) - t.amountRaw.value) < 0.005 ? d : null; }); };
+    for (const list of [txns, [...txns].reverse()]) {
+      const d = moves(list); if (d.includes(null)) continue;
+      if (d.some(x => x < 0)) { signsByBalance = true; list.forEach((t, i) => { if (d[i] < 0) t.amountRaw = { ...t.amountRaw, value: -t.amountRaw.value }; }); }
+      break;
+    }
+  }
   // signs: CR-only or DR-only marking means unmarked amounts are the opposite kind
   const single = txns.filter(t => t.amountRaw);
   const anyCR = single.some(t => t.amountRaw.mark === 'CR'), anyDR = single.some(t => t.amountRaw.mark === 'DR');
@@ -932,7 +944,7 @@ export function parseStatement(pages, opts = {}) {
   const labelledTerms = new Set(cardLines.filter(l => l.text.length < 90 && l.cells.some(c => amt(c.text) != null || parseDate(c.text, order))).map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()));
   // Bank-style section headings ("Deposits", "Withdrawals", "Checks Paid") mean the table is a deposit account,
   // even when the statement also prints a card's summary box.
-  const bankSections = summaryLines.some(l => l.text.length < 40 && /^(deposits?|withdrawals?|checks?|cheques?|share drafts?)(\s+(and|&)\s+(other\s+)?(credits|additions|debits|subtractions|withdrawals|deposits))?(\s+(paid|cleared))?$/i.test(l.text.trim()));
+  const bankSections = !(cardTitled && cardShaped && !networkOnly) && summaryLines.some(l => l.text.length < 40 && /^(deposits?|withdrawals?|checks?|cheques?|share drafts?)(\s+(and|&)\s+(other\s+)?(credits|additions|debits|subtractions|withdrawals|deposits))?(\s+(paid|cleared))?$/i.test(l.text.trim()));
   // Card terms anywhere in the summary (horizontal payment boxes put labels and amounts on different lines).
   const anyTerms = new Set(cardLines.map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()).filter(t => !/credit limit|available credit/.test(t)));
   // Wages paid in by direct deposit: a bank account, whatever box about a card is printed beside it.
@@ -1042,7 +1054,7 @@ export function parseStatement(pages, opts = {}) {
   const titleDebt = (creditTitle || limitLine) && !looksLikeCard && !named && !allMarked && !owedNegative && outRows.length > 0;
   // Rows alone can't prove whose side the signs are on: a draw can be called "Payroll" and a repayment "Mastercard ending 8821". With one plain amount
   // column and no running balance, the page itself has to name a deposit account.
-  const pageProof = looksLikeCard || named || allMarked || owedNegative || depositNamed || hasBalance || outRows.length === 0 || inOutCheck === true
+  const pageProof = looksLikeCard || named || allMarked || owedNegative || depositNamed || (hasBalance && !signsByBalance) || outRows.length === 0 || inOutCheck === true
     || allLines.slice(0, 14).some(l => l.text.length < 90 && !/\b(loan|finance|credit|mortgage|lend(er|ing)|facility|advance|instal?lment)\b/i.test(l.text) && /\biban\b|\bsort code\b|\bbsb\b|\bifsc\b|\bprepaid\b|\bwallet\b|\bpassbook\b|\b(visa|mastercard) debit\b|\bisa\b|\bfixed (rate )?(bond|deposit)\b|^bank statement$|\bbanking$|^spending$|^((?!store|customer|charge|purchase|supplier|trade|billing|shop)\S+ ){1,3}account( transactions| statement)?$|^account (transactions|statement)\b|^(\S+ ){0,4}(checking|chequing)( account)?( statement)?($|\s{2,})/i.test(l.text.trim()))
     || allLines.some(l => /^total\s+(overdraft|returned\s+item)\s+fees\b/i.test(l.text.trim())); // the fee box US law puts on deposit accounts only
   if (holderSide && !titleDebt && pageProof) { /* nothing to warn about */ }
