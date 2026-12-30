@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=235d1c70';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=235d1c70';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=235d1c70';
-import { toJournal, currencyCode } from './journal.js?v=235d1c70';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=3121a5b3';
+import { parseStatement, toCSV, inRange, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=3121a5b3';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=3121a5b3';
+import { toJournal, currencyCode } from './journal.js?v=3121a5b3';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=235d1c70';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=3121a5b3';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -81,7 +81,7 @@ async function open(id, password) {
     }
     await task.destroy(); // releases this document; the shared worker stays up
     if (id !== state.loadId) return;
-    state.pages = pages; state.opts = {}; state.userOpening = undefined; state.userClosing = undefined; state.cardChoice = null; state.flipped = false; $('account').value = '';
+    state.pages = pages; state.opts = {}; state.userOpening = undefined; state.userClosing = undefined; state.cardChoice = null; state.flipped = false; $('account').value = ''; $('from').value = $('to').value = ''; $('range').open = false;
     show(parseStatement(pages), true);
   } catch (e) {
     status('Something went wrong while reading this PDF. Please report the layout using the link below (without attaching the file).', true);
@@ -196,7 +196,7 @@ function reparse(change) {
   status('Re-read the statement with your setting. Row edits and removed rows were reset; balances you typed and Flip signs were kept.');
 }
 
-function renderSummary() {
+function renderSummary() { syncRange();
   if (state.userOpening !== undefined || state.userClosing !== undefined) state.checkSign = typedSign(state.txns, state.opening, state.closing, state.newestFirst, state.checkSign || 1, state.res.looksLikeCard);
   const c = checkBalances(state.txns, state.opening, state.closing, state.newestFirst, state.checkSign || 1);
   const r = state.res;
@@ -432,6 +432,16 @@ function syncDateControl() {
 }
 $('format').addEventListener('change', syncDateControl);
 
+// Part of a statement, to fill a gap in a bank feed: only the file gets shorter, the check still covers every row.
+function syncRange() {
+  const from = $('from').value, to = $('to').value, note = $('range-note'), all = state.txns.length, n = inRange(state.txns, from, to).length;
+  const undated = from || to ? state.txns.filter(t => !t.date).length : 0;
+  note.textContent = !from && !to ? '' : from && to && from > to ? 'The first date is after the second one, so no dated rows match.' : `The file will have ${n} of ${all} rows.${undated ? ` ${undated} without a date ${undated === 1 ? 'is' : 'are'} included.` : ''} The check above still covers the whole statement.`;
+  note.hidden = !note.textContent;
+}
+for (const id of ['from', 'to']) $(id).addEventListener('input', syncRange);
+$('range-clear').addEventListener('click', () => { $('from').value = $('to').value = ''; syncRange(); });
+
 $('add-row').addEventListener('click', () => {
   const last = state.txns[state.txns.length - 1];
   state.txns.push({ date: last ? last.date : new Date().toISOString().slice(0, 10), description: 'New row', amount: 0, balance: null, ref: '', added: true });
@@ -464,14 +474,17 @@ $('download').addEventListener('click', () => {
   // Split columns name the direction themselves: on a card, charges are money out (Debit) and payments money in (Credit),
   // whatever sign was chosen for single-column formats. Journals need the same: a charge always lowers the account.
   const splitSign = (f === 'split' || isJournal(f)) && state.res.looksLikeCard && state.cardChoice && state.cardChoice !== 'bank' ? (chargesPositive(state.txns, state.opening, state.closing, state.newestFirst) ? -1 : 1) : sign;
-  const rows = state.txns.map(x => ({ ...x, amount: x.amount * splitSign }));
+  const picked = isJournal(f) ? state.txns : inRange(state.txns, $('from').value, $('to').value); // a journal carries both balances, so it needs every row
+  if (!picked.length) { status('No rows fall between those dates. Change them, or choose "All dates".', true); $('range').open = true; $('from').focus(); return; }
+  const rows = picked.map(x => ({ ...x, amount: x.amount * splitSign }));
   if (isJournal(f)) {
     const text = toJournal(rows, { format: f, currency: $('currency').value, card: state.res.looksLikeCard && state.cardChoice !== 'bank', opening: state.opening, closing: state.closing, verified: $('verdict').classList.contains('good'), isPayment: isCardPayment });
     save(text, `${state.name}.${f === 'hledger' ? 'journal' : 'beancount'}`, false, 'text/plain');
     return;
   }
   const csv = toCSV(rows, f, $('datefmt').value, $('account').value);
-  save(csv, `${state.name}${f === 'standard' ? '' : '-' + f}.csv`, f === 'standard' || f === 'split');
+  const part = picked.length < state.txns.length ? `-${$('from').value || 'start'}-to-${$('to').value || 'end'}` : '';
+  save(csv, `${state.name}${part}${f === 'standard' ? '' : '-' + f}.csv`, f === 'standard' || f === 'split');
 });
 $('download-generic').addEventListener('click', () => save(tableToCSV(state.generic), `${state.name}-table.csv`, true));
 

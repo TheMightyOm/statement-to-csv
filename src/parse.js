@@ -302,7 +302,7 @@ function findBalances(lines, amt, decimalComma) {
     const oc = amountAfter(l.text, OPEN_RE, amt, decimalComma) ?? (OPEN_RE.test(l.text) && /\bbal(ance)?\s+nil\.?$/i.test(l.text) ? 0 : null); if (oc != null) openC.push(oc);
     if (opening == null && oc === 0) opening = 0; // "OPENING BALANCE  Nil"
     // 'Total beginning balance' / 'Total ending balance': all accounts added together, never one account's figure.
-    if (/\btotal\b/i.test(l.text)) { if (oc != null) totals.push(oc); const tc = amountAfter(l.text, CLOSE_RE, amt, decimalComma, 'last'); if (tc != null) totals.push(tc); }
+    if (/\btotal\b(?!\s+(credits?|debits?|deposits?|withdrawals?|payments?|fees?|charges|interest|money|paid)\b)/i.test(l.text)) { if (oc != null) totals.push(oc); const tc = amountAfter(l.text, CLOSE_RE, amt, decimalComma, 'last'); if (tc != null) totals.push(tc); }
     // Page-to-page carried/brought-forward figures: usable as a fallback, but never proof that every row was read.
     if (/brought\s+forward|b\/f|carried\s+forward|c\/f/i.test(l.text)) { const mv = amountAfter(l.text, /brought\s+forward|b\/f|carried\s+forward|c\/f/i, amt, decimalComma, 'last'); if (mv != null) mid.push(mv); }
     const ccand = amountAfter(l.text, CLOSE_RE, amt, decimalComma, 'last'); if (ccand != null) closeC.push(ccand);
@@ -675,7 +675,7 @@ export function parseStatement(pages, opts = {}) {
     // A wrapped "Opening / balance" label: one word plus a balance figure.
     if (row.kind !== 'txn' && /^(opening|closing|previous|new)$/i.test(lead) && row.anyNum) { const amts = l.cells.map(c => amt(c.text)).filter(Boolean); if (amts.length) { const v = signedBal(amts[amts.length - 1]); if (/^(opening|previous)$/i.test(lead)) { openC.push(v); if (opening == null && !txns.length) opening = v; } else closeC.push(v); } skipNextBalanceWord = true; continue; }
     if (row.kind !== 'txn' && row.date && !row.anyNum && (/page \d|statement (date|period)|(?<!\b(?:to|from|payee|ref) )account (number|no)\b|primary account|\bthr(ough|u)\s+(\d{1,2}[\/.\-]\d|\d{1,2}(st|nd|rd|th)?\s+[a-z]{3}|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d)/i.test(l.text) || fullDatesIn(l.text, order, true).length >= 2)) continue;
-    if (row.kind === 'skip') { if (row.balance != null) { tail = { balance: row.balance, after: txns.length }; openC.push(row.balance); if (row.col && !txns.length) openCol = row.col; if (OPEN_RE.test(row.text || '')) bottomOpen = { balance: row.balance, after: txns.length }; if (opening == null && txns.length === 0) opening = row.balance; } if (row.date) lastDate = row.date; continue; }
+    if (row.kind === 'skip') { if (row.balance != null) { tail = { balance: row.balance, after: txns.length }; openC.push(row.balance); if (row.col && !txns.length) openCol = row.col; if (OPEN_RE.test(row.text || '')) bottomOpen = { balance: row.balance, after: txns.length }; if (!txns.length && (opening == null || (opening !== row.balance && mid.includes(opening) && /^(opening|beginning|starting)\s+bal/i.test((row.text || '').trim())))) opening = row.balance; } if (row.date) lastDate = row.date; continue; }
     if (row.kind === 'txn') {
       if (!row.date && pendingDate && pendingDate.page === l.page && pendingDate.y - l.y <= l.h * 2.6) {
         // Date and description on one line, amount on the next (vertically centred cells).
@@ -1198,7 +1198,11 @@ export function parseStatement(pages, opts = {}) {
     for (let i = unread.length - 1; i >= 0; i--) if (boxed.has(unread[i].text)) unread.splice(i, 1);
   }
   const checksGrid = allLines.filter(l => l.cells.filter(c => amt(c.text)).length >= 2 && (l.text.match(/(^|\s)(\d{3,6}\*?\s+\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?|\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?\s+\d{3,6}\*?)(?=\s+\$?[\d,]*\.\d{2})/g) || []).length >= 2);
-  return { kind: 'statement', cardCredit: cardCredit && !looksLikeCard, twoAmounts: tabled.some(x => x.row.twoAmounts), inOutShort: inOutShort && !looksLikeCard && !liabilityHint, wrongWay: wrongWay.length ? wrongWay[0].description : looseMark || allMinus ? 'OD' : '', lostDated, cards: [...cards], checksGrid: checksGrid.map(l => l.text), doubled, totalRefund, sumReversed, reversedMix: reversedMix || (sumReversed && !looksLikeCard), currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape: debtShape || paidIn, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  // A page titled as a credit card where every payment is money in, and no payment or refund is money out: the signs are already the holder's.
+  const cardTitle = allLines.slice(0, 6).some(l => l.text.length < 70 && /\bcredit card\b|\bmaster\s?card\b|\bvisa\b/i.test(l.text) && !/\bdebit\b|\bloan\b|line of credit/i.test(l.text));
+  const isPay = t => PAY_RE.test(t.description || '') && !NOT_PAY_RE.test(t.description || '');
+  const cardProven = cardTitle && !looksLikeCard && txns.some(t => isPay(t) && t.amount > 0) && txns.some(t => t.amount < 0) && !txns.some(t => t.amount < 0 && (isPay(t) || /refund|\breturn(ed)?\b|revers|\bcredit\b/i.test(t.description || '')));
+  return { kind: 'statement', cardProven, cardCredit: cardCredit && !looksLikeCard, twoAmounts: tabled.some(x => x.row.twoAmounts), inOutShort: inOutShort && !looksLikeCard && !liabilityHint, wrongWay: wrongWay.length ? wrongWay[0].description : looseMark || allMinus ? 'OD' : '', lostDated, cards: [...cards], checksGrid: checksGrid.map(l => l.text), doubled, totalRefund, sumReversed, reversedMix: reversedMix || (sumReversed && !looksLikeCard), currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape: debtShape || paidIn, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
@@ -1583,6 +1587,11 @@ export function fmtDate(isoDate, f) {
   const [y, m, d] = isoDate.split('-');
   return f === 'MDY' ? `${m}/${d}/${y}` : f === 'DMY' ? `${d}/${m}/${y}` : isoDate;
 }
+// Rows dated from `from` to `to` (ISO dates, either may be empty). Rows without a date are kept: leaving one out unseen would be worse than one too many.
+export function inRange(rows, from = '', to = '') {
+  return rows.filter(t => !t.date || ((!from || t.date >= from) && (!to || t.date <= to)));
+}
+
 export function toCSV(txns, format = 'standard', dateFormat = 'ISO', account = '') {
   const rows = [], named = account.trim(), acc = v => named ? [v] : []; // spreadsheets only: an Account column, so files can share one sheet
   const money = v => v == null ? '' : v.toFixed(2);
