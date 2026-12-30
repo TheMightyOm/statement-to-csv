@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=8462844f';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=8462844f';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=8462844f';
-import { toJournal, currencyCode } from './journal.js?v=8462844f';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=3cbf7241';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=3cbf7241';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=3cbf7241';
+import { toJournal, currencyCode } from './journal.js?v=3cbf7241';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=8462844f';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=3cbf7241';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -230,7 +230,8 @@ function renderSummary() {
     const suspect = state.txns.findIndex(x => Math.abs(Math.abs(x.amount) * 2 - Math.abs(diff)) < 0.005);
     const missing = state.txns.findIndex(x => Math.abs(Math.abs(x.amount) - Math.abs(diff)) < 0.005);
     const twins = state.txns.map((x, i) => i).filter(i => Math.abs(Math.abs(state.txns[i].amount) * 2 - Math.abs(diff)) < 0.005);
-    if (!flippedOk && twins.length > 1) {
+    if (state.removed.length && (suspect >= 0 || missing >= 0)) note.textContent = `The difference (${fmt(diff)}) may come from the row${state.removed.length === 1 ? '' : 's'} you removed by hand. Check that before changing any other row.`;
+    else if (!flippedOk && twins.length > 1) {
       const RF = /\b(refund|return(ed)?|reversal|credit|payment)\b/i;
       const pick = twins.filter(i => RF.test(state.txns[i].description || ''));
       const list = twins.map(i => i + 1).join(', ');

@@ -173,7 +173,7 @@ const ROLE_WORDS = [
   ['date', /^sale$|^(trans(action)?\.?\s*|sale\s*|purchase\s*)?(date|dt\.?)$|^date\s*paid$|^date(\s*(posted|paid|of\s+transaction))?$|^(trans|tran|txn)\.?\s*date$/i],
   ['balance', /^(running\s*|closing\s*|available\s*)?bal(ance)?\.?$|^balance\s+(owing|owed|due)$|^(ending\s*)?daily\s*balance$|^balance\s*(after|remaining)?$/i],
   ['num', /^s\.?\s*no\.?$|^sr\.?\s*no\.?$|^card\s*(used|no\.?|number)$|^((ref|chq|cheque|check)\.?\s*(no\.?|number|#)?\s*\/?\s*)+(ref|chq|cheque|check)?\.?\s*(no\.?)?$|^(number|no\.?|check\s*(no\.?|number|#)|chq\s*no\.?|ref(erence)?\s*(no\.?)?|serial\s*no\.?)$/i],
-  ['debit', /^(debits?|draw-?\s?downs?|(amount\s+)?borrow(ed|ings?)|withdrawals?|distributions?|payments?\s*[-\u2013]\s*out|payments?\s+out|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|advances?|withdrawals?\s*\/\s*debits?|debits?\s*\/\s*withdrawals?|(checks|cheques)\s*\/\s*debits?|withdrawn|(amounts?\s*)?subtracted|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*(\/|&|and)\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
+  ['debit', /^(debits?|disbursements?|draw-?\s?downs?|(amount\s+)?borrow(ed|ings?)|withdrawals?|distributions?|payments?\s*[-\u2013]\s*out|payments?\s+out|paid\s*out|money\s*out|out|payments?\s*(and|&)\s*debits?|withdrawals?\s*(and|&)\s*debits?|withdrawals?\s*\/\s*subtractions|advances?|withdrawals?\s*\/\s*debits?|debits?\s*\/\s*withdrawals?|(checks|cheques)\s*\/\s*debits?|withdrawn|(amounts?\s*)?subtracted|amounts?\s*(deducted|withdrawn)(\s*from\s*your\s*account)?|cheques?\s*(\/|&|and)\s*debits?|subtractions|charges?|outgoing|debit\s*amount|amount\s*debited|dr|withdrawal\s*(amount|amt\.?)|debit\s*amt\.?)$/i],
   ['credit', /^(credits?|repayments?|deposits?|lodg[e]?ments?|contributions?|invested|payments?\s*[-\u2013]\s*in|payments?\s+in|receipts?|paid\s*in|money\s*in|in|deposits?\s*(and|&)\s*(other\s*)?credits?|deposits?\s*\/\s*additions|credits?\s*\/\s*deposits?|payments?\s*\/\s*credits?|deposits?\s*\/\s*credits?|amounts?\s*(added|deposited)(\s*to\s*your\s*account)?|additions|incoming|credit\s*amount|amount\s*credited|cr|deposit\s*(amount|amt\.?)|credit\s*amt\.?)$/i],
   ['amount', /^(amount|transaction\s*amount|amt|(withdrawal|debit)s?\s*\(dr\.?\)\s*\/\s*(deposit|credit)s?\s*\(cr\.?\))$/i],
   ['drcr', /^(dr\s*\/\s*cr|cr\s*\/\s*dr|type|d\/c|debit\s*\/\s*credit)$/i],
@@ -518,7 +518,12 @@ export function parseStatement(pages, opts = {}) {
       let above = recent.length ? recent[recent.length - 1] : null;
       if (above && recent.length > 1 && !above.cells.some(c => amt(c.text)) && /[.!?]$/.test(above.text.trim())) above = recent[recent.length - 2];
       const headingLike = x => x.split(/\s+/).length <= 8 && !/[.!?]$/.test(x.trim()) && !/\bshown\b|\bmeans\b|\bincluded\b/i.test(x);
-      const aboveText = above && !above.cells.some(c => amt(c.text)) && !TOTAL_RE.test(above.text) && !/page \d/i.test(above.text) && headingLike(above.text) ? above.text : '';
+      // The holders' names printed again at the top of a later page ("RENEE A DOBBS AND MARCUS DOBBS") start no new section.
+      const nameWords = x => x.toLowerCase().split(/[^a-z']+/).filter(w => w && !/^(and|or|mr|mrs|ms)$/.test(w));
+      const holderAgain = !!above && !!prevHeader && above.page > 1 && !/\d/.test(above.text) && !allLines.some(x => x.page === above.page && x.y > above.y + 1)
+        && !/\b(accounts?|savings?|checking|chequing|current|deposits?|credits?|debits?|withdrawals?|payments?|checks?|cheques?|fees?|charges?|interest|transactions?|activity|purchases?|transfers?|card|loan|pending|statement|summary)\b/i.test(above.text)
+        && (seen => nameWords(above.text).length >= 2 && nameWords(above.text).every(w => seen.has(w)))(new Set(allLines.slice(0, 8).filter(x => x.page === 1).flatMap(x => nameWords(x.text))));
+      const aboveText = above && !holderAgain && !above.cells.some(c => amt(c.text)) && !TOTAL_RE.test(above.text) && !/page \d/i.test(above.text) && headingLike(above.text) ? above.text : '';
       const titleText = (h.extra + ' ' + aboveText).trim();
       const ctx3 = recent.slice(-3).map(x => x.text).join(' ') + ' ' + h.extra;
       const headingLines = recent.slice(-3).filter(x => x.page === l.page && !x.cells.some(c => amt(c.text)) && x.text.split(/\s+/).length <= 6 && !/[.!?]$/.test(x.text.trim())).map(x => x.text);
@@ -884,7 +889,9 @@ export function parseStatement(pages, opts = {}) {
   const splitCols = txns.some(t => t.debit || t.credit);
   // Card terms never come from a bank's linked-card box ("Your linked card ****1234", "Credit builder card").
   const cardLines = summaryLines.filter(l => !/\blinked\b|credit[- ]builder|your\s+\w*\s*card\s*(ending|\*{2,}|x{2,})/i.test(l.text));
-  const paysACard = txns.some(t => t.amount < 0 && /payment\s+to\s+(credit\s+)?card|card\s+payment\s+to|transfer\s+to\s+card|to\s+(visa|mastercard|card)\s+(ending|\*{2,}|x{2,})/i.test(t.description || ''))
+  // "CHASE CREDIT CRD AUTOPAY" going out is how a bank account prints a card being paid. On the card's own page the payments are the only minus rows.
+  const crdPaid = t => t.amount < 0 && /\bcredit\s?crd\b|\bcrcardpmt\b|\bapplecard\s+gsbank\b/i.test(t.description || '');
+  const paysACard = (txns.some(crdPaid) && txns.some(t => t.amount < 0 && !crdPaid(t) && !PAY_RE.test(t.description || '') && !/refund|return|credit|revers|reward|cash\s?back/i.test(t.description || ''))) || txns.some(t => t.amount < 0 && /payment\s+to\s+(credit\s+)?card|card\s+payment\s+to|transfer\s+to\s+card|to\s+(visa|mastercard|card)\s+(ending|\*{2,}|x{2,})/i.test(t.description || ''))
     && !(txns.filter(t => t.amount > 0).length >= 2 && !txns.some(t => t.amount > 0 && IN_ROW.test(t.description || '')) && txns.filter(t => t.amount < 0).every(t => /\b(card|visa|mastercard)\b/i.test(t.description || ''))); // a bank account paying its card
   const bankLike = paysACard || bankWords || (splitCols && txns.some(t => t.balance != null)) || (splitCols && !summaryLines.some(l => CARD_HINTS.test(l.text) || CARD_TERMS.test(l.text)));
   const cardShaped = !txns.some(t => t.balance != null) && !splitCols;
