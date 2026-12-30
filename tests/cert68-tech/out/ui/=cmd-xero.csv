@@ -1,0 +1,5 @@
+*Date,*Amount,Payee,Description,Reference
+11/03/2026,-1.00,,"'+1+1 ""quoted"", comma",
+11/04/2026,-2.00,,'＝cmd|calc!A1,
+11/05/2026,-1.00,,"""=1+1",
+11/06/2026,-2.00,,'-2+3 STORE </td><svg onload=window.__xss=1>,

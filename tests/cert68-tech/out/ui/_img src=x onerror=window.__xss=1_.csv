@@ -1,0 +1,4 @@
+﻿Date,Description,Amount
+2026-11-03,<img src=x onerror=window.__xss=1>,-1.00
+2026-11-04,"'=HYPERLINK(""http://evil.test"",""pay"")",-2.00
+2026-11-05,'@SUM(1+1)*cmd|calc,-3.00

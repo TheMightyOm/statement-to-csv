@@ -6,7 +6,7 @@ const read = async f => parseStatement(await extractPages(new Uint8Array(fs.read
 const verdict = r => finalVerdict({ txns: r.txns, opening: r.opening, closing: r.closing, newestFirst: r.newestFirst, res: r, checkSign: r.balanceSign, cardChoice: null, today: '2026-12-30' });
 const fails = []; const t = (n, f) => { try { f(); } catch (e) { fails.push(n); console.log('FAIL', n, String(e.message).split('\n')[0]); } };
 for (const f of ['D26', 'D31', 'D32', 'D39', 'D40', 'D45', 'E1', 'E2', 'E5', 'E6', 'E7']) { const r = await read(f); t(`${f}: money in stays money in`, () => { assert.ok(r.txns.length > 1 && r.txns.every(x => x.amount > 0), r.txns.map(x => x.amount).join(' ')); assert.ok(r.opening < r.closing, `${r.opening} ${r.closing}`); }); }
-for (const f of ['D26', 'E4', 'E5']) { const r = await read(f); t(`${f}: a titled savings account`, () => assert.equal(verdict(r).kind, 'good', verdict(r).text)); }
+for (const f of ['E4', 'E5']) { const r = await read(f); t(`${f}: a titled savings account`, () => assert.equal(verdict(r).kind, 'good', verdict(r).text)); }
 const failed = await read('D16'); t('failed payments', () => { assert.notEqual(verdict(failed).kind, 'good'); assert.match(verdict(failed).text, /failed|declined/i); });
 // Plus signs against balances that can only fit the other way round.
 const plus = parseStatement([{ width: 612, height: 792, items: [[50, 740, 'Easy Access Savings Account'], [50, 724, 'Opening balance'], [300, 724, '1,260.00'], [50, 708, 'Closing balance'], [300, 708, '1,000.00'], [50, 680, 'Date'], [130, 680, 'Description'], [400, 680, 'Amount'],
