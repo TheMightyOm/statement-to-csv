@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=e605dd04';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=e605dd04';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=e605dd04';
-import { toJournal, currencyCode } from './journal.js?v=e605dd04';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=5fa9eadb';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=5fa9eadb';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=5fa9eadb';
+import { toJournal, currencyCode } from './journal.js?v=5fa9eadb';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=e605dd04';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=5fa9eadb';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -113,7 +113,7 @@ function show(res, fresh) {
   for (const id of ['open-in', 'close-in']) $(id).classList.remove('bad-input');
   // Credit card statements: the user decides how charges appear in the file.
   $('card-choice').hidden = !res.looksLikeCard;
-  $('flip').hidden = !!res.looksLikeCard;
+  $('flip').hidden = !!res.looksLikeCard && state.cardChoice !== 'bank';
   if (res.looksLikeCard) {
     for (const r of document.querySelectorAll('input[name="charges"]')) r.checked = r.value === state.cardChoice;
     const fs = $('card-choice'), bank = fs.querySelector('input[value="bank"]').closest('label');
@@ -215,7 +215,7 @@ function renderSummary() {
   const vp = $('verdict'); vp.textContent = v.text; vp.className = 'verdict ' + v.kind;
   // The total chip is green only when the whole result is: otherwise it would contradict the verdict.
   const chip = eq.querySelector('.ok'); if (chip && v.kind !== 'good') chip.className = 'okplain';
-  $('flip').hidden = !!r.looksLikeCard; // always available outside card statements
+  $('flip').hidden = !!r.looksLikeCard && state.cardChoice !== 'bank'; // a card's signs are set by its own question
 
   const note = $('check-note');
   note.className = 'check-note';
@@ -377,8 +377,9 @@ function cardSignFor() {
   return (state.cardChoice === 'negative') === chargesPositive(state.txns, state.opening, state.closing, state.newestFirst) ? -1 : 1;
 }
 for (const r of document.querySelectorAll('input[name="charges"]')) r.addEventListener('change', () => {
+  if (r.value !== 'bank' && state.flipped) flipAll(); // the card answers set the signs themselves
   state.cardChoice = r.value; state.cardSign = cardSignFor(); renderAll();
-  if (r.value === 'bank') { status('Every amount will be exported as shown.'); return; }
+  if (r.value === 'bank') { status(state.res.sumReversed ? 'Check the signs: read the note above the table.' : 'Every amount will be exported as shown.'); return; }
   const pos = chargesPositive(state.txns, state.opening, state.closing, state.newestFirst);
   const charge = state.txns.find(x => !isCardPayment(x.description) && !/refund|return|reversal|credit/i.test(x.description) && (pos ? x.amount > 0 : x.amount < 0));
   const shown = charge ? charge.amount * state.cardSign : null;

@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=e605dd04';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=5fa9eadb';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -43,7 +43,7 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
   if (byPay != null && !zeroNet && opening != null && closing != null && (opening < 0 || closing < 0)) {
     const byOwn = own.length ? own.filter(x => x.amount < 0).length >= own.length / 2 : null;
     if (byOwn != null) return { positive: byOwn, conflict: false };
-    return { positive: true, conflict: inCredit || c.totalCheck !== true || txns.filter(x => x.amount < 0).length > txns.filter(x => x.amount > 0).length, reason: 'credit' };
+    return { positive: true, conflict: inCredit || (opening <= 0 && closing <= 0 && byPay === false) || c.totalCheck !== true || txns.filter(x => x.amount < 0).length > txns.filter(x => x.amount > 0).length, reason: 'credit' };
   }
   // Settled to zero, and the only "payment" names a company (COMCAST AUTOPAY): one row that clears all the others is the card's payment. Ask to be sure.
   if (byPay != null && zeroNet && !own.length && txns.length > 2) {
@@ -88,7 +88,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   // Two unread lines with the same amount (a fee and its refund) cancel out, so a matching total can't rule them out.
   const seenAmounts = new Set(); let pairs = 0;
   for (const u of res.unread || []) {
-    const a = ((u.text.match(/\d[\d,. ]*[.,]\d{2}\b(?!\s*%)/) || [])[0] || '').replace(/\D/g, '') || (DATED.test(u.text) && (u.text.match(/\s{2}[-+(]?[$£€]?(\d{1,3}(?:,\d{3})*|\d+)\)?$/) || [])[1]) || '';
+    const a = ((u.text.match(/(?<!\d)(?:\d{1,3}(?:[,. ]\d{3})+|\d+)[.,]\d{2}\b(?!\s*%)/) || [])[0] || '').replace(/\D/g, '') || (DATED.test(u.text) && (u.text.match(/\s{2}[-+(]?[$£€]?(\d{1,3}(?:,\d{3})*|\d+)\)?$/) || [])[1]) || '';
     if (parseInt(a.replace(/\D/g, ''), 10) && seenAmounts.has(a)) pairs++; seenAmounts.add(a);
   }
   if (c.totalCheck === true && !unreadDated && pairs) problems.push('some table lines with amounts that cancel each other out were not read');
@@ -169,7 +169,7 @@ function cancels(amounts) {
 // (blank added rows, card answers, date doubts, flipped signs). Test runners use this too, so they
 // always judge exactly what users see.
 export function finalVerdict({ txns, opening, closing, newestFirst, res: r, typed = false, typedClosing = typed, checkSign = 1, cardChoice = null, cardSign = 1, flipped = false, today = null, removed = [] }) {
-  const v = verdict({ txns, opening, closing, newestFirst, res: { ...r, balanceSign: checkSign || 1, userFlipped: !!flipped }, typed, typedClosing });
+  const v = verdict({ txns, opening, closing, newestFirst, res: { ...r, balanceSign: checkSign || 1, userFlipped: !!flipped, reversedMix: r.reversedMix || (!!r.sumReversed && cardChoice === 'bank') }, typed, typedClosing });
   const blank = txns.filter(x => x.added && (x.description === 'New row' || !x.description || x.amount === 0)).length;
   if (blank && v.kind !== 'bad') { v.kind = 'bad'; v.text = `Check needed: ${blank === 1 ? 'the row you added is' : blank + ' rows you added are'} still blank.`; }
   // Balances can't check dates: if the dates are in doubt, the result is not shown as green.
