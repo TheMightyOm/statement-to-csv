@@ -1,0 +1,54 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1313 >>
+stream
+BT /F1 9 Tf 1 0 0 1 50.00 790 Tm (Everyday Checking) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 775 Tm (Statement period 10/01/2026 - 10/31/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 760 Tm (Beginning balance) Tj ET
+BT /F1 9 Tf 1 0 0 1 267.89 760 Tm ($500.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 745 Tm (Ending balance) Tj ET
+BT /F1 9 Tf 1 0 0 1 260.38 745 Tm ($1,470.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 718 Tm (Date) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 718 Tm (Description) Tj ET
+BT /F1 9 Tf 1 0 0 1 370.84 718 Tm (Amount) Tj ET
+BT /F1 9 Tf 1 0 0 1 441.62 718 Tm (Original amount) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 703 Tm (10/02/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 703 Tm (Grocer) Tj ET
+BT /F1 9 Tf 1 0 0 1 374.49 703 Tm (-30.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 688 Tm (10/04/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 688 Tm (Hotel Lutetia Paris) Tj ET
+BT /F1 9 Tf 1 0 0 1 369.48 688 Tm (-110.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 479.48 688 Tm (-100.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 673 Tm (10/08/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 673 Tm (Hotel Lutetia Paris) Tj ET
+BT /F1 9 Tf 1 0 0 1 372.48 673 Tm (110.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 482.48 673 Tm (100.00) Tj ET
+BT /F1 9 Tf 1 0 0 1 50.00 658 Tm (10/15/2026) Tj ET
+BT /F1 9 Tf 1 0 0 1 110.00 658 Tm (Payroll Acme direct deposit) Tj ET
+BT /F1 9 Tf 1 0 0 1 364.97 658 Tm (1,000.00) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001606 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1703
+%%EOF

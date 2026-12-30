@@ -192,7 +192,7 @@ function roleOf(text) {
 function splitHeaderCells(line) {
   const out = [];
   for (const c of line.cells) {
-    if (/^(vat|gst|hst|tax)\b|\baccrued\b/i.test(normHeader(c.text))) { out.push({ ...c, role: null }); continue; } // for information only
+    if (/^(vat|gst|hst|tax)\b(?!.*\bdate\b)|\baccrued\b/i.test(normHeader(c.text))) { out.push({ ...c, role: null }); continue; } // for information only
     const r0 = roleOf(c.text);
     if (r0) { out.push({ ...c, role: r0 }); continue; }
     // A merged cell like "Date Description": find role phrases inside it, positioned proportionally.
@@ -206,7 +206,7 @@ function splitHeaderCells(line) {
         const r = roleOf(phrase);
         if (r && !(n === 1 && /^(in|out|cr|dr|no\.?|type)$/i.test(normHeader(phrase)) && words.length > 1)) {
           const x0 = c.x0 + pos * per;
-          found.push({ text: phrase, x0, x1: x0 + phrase.length * per, y: c.y, h: c.h, role: r });
+          found.push({ text: phrase, before: words.slice(Math.max(0, i - 2), i).join(' '), x0, x1: x0 + phrase.length * per, y: c.y, h: c.h, role: r });
           pos += phrase.length + 1; i += n; matched = true; break;
         }
       }
@@ -315,6 +315,8 @@ function findBalances(lines, amt, decimalComma) {
   for (let i = 0; i < lines.length - 1 && (opening == null || closing == null); i++) {
     const l = lines[i], next = lines[i + 1];
     if (next.page !== l.page || l.y - next.y > l.h * 2.6) continue;
+    // "Txn Date, Narration, Withdrawal, Deposit, Closing Balance" over a dated row: the running balance column of the table, not the final balance.
+    if (l.cells.length >= 4 && l.cells.some(c => /\bdate\b/i.test(c.text)) && (parseDate(next.cells[0].text, 'DMY') || parseDate(next.cells[0].text, 'MDY')) && next.cells.some(c => /[a-z]{3}/i.test(c.text))) continue;
     for (const c of l.cells) {
       const isOpen = OPEN_RE.test(c.text) && !amt(c.text), isClose = CLOSE_RE.test(c.text) && !amt(c.text);
       if (!isOpen && !isClose) continue;
@@ -598,9 +600,9 @@ export function parseStatement(pages, opts = {}) {
       }
     }
     const near = (c, k) => Math.min(Math.abs(c.x1 - k.x1), Math.abs((c.x0 + c.x1) / 2 - k.cx));
-    if (header.infoCols?.length && header.numeric.some(c => c.role === 'balance') && header.numeric.length > 1) {
+    if (header.infoCols?.length && header.numeric.length) {
       const kept = l.cells.filter(c => !amt(c.text) || !header.infoCols.some(i => header.numeric.every(k => near(c, i) < near(c, k))));
-      if (kept.length < l.cells.length && kept.filter(c => amt(c.text)).length >= 2) l = allLines[li] = { ...l, cells: kept, text: kept.map(c => c.text).join('  ') };
+      if (kept.length < l.cells.length && kept.filter(c => amt(c.text)).length >= Math.min(2, header.numeric.length)) l = allLines[li] = { ...l, cells: kept, text: kept.map(c => c.text).join('  ') };
     }
     // "Money In / Money Out / Fee / Balance": the bank's fee sits on the payment's own line. It becomes a row of its own, so both amounts keep their size.
     const feeCol = header.numeric.some(c => c.role === 'balance') && header.numeric.length > 1 && header.feeCol;
@@ -978,8 +980,14 @@ export function parseStatement(pages, opts = {}) {
   const billed = new Set(outRows.map(t => (says(t).match(/^(?:direct debit|dd)\s+([a-z][a-z'&.-]+)/i) || [])[1]?.toLowerCase()).filter(w => w && !/^(payment|ref|thank|from|bank)$/.test(w)));
   const billsAccount = splitCols && !loanWords && billed.size >= 3 && allLines.some(l => /^(\S+ ){0,3}(current|chequing|checking) account( statement)?$/i.test(l.text.trim())) && !allLines.some(l => /\b(loan|mortgage|heloc|line of credit|finance|agreement)\b/i.test(l.text));
   const holderSide = !looksLikeCard && !loanTitle && (spends || income || billsAccount || (feeOut && !loanWords));
-  if (holderSide) { /* nothing to warn about */ }
-  else if (noProof || shopRefunds || (onlyCosts && spent.length < 2) || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
+  // What the page calls itself outranks single words in its rows: a page titled "Motor Finance", "Working Capital Account" or "Customer Account Statement"
+  // is a debt until something printed proves whose side the signs are on (named columns, DR/CR on every row, balances printed as owed).
+  const top = allLines.slice(0, 8).filter(l => l.text.length < 70 && !l.cells.some(c => amt(c.text)) && !/\b(period|from|date|description)\b/i.test(l.text)).map(l => l.text);
+  const creditTitle = top.some(t => /\b(finance|financing|hire purchase|agreement|loan|lending|capital|credit|funding|instal?lment|contract|mortgage|lease|leasing|borrowing|(customer|store|charge|purchase) account|(purchase|payment|finance|instal?lment) plan)\b/i.test(t) && !/credit union|capital (one|bank)|credit[- ]builder|\bbank\b|foncier|agricole/i.test(t))
+    && !top.some(t => /\b(checking|chequing|cheque|savings?|saver|current account|deposit|everyday|transaction account|isa|money market)\b/i.test(t));
+  const titleDebt = creditTitle && !looksLikeCard && !named && !allMarked && !owedNegative && outRows.length > 0;
+  if (holderSide && !titleDebt) { /* nothing to warn about */ }
+  else if (titleDebt || noProof || shopRefunds || (onlyCosts && spent.length < 2) || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');
@@ -1168,7 +1176,7 @@ export function parseStatement(pages, opts = {}) {
     for (let i = unread.length - 1; i >= 0; i--) if (boxed.has(unread[i].text)) unread.splice(i, 1);
   }
   const checksGrid = allLines.filter(l => l.cells.filter(c => amt(c.text)).length >= 2 && (l.text.match(/(^|\s)(\d{3,6}\*?\s+\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?|\d{1,2}[\/-]\d{1,2}(?:[\/-]\d{2,4})?\s+\d{3,6}\*?)(?=\s+\$?[\d,]*\.\d{2})/g) || []).length >= 2);
-  return { kind: 'statement', inOutShort: inOutShort && !looksLikeCard && !liabilityHint, wrongWay: wrongWay.length ? wrongWay[0].description : looseMark || allMinus ? 'OD' : '', lostDated, cards: [...cards], checksGrid: checksGrid.map(l => l.text), doubled, totalRefund, sumReversed, reversedMix: reversedMix || (sumReversed && !looksLikeCard), currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape: debtShape || paidIn, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
+  return { kind: 'statement', twoAmounts: tabled.some(x => x.row.twoAmounts), inOutShort: inOutShort && !looksLikeCard && !liabilityHint, wrongWay: wrongWay.length ? wrongWay[0].description : looseMark || allMinus ? 'OD' : '', lostDated, cards: [...cards], checksGrid: checksGrid.map(l => l.text), doubled, totalRefund, sumReversed, reversedMix: reversedMix || (sumReversed && !looksLikeCard), currencies, cardsAdded, openings: [...opens], cancelledBox, mergedWithGap, broughtOnly, debtShape: debtShape || paidIn, emptyPages, carriedOnly, closeConflict, payRisk, signRisk, dropped, mixedThousands, repeatRisk, txns: out, opening, closing, flipped, decimalComma, dateOrder: order, exportOrder: exportOrder(allLines, order, txns.some(t => t.dateNumeric) && !orderAmbiguous), dateOrderGuessed: orderAmbiguous, numericDates: txns.some(t => t.dateNumeric), badDates, outOfPeriod, looksLikeCard, bankLike, cardConfidence: cardStrong ? 'strong' : cardWeak ? 'weak' : null, period, pendingSkipped, summarySkipped, inOut, inOutCheck,
     year: yearInfo, newestFirst, balanceSign, liabilityHint, lenderVotes: votes.lender > votes.holder, balancesSubstituted, loan: (loanTitle || loanWords) && !allLines.some(l => l.text.length < 90 && /\bvisa\b|master\s?card|american express|\bcredit card\b|\bcard (statement|account|number|ending)\b|^\+?\s*purchases\b|\bcash advances?\b/i.test(l.text)), multiAccount, unread, check: checkBalances(out, opening, closing, newestFirst, balanceSign), lines: allLines };
 }
 
@@ -1220,7 +1228,7 @@ function owedInWords(lines, value) {
 }
 
 function buildColumns(cells) {
-  const cols = cells.map(c => ({ role: c.role, text: c.text, x0: c.x0, x1: c.x1, cx: (c.x0 + c.x1) / 2 }));
+  const cols = cells.map(c => ({ role: c.role, text: c.text, before: c.before, x0: c.x0, x1: c.x1, cx: (c.x0 + c.x1) / 2 }));
   cols.sort((a, b) => a.x0 - b.x0);
   return { cols, date: cols.find(c => c.role === 'date'), date2: cols.find(c => c.role === 'date2'), desc: cols.find(c => c.role === 'description'),
     numeric: cols.filter(c => ['debit', 'credit', 'amount', 'balance'].includes(c.role)) };
@@ -1286,13 +1294,22 @@ function readRow(l, header, order, amt) {
   else if (!/[a-z0-9]/i.test(text) && ref) text = ref;
   else if (ref && /[a-z]{2,}/i.test(ref) && numCol && /^(your\s+)?ref(erence)?$/i.test(normHeader(numCol.text || ''))) text = parts.sort((p, q) => p.x - q.x).map(p => p.t).join(' ').replace(/\s+/g, ' ').trim(); // a plain "Reference" column holds words: keep column order
   const wordless = !/[a-z]/i.test(words);
-  let nums = {}, anyNum = numTokens.length > 0;
+  let nums = {}, anyNum = numTokens.length > 0, twoAmounts = false;
   if (numTokens.length) {
     const cols = assignNumbers(numTokens, header.numeric, header.cols);
     if (cols) {
-      // Two amount columns ("Foreign Amount" and "Amount"): the last one counts, and the other stays readable in the description.
-      const spare = []; let last = {};
-      cols.forEach((col, n) => { if (nums[col.role] && (/\d\s*[A-Z]{3}$|^[A-Z]{3}\s*\d/.test(last[col.role].t.text) || /foreign|original|local|\b(usd|eur|gbp)\b/i.test(last[col.role].col.text || ''))) spare.push({ x: last[col.role].t.x0, t: last[col.role].t.text }); nums[col.role] = numTokens[n].a; last[col.role] = { t: numTokens[n], col }; });
+      // Two amount columns ("Foreign Amount" and "Amount", in either order): the plain one counts, and the other stays readable in the description.
+      const spare = [], last = {};
+      cols.forEach((col, n) => {
+        const now = { t: numTokens[n], col }, was = last[col.role];
+        if (nums[col.role]) {
+          const extra = x => SIDE_AMOUNT.test(`${x.col.before || ''} ${x.col.text || ''}`) || /\d\s*[A-Z]{3}$|^[A-Z]{3}\s*\d/.test(x.t.text);
+          if (extra(now) && !extra(was)) { spare.push({ x: now.t.x0, t: now.t.text }); return; } // the extra column stands on the right
+          if (extra(was)) spare.push({ x: was.t.x0, t: was.t.text });
+          else if (col !== was.col && Math.abs(Math.abs(numTokens[n].a.value) - Math.abs(nums[col.role].value)) >= 0.005) twoAmounts = true; // nothing says which one is the amount
+        }
+        nums[col.role] = numTokens[n].a; last[col.role] = now;
+      });
       if (spare.length && text === parts.map(p => p.t).join(' ').replace(/\s+/g, ' ').trim()) text = parts.concat(spare).sort((p, q) => p.x - q.x).map(p => p.t).join(' ').replace(/\s+/g, ' ').trim();
       else for (const p of spare) text = (text + ' ' + p.t).trim();
     }
@@ -1304,7 +1321,7 @@ function readRow(l, header, order, amt) {
   if (openRow && !move) return { kind: 'skip', date, text, move, balance: nums.balance ? signedBal(nums.balance) : null };
   if (openRow && move && !nums.balance && new RegExp('^(' + OPEN_RE.source + ')\\s*(forward)?$', 'i').test(text)) return { kind: 'skip', date, text, move, balance: signedBal(move) };
   if (move && (date || text)) {
-    return { kind: 'txn', date, dateNumeric, badDate, wordless, text, description: text, ref, move, debit: nums.debit, credit: nums.credit, amountRaw: nums.amount,
+    return { kind: 'txn', date, dateNumeric, badDate, wordless, text, description: text, ref, move, debit: nums.debit, credit: nums.credit, amountRaw: nums.amount, twoAmounts,
       balance: nums.balance ? signedBal(nums.balance) : null };
   }
   if (!date && !anyNum && text && l.cells[0].x0 >= descLeft - 6 && l.cells[l.cells.length - 1].x1 <= numericLeft + 4) return { kind: 'cont', text };
@@ -1422,6 +1439,7 @@ function fullDatesIn(text, order, once = false) {
 const dnum = d => Date.UTC(d.y, d.m - 1, d.d) / 864e5;
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const SIDE_AMOUNT = /foreign|original|local|\b(vat|gst|hst|tax|rewards?|points|cash\s?back|usd|eur|gbp|cad|aud)\b/i; // a second amount column that isn't what the account paid
 const monthNo = m => 'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m.slice(0, 3).toLowerCase()); // to compare two month names
 function findPeriod(lines, order) {
   const EXCL = { test: x => /(maturity|matures|due|expir|since|birth|opened|renew|next statement|minimum payment|year-to-date|ytd|promo|intro|offer|\brate\b)/i.test(x) || /\bAPR\b/.test(x) };
