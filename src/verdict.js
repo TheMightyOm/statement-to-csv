@@ -112,7 +112,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   if (c.totalCheck === true && !unreadDated && pairs) problems.push('some table lines with amounts that cancel each other out were not read');
   // On a statement that marks only credits ("38.00 CR", "+15.00"), an unmarked amount is money out.
   const creditMark = d => d.mark === 'CR' || /(^|\s)\+\s?[$\u00a3\u20ac]?\d|\d\s*(CR|\+)\s*$/i.test(d.text), all = (res.dropped || []).filter(d => d.amount), onlyCredits = all.some(creditMark) && !all.some(d => d.amount < 0);
-  const lost = onlyCredits ? all.map(d => ({ ...d, amount: creditMark(d) ? d.amount : -d.amount })) : all, pairsLost = lost.filter(d => lost.some(e => Math.abs(e.amount + d.amount) < 0.005));
+  const lost = onlyCredits ? all.map(d => ({ ...d, amount: creditMark(d) ? d.amount : -d.amount })) : all, pairsLost = lost.filter(d => lost.some(e => e !== d && (Math.abs(e.amount + d.amount) < 0.005 || (e.printed != null && d.printed != null && Math.abs(e.printed + d.printed) < 0.005)))); // cancelling by their section's sign or by the signs printed on them
   // Two purchases and one refund of both cancel out as well, not only equal pairs.
   const left = pairsLost.length ? pairsLost : lost.length > 2 && lost.length <= 12 && cancels(lost.map(d => d.amount)) ? lost : [];
   const datedOnly = (res.unread || []).filter(u => !/\d[.,]\d{2}\b/.test(u.text) && DATED.test(u.text));

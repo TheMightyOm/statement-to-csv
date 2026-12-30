@@ -278,7 +278,7 @@ function isTotal(text, date, amount, groupSum, balRow, columns) {
   if (/^closing\s+totals?$/i.test(text.trim())) return true; // "Nov 30  Closing totals  1,200.00  1,200.00"
   if (!date && /^\s*total\s+(overdraft|returned\s+item|nsf|paid\s+item|insufficient)/i.test(text)) return true; // Reg DD fee summary box
   if (!date && /^\s*transactions\s+this\s+cycle\b/i.test(text)) return true; // card subtotal per card number
-  if (!date && amount != null && !columns && /\bcard\s+ending\b/i.test(text)) return true; // a card's subtotal; in money in / money out columns it is a purchase
+  if (!date && amount != null && !columns && /\bcard\s+ending\b/i.test(text) && (Math.abs(amount - groupSum) < 0.005 || !/\b(payment|pmt|transfer|purchase|refund|reversal|withdrawal)\s+(to|from|at|on|with|by)\b/i.test(text))) return true; // a card's subtotal; in money in / money out columns it is a purchase
   if (!date && /only the minimum payment|you will pay off the balance|estimated total of|minimum payment warning|\(savings\s*=|if you (make|pay)\b.*\beach month/i.test(text)) return true; // the card's minimum-payment warning table
   if (!date && /^\s*(arranged\s+)?overdraft limit|^\s*credit limit|^\s*available credit|fee period|monthly service fee summary|\byou paid\b/i.test(text)) return true; // limits and fee summaries are not transactions
   if (!date && !balRow && /\d{1,2}\.\d{1,3}\s?%/.test(text) && /\b(rates?|apr|ear)\b/i.test(text) && !/^\s*interest\b(?!\s+rates?\b)|interest\s+(paid|credited|earned|charged)/i.test(text)) return true; // interest-rate table lines, not interest payments
@@ -767,7 +767,7 @@ export function parseStatement(pages, opts = {}) {
   attachContinuations(txns, conts);
   // Table rows with an amount that a rule above took for a balance, total or notice. Two that cancel out can't be seen in the totals.
   const kept = new Set(txns), listed = new Set(unread.map(u => u.text));
-  const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^\d+\s+(items?|transactions?|entries)$/i.test(x.lead.trim()) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(x.sign * rawSigned(x.row, 0)), mark: x.row.amountRaw?.mark || null })).concat(skippedRows);
+  const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^\d+\s+(items?|transactions?|entries)$/i.test(x.lead.trim()) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(x.sign * rawSigned(x.row, 0)), printed: round2(rawSigned(x.row, 0)), mark: x.row.amountRaw?.mark || null })).concat(skippedRows);
 
   // The same when the statement prints each date once: other rows without a date follow their day, so an interest line right under them does too.
   for (const t of txns) if (t.endDated && !t.underTitle && txns.some(x => x !== t && x.undated && !x.endDated && x.section === t.section)) { t.date = t.endDated; t.yearInferred = false; t.endDated = null; }
