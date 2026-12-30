@@ -230,6 +230,7 @@ function splitHeaderCells(line) {
 function findHeader(line) {
   if (line.cells.length < 2) return null;
   if (/minimum (re)?payment|credit limit|payment due|available credit/i.test(line.text)) return null; // a card's payment box, not a table
+  if (/\b(credit|debit)\s+card\s+(number|no\b)/i.test(line.text) && /\bstatement\s+date\b/i.test(line.text)) return null; // "Credit Card Number XXXX 18  Statement Date 24 Nov"
   const cells = splitHeaderCells(line);
   if (!cells.some(c => c.role === 'date') && cells.some(c => c.role === 'date2')) cells.find(c => c.role === 'date2').role = 'date';
   // A plain "Payments" column is whatever the column beside it isn't: out beside "Deposits", in beside "Charges".
@@ -434,7 +435,7 @@ function attachContinuations(txns, conts) {
 
 // ---------------------------------------------------------------- main
 const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+|account\s+|total\s+|principal\s+|loan\s+|ledger\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
-const CLOSE_RE = /(?<!\b(?:previous|prior|opening|beginning|last)\s)(closing|ending|new|end|total)\s+(statement\s+|account\s+|principal\s+|loan\s+|ledger\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?close(\s+of\s+business)?|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax|page))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
+const CLOSE_RE = /(?<!\b(?:previous|prior|opening|beginning|last)\s)(closing|ending|new|end|total)\s+(statement\s+|account\s+|principal\s+|loan\s+|ledger\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?close(\s+of\s+business)?|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax|page))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|total\s+outstanding\b(?!\s+(principal|loan|cheques?|checks?|items?|deposits?|authori[sz]ations?))|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on (the )?next page| overleaf| from| on)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
@@ -722,6 +723,9 @@ export function parseStatement(pages, opts = {}) {
       pendingDate = { page: l.page, y: l.y, date: row.date, text: row.text, dateNumeric: row.dateNumeric, unreadRef: ref };
       continue;
     }
+    // "C/F 2,83,167.75" at the foot of a page: nothing was missed when it repeats the balance of the row above.
+    const cf = !row.date && l.cells.length === 2 && /^(balance\s+)?(c\/f(wd)?|carried\s+(forward|over|down))\.?$/i.test(l.cells[0].text.trim()) && amt(l.cells[1].text);
+    if (cf && txns.length && txns[txns.length - 1].balance != null && Math.abs(Math.abs(cf.value) - Math.abs(txns[txns.length - 1].balance)) < 0.005) continue;
     if (row.date || row.anyNum) { unread.push({ page: l.page, text: l.text }); continue; }
     // A line with text only that is not attached to a row: a section title or note.
     if (txns.length && txns[txns.length - 1].page === l.page) titleSince = true;
@@ -1382,7 +1386,11 @@ function readRow(l, header, order, amt) {
   let text = desc.join(' ').replace(/\s+/g, ' ').trim();
   const ref = refs.join(' ').trim();
   const words = text.replace(/\b(cr|dr)\b/gi, '');
-  if (ref && (!/[a-z]/i.test(words) || /^(check|cheque|chq)$/i.test(words.trim())) && /^\d+\s*[*#^]?$/.test(ref) && numCol) text = 'Check ' + ref.replace(/[\s*#^]+$/, '');
+  if (ref && (!/[a-z]/i.test(words) || /^(check|cheque|chq)$/i.test(words.trim())) && /^\d+\s*[*#^]?$/.test(ref) && numCol) {
+    // "Chq./Ref.No." holds payment references too, and "S No." only counts the rows: neither says that this is a check.
+    const h = normHeader(numCol.text || '');
+    text = /^(s\.?|sr\.?|sl\.?)\s*no\b/i.test(h) ? '' : (/\bref/i.test(h) && !/[a-z]/i.test(words) ? '' : 'Check ') + ref.replace(/[\s*#^]+$/, '');
+  }
   else if (!/[a-z0-9]/i.test(text) && ref) text = ref;
   else if (ref && /[a-z]{2,}/i.test(ref) && numCol && /^(your\s+)?ref(erence)?$/i.test(normHeader(numCol.text || ''))) text = parts.sort((p, q) => p.x - q.x).map(p => p.t).join(' ').replace(/\s+/g, ' ').trim(); // a plain "Reference" column holds words: keep column order
   const wordless = !/[a-z]/i.test(words) && !(!date && !words.trim() && /\binterest\s+charge|\b(late|annual|membership|transaction|cash\s+advance|returned\s+payment)\s+fee\b/i.test(ref)); // a card's undated interest or fee line that starts under the reference column
@@ -1407,6 +1415,9 @@ function readRow(l, header, order, amt) {
     }
     else return { kind: 'other', date, text: (text + ' ' + numTokens.map(t => t.text).join(' ')).trim(), anyNum: true };
     if (drcrMark && nums.amount && !nums.amount.mark) nums.amount = { ...nums.amount, mark: drcrMark };
+    // Only one of the two directions has a column ("Withdrawal (Dr)/" over "Deposit (Cr)"): a figure marked with the other one shows that it holds both, so the mark decides.
+    const lone = nums.debit && !nums.credit ? 'debit' : nums.credit && !nums.debit ? 'credit' : null;
+    if (lone && !nums.amount && nums[lone].mark === (lone === 'debit' ? 'CR' : 'DR') && !header.cols.some(k => k.role === (lone === 'debit' ? 'credit' : 'debit'))) { nums.amount = nums[lone]; delete nums[lone]; }
   }
   const move = nums.debit || nums.credit || nums.amount;
   const openRow = new RegExp('^(statement\\s+)?(' + OPEN_RE.source + ')', 'i').test(text) || /^balance\s+(brought|b\/f|forward)/i.test(text) || /^(b\/f|b\/fwd|bal(ance)?\s+b\/f)$/i.test(text.trim());
