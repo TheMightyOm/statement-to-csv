@@ -1050,6 +1050,12 @@ export function parseStatement(pages, opts = {}) {
       for (const t of list) pool.set(k(t), (pool.get(k(t)) || 0) + 1);
     }
   }
+  // The last rows of one page printed again at the top of the next, adding up to nothing.
+  const twin = (a, b) => iso(a.date) === iso(b.date) && round2(a.amount) === round2(b.amount) && a.description === b.description;
+  for (let i = 1; i < txns.length && !txns.some(t => t.balance != null); i++) if (txns[i].page !== txns[i - 1].page) for (let k = 2; k <= Math.min(6, i, txns.length - i); k++) {
+    const before = txns.slice(i - k, i);
+    if (before.every((t, n) => twin(t, txns[i + n])) && Math.abs(before.reduce((a, t) => a + t.amount, 0)) < 0.005) { repeatRisk += k; break; }
+  }
   // Two or more different labelled opening AND closing balances (not page brought/carried-forward figures): several accounts.
   // Several accounts on one statement: two or more account headings (an account type plus a masked number) with different numbers.
   const acctNums = new Set(allLines.filter(l => !(parseDate(l.cells[0]?.text || '', order)) && !/transfer|\bto\b|\bfrom\b|payment|pmt|xfer/i.test(l.text) && l.text.length < 70 && /checking|chequing|savings|money market|share|current account|everyday|deposit account|\bspend\b|\breserve\b|\bgrowth\b/i.test(l.text))
@@ -1074,6 +1080,20 @@ export function parseStatement(pages, opts = {}) {
       const end = round2(start + sign * sum);
       if (Math.abs(sum) >= 0.005 && end > 0 && allLines.some(l => /\btotal\b.*\b(balance|due|outstanding|owing)\b|\bnew balance\b/i.test(l.text) && l.cells.some(c => { const a = amt(c.text); return a && Math.abs(Math.abs(a.value) - end) < 0.005; }))) { opening = start; closing = end; balanceSign = sign; multiAccount = true; cardsAdded = opens.size; break; }
     }
+  }
+  // However the accounts are titled: an opening balance printed after some rows, with more rows below it, that is neither the first opening balance nor
+  // the running total at that point (a page's subtotal), opens another account.
+  if (!multiAccount && !cardsAdded && opening != null) {
+    const rowAt = new Map(txns.map(t => [t.page + ':' + t.y, t])); let run = opening, seen = 0; const later = [];
+    for (const l of allLines) {
+      const t = rowAt.get(l.page + ':' + l.y);
+      if (t) { run += balanceSign * t.amount; seen++; continue; }
+      if (!seen || seen === txns.length || !/\b(opening|beginning|starting|previous)\s+(\w+\s+)?bal(ance)?\b/i.test(l.text) || /\b(daily|average|minimum|total|forward|year)\b/i.test(l.text)) continue;
+      const v = amountAfter(l.text, OPEN_RE, amt, decimalComma);
+      if (v != null && [opening, run, closing].every(x => x == null || Math.abs(Math.abs(v) - Math.abs(x)) >= 0.005)) later.push(v);
+    }
+    // Cardholders' own balances that add up to the bill's are parts of one account.
+    if (later.length && Math.abs(Math.abs(later.reduce((a, v) => a + v, 0)) - Math.abs(opening)) >= 0.005) multiAccount = true;
   }
   let balancesSubstituted = false;
   {
@@ -1105,6 +1125,9 @@ export function parseStatement(pages, opts = {}) {
   const payRisk = swapped || txns.some(t => t.payNegated && !t.inCredits && !/thank|received/i.test(t.description || '') && txns.some(x => x !== t && Math.abs(x.amount + t.amount) < 0.005));
   // Rows from a small box with its own title ("Service charge summary": 15.00, then -15.00 waived) that cancel out: the totals can't tell whether they
   // belong to the account. A box is a title, then rows with no date, or a second table with its own headings.
+  // "Other debits and service fees" is a usual section. "Debit card rewards" or "Scheduled payments" may be a side table: one unusual word is enough.
+  const SECTION_WORDS = /^(and|or|other|the|your|of|to|from|in|out|by|for|this|period|statement|on|electronic|online|atm|pos|ach|eft|wire|debits?|credits?|cards?|bank|account|accounts|visa|mastercard|service|monthly|maintenance|overdraft|returned|item|items|nsf|fees?|charges?|charged|deposits?|additions?|withdrawals?|subtractions?|purchases?|payments?|checks?|cheques?|paid|transfers?|interest|earned|money|miscellaneous|misc|transactions?|activity|details|continued|cont|page|teller|branch|customer|direct|standing|orders?|adjustments?|refunds?|returns?|bill|international|foreign|cash|advances|balance)$/i;
+  const usualTitle = x => /\bcards?\b|\bfees?\b|charges?|credits?|debits?|deposits?|withdrawals?|purchases?|checks?|cheques?|payments?|transfers?|\binterest\b|continued|\bpage\b/i.test(x) && x.split(/[^a-z']+/i).every(w => !w || SECTION_WORDS.test(w));
   const rowOf = new Map(txns.map(t => [t.page + ':' + t.y, t])); let box = null, boxTitle = '', cancelledBox = null, seenRow = false, afterBalance = false;
   // A usual title clears a box, unless the table above it ran a balance and this one doesn't, or amounts like its own were all listed before: banks repeat fees and refunds with other dates and other words.
   const listedBefore = t => txns.some(x => x !== t && !box.rows.includes(x) && Math.abs(Math.abs(x.amount) - Math.abs(t.amount)) < 0.005);
@@ -1119,8 +1142,8 @@ export function parseStatement(pages, opts = {}) {
     seenRow = true;
     if (t.balance != null) { closeBox(); boxTitle = ''; afterBalance = true; continue; }
     // A dated table under a card, a person's card or a usual section title is part of the statement; one under "Holiday pot" may not be.
-    const cardholder = looksLikeCard && /(#|\bending\s+(in\s+)?|x{2,}|\*{2,})\s*-?\d{4}\b/i.test(boxTitle); // "JOHN DOE #9902: Transactions"
-    const usual = cardholder || !t.undated && !/\b(summary|pending|holds?|released?|authori[sz]ations?|round-?\s?ups?|disputed?|disputes|detail)\b/i.test(boxTitle) && /\bcards?\b|\bfees?\b|charges?|credits?|debits?|deposits?|withdrawals?|purchases?|checks?|cheques?|payments?|transfers?|\binterest\b|continued|\bpage\b/i.test(boxTitle);
+    const cardholder = /(#|\bcards?\s+(no\.?\s+|number\s+)?|\bending\s+(in\s+)?|x{2,}|\*{2,})\s*-?\d{4}\b/i.test(boxTitle); // "JOHN DOE #9902: Transactions"
+    const usual = cardholder || !t.undated && usualTitle(boxTitle);
     if (boxTitle && !box) box = { title: boxTitle, rows: [], usual, afterBalance, section: t.section, undated: t.undated };
     boxTitle = '';
     if (box) { if (box.undated && !t.undated) box = null; else box.rows.push(t); }
