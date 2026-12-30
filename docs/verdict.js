@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=5c8e2ef4';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=47eefd8e';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -52,7 +52,7 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
     const up = txns.filter(x => x.amount > 0), down = txns.filter(x => x.amount < 0);
     if (up.length === 1 || down.length === 1) return { positive: down.length === 1, conflict: byPay !== (down.length === 1), reason: 'zero' };
   }
-  if (byPay != null) return { positive: byPay, conflict: zeroNet && (!own.length || (pays.some(x => x.amount > 0) && pays.some(x => x.amount < 0))), reason: 'zero' }; // a "payment" that names a company may be a bill
+  if (byPay != null) return { positive: byPay, conflict: zeroNet && pays.some(x => x.amount > 0) && pays.some(x => x.amount < 0), reason: 'zero' };
   if (inCredit) return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: true, reason: 'credit' };
   // The balance went from money owed to a credit, or back, with no payment row. Cards print money owed as the plain number and a credit
   // with a minus or CR, so rows that add up make charges positive. If the rows' own look says otherwise, ask.
