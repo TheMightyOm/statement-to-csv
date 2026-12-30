@@ -873,7 +873,9 @@ export function parseStatement(pages, opts = {}) {
   // The test that needs no title: on a debt, the only money "in" is interest, fees, advances and payments that bounced. In a bank account
   // something is earned or paid in. A savings page with only interest in is told apart by its rows out: withdrawals, not payments.
   const says = t => t.description || '', gain = t => /\bint(erest)?\b.*\b(paid|earned|credit(ed)?|received|refund)|\b(gross|net|credit) interest|refund|rebate|waive|reward|cash\s?back/i.test(says(t));
-  const feeOrAdvance = t => !gain(t) && /\b(fee|charge|penalty|premium|advance|draw-?\s?down|drawn|disbursement)s?\b/i.test(says(t)) && !/\b(deposit|salary|payroll|from)\b/i.test(says(t));
+  // UK banks put FPI (faster payment in) or BGC only beside money arriving, never beside a charge of their own.
+  const incoming = t => /^(fpi|bgc)\b(?!.*\b(loan|advance|draw-?\s?down|return|unpaid)\b)/i.test(says(t).trim());
+  const feeOrAdvance = t => !gain(t) && !incoming(t) && /\b(fee|charge|penalty|premium|advance|draw-?\s?down|drawn|disbursement)s?\b/i.test(says(t)) && !/\b(deposit|salary|payroll|from)\b/i.test(says(t));
   const bounced = t => /return|unpaid|revers|bounced|dishono|reject/i.test(says(t)) && outRows.some(o => Math.abs(o.amount + t.amount) < 0.005);
   const cost = t => feeOrAdvance(t) || bounced(t) || (/\binterest\b/i.test(says(t)) && !gain(t));
   const paysIt = t => PAY_NOUN.test(says(t)) || /\bfrom\b|\bcredit\b|thank you|received/i.test(says(t));
@@ -887,7 +889,7 @@ export function parseStatement(pages, opts = {}) {
   const spent = outRows.filter(t => !/payment|direct debit|transfer|cheque|check|\bach\b|bacs|standing order|refund|return|waive|revers|credit|adjust|autopay|thank|instal|settlement|deposit paid|giro|mandate|receipt|\b(dd|emi|s\/?o|fp[io]?|bp|eft|pmt|pymt|sepa|neft|imps|rtgs|nach|bpay|zelle|ref)\b/i.test(says(t)));
   // Money in counts only when it is a kind of income we know: a charge can be called anything ("Valuation", "Arrears letter").
   const INCOME = /salary|wages|payroll|\bpay\b|deposit|lodge?ment|dividend|pension|annuity|benefit|soc(ial)? sec|\bfrom\b|received|transfer|credit|refund|interest (paid|earned)|gross interest|\bsales?\b|invoice|takings|\bcash\b|contribution|gift|bonus|reward|\brent\b|grant|\b(neft|upi|imps|rtgs|bgc|fpi|cr)\b|faster payment|giro|paid in|top.?up|pay-?out|stripe|paypal|sumup|square|cheque|bacs/i;
-  const earned = inRows.filter(t => gain(t) || (INCOME.test(says(t)) && !/interest|fee|charge|insurance|\bplan\b|premium|cover|protection|advance|draw-?\s?down|disburse|loan|escrow|tax|return|unpaid|warranty|service/i.test(says(t))));
+  const earned = inRows.filter(t => gain(t) || incoming(t) || (INCOME.test(says(t)) && !/interest|fee|charge|insurance|\bplan\b|premium|cover|protection|advance|draw-?\s?down|disburse|loan|escrow|tax|return|unpaid|warranty|service/i.test(says(t))));
   const noProof = !looksLikeCard && !owedNegative && !saves && outRows.length > 0 && !spent.length && !earned.length;
   // Two different things bought, or cash withdrawn: a lender has no such rows with a minus, whatever its page says about loans elsewhere.
   const bought = spent.filter(t => !/receipt|credit note|received|from\b|deposit|repaid|cleared|collected/i.test(says(t)));
