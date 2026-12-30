@@ -52,7 +52,7 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
     const up = txns.filter(x => x.amount > 0), down = txns.filter(x => x.amount < 0);
     if (up.length === 1 || down.length === 1) return { positive: down.length === 1, conflict: byPay !== (down.length === 1), reason: 'zero' };
   }
-  if (byPay != null) return { positive: byPay, conflict: zeroNet && pays.some(x => x.amount > 0) && pays.some(x => x.amount < 0), reason: 'zero' };
+  if (byPay != null) return { positive: byPay, conflict: zeroNet && (!own.length || (pays.some(x => x.amount > 0) && pays.some(x => x.amount < 0))), reason: 'zero' }; // a "payment" that names a company may be a bill
   if (inCredit) return { positive: txns.filter(x => x.amount > 0).length >= txns.filter(x => x.amount < 0).length, conflict: true, reason: 'credit' };
   // The balance went from money owed to a credit, or back, with no payment row. Cards print money owed as the plain number and a credit
   // with a minus or CR, so rows that add up make charges positive. If the rows' own look says otherwise, ask.
