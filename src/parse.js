@@ -281,6 +281,7 @@ function isTotal(text, date, amount, groupSum, balRow, columns) {
   if (!date && /^\s*(arranged\s+)?overdraft limit|^\s*credit limit|^\s*available credit|fee period|monthly service fee summary|\byou paid\b/i.test(text)) return true; // limits and fee summaries are not transactions
   if (!date && !balRow && /\d{1,2}\.\d{1,3}\s?%/.test(text) && /\b(rates?|apr|ear)\b/i.test(text) && !/^\s*interest\b(?!\s+rates?\b)|interest\s+(paid|credited|earned|charged)/i.test(text)) return true; // interest-rate table lines, not interest payments
   if (!date && !balRow && (amount == null || /^\s*(your\s+|total\s+|new\s+)?(cash\s*back|rewards?|points|daily\s+cash)\b/i.test(text)) && /cash\s*back|rewards?\s+(earned|balance|summary|available)|points\s+(earned|balance|available)/i.test(text)) return true; // a box label starts with the word; "TESCO STORES CASHBACK" on an undated row is a transaction // rewards boxes are not transactions // per-cardmember summary line (with its amount)
+  if (!date && amount != null && groupSum > 0 && Math.abs(amount - groupSum) < 0.005 && /^\d+\s+(items?|transactions?|entries|deposits?|credits?|debits?|checks?|cheques?|withdrawals?|payments?)$/i.test(text.trim())) return true; // "2 items 1,000.00"
   if (/\b(sub)?total:?$/i.test(text.trim()) && !date) return true;
   if (/totals?\s+(at|to)\s+end\s+of\s+(page|period|statement)|page\s+totals?/i.test(text)) return true;
   // "TOTAL SERVICE STN" is a merchant; a total line's amount equals the sum of the rows above it.
@@ -433,7 +434,7 @@ function attachContinuations(txns, conts) {
 
 // ---------------------------------------------------------------- main
 const OPEN_RE = /(?:\d{4}\s+)?(opening|beginning|previous|prior|starting|start)\s+(statement\s+|monthly\s+|account\s+|total\s+|principal\s+|loan\s+|ledger\s+)?(bal(ance)?|dues)\b|balance\s+from\s+(previous\s+|last\s+)?statement|last\s+statement\s+balance|balance\s+last\s+statement|balance\s+at\s+(the\s+)?start(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|balance\s+(brought|b\/f|forward)|brought\s+forward/i;
-const CLOSE_RE = /(?<!\b(?:previous|prior|opening|beginning|last)\s)(closing|ending|new|end|total)\s+(statement\s+|account\s+|principal\s+|loan\s+|ledger\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?close(\s+of\s+business)?|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
+const CLOSE_RE = /(?<!\b(?:previous|prior|opening|beginning|last)\s)(closing|ending|new|end|total)\s+(statement\s+|account\s+|principal\s+|loan\s+|ledger\s+)?bal(ance)?\b|balance\s+this\s+statement|balance\s+at\s+(the\s+)?close(\s+of\s+business)?|balance\s+at\s+(the\s+)?end(?!\s+of\s+(the\s+)?(year|tax|page))(\s+of\s+(the\s+)?(period|statement))?|total\s+dues|balance\s+(carried|c\/f)|carried\s+forward/i;
 const TOTAL_RE = /^(sub)?totals?(\s+(of\s+)?(deposits|withdrawals|debits|credits|checks|fees|interest|purchases|payments|charges|additions|subtractions|for|this|amount|balance|transactions|paid|money|card|atm|electronic|other|daily|new|cash|returns)\b|\s*[:$£€]|\s*$)/i;
 const NOISE_RE = /^(page \d+( of \d+)?|continued( on (the )?next page| overleaf| from| on)?|statement continued)\b/i;
 const FOOTER_RE = /(member fdic|equal housing|page \d+ of|customer service|call us|statement continues|important information|^continued\b)/i;
@@ -700,13 +701,13 @@ export function parseStatement(pages, opts = {}) {
       row.undated = !row.date;
       if (!row.date && period && (titleSince ? /interest|fee|charge/i : /\binterest\s+charge\b/i).test(row.description)) { row.endDated = lastDate; row.date = period.end; row.yearInferred = true; } // card interest and fee lines
       // A dated row further down the same table shows that the line above it belonged to its own day, not to the end of the period.
-      else if (row.date) for (let k = txns.length - 1; k >= 0 && txns[k].endDated && txns[k].section === header.section; k--) { txns[k].date = txns[k].endDated; txns[k].yearInferred = false; txns[k].endDated = null; }
+      else if (row.date) for (let k = txns.length - 1; k >= 0 && txns[k].undated && txns[k].section === header.section; k--) if (txns[k].endDated) { txns[k].date = txns[k].endDated; txns[k].yearInferred = false; txns[k].endDated = null; }
       if (!row.date) row.date = lastDate;
       if (!row.date) { unread.push({ page: l.page, text: l.text }); continue; }
       row.page = l.page; row.y = l.y; row.h = l.h; row.section = header.section; row.sectionSign = header.sectionSign; row.sectionTitle = header.sectionTitle;
       row.hasBalanceCol = header.numeric.some(c => c.role === 'balance');
       row.above = []; row.below = [];
-      txns.push(row); lastDate = row.date; titleSince = false; pendingDate = null; groupSum += Math.abs(rawSigned(row, 0));
+      txns.push(row); if (!row.endDated) lastDate = row.date; titleSince = false; pendingDate = null; groupSum += Math.abs(rawSigned(row, 0));
       continue;
     }
     if (row.kind === 'cont' && skipNextBalanceWord && /^bal(ance)?$/i.test(row.text)) { skipNextBalanceWord = false; continue; }
@@ -729,7 +730,7 @@ export function parseStatement(pages, opts = {}) {
   attachContinuations(txns, conts);
   // Table rows with an amount that a rule above took for a balance, total or notice. Two that cancel out can't be seen in the totals.
   const kept = new Set(txns), listed = new Set(unread.map(u => u.text));
-  const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(x.sign * rawSigned(x.row, 0)), mark: x.row.amountRaw?.mark || null })).concat(skippedRows);
+  const dropped = tabled.filter(x => !kept.has(x.row) && !listed.has(x.text) && !/^\d+\s+(items?|transactions?|entries)$/i.test(x.lead.trim()) && !/^(sub)?-?totals?\s+(of\s+|for\s+)?(your\s+)?(deposits?|withdrawals?|debits?|credits?|che(ck|que)s?|fees?|interest|purchases?|payments?|charges?|additions|subtractions|this|amounts?|money|paid|in|out|other|electronic)\b/i.test(x.lead)).map(x => ({ text: x.text, amount: round2(x.sign * rawSigned(x.row, 0)), mark: x.row.amountRaw?.mark || null })).concat(skippedRows);
 
   if (!txns.length) return { kind: 'no-rows', txns: [], lines: allLines, opening, closing, unread, badDates, generic: genericTable(allLines) };
 
@@ -745,7 +746,11 @@ export function parseStatement(pages, opts = {}) {
   const plus = withAmount.filter(t => t.amountRaw.plus);
   if (plus.length && plus.length < withAmount.length && withAmount.every(t => !t.amountRaw.mark && t.amountRaw.value >= 0 && !t.sectionSign)) for (const t of plus) t.amountRaw = { ...t.amountRaw, mark: 'CR' };
   if (!signedSections && !txns.some(t => (t.amountRaw && (t.amountRaw.value < 0 || t.amountRaw.mark)) || t.debit || t.credit) && allLines.some(l => /minimum (re)?payment|credit limit|payment due|available credit/i.test(l.text))) {
-    for (const t of txns) if (t.amountRaw && PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description)) { t.amountRaw = { ...t.amountRaw, value: -Math.abs(t.amountRaw.value) }; t.payNegated = true; }
+    // "VERIZON AUTOPAY" may be a bill charged to the card: when the balances agree only if the payments that name a company stay charges, they do.
+    const payRow = t => t.amountRaw && PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description), ownPay = t => payRow(t) && namesNobody((t.description || '').replace(/thankyou/gi, 'thank you'));
+    const gap = pick => Math.abs(txns.reduce((v, t) => v + (pick(t) ? -1 : 1) * rawSigned(t, 0), opening - closing));
+    const isPayRow = opening != null && closing != null && gap(payRow) >= 0.005 && gap(ownPay) < 0.005 ? ownPay : payRow;
+    for (const t of txns) if (isPayRow(t)) { t.amountRaw = { ...t.amountRaw, value: -Math.abs(t.amountRaw.value) }; t.payNegated = true; }
     // The rest of a "Payments and other credits" section (a store credit) is money back too, when that is what makes the total agree.
     const off = () => txns.reduce((v, t) => v + rawSigned(t, 0), opening - closing);
     // No balances to check against: the section's own title decides.
@@ -1029,7 +1034,7 @@ export function parseStatement(pages, opts = {}) {
     && !top.some(t => /\b(checking|chequing|cheque|savings?|saver|current account|deposit|everyday|transaction account|isa|money market)\b/i.test(t));
   // Only credit products print how much more may be borrowed. (A bank account's own limit is an overdraft.)
   const limitLine = !top.some(t => /\b(checking|chequing|cheque|savings?|saver|current account|deposit|everyday|transaction account|isa|money market|bank account)\b/i.test(t)) && !bankWords
-    && allLines.some(l => l.text.length < 90 && l.cells.some(c => amt(c.text)) && /\b(spending|credit|borrowing|facility|purchase|funding)\s+limit\b|\bavailable\s+(to\s+(use|spend|draw|borrow)|credit|facility)\b|\bunused\s+(credit|facility|limit)\b/i.test(l.text) && !/overdraft/i.test(l.text));
+    && allLines.some(l => l.text.length < 90 && l.cells.some(c => amt(c.text)) && /\b(spending|credit|borrowing|facility|purchase|funding)\s+limit\b|\bavailable\s+(to\s+(use|spend|draw|borrow)|credit|facility)\b|\bunused\s+(credit|facility|limit)\b|\b(total\s+)?amount\s+(due|owed)\b|\bminimum\s+(re)?payment\b/i.test(l.text) && !/overdraft/i.test(l.text)); // or how much must be paid by a date
   const titleDebt = (creditTitle || limitLine) && !looksLikeCard && !named && !allMarked && !owedNegative && outRows.length > 0;
   // Rows alone can't prove whose side the signs are on: a draw can be called "Payroll" and a repayment "Mastercard ending 8821". With one plain amount
   // column and no running balance, the page itself has to name a deposit account.

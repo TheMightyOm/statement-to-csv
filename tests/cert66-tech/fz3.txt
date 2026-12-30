@@ -1,0 +1,111 @@
+--- silent #198 card signed run=each where=kv once=false "Platinum Card" Previous balance o=-784.38 c=-459.86
+    -:good WRONG | card=no liab=false bs=1 flip=false open=-784.38 close=-459.86 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 224.52, 11-05 100
+    want Delta Air -224.52; Verizon Wireless Autopay -100
+--- silent #340 card signed run=each where=kv once=false "Platinum Card" Previous balance o=1171.55 c=-835.3
+    -:good WRONG | card=no liab=false bs=1 flip=false open=1171.55 close=-835.3 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 -2006.85, 11-03 150.36, 11-03 -150.36
+    want Autopay payment 2006.85; Balance transfer fee -150.36; Balance transfer fee 150.36
+--- silent #429 card signed run=each where=openonly once=true "Platinum Card" Previous balance o=-673.32 c=-570.67
+    -:good WRONG | card=no liab=false bs=1 flip=false open=-673.32 close=null unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. No closing balance was found, so check that the last row here is the last one on the stat"
+      got 11-03 52.65, 11-03 42.75, 11-03 -42.75, 11-05 50
+    want Verizon Wireless Autopay -52.65; Shell 0417 -42.75; Shell 0417 42.75; Verizon Wireless Autopay -50
+--- correct dates #479 card cols run=each where=kv once=true "Visa Credit Card" Balance from last statement o=1433.66 c=1385.33
+    -:good; dates differ: #2 2026-11-30!=2026-11-03 #3 2026-11-30!=2026-11-03 | card=no liab=true bs=-1 flip=false open=1433.66 close=1385.33 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 48.33, 11-30 -28.01, 11-30 28.01
+    want Autopay payment 48.33; Interest charge -28.01; Interest charge refund 28.01
+--- correct dates #719 card CR run=each where=openonly once=true "Visa Credit Card" Balance from last statement o=2398.83 c=148.39
+    -:good; dates differ: #4 2026-11-30!=2026-11-03 #5 2026-11-30!=2026-11-03 #6 2026-11-30!=2026-11-03 | card=no liab=true bs=-1 flip=false open=2398.83 close=null unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked. No closing balance was found, so check that the last row here is the last one on the stat"
+      got 11-03 -12.4, 11-03 -25.16, 11-03 2322.75, 11-30 -9.9, 11-30 -232.68, 11-30 -151.32, 11-30 153.23, 11-06 250, 11-06 -44.08
+    want Amazon Mktplace -12.4; Annual fee -25.16; BPAY payment 2322.75; Interest charge -9.9; Annual fee -232.68; Balance transfer fee -151.32; Payment - thank you 153.23; Payment received 250; Hotel Marlow -44.08
+--- correct dates #1463 card cols run=each where=table once=true "Your credit card statement" Opening balance o=0 c=912.35
+    -:good; dates differ: #12 2026-11-30!=2026-11-11 #13 2026-11-30!=2026-11-11 | card=no liab=true bs=-1 flip=false open=0 close=912.35 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 158.44, 11-04 -201.6, 11-04 -202.51, 11-05 -144.07, 11-05 106.53, 11-06 -183.2, 11-06 -20, 11-06 -111.35, 11-06 -176.71, 11-08 -126.22, 11-11 -245.29, 11-30 245.29, 11-30 -11.66
+    want Direct debit payment 158.44; Amazon Mktplace -201.6; Hotel Marlow -202.51; Balance transfer fee -144.07; Payment received 106.53; Cash advance fee -183.2; Shell 0417 -20; Cash advance fee -111.35; Netflix.com -176.71; Shell 0417 -126.22; Interest charge -245.29; Interest charge reversal 245.29; Annual fee -11.66
+--- correct dates #2066 card signed run=none where=kv once=true "Visa Credit Card" Opening balance o=511.93 c=202.14
+    negative:good; positive:good; bank:bad WRONG (untrue answer); dates differ: #8 2026-11-30!=2026-11-09 | card=strong liab=false bs=1 flip=false open=511.93 close=202.14 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-01 98.63, 11-04 150.81, 11-04 -150.81, 11-07 40.55, 11-07 -40.55, 11-09 43.34, 11-09 128.1, 11-30 -128.1, 11-11 18.39, 11-13 -216.07, 11-13 -145.03, 11-14 -109.05
+    want Uber Trip -98.63; Cash advance fee -150.81; Cash advance fee returned 150.81; Balance transfer fee -40.55; Balance transfer fee returned 40.55; Interest charge -43.34; Interest charge -128.1; Interest charge 128.1; Interest charge -18.39; Autopay payment 216.07; Payment - thank you 145.03; Online payment 109.05
+--- correct dates #2272 card signed run=none where=kv once=true "Your credit card statement" Previous balance o=277.32 c=-2797.26
+    negative:good; positive:good; bank:bad WRONG (untrue answer); dates differ: #7 2026-11-30!=2026-11-09 #8 2026-11-30!=2026-11-09 | card=strong liab=false bs=1 flip=false open=277.32 close=-2797.26 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 -100, 11-05 -25.17, 11-08 13.95, 11-09 -2100.41, 11-09 139.95, 11-09 -139.95, 11-30 175.07, 11-30 -1038.02
+    want Direct debit payment 100; Payment received 25.17; Uber Trip -13.95; Direct debit payment 2100.41; Shell 0417 -139.95; Shell 0417 returned 139.95; Interest charge -175.07; Autopay payment 1038.02
+--- silent #4158 card signed run=each where=openonly once=true "Visa Credit Card" Opening balance o=-872.66 c=-643.98
+    negative:good WRONG; positive:bad WRONG; bank:good WRONG (untrue answer) | card=weak liab=false bs=1 flip=false open=-872.66 close=null unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 548.58, 11-02 -548.58, 11-04 35.15, 11-04 100, 11-06 93.53
+    want Shell 0417 -548.58; Shell 0417 returned 548.58; Verizon Wireless Autopay -35.15; Delta Air -100; Tesco Stores -93.53
+--- correct dates #4230 card CR run=none where=both once=true "Visa Credit Card" Balance from last statement o=0 c=569.09
+    negative:good; positive:good; bank:bad WRONG (untrue answer); dates differ: #8 2026-11-30!=2026-11-06 #9 2026-11-30!=2026-11-06 | card=strong liab=false bs=1 flip=true open=0 close=569.09 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-01 166.56, 11-02 67.68, 11-05 7.3, 11-05 -7.3, 11-05 102.37, 11-06 137.91, 11-06 -137.91, 11-30 132.48, 11-30 100
+    want Shell 0417 -166.56; Tesco Stores -67.68; Verizon Wireless Autopay -7.3; Verizon Wireless Autopay 7.3; Hotel Marlow -102.37; Hotel Marlow -137.91; Hotel Marlow returned 137.91; Interest charge -132.48; Uber Trip -100
+--- correct dates #5848 card CR run=none where=table once=true "Your credit card statement" Opening balance o=773.72 c=-1364.51
+    negative:good; positive:good; bank:bad WRONG (untrue answer); dates differ: #5 2026-11-30!=2026-11-04 | card=strong liab=false bs=1 flip=true open=773.72 close=-1364.51 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 -2513.83, 11-02 164.88, 11-04 56.69, 11-04 20, 11-30 -20, 11-07 -184.64, 11-08 41.37, 11-11 113.25, 11-11 128.42, 11-11 55.63
+    want BPAY payment 2513.83; Netflix.com -164.88; Verizon Wireless Autopay -56.69; Interest charge -20; Interest charge 20; Payment - thank you 184.64; Verizon Wireless Autopay -41.37; Amazon Mktplace -113.25; Uber Trip -128.42; Cash advance fee -55.63
+--- silent #6185 card signed run=each where=both once=false "Platinum Card" Balance from last statement o=0 c=-202.63
+    -:good WRONG | card=no liab=false bs=1 flip=false open=0 close=-202.63 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-01 -59.03, 11-01 -143.6
+    want Online payment 59.03; BPAY payment 143.6
+{ correct: 8360, flagged: 6635, silent: 5 } wrong dates under a pass: 27 right but warned: 4665
+[
+  [
+    'loan: Amounts verified# but this may be a loan# line of credit or card account# and lenders prin',
+    1125
+  ],
+  [
+    "bank: Not verified: this statement doesn't print balances or totals that could be found# so the ",
+    894
+  ],
+  [
+    'card: Amounts verified# Your card answer makes charges negative and payments positive: check one',
+    636
+  ],
+  [
+    "card: Not verified: this statement doesn't print balances or totals that could be found# so the ",
+    563
+  ],
+  [
+    "loan: Not verified: this statement doesn't print balances or totals that could be found# so the ",
+    218
+  ],
+  [
+    'loan: Amounts verified# With your answer# charges and borrowing should be negative and your paym',
+    215
+  ],
+  [
+    'card: Amounts verified# but your card answer makes charges negative and payments positive# and t',
+    167
+  ],
+  [
+    "bank: Partly verified: money out matches the statement's total# but no money-in total was found#",
+    152
+  ],
+  [
+    'card: Amounts verified# but this may be a loan# line of credit or card account# and lenders prin',
+    126
+  ],
+  [
+    'bank: Amounts verified# but this may be a loan# line of credit or card account# and lenders prin',
+    107
+  ],
+  [
+    'card: Amounts verified# With your answer# charges and borrowing should be negative and your paym',
+    105
+  ],
+  [
+    "bank: Partly verified: money in matches the statement's total# but no money-out total was found#",
+    105
+  ]
+]

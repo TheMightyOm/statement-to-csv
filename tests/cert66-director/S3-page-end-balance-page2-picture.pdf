@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1069 >>
+stream
+BT /F1 9.5 Tf 50.00 750.00 Td (Harbour Bank plc) Tj ET
+BT /F1 9.5 Tf 50.00 735.00 Td (Current Account) Tj ET
+BT /F1 9.5 Tf 300.00 735.00 Td (Sort code 20-11-22) Tj ET
+BT /F1 9.5 Tf 50.00 720.00 Td (Statement period 01/11/2026 to 30/11/2026) Tj ET
+BT /F1 9.5 Tf 50.00 705.00 Td (Opening balance) Tj ET
+BT /F1 9.5 Tf 257.74 705.00 Td (£1,000.00) Tj ET
+BT /F1 9.5 Tf 50.00 676.00 Td (Date) Tj ET
+BT /F1 9.5 Tf 130.00 676.00 Td (Description) Tj ET
+BT /F1 9.5 Tf 339.33 676.00 Td (Paid out) Tj ET
+BT /F1 9.5 Tf 424.61 676.00 Td (Paid in) Tj ET
+BT /F1 9.5 Tf 506.97 676.00 Td (Balance) Tj ET
+BT /F1 9.5 Tf 50.00 661.00 Td (02/11/2026) Tj ET
+BT /F1 9.5 Tf 130.00 661.00 Td (Tesco) Tj ET
+BT /F1 9.5 Tf 356.23 661.00 Td (50.00) Tj ET
+BT /F1 9.5 Tf 515.95 661.00 Td (950.00) Tj ET
+BT /F1 9.5 Tf 50.00 646.00 Td (05/11/2026) Tj ET
+BT /F1 9.5 Tf 130.00 646.00 Td (Salary) Tj ET
+BT /F1 9.5 Tf 430.95 646.00 Td (500.00) Tj ET
+BT /F1 9.5 Tf 508.03 646.00 Td (1,450.00) Tj ET
+BT /F1 9.5 Tf 130.00 631.00 Td (Balance at end of page) Tj ET
+BT /F1 9.5 Tf 508.03 631.00 Td (1,450.00) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 26 >>
+stream
+0.85 g 60 300 480 400 re f
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000001339 00000 n 
+0000001465 00000 n 
+0000001541 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+1667
+%%EOF

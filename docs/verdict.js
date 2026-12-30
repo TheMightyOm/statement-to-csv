@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=87fbf460';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=10309455';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -30,9 +30,24 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
   const bal = c.totalCheck === true && opening != null && closing != null && opening >= 0 && closing >= 0 && !(opening === 0 && closing === 0) && Math.abs(c.sum) >= 0.005 ? closing + opening >= 0
     // The same sum with every sign the other way round: charges are the negative rows.
     : c.totalCheck === false && opening >= 0 && closing >= 0 && opening + closing > 0 && Math.abs(c.sum) >= 0.005 && checkBalances(txns, opening, closing, newestFirst, -1).totalCheck === true ? false : null;
+  // The running balance shows it row by row: on a card that owes money, a charge is what makes the balance go up.
+  const byRunning = () => {
+    const rows = newestFirst ? [...txns].reverse() : txns; let last = null, sum = 0, up = 0, down = 0;
+    for (const x of rows) {
+      sum += x.amount; if (x.balance == null) continue;
+      if (x.balance < 0) return null;
+      if (last != null && Math.abs(sum) >= 0.005) { const d = x.balance - last; if (Math.abs(d - sum) < 0.005) up++; else if (Math.abs(d + sum) < 0.005) down++; else return null; }
+      last = x.balance; sum = 0;
+    }
+    return up >= 2 && !down ? true : down >= 2 && !up ? false : null;
+  };
   const inCredit = opening != null && closing != null && opening < 0 && closing < 0; // in credit at both ends: the balances say nothing about the sign
   const pays = txns.filter(x => isCardPayment(x.description));
-  const byPay = pays.length ? pays.filter(x => x.amount < 0).length >= pays.length / 2 : null;
+  // "VERIZON WIRELESS AUTOPAY" may be a phone bill. A payment that names nobody ("PAYMENT - THANK YOU") says more, so it alone counts when there is one.
+  const plainPays = pays.filter(x => namesNobody((x.description || '').replace(/thankyou/gi, 'thank you'))), told = plainPays.length ? plainPays : pays;
+  const byPay = told.length ? told.filter(x => x.amount < 0).length >= told.length / 2 : null;
+  const run = bal == null ? byRunning() : null;
+  if (run != null) return { positive: run, conflict: plainPays.length > 0 && byPay !== run };
   if (bal != null) return { positive: bal, conflict: byPay != null && byPay !== bal };
   // Everything cancels out: only the rows' words can say which way charges go.
   const zeroNet = txns.length > 0 && Math.abs(c.sum) < 0.005;

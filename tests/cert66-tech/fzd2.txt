@@ -1,0 +1,261 @@
+--- correct dates #813 card cols run=none where=both once=true "Your credit card statement" Previous balance o=-315.8 c=139.19
+    negative:good; positive:good; bank:bad WRONG (untrue answer); dates differ: #3 2026-11-30!=2026-11-03 #4 2026-11-30!=2026-11-03 #5 2026-11-30!=2026-11-03 | card=strong liab=false bs=1 flip=true open=-315.8 close=139.19 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-01 100, 11-03 68.18, 11-30 2824.66, 11-30 -2824.66, 11-30 120.27, 11-30 250, 11-30 -83.46
+      | Your credit card statement
+      | November 1, 2026 - November 30, 2026
+      | Previous balance  315.80D
+      | New balance  €139.19
+      | Date  Description  Debits  Credits
+      | Previous balance  315.80D
+      | 01-Nov-2026  Verizon Wireless Autopay  €100.00
+      | 03-Nov-2026  Hotel Marlow  €68.18
+      | Interest charge  €2,824.66
+      | Interest charge refund  €2,824.66
+      | Interest charge  €120.27
+      | Amazon Mktplace  €250.00
+      | Payment received  €83.46
+      | New balance  €139.19
+--- correct dates #1648 card cols run=none where=both once=true "Your credit card statement" Previous balance o=710.89 c=636.06
+    negative:good; positive:good; bank:bad WRONG (untrue answer); dates differ: #5 2026-11-30!=2026-11-03 #6 2026-11-30!=2026-11-03 | card=strong liab=false bs=1 flip=true open=710.89 close=636.06 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-01 96.6, 11-02 139.88, 11-03 157.89, 11-03 -644.82, 11-30 60.12, 11-30 30.67, 11-06 84.83
+      | Your credit card statement
+      | November 1, 2026 - November 30, 2026
+      | Previous balance  £710.89
+      | New balance  £636.06
+      | Date  Description  Debit  Credit
+      | Previous balance  £710.89
+      | 01-Nov-2026  Interest charge  £96.60
+      | 02-Nov-2026  Hotel Marlow  £139.88
+      | 03-Nov-2026  Amazon Mktplace  £157.89
+      | Direct debit payment  £644.82
+      | Interest charge  £60.12
+      | Uber Trip  £30.67
+      | 06-Nov-2026  Delta Air  £84.83
+      | New balance  £636.06
+--- correct dates #1864 card CR run=none where=kv once=true "Visa Credit Card" Opening balance o=567.97 c=1141.28
+    negative:good; positive:good; bank:bad WRONG (untrue answer); dates differ: #2 2026-11-30!=2026-11-03 #3 2026-11-30!=2026-11-03 #4 2026-11-30!=2026-11-03 | card=strong liab=false bs=1 flip=false open=567.97 close=1141.28 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 80.55, 11-30 50, 11-30 174.41, 11-30 139.06, 11-05 129.29
+      | Visa Credit Card
+      | November 1, 2026 - November 30, 2026
+      | Opening balance  £567.97
+      | Closing balance  £1,141.28
+      | Date  Description  Amount
+      | 3 Nov 2026  Amazon Mktplace  £80.55
+      | Interest charge  £50.00
+      | Interest charge  £174.41
+      | Tesco Stores  £139.06
+      | 5 Nov 2026  Interest charge  £129.29
+--- silent #1965 card signed run=each where=openonly once=false "Rewards Mastercard Statement" Previous balance o=280.03 c=4486
+    negative:good WRONG; positive:bad WRONG; bank:good WRONG (untrue answer) | card=weak liab=false bs=1 flip=false open=280.03 close=null unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 194.75, 11-03 -194.75, 11-06 177.94, 11-06 1685.01, 11-09 199.1, 11-09 50, 11-09 -50, 11-09 8.69, 11-11 20, 11-12 100, 11-15 175.25, 11-15 1968.87, 11-16 -128.89
+      | Rewards Mastercard Statement
+      | November 1, 2026 - November 30, 2026
+      | Previous balance  €280.03
+      | Date  Description  Amount  Balance
+      | 03/11/2026  Amazon Mktplace  €194.75  €474.78
+      | 03/11/2026  Amazon Mktplace  -€194.75  €280.03
+      | 06/11/2026  Verizon Wireless Autopay  €177.94  €457.97
+      | 06/11/2026  Netflix.com  €1,685.01  €2,142.98
+      | 09/11/2026  Uber Trip  €199.10  €2,342.08
+      | 09/11/2026  Uber Trip  €50.00  €2,392.08
+      | 09/11/2026  Uber Trip returned  -€50.00  €2,342.08
+      | 09/11/2026  Verizon Wireless Autopay  €8.69  €2,350.77
+      | 11/11/2026  Uber Trip  €20.00  €2,370.77
+      | 12/11/2026  Balance transfer fee  €100.00  €2,470.77
+      | 15/11/2026  Hotel Marlow  €175.25  €2,646.02
+      | 15/11/2026  Delta Air  €1,968.87  €4,614.89
+      | 16/11/2026  Online payment  -€128.89  €4,486.00
+--- correct dates #2099 card signed run=none where=kv once=true "Your credit card statement" Balance from last statement o=2518.06 c=3072.4
+    negative:good; positive:good; bank:bad WRONG (untrue answer); dates differ: #4 2026-11-30!=2026-11-02 #5 2026-11-30!=2026-11-02 #6 2026-11-30!=2026-11-02 | card=strong liab=false bs=1 flip=false open=2518.06 close=3072.4 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 250, 11-02 148.49, 11-02 -148.49, 11-30 103.42, 11-30 130.32, 11-30 -130.32, 11-04 200.92
+      | Your credit card statement
+      | 1 November 2026 to 30 November 2026
+      | Balance from last statement  €2,518.06
+      | New balance  €3,072.40
+      | Date  Description  Amount
+      | 02-Nov-2026  Hotel Marlow  €250.00
+      | Cash advance fee  €148.49
+      | Cash advance fee refund  (€148.49)
+      | Interest charge  €103.42
+      | Hotel Marlow  €130.32
+      | Hotel Marlow reversal  (€130.32)
+      | 04-Nov-2026  Interest charge  €200.92
+--- silent #2315 card signed run=each where=openonly once=true "Rewards Mastercard Statement" Previous balance o=0 c=334.64
+    negative:good WRONG; positive:bad WRONG; bank:good WRONG (untrue answer) | card=weak liab=false bs=1 flip=false open=0 close=null unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 142.45, 11-03 20, 11-03 153.35, 11-03 18.84
+      | Rewards Mastercard Statement
+      | 1 November 2026 to 30 November 2026
+      | Previous balance  £0.00
+      | Date  Description  Amount  Balance
+      | 03/11/2026  Verizon Wireless Autopay  £142.45  £142.45
+      | Verizon Wireless Autopay  £20.00  £162.45
+      | Amazon Mktplace  £153.35  £315.80
+      | Shell 0417  £18.84  £334.64
+--- silent #3173 card signed run=each where=openonly once=true "Rewards Mastercard Statement" Balance from last statement o=-613.8 c=138.74
+    negative:good WRONG; positive:bad WRONG; bank:good WRONG (untrue answer) | card=weak liab=false bs=1 flip=false open=-613.8 close=null unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 250, 11-04 100, 11-04 37, 11-04 19.01, 11-04 198.88, 11-06 147.65
+      | Rewards Mastercard Statement
+      | 1 November 2026 to 30 November 2026
+      | Balance from last statement  613.80 DR
+      | Date  Description  Amount  Balance
+      | 02-Nov-2026  Verizon Wireless Autopay  £250.00  363.80 DR
+      | 04-Nov-2026  Shell 0417  £100.00  263.80 DR
+      | Netflix.com  £37.00  226.80 DR
+      | Uber Trip  £19.01  207.79 DR
+      | Verizon Wireless Autopay  £198.88  8.91 DR
+      | 06-Nov-2026  Netflix.com  £147.65  £138.74
+--- correct dates #3182 card CR run=none where=kv once=true "Visa Credit Card" Opening balance o=552.42 c=6297.29
+    negative:good; positive:good; bank:bad WRONG (untrue answer); dates differ: #11 2026-11-30!=2026-11-14 #12 2026-11-30!=2026-11-14 #13 2026-11-30!=2026-11-14 | card=strong liab=false bs=1 flip=true open=552.42 close=6297.29 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 173.13, 11-06 2101.9, 11-09 22.26, 11-10 2182.51, 11-11 72.68, 11-13 24.4, 11-13 104.12, 11-13 64.98, 11-13 741.76, 11-14 30.57, 11-30 -30.57, 11-30 165.56, 11-30 91.57
+      | Visa Credit Card
+      | 1 November 2026 to 30 November 2026
+      | Opening balance  552.42
+      | Closing balance  6,297.29
+      | Date  Description  Amount
+      | 03 Nov  Amazon Mktplace  173.13
+      | 06 Nov  Uber Trip  2,101.90
+      | 09 Nov  Netflix.com  22.26
+      | 10 Nov  Hotel Marlow  2,182.51
+      | 11 Nov  Interest charge  72.68
+      | 13 Nov  Uber Trip  24.40
+      | Amazon Mktplace  104.12
+      | Tesco Stores  64.98
+      | Delta Air  741.76
+      | 14 Nov  Interest charge  30.57
+      | Interest charge returned  30.57 CR
+      | Uber Trip  165.56
+      | Shell 0417  91.57
+--- correct dates #4543 card CR run=each where=table once=true "Visa Credit Card" Previous balance o=-442.66 c=474.07
+    -:good; dates differ: #10 2026-11-30!=2026-11-12 #11 2026-11-30!=2026-11-12 | card=no liab=true bs=-1 flip=false open=-442.66 close=474.07 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 -50, 11-02 -250, 11-04 -91.58, 11-06 -58.05, 11-09 336.81, 11-09 -111.96, 11-09 -117.13, 11-09 117.13, 11-12 -691.95, 11-30 -545.23, 11-30 545.23
+      | Visa Credit Card
+      | 1 November 2026 to 30 November 2026
+      | Date  Description  Amount  Balance
+      | Previous balance  442.66 DR
+      | 02-Nov-2026  Netflix.com  50.00  392.66 DR
+      | Hotel Marlow  250.00  142.66 DR
+      | 04-Nov-2026  Delta Air  91.58  51.08 DR
+      | 06-Nov-2026  Netflix.com  58.05  6.97
+      | 09-Nov-2026  Online payment  336.81 CR  329.84 DR
+      | Uber Trip  111.96  217.88 DR
+      | Hotel Marlow  117.13  100.75 DR
+      | Hotel Marlow reversal  117.13 CR  217.88 DR
+      | 12-Nov-2026  Amazon Mktplace  691.95  474.07
+      | Interest charge  545.23  1,019.30
+      | Interest charge returned  545.23 CR  474.07
+      | New balance  474.07
+--- correct dates #5728 card signed run=none where=table once=true "Visa Credit Card" Previous balance o=783.67 c=1337.78
+    negative:good; positive:good; bank:bad WRONG (untrue answer); dates differ: #4 2026-11-30!=2026-11-08 #5 2026-11-30!=2026-11-08 | card=strong liab=false bs=1 flip=false open=783.67 close=1337.78 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-03 154.14, 11-05 -197.76, 11-08 54.86, 11-30 20, 11-30 136.08, 11-10 50, 11-13 -166.56, 11-15 75.11, 11-15 131.61, 11-15 -131.61, 11-16 250, 11-17 178.24
+      | Visa Credit Card
+      | November 1, 2026 - November 30, 2026
+      | Date  Description  Amount
+      | Previous balance  783.67
+      | 2026-11-03  Hotel Marlow  154.14
+      | 2026-11-05  Payment received  (197.76)
+      | 2026-11-08  Cash advance fee  54.86
+      | Interest charge  20.00
+      | Balance transfer fee  136.08
+      | 2026-11-10  Netflix.com  50.00
+      | 2026-11-13  Online payment  (166.56)
+      | 2026-11-15  Balance transfer fee  75.11
+      | Verizon Wireless Autopay  131.61
+      | Verizon Wireless Autopay reversal  (131.61)
+      | 2026-11-16  Tesco Stores  250.00
+      | 2026-11-17  Shell 0417  178.24
+      | New balance  1,337.78
+--- correct dates #5785 card CR run=none where=both once=true "Your credit card statement" Opening balance o=-520.17 c=-107.77
+    negative:good; positive:good; bank:bad WRONG (untrue answer); dates differ: #7 2026-11-30!=2026-11-14 | card=strong liab=false bs=1 flip=true open=-520.17 close=-107.77 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 100, 11-05 171.98, 11-08 100.42, 11-09 -50, 11-11 50, 11-14 20, 11-30 20
+      | Your credit card statement
+      | 1 November 2026 to 30 November 2026
+      | Opening balance  520.17D
+      | Closing balance  107.77D
+      | Date  Description  Amount
+      | Opening balance  520.17D
+      | 02-Nov-2026  Uber Trip  100.00
+      | 05-Nov-2026  Netflix.com  171.98
+      | 08-Nov-2026  Hotel Marlow  100.42
+      | 09-Nov-2026  Autopay payment  50.00 CR
+      | 11-Nov-2026  Annual fee  50.00
+      | 14-Nov-2026  Cash advance fee  20.00
+      | Interest charge  20.00
+      | Closing balance  107.77D
+--- correct dates #7461 card cols run=each where=table once=true "Visa Credit Card" Balance from last statement o=778.13 c=796.41
+    -:good; dates differ: #3 2026-11-30!=2026-11-04 #4 2026-11-30!=2026-11-04 #5 2026-11-30!=2026-11-04 | card=no liab=true bs=-1 flip=false open=778.13 close=796.41 unread=0 skipped=0/0
+      "Verified: the amounts agree with the balances printed on the statement. Dates and descriptions aren't checked."
+      got 11-02 50, 11-04 -33.78, 11-30 -51.94, 11-30 -62.13, 11-30 62.13, 11-07 -150.79, 11-10 168.23
+      | Visa Credit Card
+      | 1 November 2026 to 30 November 2026
+      | Date  Description  Debit  Credit  Balance
+      | Balance from last statement  $778.13
+      | 2026-11-02  Direct debit payment  $50.00  $728.13
+      | 2026-11-04  Annual fee  $33.78  $761.91
+      | Interest charge  $51.94  $813.85
+      | Annual fee  $62.13  $875.98
+      | Annual fee reversal  $62.13  $813.85
+      | 2026-11-07  Cash advance fee  $150.79  $964.64
+      | 2026-11-10  Payment received  $168.23  $796.41
+      | New balance  $796.41
+{ correct: 8537, flagged: 6459, silent: 4 } wrong dates under a pass: 18 right but warned: 4517
+[
+  [
+    'loan: Amounts verified# but this may be a loan# line of credit or card account# and lenders prin',
+    1093
+  ],
+  [
+    "bank: Not verified: this statement doesn't print balances or totals that could be found# so the ",
+    863
+  ],
+  [
+    'card: Amounts verified# Your card answer makes charges negative and payments positive: check one',
+    653
+  ],
+  [
+    "card: Not verified: this statement doesn't print balances or totals that could be found# so the ",
+    504
+  ],
+  [
+    'loan: Amounts verified# With your answer# charges and borrowing should be negative and your paym',
+    213
+  ],
+  [
+    "loan: Not verified: this statement doesn't print balances or totals that could be found# so the ",
+    197
+  ],
+  [
+    'card: Amounts verified# but your card answer makes charges negative and payments positive# and t',
+    160
+  ],
+  [
+    "bank: Partly verified: money out matches the statement's total# but no money-in total was found#",
+    131
+  ],
+  [
+    'card: Amounts verified# but this may be a loan# line of credit or card account# and lenders prin',
+    127
+  ],
+  [
+    "bank: Partly verified: money in matches the statement's total# but no money-out total was found#",
+    115
+  ],
+  [
+    'card: Amounts verified# With your answer# charges and borrowing should be negative and your paym',
+    103
+  ],
+  [
+    'bank: Amounts verified# but this may be a loan# line of credit or card account# and lenders prin',
+    103
+  ]
+]

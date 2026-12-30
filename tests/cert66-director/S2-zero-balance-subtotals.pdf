@@ -1,0 +1,61 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [5 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1573 >>
+stream
+BT /F1 9.5 Tf 50.00 750.00 Td (First Harbor Bank) Tj ET
+BT /F1 9.5 Tf 50.00 735.00 Td (Business Checking - Zero Balance Account) Tj ET
+BT /F1 9.5 Tf 50.00 720.00 Td (November 1, 2026 through November 30, 2026) Tj ET
+BT /F1 9.5 Tf 50.00 697.00 Td (Beginning balance) Tj ET
+BT /F1 9.5 Tf 276.23 697.00 Td ($0.00) Tj ET
+BT /F1 9.5 Tf 50.00 682.00 Td (Ending balance) Tj ET
+BT /F1 9.5 Tf 276.23 682.00 Td ($0.00) Tj ET
+BT /F1 9.5 Tf 50.00 653.00 Td (Deposits and credits) Tj ET
+BT /F1 9.5 Tf 50.00 638.00 Td (Date) Tj ET
+BT /F1 9.5 Tf 130.00 638.00 Td (Description) Tj ET
+BT /F1 9.5 Tf 507.25 638.00 Td (Amount) Tj ET
+BT /F1 9.5 Tf 50.00 623.00 Td (11/03) Tj ET
+BT /F1 9.5 Tf 130.00 623.00 Td (Client A) Tj ET
+BT /F1 9.5 Tf 505.67 623.00 Td ($700.00) Tj ET
+BT /F1 9.5 Tf 50.00 608.00 Td (11/09) Tj ET
+BT /F1 9.5 Tf 130.00 608.00 Td (Client B) Tj ET
+BT /F1 9.5 Tf 505.67 608.00 Td ($300.00) Tj ET
+BT /F1 9.5 Tf 130.00 593.00 Td (2 items) Tj ET
+BT /F1 9.5 Tf 497.74 593.00 Td ($1,000.00) Tj ET
+BT /F1 9.5 Tf 50.00 566.00 Td (Withdrawals and debits) Tj ET
+BT /F1 9.5 Tf 50.00 551.00 Td (Date) Tj ET
+BT /F1 9.5 Tf 130.00 551.00 Td (Description) Tj ET
+BT /F1 9.5 Tf 507.25 551.00 Td (Amount) Tj ET
+BT /F1 9.5 Tf 50.00 536.00 Td (11/10) Tj ET
+BT /F1 9.5 Tf 130.00 536.00 Td (Rent) Tj ET
+BT /F1 9.5 Tf 505.67 536.00 Td ($400.00) Tj ET
+BT /F1 9.5 Tf 50.00 521.00 Td (11/12) Tj ET
+BT /F1 9.5 Tf 130.00 521.00 Td (Sweep to master account) Tj ET
+BT /F1 9.5 Tf 505.67 521.00 Td ($600.00) Tj ET
+BT /F1 9.5 Tf 130.00 506.00 Td (2 items) Tj ET
+BT /F1 9.5 Tf 497.74 506.00 Td ($1,000.00) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000001837 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1963
+%%EOF
