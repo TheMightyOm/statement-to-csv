@@ -613,7 +613,7 @@ export function parseStatement(pages, opts = {}) {
       }
     }
     // "Foreign amount 102.50 EUR" under a purchase explains the amount above it; it is not another one.
-    if (!balRow && !row.date && txns.length && /^((foreign|original|local|overseas)\s+(currency\s+)?(amount|value|spend)|amount in (foreign|original|local) currency)\b/i.test(l.text.trim())) { if (tabled[tabled.length - 1]?.row === row) tabled.pop(); conts.push({ page: l.page, y: l.y, h: l.h, text: l.cells.map(c => c.text).join(' '), section: header.section }); continue; }
+    if (!balRow && !row.date && txns.length && /^((foreign|original|local|overseas)\s+(currency\s+)?(amount|value|spend)|amount in (foreign|original|local) currency)\b/i.test(l.text.trim())) { if (tabled[tabled.length - 1]?.row === row) tabled.pop(); txns[txns.length - 1].below.push({ y: l.y, text: l.cells.map(c => c.text).join(' ') }); continue; }
     if (!proven && isTotal(lead, row.date, row.kind === 'txn' ? Math.abs(rawSigned(row, 0)) : null, groupSum, balRow, !!(row.debit || row.credit) || header.numeric.some(k => k.role === 'balance'))) { titleSince = true; groupSum = 0; continue; }
     if (!balRow && !row.date && l.cells.some(c => /^\s*\d{1,2}(\.\d{1,3})?\s?%\s*$|^\s*(about\s+)?\d{1,2}\s+(years?|months?)\s*$/i.test(c.text))) { titleSince = true; groupSum = 0; continue; } // a rate table's row (a cell that is only a percentage) or a minimum-payment warning row ("3 years")
     if ((CLOSE_RE.test(lead) || CLOSE_RE.test(l.text) || /balance\s+carried|carried\s+forward/i.test(lead)) && !row.move && !OPEN_RE.test(lead)) {
