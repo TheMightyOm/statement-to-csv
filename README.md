@@ -12,7 +12,7 @@ Convert text-based PDF bank and credit card statements to CSV, entirely in your 
 
 ## Limits
 
-Doesn't work with (the same list as the page):
+Doesn't work with (the page lists these too, plus a note on QuickBooks Desktop):
 
 - Scanned paper statements or photos. These have no text to read.
 - Statements that show money out only by colour, with no minus sign or column.

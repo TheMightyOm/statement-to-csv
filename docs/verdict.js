@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=3cbf7241';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=235d1c70';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -59,7 +59,7 @@ export function chargeEvidence(txns, opening, closing, newestFirst) {
   const crossed = c.totalCheck === true && (opening * closing < 0 || (opening === 0 && closing < 0) || (opening < 0 && closing === 0));
   const refunds = txns.filter(x => REFUND.test(x.description) && !NOT_PAY.test(x.description));
   const look = refunds.length ? refunds.filter(x => x.amount < 0).length >= refunds.length / 2 : (n => n > 0 || (n === 0 && txns[newestFirst ? txns.length - 1 : 0]?.amount > 0))(txns.reduce((a, x) => a + Math.sign(x.amount), 0)); // a tie: the charge comes before its refund
-  if (crossed && opening < 0 && closing === 0 && !refunds.length) return { positive: true, conflict: true, reason: 'crossed' }; // a debt paid off, or a credit used up: the page doesn't say
+  if (crossed && opening < 0 && (closing === 0 || txns.length < 2) && !refunds.length) return { positive: true, conflict: true, reason: 'crossed' }; // a debt paid off, or a credit used up: the page doesn't say
   return crossed && !look ? { positive: true, conflict: true, reason: 'crossed' } : { positive: look, conflict: zeroNet && !refunds.length, reason: 'zero' };
 }
 export const chargesArePositive = (txns, opening, closing, newestFirst) => chargeEvidence(txns, opening, closing, newestFirst).positive;
@@ -108,6 +108,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   if (res.inOutShort && c.totalCheck === true && !res.userFlipped) problems.push('the money in or money out adds up to less than the total printed on the statement, so rows may be missing');
   if (res.doubled) problems.push('every row is in the table twice, so this file may hold the same statement twice');
   if (res.totalRefund) problems.push(`"${res.totalRefund}" reads like a refund but was left out as a total, and so may be the fee it refunds`);
+  if (res.cardCredit && !res.userFlipped) problems.push('this card looks to be in credit, so payments and refunds are printed with a minus here: use Flip signs if you want money in to be positive');
   if (res.twoAmounts) problems.push('two amount columns stand side by side and their headings don\'t say which one your account paid, so check the amounts');
   if (res.reversedMix && !res.userFlipped) problems.push("every plus and minus printed on the statement was reversed to match its balances, which happens when an overdrawn balance is printed without a minus. If the account was overdrawn, press Flip signs");
   if (res.closeConflict != null && !typedClosing) problems.push(`the closing balance printed after the last row (${res.closeConflict.toFixed(2)}) doesn't match the rows, so a row may be missing`);
