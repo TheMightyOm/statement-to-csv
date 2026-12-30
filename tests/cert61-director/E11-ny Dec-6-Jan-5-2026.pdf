@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 993 >>
+stream
+BT
+/F1 9 Tf 1 0 0 1 50.00 750.00 Tm (First Example Bank Checking) Tj
+/F1 9 Tf 1 0 0 1 50.00 735.00 Tm (Dec 6 - Jan 5, 2026) Tj
+/F1 9 Tf 1 0 0 1 50.00 715.00 Tm (Beginning balance $1,000.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 701.00 Tm (Ending balance $1,120.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 680.00 Tm (Date) Tj
+/F1 9 Tf 1 0 0 1 110.00 680.00 Tm (Description) Tj
+/F1 9 Tf 1 0 0 1 448.65 680.00 Tm (Amount) Tj
+/F1 9 Tf 1 0 0 1 531.97 680.00 Tm (Balance) Tj
+/F1 9 Tf 1 0 0 1 50.00 666.00 Tm (12/10) Tj
+/F1 9 Tf 1 0 0 1 110.00 666.00 Tm (Kroger) Tj
+/F1 9 Tf 1 0 0 1 454.56 666.00 Tm (-50.00) Tj
+/F1 9 Tf 1 0 0 1 537.55 666.00 Tm (950.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 652.00 Tm (12/28) Tj
+/F1 9 Tf 1 0 0 1 110.00 652.00 Tm (Shell) Tj
+/F1 9 Tf 1 0 0 1 454.56 652.00 Tm (-30.00) Tj
+/F1 9 Tf 1 0 0 1 537.55 652.00 Tm (920.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 638.00 Tm (01/03) Tj
+/F1 9 Tf 1 0 0 1 110.00 638.00 Tm (Payroll) Tj
+/F1 9 Tf 1 0 0 1 452.55 638.00 Tm (200.00) Tj
+/F1 9 Tf 1 0 0 1 530.12 638.00 Tm (1,120.00) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000001256 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1382
+%%EOF

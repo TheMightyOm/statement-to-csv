@@ -1,0 +1,57 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1269 >>
+stream
+BT
+/F1 9 Tf 1 0 0 1 50.00 750.00 Tm (Example Bank plc  Current Account) Tj
+/F1 9 Tf 1 0 0 1 50.00 735.00 Tm (1 October 2026 to 31 October 2026) Tj
+/F1 9 Tf 1 0 0 1 50.00 710.00 Tm (Date) Tj
+/F1 9 Tf 1 0 0 1 110.00 710.00 Tm (Details) Tj
+/F1 9 Tf 1 0 0 1 389.11 710.00 Tm (Money out) Tj
+/F1 9 Tf 1 0 0 1 464.54 710.00 Tm (Money in) Tj
+/F1 9 Tf 1 0 0 1 531.97 710.00 Tm (Balance) Tj
+/F1 9 Tf 1 0 0 1 50.00 696.00 Tm (1 Oct) Tj
+/F1 9 Tf 1 0 0 1 110.00 696.00 Tm (Balance brought forward) Tj
+/F1 9 Tf 1 0 0 1 537.55 696.00 Tm (500.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 682.00 Tm (3 Oct) Tj
+/F1 9 Tf 1 0 0 1 110.00 682.00 Tm (Card Lidl) Tj
+/F1 9 Tf 1 0 0 1 407.55 682.00 Tm (40.25) Tj
+/F1 9 Tf 1 0 0 1 537.55 682.00 Tm (459.75) Tj
+/F1 9 Tf 1 0 0 1 110.00 668.00 Tm (Transfer to A Khan) Tj
+/F1 9 Tf 1 0 0 1 414.99 668.00 Tm (200) Tj
+/F1 9 Tf 1 0 0 1 110.00 654.00 Tm (Transfer from A Khan) Tj
+/F1 9 Tf 1 0 0 1 484.99 654.00 Tm (200) Tj
+/F1 9 Tf 1 0 0 1 50.00 640.00 Tm (9 Oct) Tj
+/F1 9 Tf 1 0 0 1 110.00 640.00 Tm (Direct Debit EDF) Tj
+/F1 9 Tf 1 0 0 1 407.55 640.00 Tm (50.10) Tj
+/F1 9 Tf 1 0 0 1 537.55 640.00 Tm (409.65) Tj
+/F1 9 Tf 1 0 0 1 50.00 626.00 Tm (31 Oct) Tj
+/F1 9 Tf 1 0 0 1 110.00 626.00 Tm (Balance carried forward) Tj
+/F1 9 Tf 1 0 0 1 537.55 626.00 Tm (409.65) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000001533 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1659
+%%EOF

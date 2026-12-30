@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=e6ca8d73';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=85cf9be5';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -88,7 +88,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   // Two unread lines with the same amount (a fee and its refund) cancel out, so a matching total can't rule them out.
   const seenAmounts = new Set(); let pairs = 0;
   for (const u of res.unread || []) {
-    const a = ((u.text.match(/(?<!\d)(?:\d{1,3}(?:[,. ]\d{3})+|\d+)[.,]\d{2}\b(?!\s*%)/) || [])[0] || '').replace(/\D/g, '') || (DATED.test(u.text) && (u.text.match(/\s{2}[-+(]?[$£€]?(\d{1,3}(?:,\d{3})*|\d+)\)?$/) || [])[1]) || '';
+    const a = ((u.text.match(/(?<!\d)(?:\d{1,3}(?:[,. ]\d{3})+|\d+)[.,]\d{2}\b(?!\s*%)/) || [])[0] || '').replace(/\D/g, '') || ((u.whole || DATED.test(u.text)) && (u.text.match(/\s{2}[-+(]?[$£€]?(\d{1,3}(?:,\d{3})*|\d+)\)?$/) || [])[1]) || '';
     if (parseInt(a.replace(/\D/g, ''), 10) && seenAmounts.has(a)) pairs++; seenAmounts.add(a);
   }
   if (c.totalCheck === true && !unreadDated && pairs) problems.push('some table lines with amounts that cancel each other out were not read');

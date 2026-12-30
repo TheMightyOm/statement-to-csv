@@ -508,8 +508,8 @@ export function parseStatement(pages, opts = {}) {
       header.ignore = header.pending || /\bAPR\b|annual percentage rate/i.test(l.text) || (/your plans|install?ment plans?|plan balance|minimum payment warning|if you make (only )?the minimum/i.test(l.text + ' ' + h.extra) || /minimum payment warning|if you make (only )?the minimum/i.test(headingCtx) || !accountTable && headingLines.some(x => /^\s*(your\s+)?(plans?\b(?!\s*[:\-\u2013]|.*\baccount\b)|install?ment\s+plans?|plan\s+balances?)/i.test(x))) || (!header.desc && header.numeric.every(c => c.role === 'balance')) || (!header.desc && /daily (ending )?balance|balance summary|daily balance|year[- ]end|annual summary|monthly summary|year[- ]to[- ]date summary/i.test(titleText + ' ' + headingCtx)) || (header.cols.filter(c => c.role === 'date').length > 1 && !header.desc);
       ignoring = header.ignore;
       // Deposits that bounced are money out, and beside them, your own checks sent back unpaid are money in again.
-      const depBack = /\b(returned|reversed|unpaid)\s+deposit(s|ed)\b|\bdeposit(s|ed(\s+(items?|checks?))?)\s+(returned|reversed)\b/i.test(titleText);
-      const checkBack = !depBack && /\breturned\s+(checks|cheques)\b|\b(checks|cheques)\s+returned\b/i.test(titleText) && allLines.some(l => /^\W*((returned|reversed|unpaid)\s+deposit(s|ed)\b|deposit(s|ed(\s+(items?|checks?))?)\s+(returned|reversed)\b)/i.test(l.text));
+      const depBack = /\bcredits?\s+reversed\b|\breversed\s+credits?\b|\b(returned|reversed|unpaid)\s+deposit(s|ed)\b|\bdeposit(s|ed(\s+(items?|checks?))?)\s+(returned|reversed)\b/i.test(titleText);
+      const checkBack = !depBack && /\b(debits?|withdrawals?)\s+reversed\b|\breversed\s+(debits?|withdrawals?)\b/i.test(titleText) || !depBack && /\breturned\s+(checks|cheques)\b|\b(checks|cheques)\s+returned\b/i.test(titleText) && allLines.some(l => /^\W*((returned|reversed|unpaid)\s+deposit(s|ed)\b|deposit(s|ed(\s+(items?|checks?))?)\s+(returned|reversed)\b)/i.test(l.text));
       const dep = checkBack || (!depBack && DEP_WORDS.test(titleText)), wd = depBack || (!checkBack && WD_WORDS.test(titleText) && !/received|thank you|incoming|payments? in\b|transfers? in\b|^\s*payments\s*$/i.test(titleText));
       const feeHead = l.cells.find(c => !roleOf(c.text) && /^(bank\s+)?(fees?|charges?)$/i.test(normHeader(c.text)));
       header.feeCol = feeHead && { x0: feeHead.x0, x1: feeHead.x1, cx: (feeHead.x0 + feeHead.x1) / 2 };
@@ -661,6 +661,9 @@ export function parseStatement(pages, opts = {}) {
     }
     if (row.kind === 'cont' && skipNextBalanceWord && /^bal(ance)?$/i.test(row.text)) { skipNextBalanceWord = false; continue; }
     skipNextBalanceWord = false;
+    // "Transfer to A Khan   200": a whole number under an amount column, on a line of its own, may be a row. Say so instead of dropping it.
+    const lastCell = l.cells[l.cells.length - 1];
+    if (row.kind !== 'txn' && !row.date && !row.anyNum && l.cells.length === 2 && lastDate && /[a-z]{3}/i.test(l.cells[0].text) && /^[$£€]?\d{1,3}(,\d{3})*$/.test(lastCell.text.trim()) && header.numeric.some(c => c.role !== 'balance' && Math.abs(c.x1 - lastCell.x1) < 8)) unread.push({ page: l.page, text: l.text, whole: true });
     if (row.kind === 'cont') { if (!FOOTER_RE.test(row.text)) conts.push({ page: l.page, y: l.y, h: l.h, text: row.text, section: header.section }); continue; }
     if (row.date && !row.anyNum) {
       const ref = { page: l.page, text: l.text };
@@ -924,19 +927,21 @@ export function parseStatement(pages, opts = {}) {
   const onlyCosts = !looksLikeCard && !owedNegative && outRows.length > 0 && inRows.length > 0 && inRows.every(cost) && (inRows.some(feeOrAdvance) || (inRows.some(t => !bounced(t)) && outRows.every(paysIt) && !saves));
   // Seen from the account holder's side already: their own income is money in, or the bank's fees are money out. A lender prints both the other way.
   const letGo = /remov|cancel|discount|goodwill|trade-?\s?in\b|allowance|forgiv|writ(e|ten)[- ]?off|courtesy/i; // a lender or shop taking something off the bill: a minus that is no purchase
-  const takenBack = /remov|discount|goodwill|forgiv|refund|waive|revers|rebate|return|credit|cancel|adjust|paid|payment|pymt|thank/i;
+  const takenBack = /remov|discount|goodwill|forgiv|refund|waive|revers|rebate|return|credit|cancel|\badj|correct|paid|payment|pymt|thank/i;
   const income = inRows.some(t => /\b(salary|wages|payroll|rent received|sale proceeds|dividend|pension|direct deposit)\b/i.test(says(t)) && !/\b(draw|advance|loan|purchase)/i.test(says(t)));
   const feeOut = outRows.some(t => /\b(fee|charge)s?\b/i.test(says(t)) && !takenBack.test(says(t))) && !inRows.some(t => /\b(fee|charge)s?\b/i.test(says(t)) && !takenBack.test(says(t)));
   // Proof that this is a deposit account: one row a lender would never print. On a debt, money out is only payments and money taken back,
   // and money in is only what the lender adds. No proof means the page asks, whatever the title says.
-  const spent = outRows.filter(t => !letGo.test(says(t)) && !/payment|direct debit|transfer|cheque|check|\bach\b|bacs|standing order|refund|return|waive|revers|credit|adjust|autopay|thank|instal|settlement|deposit paid|giro|mandate|receipt|\b(dd|emi|s\/?o|fp[io]?|bp|eft|pmt|pymt|sepa|neft|imps|rtgs|nach|bpay|zelle|ref)\b/i.test(says(t)));
+  const spent = outRows.filter(t => !letGo.test(says(t)) && !/payment|direct debit|transfer|cheque|check|\bach\b|bacs|standing order|refund|return|waive|revers|credit|adjust|\badj\b|autopay|thank|instal|settlement|deposit paid|giro|mandate|receipt|\b(dd|emi|s\/?o|fp[io]?|bp|eft|pmt|pymt|sepa|neft|imps|rtgs|nach|bpay|zelle|ref)\b/i.test(says(t)));
   // Money in counts only when it is a kind of income we know: a charge can be called anything ("Valuation", "Arrears letter").
   const INCOME = /salary|wages|payroll|\bpay\b|deposit|lodge?ment|dividend|pension|annuity|benefit|soc(ial)? sec|\bfrom\b|received|transfer|credit|refund|interest (paid|earned)|gross interest|\bsales?\b|invoice|takings|\bcash\b|contribution|gift|bonus|reward|paynow|donation|\brent\b|grant|\b(neft|upi|imps|rtgs|bgc|fpi|cr)\b|faster payment|giro|paid in|top.?up|pay-?out|stripe|paypal|sumup|square|cheque|bacs/i;
-  const earned = inRows.filter(t => gain(t) || incoming(t) || (INCOME.test(says(t)) && !/interest|fee|charge|insurance|\bplan\b|premium|cover|protection|advance|draw-?\s?down|disburse|loan|escrow|tax|return|unpaid|warranty|service/i.test(says(t))));
+  const earned = inRows.filter(t => gain(t) || incoming(t) || (INCOME.test(says(t)) && !/\b(paypal|sq|sumup|zettle|izettle|stripe)\s?\*|interest|fee|charge|insurance|\bplan\b|premium|cover|protection|advance|draw-?\s?down|disburse|loan|escrow|tax|return|unpaid|warranty|service/i.test(says(t))));
+  const plain = t => says(t).replace(/[\d\W]+/g, ' ').trim().toLowerCase(), charged = new Set(inRows.map(plain));
+  // A shop on both sides (bought from, then refunded) beside a payment that names nobody, with no income: the plus rows are purchases, as on a credit account.
+  const shopRefunds = !looksLikeCard && !splitCols && !owedNegative && !earned.length && outRows.some(t => namesNobody(says(t))) && outRows.some(t => charged.has(plain(t))) && outRows.every(t => namesNobody(says(t)) || charged.has(plain(t))) && new Set(inRows.map(plain)).size >= 2;
   const noProof = !looksLikeCard && !owedNegative && !saves && outRows.length > 0 && !spent.length && !earned.length;
   // Two different things bought, or cash withdrawn: a lender has no such rows with a minus, whatever its page says about loans elsewhere.
   // Not a refund from a shop that also has a plus on the page, and not cash or a money order handed in to settle an account.
-  const plain = t => says(t).replace(/[\d\W]+/g, ' ').trim().toLowerCase(), charged = new Set(inRows.map(plain));
   const bought = spent.filter(t => !charged.has(plain(t)) && !/^cash\b(?!.*(withdraw|wdl|atm|machine|point))|\bmoney order\b|at (the )?counter\b/i.test(says(t)) && !/receipt|credit note|received|from\b|deposit|repaid|cleared|collected/i.test(says(t)));
   // Two are enough when the money in is income we know, or there is none, or no minus row is a payment or a charge taken off. Otherwise three: what a shop or lender adds can have any name.
   const spends = new Set(bought.map(plain)).size >= (!inRows.length || earned.length || !outRows.some(t => letGo.test(says(t)) || /payment|\bpaid\b|\bpmt\b|instal|direct debit|repay/i.test(says(t))) ? 2 : 3) && !(inRows.length && !earned.length && inRows.some(cost)) && !inRows.some(t => /\binterest\b/i.test(says(t)) && !gain(t) && !/bonus/i.test(says(t))) || bought.some(t => /\bwithdrawals?\b|\batm\b/i.test(says(t)));
@@ -945,7 +950,7 @@ export function parseStatement(pages, opts = {}) {
   const billsAccount = splitCols && !loanWords && billed.size >= 3 && allLines.some(l => /^(\S+ ){0,3}(current|chequing|checking) account( statement)?$/i.test(l.text.trim())) && !allLines.some(l => /\b(loan|mortgage|heloc|line of credit|finance|agreement)\b/i.test(l.text));
   const holderSide = !looksLikeCard && !loanTitle && (spends || income || billsAccount || (feeOut && !loanWords));
   if (holderSide) { /* nothing to warn about */ }
-  else if (noProof || (onlyCosts && spent.length < 2) || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
+  else if (noProof || shopRefunds || (onlyCosts && spent.length < 2) || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.
   if (looksLikeCard) {
     const txt = allLines.map(l => l.text).join('\n');
@@ -1306,7 +1311,7 @@ const IN_ROW = /\b(gehalt|lohn|salaire|n[oó]mina|payroll|salary|wages|deposits?
 const PAY_WORDS = /\b(payments?|repayments?|over-?payments?|pymt|pmt|paid|by|direct|debit|dd|card|standing|order|so|monthly|weekly|fortnightly|quarterly|annual|regular|scheduled|contractual|normal|extra|additional|lump|sum|online|web|app|mobile|phone|telephone|internet|branch|auto|automatic|autopay|bank|transfer|faster|bacs|chaps|ach|eft|giro|bpay|emi|instal?lments?|number|no|nr|of|for|the|your|a|an|thank|you|received|collected|collection|due|loan|mortgage|finance|agreement|contract|account|current|cheque|check|cash|principal|capital|made|made|via|from|on|in|at|with|ref|reference|first|final|last|jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?)\b/gi;
 const PAY_NOUN = /\b(payments?|repayments?|over-?payments?|pymt|pmt|direct debit|dd|standing order|debit card|instal?lments?|bank transfer|faster payment|autopay|emi)\b/i;
 export const namesNobody = d => PAY_NOUN.test(d) && !/[a-z]{2}/i.test(d.replace(PAY_WORDS, ' ').replace(/\b\w*\d\w*\b/g, ' '));
-const UNDO_ROW = /revers|refund|return|waive|adjust|correct|cancel|credit back|rebate/i;
+const UNDO_ROW = /revers|refund|return|waive|adjust|\badj\b|correct|cancel|credit back|rebate/i;
 function signVotes(txns, opening) {
   let holder = 0, lender = 0;
   for (const t of txns) {
@@ -1387,13 +1392,14 @@ function fullDatesIn(text, order, once = false) {
 }
 const dnum = d => Date.UTC(d.y, d.m - 1, d.d) / 864e5;
 
+const monthNo = m => 'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m.slice(0, 3).toLowerCase()); // to compare two month names
 function findPeriod(lines, order) {
   const EXCL = { test: x => /(maturity|matures|due|expir|since|birth|opened|renew|next statement|minimum payment|year-to-date|ytd|promo|intro|offer|\brate\b)/i.test(x) || /\bAPR\b/.test(x) };
   const RANGE = /(period|cycle|from|through|thru|until|\btill\b|\bto\b|–|—|-|statement)/i;
   const SINGLE = /(statement|closing|ending|as of|period|date|cycle)/i;
   // A row that starts with a booking date and a value date and ends in an amount is a transaction, not the period.
   const isRow = l => l.cells.length > 3 && [0, 1].every(i => /^\d{1,4}[./-]\d{1,2}[./-]\d{1,4}$/.test(l.cells[i].text.trim())) && /\d[.,]\d{2}\s*[-+)]?(\s*(cr|dr))?$/i.test(l.text);
-  let cand = lines.slice(0, 80).filter(l => !isRow(l)).map(l => ({ text: l.cells.filter(c => !EXCL.test(c.text)).map(c => c.text).join('  ').replace(new RegExp('\\b' + MON_RE + '\\s+(\\d{1,2})(\\s*[-\u2013]\\s*|\\s+(to|through|thru)\\s+)' + MON_RE + '\\s+(\\d{1,2}),?\\s+(\\d{4})', 'gi'), (m, m1, d1, sep, w, m2, d2, y) => `${m1} ${d1}, ${y}${sep}${m2} ${d2}, ${y}`).replace(/(\d)-(?=\d{1,2}\/\d{1,2}\/\d{2,4})/g, '$1 - ') })).filter(l => l.text && !EXCL.test(l.text));
+  let cand = lines.slice(0, 80).filter(l => !isRow(l)).map(l => ({ text: l.cells.filter(c => !EXCL.test(c.text)).map(c => c.text).join('  ').replace(new RegExp('\\b' + MON_RE + '\\s+(\\d{1,2})(\\s*[-\u2013]\\s*|\\s+(to|through|thru)\\s+)' + MON_RE + '\\s+(\\d{1,2}),?\\s+(\\d{4})', 'gi'), (m, m1, d1, sep, w, m2, d2, y) => `${m1} ${d1}, ${monthNo(m1) > monthNo(m2) ? y - 1 : y}${sep}${m2} ${d2}, ${y}`).replace(/(\d)-(?=\d{1,2}\/\d{1,2}\/\d{2,4})/g, '$1 - ') })).filter(l => l.text && !EXCL.test(l.text));
   const PRIME = /(statement|period|billing|cycle|closing)/i;
   cand = [...cand.filter(l => PRIME.test(l.text)), ...cand.filter(l => !PRIME.test(l.text))];
   for (const l of cand) {

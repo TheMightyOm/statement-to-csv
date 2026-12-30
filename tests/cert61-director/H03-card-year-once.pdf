@@ -1,0 +1,59 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1385 >>
+stream
+BT
+/F1 9 Tf 1 0 0 1 50.00 750.00 Tm (EXAMPLE ONE MASTERCARD) Tj
+/F1 9 Tf 1 0 0 1 50.00 735.00 Tm (Dec. 11 - Jan. 10, 2026   31 days in Billing Cycle) Tj
+/F1 9 Tf 1 0 0 1 50.00 715.00 Tm (Previous Balance) Tj
+/F1 9 Tf 1 0 0 1 267.55 715.00 Tm ($200.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 701.00 Tm (New Balance) Tj
+/F1 9 Tf 1 0 0 1 267.55 701.00 Tm ($115.50) Tj
+/F1 9 Tf 1 0 0 1 50.00 687.00 Tm (Minimum Payment Due) Tj
+/F1 9 Tf 1 0 0 1 272.55 687.00 Tm ($25.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 673.00 Tm (Payment Due Date) Tj
+/F1 9 Tf 1 0 0 1 251.67 673.00 Tm (Feb 7, 2026) Tj
+/F1 9 Tf 1 0 0 1 50.00 659.00 Tm (Credit Limit) Tj
+/F1 9 Tf 1 0 0 1 260.11 659.00 Tm ($3,000.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 620.00 Tm (Trans Date) Tj
+/F1 9 Tf 1 0 0 1 110.00 620.00 Tm (Description) Tj
+/F1 9 Tf 1 0 0 1 533.65 620.00 Tm (Amount) Tj
+/F1 9 Tf 1 0 0 1 50.00 606.00 Tm (Dec 13) Tj
+/F1 9 Tf 1 0 0 1 110.00 606.00 Tm (WALGREENS 221) Tj
+/F1 9 Tf 1 0 0 1 537.55 606.00 Tm ($15.50) Tj
+/F1 9 Tf 1 0 0 1 50.00 592.00 Tm (Dec 18) Tj
+/F1 9 Tf 1 0 0 1 110.00 592.00 Tm (PAYMENT - THANK YOU) Tj
+/F1 9 Tf 1 0 0 1 529.55 592.00 Tm (-$200.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 578.00 Tm (Dec 30) Tj
+/F1 9 Tf 1 0 0 1 110.00 578.00 Tm (DELTA AIR) Tj
+/F1 9 Tf 1 0 0 1 537.55 578.00 Tm ($80.00) Tj
+/F1 9 Tf 1 0 0 1 50.00 564.00 Tm (Jan 6) Tj
+/F1 9 Tf 1 0 0 1 110.00 564.00 Tm (UBER TRIP) Tj
+/F1 9 Tf 1 0 0 1 537.55 564.00 Tm ($20.00) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000001649 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1775
+%%EOF
