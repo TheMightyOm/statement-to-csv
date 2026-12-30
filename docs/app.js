@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=58e52594';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=58e52594';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=58e52594';
-import { toJournal, currencyCode } from './journal.js?v=58e52594';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=c6560b75';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=c6560b75';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=c6560b75';
+import { toJournal, currencyCode } from './journal.js?v=c6560b75';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=58e52594';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=c6560b75';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -118,7 +118,7 @@ function show(res, fresh) {
     const fs = $('card-choice'), bank = fs.querySelector('input[value="bank"]').closest('label');
     fs.append(bank); // fixed order: the two card answers first, "not a card" last
     const loan = res.loan;
-    const label = { negative: loan ? 'Negative, and my payments positive. Usual for QuickBooks and Xero.' : 'Card charges as negative amounts (money out). Usual for QuickBooks and Xero.', positive: loan ? 'Positive, and my payments negative, as a lender prints them.' : 'Card charges as positive amounts, as printed on the statement.', bank: loan ? "It's not a loan or a card: keep every amount as shown." : "It's not a card statement: keep every amount as shown." };
+    const label = { negative: loan ? 'Negative, and my payments positive. Usual for QuickBooks and Xero.' : 'Card charges as negative amounts (money out). Usual for spreadsheets, QuickBooks and Xero.', positive: loan ? 'Positive, and my payments negative, as a lender prints them.' : 'Card charges as positive amounts, as printed on the statement.', bank: loan ? "It's not a loan or a card: keep every amount as shown." : "It's not a card statement: keep every amount as shown." };
     for (const lab of fs.querySelectorAll('label')) lab.childNodes[1].textContent = ' ' + label[lab.querySelector('input').value];
     $('card-q').textContent = loan ? 'This looks like a loan or line of credit. In the file, borrowing, interest and fees should be:' : res.cardConfidence === 'strong' && !res.bankLike && !res.liabilityHint ? 'This looks like a credit card statement. In the file, card charges should be:' : 'Is this a credit card statement? Choose how amounts should appear in the file:';
   }

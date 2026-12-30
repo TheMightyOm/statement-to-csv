@@ -668,7 +668,7 @@ export function parseStatement(pages, opts = {}) {
   const halfPrinted = list => {
     if (list.some(t => !t.amountRaw)) return false;
     let agree = 0;
-    for (const t of list) { const d = t.description || '', up = t.amountRaw.value > 0; if (IN_ROW.test(d) && !OUT_ROW.test(d)) agree += up ? 1 : -1; else if (OUT_ROW.test(d) && !IN_ROW.test(d)) agree += up ? -1 : 1; }
+    for (const t of list) { const d = t.description || '', up = t.amountRaw.value > 0; if (/adjustment|correct(ion|ed)|\bvoid(ed)?\b/i.test(d)) agree += up ? 1 : -1; else if (IN_ROW.test(d) && !OUT_ROW.test(d)) agree += up ? 1 : -1; else if (OUT_ROW.test(d) && !IN_ROW.test(d)) agree += up ? -1 : 1; }
     if (!agree && Math.abs(list.reduce((a, t) => a + t.amountRaw.value, 0)) < 0.005) signRisk = true;
     return agree ? agree > 0 : list[0].amountRaw.value < 0;
   };
@@ -816,9 +816,11 @@ export function parseStatement(pages, opts = {}) {
   const bankSections = summaryLines.some(l => l.text.length < 40 && /^(deposits?|withdrawals?|checks?|cheques?|share drafts?)(\s+(and|&)\s+(other\s+)?(credits|additions|debits|subtractions|withdrawals|deposits))?(\s+(paid|cleared))?$/i.test(l.text.trim()));
   // Card terms anywhere in the summary (horizontal payment boxes put labels and amounts on different lines).
   const anyTerms = new Set(cardLines.map(l => (l.text.match(CARD_TERMS) || [])[0]).filter(Boolean).map(t => t.toLowerCase()).filter(t => !/credit limit|available credit/.test(t)));
-  const cardStrong = !bankSections && ((!bankLike && cardLines.some(l => CARD_TERMS.test(l.text))) || (bankLike && cardShaped && anyTerms.size >= 2) || (bankLike && cardShaped && labelledTerms.size >= 2 && [...labelledTerms].some(t => !/credit limit|available credit/.test(t)))); // overdraft lines also print a limit and available credit; only bills print a minimum payment or due date
+  // Wages paid in by direct deposit: a bank account, whatever box about a card is printed beside it.
+  const wagesIn = !allLines.some(l => /credit card|card services|master\s?card|american express/i.test(l.text)) && txns.some(t => t.amount > 0 && /\b(direct|dir)\s?dep(osit)?\b|\bsalary\b|\bpayroll\b.*\bdep(osit)?\b|\bdep(osit)?\b.*\bpayroll\b/i.test((t.description || '') + ' ' + (t.type || '')));
+  const cardStrong = !wagesIn && !bankSections && ((!bankLike && cardLines.some(l => CARD_TERMS.test(l.text))) || (bankLike && cardShaped && anyTerms.size >= 2) || (bankLike && cardShaped && labelledTerms.size >= 2 && [...labelledTerms].some(t => !/credit limit|available credit/.test(t)))); // overdraft lines also print a limit and available credit; only bills print a minimum payment or due date
   const payRows = !txns.some(t => t.balance != null) && txns.some(t => PAY_RE.test(t.description) && !NOT_PAY_RE.test(t.description) && /thank\s*you|autopay|payment\s+received/i.test(t.description));
-  const cardWeak = !cardStrong && !bankLike && !bankSections && (cardLines.filter(l => CARD_HINTS.test(l.text) && !/debit\s+card/i.test(l.text)).length >= 1 || payRows); // a bank's Visa debit card is not a credit card
+  const cardWeak = !cardStrong && !wagesIn && !bankLike && !bankSections && (cardLines.filter(l => CARD_HINTS.test(l.text) && !/debit\s+card/i.test(l.text)).length >= 1 || payRows); // a bank's Visa debit card is not a credit card
   // Loans and lines of credit print "payment due date" and "minimum payment" too: their own words win over the card guess.
   // Only labelled lines with an amount count ("Principal balance $8,200"), never ads ("Visit chase.com/mortgage").
   const loanWords = summaryLines.some(l => l.text.length < 90 && !/credit[- ]builder/i.test(l.text) && l.cells.some(c => amt(c.text) != null) && /\bloan\b|principal|heloc|home equity|mortgage/i.test(l.text) && !/\bapply\b|offer|learn more|www\.|\.com|visit|introductory|rates?\b|pre-?approved|flex\s*loan|plan\s+principal/i.test(l.text));
