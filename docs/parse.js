@@ -448,6 +448,9 @@ export const NOT_PAY_RE = /\bfee\b|charge|interest|protection|insurance|paymentu
 const DEP_WORDS = /(deposits|additions|credits|money in|paid in|payments received|incoming|payments? in\b|transfers? in\b|interest (earned|paid)|dividends?)/i;
 const WD_WORDS = /(outgoing|payments? out\b|transfers? out\b|withdrawals|subtractions|deductions|debits|checks paid|\bchecks\b|cheques|fees|purchases|charges|money out|paid out|card transactions|payments)/i;
 
+// "Easy Access Saver", "Cash ISA", "Savings Account Statement"; not a shop or fuel card's "Fuel savings" line.
+const saverName = t => /^(\S+ ){0,4}(isa|saver|savings)( statement| account)*$/i.test(t) && !/\b(fuel|fleet|total|loyalty|member|store|card|your|instant|coupon|gas)\s+savings$/i.test(t);
+
 export function parseStatement(pages, opts = {}) {
   const allLines = [];
   pages.forEach((p, pi) => buildLines(p.items).forEach(l => { l.page = pi + 1; allLines.push(l); }));
@@ -462,6 +465,12 @@ export function parseStatement(pages, opts = {}) {
   const mixedThousands = joinSpaceThousands(allLines);
   const decimalComma = opts.decimalComma ?? detectDecimalComma(allLines);
   const amt = s => parseAmount(s, decimalComma);
+  // "476.62" with "OD" printed in a column of its own beside it: the letters belong to the balance.
+  for (const l of allLines) {
+    const n = l.cells.length, od = l.cells[n - 1], bal = l.cells[n - 2];
+    if (n < 3 || !/^o\/?d$/i.test(od.text.trim()) || !amt(bal.text) || amt(bal.text).mark || od.x0 - bal.x1 > l.h * 6) continue;
+    bal.text += ' ' + od.text.trim(); bal.x1 = od.x1; l.cells.pop(); l.text = l.cells.map(c => c.text).join('  ');
+  }
   const det = detectDateOrder(allLines, amt);
   const order = opts.dateOrder ?? det.order;
   const dateOrderGuessed = opts.dateOrder ? false : det.guessed;
@@ -986,7 +995,9 @@ export function parseStatement(pages, opts = {}) {
   const checking = depositWords(/checking|chequing|current account|everyday account|spending account|transaction account/i) && !(outRows.length && outRows.every(t => namesNobody(t.description || '') || /payments?\b|\bpymt\b|\bpmt\b|\bautopay\b/i.test(t.description || '')));
   const allMarked = txns.every(t => t.amountRaw && t.amountRaw.mark); // every amount printed DR or CR
   const named = splitCols || txns.some(t => t.sectionSign && !/\bno interest\b|\bif paid\b|paid in full|\bpromo/i.test(t.sectionTitle || '')); // "Withdrawals" and "Deposits" columns or sections
-  const lenderSigned = !looksLikeCard && !named && votes.lender > votes.holder;
+  // A page titled as a savings account whose balances agree as printed is the holder's, even if a standing order comes in.
+  const saverTitle = !loanTitle && !flipped && balanceSign === 1 && allLines.slice(0, 8).some(l => saverName(l.text.trim())) && !allLines.some(l => /\b(loan|mortgage|heloc|line of credit)\b/i.test(l.text));
+  const lenderSigned = !looksLikeCard && !named && !saverTitle && votes.lender > votes.holder;
   // A lender's own rows: a bare "Payment" or "Repayment" is money out and "Interest" is money in. No deposit account prints that, whatever
   // accounts or lender names stand around it.
   const bare = (re, sign) => txns.some(t => Math.sign(t.amount) === sign && re.test((t.description || '').trim()));
@@ -1005,7 +1016,7 @@ export function parseStatement(pages, opts = {}) {
   const paidIn = !allMarked && outRows.length > 0 && !depositNamed && outRows.every(t => namesNobody(t.description || '') && /^payments? (made|received)\b/i.test(t.sectionTitle || '')) && !txns.some(t => t.amount > 0 && IN_ROW.test(t.description || ''));
   const supplier = outRows.some(t => /\bcredit note\b/i.test(t.description || '')) && txns.some(t => t.amount > 0 && /\binvoice\b/i.test(t.description || ''));
   // Only savings pages print a yield or call themselves an ISA. With no loan named, interest there is the holder's.
-  const saves = !loanTitle && !flipped && balanceSign === 1 && allLines.some(l => /annual percentage yield|\bapy\b|^(\S+ ){0,4}(isa|saver|savings)( statement| account)*$/i.test(l.text.trim())) && !allLines.some(l => /\b(loan|mortgage|heloc|line of credit)\b/i.test(l.text));
+  const saves = !loanTitle && !flipped && balanceSign === 1 && allLines.some(l => /annual percentage yield|\bapy\b/i.test(l.text) || saverName(l.text.trim())) && !allLines.some(l => /\b(loan|mortgage|heloc|line of credit)\b/i.test(l.text));
   const noEvidence = !looksLikeCard && !saves && !paysACard && votes.holder <= votes.lender && (autoFlipped || (!named && !allMarked && !checking));
   // Balances printed as money owed (negative, D or DR) that add up with the amounts already show the signs are the holder's.
   const printed = txns.filter(t => t.balance != null).map(t => t.balance);
