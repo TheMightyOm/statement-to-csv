@@ -801,12 +801,13 @@ export function parseStatement(pages, opts = {}) {
   }
 
   // One plain amount column, no sign or mark anywhere, and a balance on every row: when each balance moves by exactly its row's amount, the way it moves is the direction.
+  // Only when the page mixes both: a loan whose rows are all payments prints them plain too, and the fit against the balances below settles those.
   let signsByBalance = false;
   if (opening != null && txns.length > 1 && txns.every(t => t.amountRaw && !t.amountRaw.mark && !t.amountRaw.plus && !t.amountRaw.paren && t.amountRaw.value >= 0 && !t.sectionSign && t.balance != null)) {
     const moves = list => { let b = opening; return list.map(t => { const d = t.balance - b; b = t.balance; return Math.abs(Math.abs(d) - t.amountRaw.value) < 0.005 ? d : null; }); };
     for (const list of [txns, [...txns].reverse()]) {
       const d = moves(list); if (d.includes(null)) continue;
-      if (d.some(x => x < 0)) { signsByBalance = true; list.forEach((t, i) => { if (d[i] < 0) t.amountRaw = { ...t.amountRaw, value: -t.amountRaw.value }; }); }
+      if (d.some(x => x < 0) && d.some(x => x > 0)) { signsByBalance = true; list.forEach((t, i) => { if (d[i] < 0) t.amountRaw = { ...t.amountRaw, value: -t.amountRaw.value }; }); }
       break;
     }
   }
