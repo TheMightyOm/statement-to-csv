@@ -1,5 +1,5 @@
 // Statement to CSV - the verdict shown for every result. Pure functions, shared by the page and the tests.
-import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=51d57016';
+import { checkBalances, PAY_RE, NOT_PAY_RE, namesNobody } from './parse.js?v=ca2b5beb';
 
 const fmt = v => v == null ? '' : (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -101,7 +101,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   const lostRows = (res.lostDated || []).filter(x => !(res.unread || []).some(u => u.text === x) && !lost.some(d => d.text === x));
   if (lostRows.length) problems.push(`${lostRows.length === 1 ? 'a line with a date and an amount is' : lostRows.length + ' lines with a date and an amount are'} not in the table (${lostRows.slice(0, 3).map(x => `"${x.replace(/\s+/g, ' ').slice(0, 60)}"`).join(', ')}${lostRows.length > 3 ? ' and more' : ''})`);
   if (datedOnly.length) problems.push(`${datedOnly.length === 1 ? 'a line that starts with a date was' : datedOnly.length + ' lines that start with a date were'} not read ("${datedOnly[0].text.slice(0, 50)}"), so a row may be missing or have the wrong date`);
-  if (res.wrongWay) problems.push(res.wrongWay === 'OD' ? 'the balances look overdrawn, so money in and money out may be the wrong way round. Compare one row with the statement, and press Flip signs if they are' : `"${res.wrongWay.replace(/\s+/g, ' ').slice(0, 50)}" reads like money out but comes out as money in, so the signs may be the wrong way round (this can happen when an account is overdrawn). Press Flip signs if they are`);
+  if (res.wrongWay && !res.userFlipped) problems.push(res.wrongWay === 'OD' ? 'the balances look overdrawn, so money in and money out may be the wrong way round. Compare one row with the statement, and press Flip signs if they are' : `"${res.wrongWay.replace(/\s+/g, ' ').slice(0, 50)}" reads like money out but comes out as money in, so the signs may be the wrong way round (this can happen when an account is overdrawn). Press Flip signs if they are`);
   if (res.doubled) problems.push('every row is in the table twice, so this file may hold the same statement twice');
   if (res.totalRefund) problems.push(`"${res.totalRefund}" reads like a refund but was left out as a total, and so may be the fee it refunds`);
   if (res.reversedMix && !res.userFlipped) problems.push("every plus and minus printed on the statement was reversed to match its balances, which happens when an overdrawn balance is printed without a minus. If the account was overdrawn, press Flip signs");
@@ -135,6 +135,7 @@ export function verdict({ txns, opening, closing, newestFirst, res, typed, typed
   if (ok && res.multiAccount && !typedClosing) return { kind: 'bad', text: 'Amounts add up, but this statement lists more than one account. Their rows are merged into one file: remove the other account\'s rows with the \u00d7 button before downloading if you want only one account.', check: c };
   if (ok && res.balancesSubstituted && !typedClosing) return { kind: 'bad', text: "Amounts add up, but only with balances printed later in the statement (such as a page's brought-forward figure), so some rows may be missing. Compare the number of rows with your statement, or type the opening and closing balances below.", check: c };
   if (ok && res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but this may be a loan, line of credit or card account, and lenders print signs from their own side. Most software and spreadsheets want charges, interest and money borrowed as negative, and the payments you made as positive. ' + (res.looksLikeCard ? 'If the table shows the opposite, change the answer to the question above the format box.' : 'If the table shows the opposite, press Flip signs.'), check: c };
+  if (ok && res.userFlipped && res.wrongWay) return { kind: 'bad', text: 'Amounts verified, with the signs flipped. Check one payment you made: it should be negative.', check: c };
   if (ok && res.userFlipped && res.reversedMix) return { kind: 'bad', text: 'Amounts verified, and every plus and minus is now the one printed on the statement. Check one payment you made: it should be negative.', check: c };
   if (ok && res.userFlipped && !res.liabilityHint) return { kind: 'bad', text: 'Amounts verified, but you flipped the signs: money in is now negative and money out positive. Press Flip signs again to undo.', check: c };
   if ((c.hasBalance && c.checked) || c.totalCheck === true) return { kind: 'good', text: `Verified: the amounts agree with ${source}. Dates and descriptions aren't checked.`, check: c };

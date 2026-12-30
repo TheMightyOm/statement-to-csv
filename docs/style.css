@@ -64,6 +64,8 @@ h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.08; letter-spacing: -0.
 input, select, button { font: inherit; font-size: 15px; color: var(--text); }
 input, select { background: var(--ink); border: 1px solid #6b7587; border-radius: 8px; padding: 9px 11px; min-height: 40px; }
 select { max-width: 100%; }
+.assume, .assume label { max-width: 100%; }
+.assume select { max-width: calc(100% - 6px); }
 button { border-radius: 8px; padding: 9px 16px; min-height: 40px; cursor: pointer; border: 1px solid var(--line); background: var(--raise); }
 button:hover { border-color: var(--muted); }
 button.primary { background: var(--blue); border-color: var(--blue); color: #0d1626; font-weight: 600; }

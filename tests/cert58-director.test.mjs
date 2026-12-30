@@ -10,3 +10,9 @@ for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.pdf')).sort()) {
   } else { assert.notEqual(v.kind, 'good', f + ' ' + v.text); n++; }
 }
 console.log(n + ' round-58 director checks passed');
+// After the flip the page asks for, it must not ask for another one.
+const r = parseStatement(await extractPages(new Uint8Array(fs.readFileSync(new URL('G02-od-prefix.pdf', dir)))));
+const flipped = r.txns.map(t => ({ ...t, amount: -t.amount }));
+const v = finalVerdict({ txns: flipped, opening: r.opening, closing: r.closing, newestFirst: r.newestFirst, res: r, checkSign: -(r.balanceSign || 1), flipped: true, today: '2026-12-29' });
+assert.match(v.text, /^Amounts verified, with the signs flipped/); assert.doesNotMatch(v.text, /press Flip signs if/);
+console.log('flip advice check passed');
