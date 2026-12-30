@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=de216da0';
-import { parseStatement, toCSV, inRange, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=de216da0';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=de216da0';
-import { toJournal, currencyCode } from './journal.js?v=de216da0';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=b54e5ba8';
+import { parseStatement, toCSV, inRange, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=b54e5ba8';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=b54e5ba8';
+import { toJournal, currencyCode } from './journal.js?v=b54e5ba8';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=de216da0';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=b54e5ba8';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 

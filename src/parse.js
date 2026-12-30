@@ -275,6 +275,7 @@ function findInOutTotals(lines, amt, decimalComma) {
 function isTotal(text, date, amount, groupSum, balRow, columns) {
   if (!text) return false;
   if (TOTAL_RE.test(text) && !date) return true;
+  if (/^closing\s+totals?$/i.test(text.trim())) return true; // "Nov 30  Closing totals  1,200.00  1,200.00"
   if (!date && /^\s*total\s+(overdraft|returned\s+item|nsf|paid\s+item|insufficient)/i.test(text)) return true; // Reg DD fee summary box
   if (!date && /^\s*transactions\s+this\s+cycle\b/i.test(text)) return true; // card subtotal per card number
   if (!date && amount != null && !columns && /\bcard\s+ending\b/i.test(text)) return true; // a card's subtotal; in money in / money out columns it is a purchase
@@ -1046,16 +1047,23 @@ export function parseStatement(pages, opts = {}) {
   // What the page calls itself outranks single words in its rows: a page titled "Motor Finance", "Working Capital Account" or "Customer Account Statement"
   // is a debt until something printed proves whose side the signs are on (named columns, DR/CR on every row, balances printed as owed).
   const top = allLines.slice(0, 8).filter(l => l.text.length < 70 && !l.cells.some(c => amt(c.text)) && !/\b(period|from|date|description)\b/i.test(l.text)).map(l => l.text);
-  const creditTitle = top.some(t => /\b(finance|financing|hire purchase|agreement|loan|lending|capital|credit|funding|facility|instal?lment|contract|mortgage|lease|leasing|borrowing|(customer|store|charge|purchase) account|(purchase|payment|finance|instal?lment) plan)\b/i.test(t) && !/credit union|capital (one|bank)|credit[- ]builder|\bbank\b|foncier|agricole/i.test(t))
+  const creditTitle = top.some(t => /\w*loan\b|\bpay[\s-]?later\b|\bpay in (3|4|three|four)\b|\boverdraft (account |facility )?statement\b|\b(finance|financing|hire purchase|agreement|loan|lending|capital|credit|funding|facility|instal?lment|contract|mortgage|lease|leasing|borrowing|(customer|store|charge|purchase) account|(purchase|payment|finance|instal?lment) plan)\b/i.test(t) && !/credit union|capital (one|bank)|credit[- ]builder|\bbank\b|foncier|agricole/i.test(t))
     && !top.some(t => /\b(checking|chequing|cheque|savings?|saver|current account|deposit|everyday|transaction account|isa|money market)\b/i.test(t));
   // Only credit products print how much more may be borrowed. (A bank account's own limit is an overdraft.)
   const limitLine = !top.some(t => /\b(checking|chequing|cheque|savings?|saver|current account|deposit|everyday|transaction account|isa|money market|bank account)\b/i.test(t)) && !bankWords
     && allLines.some(l => l.text.length < 90 && l.cells.some(c => amt(c.text)) && /\b(spending|credit|borrowing|facility|purchase|funding)\s+limit\b|\bavailable\s+(to\s+(use|spend|draw|borrow)|credit|facility)\b|\bunused\s+(credit|facility|limit)\b|\b(total\s+)?amount\s+(due|owed)\b|\bminimum\s+(re)?payment\b/i.test(l.text) && !/overdraft/i.test(l.text)); // or how much must be paid by a date
-  const titleDebt = (creditTitle || limitLine) && !looksLikeCard && !named && !allMarked && !owedNegative && outRows.length > 0;
+  const drawn = allLines.some(l => l.text.length < 90 && l.cells.some(c => amt(c.text)) && /^(opening|closing|starting|ending|previous|new)\s+balance\s+(drawn|owed|owing|outstanding|due)\b/i.test(l.text.trim()));
+  const titleDebt = (creditTitle || limitLine || drawn) && !looksLikeCard && !named && !allMarked && !owedNegative && outRows.length > 0;
   // Rows alone can't prove whose side the signs are on: a draw can be called "Payroll" and a repayment "Mastercard ending 8821". With one plain amount
   // column and no running balance, the page itself has to name a deposit account.
-  const pageProof = looksLikeCard || named || allMarked || owedNegative || depositNamed || (hasBalance && !signsByBalance) || outRows.length === 0 || inOutCheck === true
-    || allLines.slice(0, 14).some(l => l.text.length < 90 && !/\b(loan|finance|credit|mortgage|lend(er|ing)|facility|advance|instal?lment)\b/i.test(l.text) && /\biban\b|\bsort code\b|\bbsb\b|\bifsc\b|\bprepaid\b|\bwallet\b|\bpassbook\b|\b(visa|mastercard) debit\b|\bisa\b|\bfixed (rate )?(bond|deposit)\b|^bank statement$|\bbanking$|^spending$|^((?!store|customer|charge|purchase|supplier|trade|billing|shop)\S+ ){1,3}account( transactions| statement)?$|^account (transactions|statement)\b|^(\S+ ){0,4}(checking|chequing)( account)?( statement)?($|\s{2,})/i.test(l.text.trim()))
+  // With a running balance, the name of a bank or of an account at the top is enough, unless the title says that this is money owed.
+  const boxed = re => allLines.some(l => l.cells.length === 2 && amt(l.cells[1].text) && re.test(l.cells[0].text.trim()));
+  const inOutBox = boxed(/^(total )?deposits( (and|&) [a-z ]+)?$/i) && boxed(/^(total )?withdrawals( (and|&) [a-z ]+)?$/i); // a summary of deposits and withdrawals
+  const bought = txns.filter(t => /^(debit\s+)?card\s+purchase\b|^(atm|cash)\s+withdrawal\b/i.test(t.description || '')); // these lower the holder's own balance and raise a debt
+  const bankNamed = !creditTitle && (inOutBox || (bought.length > 1 && bought.every(t => t.amount < 0)) || allLines.slice(0, 14).some(l => l.text.length < 90 && !(l.cells.some(c => amt(c.text)) && l.cells.length > 2)
+    && /\bbank(ing)?\b|credit union|building society|\bmember\s+statement\b|\bdeposit\b|\b(payroll|debit|prepaid|benefits?)\s+card\b|\b(everyday|personal|business|current|cash|joint|premier|classic)\s+account\b|\baccount\s+(activity|history|transactions)\b|^\s*account\s+(holder|name)\b/i.test(l.text)));
+  const pageProof = looksLikeCard || named || allMarked || owedNegative || depositNamed || (hasBalance && !signsByBalance && bankNamed) || outRows.length === 0 || inOutCheck === true
+    || allLines.slice(0, 14).some(l => l.text.length < 90 && !(l.cells.length > 2 && parseDate(l.cells[0].text, order)) && !/\b(loan|finance|credit|mortgage|lend(er|ing)|facility|advance|instal?lment)\b/i.test(l.text) && /\biban\b|\bsort code\b|\bbsb\b|\bifsc\b|\bprepaid\b|\bwallet\b|\bpassbook\b|\b(visa|mastercard) debit\b|\bisa\b|\bfixed (rate )?(bond|deposit)\b|^bank statement$|\bbanking$|^spending$|^((?!store|customer|charge|purchase|supplier|trade|billing|shop)\S+ ){1,3}account( transactions| statement)?$|^account (transactions|statement)\b|^(\S+ ){0,4}(checking|chequing)( account)?( statement)?($|\s{2,})/i.test(l.text.trim()))
     || allLines.some(l => /^total\s+(overdraft|returned\s+item)\s+fees\b/i.test(l.text.trim())); // the fee box US law puts on deposit accounts only
   if (holderSide && !titleDebt && pageProof) { /* nothing to warn about */ }
   else if (!pageProof || titleDebt || noProof || shopRefunds || (onlyCosts && spent.length < 2) || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;

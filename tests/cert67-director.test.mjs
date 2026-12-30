@@ -19,5 +19,9 @@ for (const [title, note] of [['Harbor Funding Activity', 'Payments are drawn fro
   const p = list(title, [['08/03', 'SHELL 5521', '900.00', '1,000.00'], ['08/05', 'ONLINE PAYMENT', '30.00', '970.00'], ['08/07', 'CHEVRON 0213', '40.00', '1,010.00'], ['08/12', 'ONLINE PAYMENT', '61.20', '948.80']], '100.00', '948.80');
   p[0].items.push({ str: note, x: 50, y: 500, w: 200, h: 10 }); const r = parseStatement(p); t(`lender page: ${note}`, () => assert.notEqual(verdict(r).kind, 'good', verdict(r).text));
 }
+// A running balance alone doesn't say whose side the signs are on: the page has to name an account, and a title that names a debt outranks its rows.
+const signed = [['08/03', 'GUSTO PAYROLL', '900.00', '1,000.00'], ['08/05', 'VISA DEBIT 4417', '-30.00', '970.00'], ['08/07', 'NIKE LONDON', '40.00', '1,010.00'], ['08/12', 'VISA DEBIT 4417', '-61.20', '948.80']];
+for (const title of ['Pay Later statement', 'Business FlexLoan', 'Business Overdraft Statement', 'Harbor Activity']) { const r = parseStatement(list(title, signed, '100.00', '948.80')); t(`debt or unnamed: ${title}`, () => assert.notEqual(verdict(r).kind, 'good', verdict(r).text)); }
+for (const title of ['Harbor National Bank', 'Everyday Checking Account', 'Riverside Credit Union']) { const r = parseStatement(list(title, [['08/03', 'DIRECT DEPOSIT ACME', '900.00', '1,000.00'], ['08/05', 'TARGET 0213', '-30.00', '970.00'], ['08/12', 'CITY WATER', '-21.20', '948.80']], '100.00', '948.80')); t(`named: ${title}`, () => assert.equal(verdict(r).kind, 'good', verdict(r).text)); }
 const off = parseStatement(list('Everyday Checking Account', rows.map((x, i) => i === 2 ? [x[0], x[1], '41.00', x[3]] : x), '100.00', '948.80')); t('one amount off', () => assert.notEqual(verdict(off).kind, 'good'));
 if (fails.length) process.exitCode = 1; else console.log('round-67 director: cards with a checks box, interest days, plain amounts beside a running balance');
