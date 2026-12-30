@@ -894,7 +894,10 @@ export function parseStatement(pages, opts = {}) {
   // Two different things bought, or cash withdrawn: a lender has no such rows with a minus, whatever its page says about loans elsewhere.
   const bought = spent.filter(t => !/receipt|credit note|received|from\b|deposit|repaid|cleared|collected/i.test(says(t)));
   const spends = new Set(bought.map(t => says(t).replace(/[\d\W]+/g, ' ').trim().toLowerCase())).size >= 2 && !inRows.some(t => /\binterest\b/i.test(says(t)) && !gain(t) && !/bonus/i.test(says(t))) || bought.some(t => /\bwithdrawals?\b|\batm\b/i.test(says(t)));
-  const holderSide = !looksLikeCard && !loanTitle && (spends || income || (feeOut && !loanWords));
+  // A bills account: a page headed "Joint Current Account" with money-out and money-in columns, no loan in sight, paying three or more different companies.
+  const billed = new Set(outRows.map(t => (says(t).match(/^(?:direct debit|dd)\s+([a-z][a-z'&.-]+)/i) || [])[1]?.toLowerCase()).filter(w => w && !/^(payment|ref|thank|from|bank)$/.test(w)));
+  const billsAccount = splitCols && !loanWords && billed.size >= 3 && allLines.some(l => /^(\S+ ){0,3}(current|chequing|checking) account( statement)?$/i.test(l.text.trim())) && !allLines.some(l => /\b(loan|mortgage|heloc|line of credit|finance|agreement)\b/i.test(l.text));
+  const holderSide = !looksLikeCard && !loanTitle && (spends || income || billsAccount || (feeOut && !loanWords));
   if (holderSide) { /* nothing to warn about */ }
   else if (noProof || (onlyCosts && spent.length < 2) || (interestIn && !owedNegative) || (supplier && !owedNegative) || (paidIn && !looksLikeCard && !owedNegative) || lenderSigned || (debtShape && !looksLikeCard && !owedNegative) || (lenderRows && !saves && !owedNegative) || (noEvidence && !owedNegative) || (loanTitle && !depositNamed && !owedNegative)) liabilityHint = true;
   // On a card statement a balance marked CR is money the bank owes the cardholder: the opposite sign of a normal balance.

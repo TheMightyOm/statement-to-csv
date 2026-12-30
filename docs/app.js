@@ -1,9 +1,9 @@
-import * as pdfjsLib from './vendor/pdf.min.mjs?v=6e2034bb';
-import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=6e2034bb';
-import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=6e2034bb';
-import { toJournal, currencyCode } from './journal.js?v=6e2034bb';
+import * as pdfjsLib from './vendor/pdf.min.mjs?v=55138fdb';
+import { parseStatement, toCSV, tableToCSV, checkBalances, parseAmount, parseDate } from './parse.js?v=55138fdb';
+import { typedSign, verdict, finalVerdict, chargesArePositive as chargesPositive, chargeEvidence, isCardPayment } from './verdict.js?v=55138fdb';
+import { toJournal, currencyCode } from './journal.js?v=55138fdb';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=6e2034bb';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs?v=55138fdb';
 // Start the PDF worker now, so the page keeps working if the connection drops after it loads.
 const worker = new pdfjsLib.PDFWorker({ name: 'statement-to-csv' });
 
@@ -118,7 +118,7 @@ function show(res, fresh) {
     const fs = $('card-choice'), bank = fs.querySelector('input[value="bank"]').closest('label');
     fs.append(bank); // fixed order: the two card answers first, "not a card" last
     const loan = res.loan;
-    const label = { negative: loan ? 'Negative, and my payments positive. Usual for QuickBooks and Xero.' : 'Card charges as negative amounts (money out). Usual for spreadsheets, QuickBooks and Xero.', positive: loan ? 'Positive, and my payments negative, as a lender prints them.' : 'Card charges as positive amounts, as printed on the statement.', bank: loan ? "It's not a loan or a card: keep every amount as shown." : "It's not a card statement: keep every amount as shown." };
+    const label = { negative: loan ? 'Negative, and my payments positive. Usual for QuickBooks and Xero.' : 'Card charges as negative amounts (money out). Usual for spreadsheets, QuickBooks and Xero.', positive: loan ? 'Positive, and my payments negative, as a lender prints them.' : 'Card charges as positive amounts, and payments as negative.', bank: loan ? "It's not a loan or a card: keep every amount as shown." : "It's not a card statement: keep every amount as shown." };
     for (const lab of fs.querySelectorAll('label')) lab.childNodes[1].textContent = ' ' + label[lab.querySelector('input').value];
     $('card-q').textContent = loan ? 'This looks like a loan or line of credit. In the file, borrowing, interest and fees should be:' : res.cardConfidence === 'strong' && !res.bankLike && !res.liabilityHint ? 'This looks like a credit card statement. In the file, card charges should be:' : 'Is this a credit card statement? Choose how amounts should appear in the file:';
   }
@@ -246,7 +246,7 @@ function renderSummary() {
   if (state.removed.length) w.push(`You removed ${state.removed.length} row${state.removed.length === 1 ? '' : 's'} by hand (${state.removed.slice(0, 5).map(x => fmt(x.row.amount)).join(', ')}${state.removed.length > 5 ? ', \u2026' : ''}). ${state.removed.length === 1 ? 'It is' : 'They are'} not in the file. Press ${/Mac/.test(navigator.platform) ? '\u2318' : 'Ctrl+'}Z to put ${state.removed.length === 1 ? 'it' : 'them'} back.`);
   if (r.cards?.length > 1) w.push(`This bill lists transactions under ${r.cards.length} cards (ending ${r.cards.slice(0, 6).join(', ')}). They are in one list, and the file doesn't say which card each row is from.`);
   if (r.badDates) w.push(`${r.badDates} date${r.badDates === 1 ? '' : 's'} ${r.numericDates ? `couldn't be read as ${r.dateOrder === 'MDY' ? 'month/day' : 'day/month'}. Switch the date order above.` : "couldn't be read. Compare those rows with your statement."}`);
-  if (r.outOfPeriod) w.push(`${r.outOfPeriod} date${r.outOfPeriod === 1 ? ' falls' : 's fall'} outside the statement period. Check the year and the date order.`);
+  if (r.outOfPeriod) w.push(`${r.outOfPeriod} date${r.outOfPeriod === 1 ? ' falls' : 's fall'} well outside the statement period. Check the year and the date order.`);
   const today = new Date().toISOString().slice(0, 10);
   const future = state.txns.filter(x => x.date > today).length;
   if (future) w.push(`${future} date${future === 1 ? ' is' : 's are'} in the future. Check the year.`);
@@ -283,9 +283,13 @@ function renderTable() {
     if (hasBal) tr.append(el('td', 'n bal', x.balance == null ? '' : fmt(x.balance)));
     const del = el('td', 'del'); const b = el('button', '', '\u00d7'); b.type = 'button'; b.title = 'Remove this row'; b.setAttribute('aria-label', `Remove row ${i + 1}`); b.dataset.key = `${i}:del`;
     b.addEventListener('click', () => {
-      const [row] = state.txns.splice(i, 1); state.removed.push({ i, row }); state.edits.push('removed'); renderAll();
+      const [row] = state.txns.splice(i, 1);
+      const unused = row.added && !row.amount && (!row.description || row.description === 'New row'); // a blank row added here and taken away again was never on the statement
+      if (!unused) { state.removed.push({ i, row }); state.edits.push('removed'); }
+      renderAll();
       const nextBtn = document.querySelector(`[data-key="${Math.min(i, state.txns.length - 1)}:del"]`); (nextBtn || $('add-row')).focus({ preventScroll: true });
-      status(`Removed row ${i + 1}. Press Undo or ${/Mac/.test(navigator.platform) ? '\u2318' : 'Ctrl+'}Z to put it back.`, false, { label: 'Undo', run: undoRemove });
+      if (unused) status('Removed the blank row.');
+      else status(`Removed row ${i + 1}. Press Undo or ${/Mac/.test(navigator.platform) ? '\u2318' : 'Ctrl+'}Z to put it back.`, false, { label: 'Undo', run: undoRemove });
     });
     del.append(b); tr.append(del);
     body.append(tr);
